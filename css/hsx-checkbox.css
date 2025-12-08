@@ -4,7 +4,7 @@
      Custom checkbox with accessible touch targets.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  [data-hsx-checkbox] {
+  [data-checkbox] {
     display: inline-flex;
     align-items: flex-start;
     gap: 0.75rem;
@@ -14,51 +14,51 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  [data-hsx-checkbox] input[type="checkbox"] {
+  [data-checkbox] input[type="checkbox"] {
     appearance: none;
     width: 1.25rem;
     height: 1.25rem;
     margin: 0;
     flex-shrink: 0;
-    border: 2px solid var(--hsx-border-strong);
-    border-radius: var(--hsx-radius-xs);
-    background: var(--hsx-color-canvas);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-xs);
+    background: var(--color-canvas);
     cursor: pointer;
     transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
     position: relative;
   }
 
   /* Checkmark */
-  [data-hsx-checkbox] input[type="checkbox"]::after {
+  [data-checkbox] input[type="checkbox"]::after {
     content: "";
     position: absolute;
     top: 50%;
     left: 50%;
     width: 0.35rem;
     height: 0.6rem;
-    border: solid var(--hsx-color-canvas);
+    border: solid var(--color-canvas);
     border-width: 0 2px 2px 0;
     transform: translate(-50%, -60%) rotate(45deg) scale(0);
     transition: transform 150ms ease;
   }
 
   /* Checked state */
-  [data-hsx-checkbox] input[type="checkbox"]:checked {
-    background: var(--hsx-color-link);
-    border-color: var(--hsx-color-link);
+  [data-checkbox] input[type="checkbox"]:checked {
+    background: var(--color-link);
+    border-color: var(--color-link);
   }
 
-  [data-hsx-checkbox] input[type="checkbox"]:checked::after {
+  [data-checkbox] input[type="checkbox"]:checked::after {
     transform: translate(-50%, -60%) rotate(45deg) scale(1);
   }
 
   /* Indeterminate state */
-  [data-hsx-checkbox] input[type="checkbox"]:indeterminate {
-    background: var(--hsx-color-link);
-    border-color: var(--hsx-color-link);
+  [data-checkbox] input[type="checkbox"]:indeterminate {
+    background: var(--color-link);
+    border-color: var(--color-link);
   }
 
-  [data-hsx-checkbox] input[type="checkbox"]:indeterminate::after {
+  [data-checkbox] input[type="checkbox"]:indeterminate::after {
     width: 0.5rem;
     height: 0;
     border-width: 0 0 2px 0;
@@ -66,37 +66,37 @@
   }
 
   /* Focus state */
-  [data-hsx-checkbox] input[type="checkbox"]:focus-visible {
+  [data-checkbox] input[type="checkbox"]:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hsx-color-link) 30%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 30%, transparent);
   }
 
   /* Hover state */
-  [data-hsx-checkbox]:hover input[type="checkbox"]:not(:checked):not(:disabled) {
-    border-color: var(--hsx-color-link);
+  [data-checkbox]:hover input[type="checkbox"]:not(:checked):not(:disabled) {
+    border-color: var(--color-link);
   }
 
   /* Label text */
-  [data-hsx-checkbox] > span {
+  [data-checkbox] > span {
     font-size: 0.9375rem;
     line-height: 1.4;
-    color: var(--hsx-text-default);
+    color: var(--text-default);
     padding-top: 0.0625rem;
   }
 
   /* Smaller on desktop */
   @media (min-width: 600px) {
-    [data-hsx-checkbox] {
+    [data-checkbox] {
       min-height: auto;
       padding: 0.25rem 0;
     }
 
-    [data-hsx-checkbox] input[type="checkbox"] {
+    [data-checkbox] input[type="checkbox"] {
       width: 1.125rem;
       height: 1.125rem;
     }
 
-    [data-hsx-checkbox] > span {
+    [data-checkbox] > span {
       font-size: 0.875rem;
     }
   }
@@ -105,12 +105,12 @@
      Disabled State
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-hsx-checkbox]:has(input:disabled) {
+  [data-checkbox]:has(input:disabled) {
     opacity: 0.5;
     cursor: not-allowed;
   }
 
-  [data-hsx-checkbox] input[type="checkbox"]:disabled {
+  [data-checkbox] input[type="checkbox"]:disabled {
     cursor: not-allowed;
   }
 
@@ -118,7 +118,7 @@
      Checkbox Group
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-hsx-checkbox-group] {
+  [data-checkbox-group] {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -127,15 +127,15 @@
     margin: 0;
   }
 
-  [data-hsx-checkbox-group] > legend {
+  [data-checkbox-group] > legend {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--hsx-text-default);
+    color: var(--text-default);
     margin-bottom: 0.5rem;
   }
 
   /* Horizontal layout */
-  [data-hsx-checkbox-group="horizontal"] {
+  [data-checkbox-group="horizontal"] {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;

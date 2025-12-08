@@ -11,7 +11,7 @@
     padding: 0.5rem 1.25rem;
     border: 1px solid transparent;
     background: transparent;
-    color: var(--hsx-color-ink);
+    color: var(--color-ink);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -35,29 +35,29 @@
   }
 
   .hsx-btn--primary {
-    background: linear-gradient(135deg, var(--hsx-color-link), color-mix(in srgb, var(--hsx-color-link) 60%, var(--hsx-color-positive)));
+    background: linear-gradient(135deg, var(--color-link), color-mix(in srgb, var(--color-link) 60%, var(--color-positive)));
     border-color: rgba(0, 0, 0, 0.6);
-    color: var(--hsx-color-canvas);
+    color: var(--color-canvas);
     font-weight: 600;
   }
 
   .hsx-btn--primary:hover,
   .hsx-btn--primary:active {
     background: linear-gradient(135deg,
-      oklch(from var(--hsx-color-link) calc(l + 0.05) c h),
-      color-mix(in srgb, var(--hsx-color-link) 50%, var(--hsx-color-positive)));
+      oklch(from var(--color-link) calc(l + 0.05) c h),
+      color-mix(in srgb, var(--color-link) 50%, var(--color-positive)));
   }
 
   .hsx-btn--ghost {
-    border-color: var(--hsx-border-subtle);
-    background: color-mix(in srgb, var(--hsx-color-canvas) 96%, transparent);
-    color: var(--hsx-text-secondary);
+    border-color: var(--border-subtle);
+    background: color-mix(in srgb, var(--color-canvas) 96%, transparent);
+    color: var(--text-secondary);
   }
 
   .hsx-btn--ghost:hover,
   .hsx-btn--ghost:active {
-    border-color: var(--hsx-color-link);
-    background: color-mix(in srgb, var(--hsx-color-link) 10%, var(--hsx-color-canvas));
+    border-color: var(--color-link);
+    background: color-mix(in srgb, var(--color-link) 10%, var(--color-canvas));
   }
 
   .hsx-btn--icon-only {

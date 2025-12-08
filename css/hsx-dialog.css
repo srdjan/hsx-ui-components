@@ -6,26 +6,26 @@
 
   .hsx-dialog {
     border: 0;
-    padding: var(--hsx-space-md);
-    border-radius: var(--hsx-radius-md);
-    background: color-mix(in srgb, var(--hsx-color-canvas) 95%, black);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-canvas) 95%, black);
     max-width: 56rem;
-    width: calc(100vw - var(--hsx-space-md) * 2);
-    max-height: calc(100vh - var(--hsx-space-lg) * 2);
+    width: calc(100vw - var(--space-md) * 2);
+    max-height: calc(100vh - var(--space-lg) * 2);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    color: var(--hsx-color-ink);
+    color: var(--color-ink);
     opacity: 0;
     transform: translateY(1rem);
     transform-origin: center center;
-    transition: var(--hsx-dialog-duration) allow-discrete;
+    transition: var(--dialog-duration) allow-discrete;
     transition-property: display, opacity, overlay, transform;
   }
 
   @media (min-width: 600px) {
     .hsx-dialog {
-      padding: var(--hsx-block-space);
-      border-radius: var(--hsx-radius-lg);
+      padding: var(--block-space);
+      border-radius: var(--radius-lg);
       width: min(56rem, 90vw);
       transform: scale(0.9);
       transform-origin: top center;
@@ -35,7 +35,7 @@
   .hsx-dialog::backdrop {
     background-color: black;
     opacity: 0;
-    transition: var(--hsx-dialog-duration) allow-discrete;
+    transition: var(--dialog-duration) allow-discrete;
     transition-property: display, opacity, overlay;
   }
 
@@ -75,6 +75,6 @@
   .hsx-dialog form[method="dialog"] {
     display: flex;
     justify-content: flex-end;
-    margin-bottom: var(--hsx-space-sm);
+    margin-bottom: var(--space-sm);
   }
 }

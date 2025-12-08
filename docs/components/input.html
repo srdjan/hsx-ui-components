@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -42,8 +42,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,30 +112,30 @@
 
               <div data-demo-container>
                 <div data-demo-stage style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px;">
-                  <div data-hsx-input>
+                  <div data-input>
                     <label for="demo-email">Email address</label>
                     <input type="email" id="demo-email" placeholder="you@example.com" />
                   </div>
 
-                  <div data-hsx-input>
+                  <div data-input>
                     <label for="demo-password">Password</label>
                     <input type="password" id="demo-password" placeholder="Enter password" />
-                    <span data-hsx-input-hint>Must be at least 8 characters</span>
+                    <span data-input-hint>Must be at least 8 characters</span>
                   </div>
                 </div>
               </div>
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;div data-hsx-input&gt;
+                <pre><code>&lt;div data-input&gt;
   &lt;label for="email"&gt;Email address&lt;/label&gt;
   &lt;input type="email" id="email" placeholder="you@example.com" /&gt;
 &lt;/div&gt;
 
-&lt;div data-hsx-input&gt;
+&lt;div data-input&gt;
   &lt;label for="password"&gt;Password&lt;/label&gt;
   &lt;input type="password" id="password" placeholder="Enter password" /&gt;
-  &lt;span data-hsx-input-hint&gt;Must be at least 8 characters&lt;/span&gt;
+  &lt;span data-input-hint&gt;Must be at least 8 characters&lt;/span&gt;
 &lt;/div&gt;</code></pre>
               </details>
             </section>
@@ -145,35 +145,35 @@
 
               <article data-variation>
                 <h3>Invalid State</h3>
-                <p>Add <code>data-hsx-invalid</code> to show validation errors. Include an error message with <code>data-hsx-input-error</code>.</p>
+                <p>Add <code>data-invalid</code> to show validation errors. Include an error message with <code>data-input-error</code>.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="max-width: 320px;">
-                    <div data-hsx-input data-hsx-invalid>
+                    <div data-input data-invalid>
                       <label for="invalid-email">Email address</label>
                       <input type="email" id="invalid-email" value="invalid-email" aria-describedby="email-error" />
-                      <span data-hsx-input-error id="email-error">Please enter a valid email address</span>
+                      <span data-input-error id="email-error">Please enter a valid email address</span>
                     </div>
                   </div>
                 </div>
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-input data-hsx-invalid&gt;
+                  <pre><code>&lt;div data-input data-invalid&gt;
   &lt;label for="email"&gt;Email address&lt;/label&gt;
   &lt;input type="email" id="email" value="invalid-email" aria-describedby="email-error" /&gt;
-  &lt;span data-hsx-input-error id="email-error"&gt;Please enter a valid email address&lt;/span&gt;
+  &lt;span data-input-error id="email-error"&gt;Please enter a valid email address&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>Valid State</h3>
-                <p>Add <code>data-hsx-valid</code> to indicate successful validation with a green border.</p>
+                <p>Add <code>data-valid</code> to indicate successful validation with a green border.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="max-width: 320px;">
-                    <div data-hsx-input data-hsx-valid>
+                    <div data-input data-valid>
                       <label for="valid-email">Email address</label>
                       <input type="email" id="valid-email" value="user@example.com" />
                     </div>
@@ -182,7 +182,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-input data-hsx-valid&gt;
+                  <pre><code>&lt;div data-input data-valid&gt;
   &lt;label for="email"&gt;Email address&lt;/label&gt;
   &lt;input type="email" id="email" value="user@example.com" /&gt;
 &lt;/div&gt;</code></pre>
@@ -191,11 +191,11 @@
 
               <article data-variation>
                 <h3>Disabled State</h3>
-                <p>Add <code>data-hsx-disabled</code> along with the native <code>disabled</code> attribute on the input.</p>
+                <p>Add <code>data-disabled</code> along with the native <code>disabled</code> attribute on the input.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="max-width: 320px;">
-                    <div data-hsx-input data-hsx-disabled>
+                    <div data-input data-disabled>
                       <label for="disabled-input">Username</label>
                       <input type="text" id="disabled-input" value="johndoe" disabled />
                     </div>
@@ -204,7 +204,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-input data-hsx-disabled&gt;
+                  <pre><code>&lt;div data-input data-disabled&gt;
   &lt;label for="username"&gt;Username&lt;/label&gt;
   &lt;input type="text" id="username" value="johndoe" disabled /&gt;
 &lt;/div&gt;</code></pre>
@@ -217,15 +217,15 @@
 
                 <div data-demo-container>
                   <div data-demo-stage style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px;">
-                    <div data-hsx-input>
+                    <div data-input>
                       <label for="search-input">Search</label>
                       <input type="search" id="search-input" placeholder="Search..." />
                     </div>
-                    <div data-hsx-input>
+                    <div data-input>
                       <label for="number-input">Quantity</label>
                       <input type="number" id="number-input" min="1" max="100" value="1" />
                     </div>
-                    <div data-hsx-input>
+                    <div data-input>
                       <label for="date-input">Date</label>
                       <input type="date" id="date-input" />
                     </div>
@@ -234,17 +234,17 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-input&gt;
+                  <pre><code>&lt;div data-input&gt;
   &lt;label for="search"&gt;Search&lt;/label&gt;
   &lt;input type="search" id="search" placeholder="Search..." /&gt;
 &lt;/div&gt;
 
-&lt;div data-hsx-input&gt;
+&lt;div data-input&gt;
   &lt;label for="quantity"&gt;Quantity&lt;/label&gt;
   &lt;input type="number" id="quantity" min="1" max="100" value="1" /&gt;
 &lt;/div&gt;
 
-&lt;div data-hsx-input&gt;
+&lt;div data-input&gt;
   &lt;label for="date"&gt;Date&lt;/label&gt;
   &lt;input type="date" id="date" /&gt;
 &lt;/div&gt;</code></pre>
@@ -266,32 +266,32 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-input</td>
+                    <td data-required>data-input</td>
                     <td>Container</td>
                     <td>Required. Marks the container as an input field group.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-invalid</td>
+                    <td>data-invalid</td>
                     <td>Container</td>
                     <td>Shows invalid/error state with red border.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-valid</td>
+                    <td>data-valid</td>
                     <td>Container</td>
                     <td>Shows valid/success state with green border.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-disabled</td>
+                    <td>data-disabled</td>
                     <td>Container</td>
                     <td>Applies disabled styling. Also add <code>disabled</code> to the input.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-input-error</td>
+                    <td>data-input-error</td>
                     <td>Span</td>
                     <td>Error message element. Displayed below the input.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-input-hint</td>
+                    <td>data-input-hint</td>
                     <td>Span</td>
                     <td>Helper text element. Displayed below the input in muted style.</td>
                   </tr>
@@ -345,20 +345,20 @@
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
                 <pre><code>&lt;!-- Good: Label properly associated --&gt;
-&lt;div data-hsx-input&gt;
+&lt;div data-input&gt;
   &lt;label for="email"&gt;Email&lt;/label&gt;
   &lt;input type="email" id="email" /&gt;
 &lt;/div&gt;
 
 &lt;!-- Good: Error linked with aria-describedby --&gt;
-&lt;div data-hsx-input data-hsx-invalid&gt;
+&lt;div data-input data-invalid&gt;
   &lt;label for="email"&gt;Email&lt;/label&gt;
   &lt;input type="email" id="email" aria-describedby="email-error" aria-invalid="true" /&gt;
-  &lt;span data-hsx-input-error id="email-error"&gt;Invalid email&lt;/span&gt;
+  &lt;span data-input-error id="email-error"&gt;Invalid email&lt;/span&gt;
 &lt;/div&gt;
 
 &lt;!-- Bad: Missing label association --&gt;
-&lt;div data-hsx-input&gt;
+&lt;div data-input&gt;
   &lt;label&gt;Email&lt;/label&gt;
   &lt;input type="email" /&gt;
 &lt;/div&gt;</code></pre>

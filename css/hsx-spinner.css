@@ -1,10 +1,10 @@
 @layer components {
   .hsx-spinner {
-    --hsx-spinner-size: 1.1em;
+    --spinner-size: 1.1em;
     position: relative;
     display: inline-block;
-    width: var(--hsx-spinner-size);
-    height: calc(var(--hsx-spinner-size) * 0.6);
+    width: var(--spinner-size);
+    height: calc(var(--spinner-size) * 0.6);
     color: currentColor;
   }
 

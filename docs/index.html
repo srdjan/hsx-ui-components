@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button
               type="button"
@@ -54,8 +54,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -193,14 +193,14 @@
                 <span>3</span>
                 <div>
                   <strong>Wrap your app</strong>
-                  <p>Add <code>data-hsx-ui</code> to your root container element.</p>
+                  <p>Add <code>data-ui</code> to your root container element.</p>
                 </div>
               </div>
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
                 <pre><code>&lt;body&gt;
-  &lt;div data-hsx-ui&gt;
+  &lt;div data-ui&gt;
     &lt;!-- Your app content --&gt;
   &lt;/div&gt;
 &lt;/body&gt;</code></pre>
@@ -225,12 +225,12 @@
     &lt;link rel="stylesheet" href="css/hsx-button.css" /&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;div data-hsx-ui&gt;
-      &lt;header data-hsx-topbar&gt;
+    &lt;div data-ui&gt;
+      &lt;header data-topbar&gt;
         &lt;span class="hsx-logo"&gt;My App&lt;/span&gt;
       &lt;/header&gt;
 
-      &lt;div data-hsx-layout&gt;
+      &lt;div data-layout&gt;
         &lt;main&gt;
           &lt;article data-card&gt;
             &lt;header&gt;
@@ -253,7 +253,7 @@
               <h2>Theming</h2>
               <p>
                 hsx-ui automatically adapts to the user's system preference (light/dark mode).
-                You can also explicitly set a theme using the <code>data-hsx-theme</code> attribute
+                You can also explicitly set a theme using the <code>data-theme</code> attribute
                 on the <code>&lt;html&gt;</code> element.
               </p>
 
@@ -263,10 +263,10 @@
 &lt;html lang="en"&gt;
 
 &lt;!-- Force light theme --&gt;
-&lt;html lang="en" data-hsx-theme="light"&gt;
+&lt;html lang="en" data-theme="light"&gt;
 
 &lt;!-- Force dark theme --&gt;
-&lt;html lang="en" data-hsx-theme="dark"&gt;</code></pre>
+&lt;html lang="en" data-theme="dark"&gt;</code></pre>
               </details>
 
               <p>

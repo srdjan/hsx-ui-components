@@ -4,7 +4,7 @@
      Switch/toggle control for binary options.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  [data-hsx-toggle] {
+  [data-toggle] {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
@@ -14,7 +14,7 @@
   }
 
   /* Hide the native checkbox */
-  [data-hsx-toggle] input[type="checkbox"] {
+  [data-toggle] input[type="checkbox"] {
     position: absolute;
     opacity: 0;
     width: 0;
@@ -22,58 +22,58 @@
   }
 
   /* Toggle track */
-  [data-hsx-toggle-track] {
+  [data-toggle-track] {
     position: relative;
     width: 2.75rem;
     height: 1.5rem;
-    background: var(--hsx-border-strong);
+    background: var(--border-strong);
     border-radius: 1rem;
     flex-shrink: 0;
     transition: background-color 200ms ease;
   }
 
   /* Toggle knob */
-  [data-hsx-toggle-track]::after {
+  [data-toggle-track]::after {
     content: "";
     position: absolute;
     top: 0.1875rem;
     left: 0.1875rem;
     width: 1.125rem;
     height: 1.125rem;
-    background: var(--hsx-color-canvas);
+    background: var(--color-canvas);
     border-radius: 50%;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     transition: transform 200ms ease;
   }
 
   /* Checked state */
-  [data-hsx-toggle] input:checked + [data-hsx-toggle-track] {
-    background: var(--hsx-color-link);
+  [data-toggle] input:checked + [data-toggle-track] {
+    background: var(--color-link);
   }
 
-  [data-hsx-toggle] input:checked + [data-hsx-toggle-track]::after {
+  [data-toggle] input:checked + [data-toggle-track]::after {
     transform: translateX(1.25rem);
   }
 
   /* Focus state */
-  [data-hsx-toggle] input:focus-visible + [data-hsx-toggle-track] {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hsx-color-link) 30%, transparent);
+  [data-toggle] input:focus-visible + [data-toggle-track] {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 30%, transparent);
   }
 
   /* Hover state */
-  [data-hsx-toggle]:hover [data-hsx-toggle-track] {
-    background: var(--hsx-text-muted);
+  [data-toggle]:hover [data-toggle-track] {
+    background: var(--text-muted);
   }
 
-  [data-hsx-toggle]:hover input:checked + [data-hsx-toggle-track] {
-    background: oklch(from var(--hsx-color-link) calc(l - 0.05) c h);
+  [data-toggle]:hover input:checked + [data-toggle-track] {
+    background: oklch(from var(--color-link) calc(l - 0.05) c h);
   }
 
   /* Label text */
-  [data-hsx-toggle] > span:last-child {
+  [data-toggle] > span:last-child {
     font-size: 0.9375rem;
     line-height: 1.4;
-    color: var(--hsx-text-default);
+    color: var(--text-default);
   }
 
   /* ─────────────────────────────────────────────────────────────────────────────
@@ -81,46 +81,46 @@
      ───────────────────────────────────────────────────────────────────────────── */
 
   /* Small */
-  [data-hsx-toggle="sm"] [data-hsx-toggle-track] {
+  [data-toggle="sm"] [data-toggle-track] {
     width: 2rem;
     height: 1.125rem;
   }
 
-  [data-hsx-toggle="sm"] [data-hsx-toggle-track]::after {
+  [data-toggle="sm"] [data-toggle-track]::after {
     top: 0.125rem;
     left: 0.125rem;
     width: 0.875rem;
     height: 0.875rem;
   }
 
-  [data-hsx-toggle="sm"] input:checked + [data-hsx-toggle-track]::after {
+  [data-toggle="sm"] input:checked + [data-toggle-track]::after {
     transform: translateX(0.875rem);
   }
 
   /* Large */
-  [data-hsx-toggle="lg"] [data-hsx-toggle-track] {
+  [data-toggle="lg"] [data-toggle-track] {
     width: 3.5rem;
     height: 2rem;
   }
 
-  [data-hsx-toggle="lg"] [data-hsx-toggle-track]::after {
+  [data-toggle="lg"] [data-toggle-track]::after {
     top: 0.25rem;
     left: 0.25rem;
     width: 1.5rem;
     height: 1.5rem;
   }
 
-  [data-hsx-toggle="lg"] input:checked + [data-hsx-toggle-track]::after {
+  [data-toggle="lg"] input:checked + [data-toggle-track]::after {
     transform: translateX(1.5rem);
   }
 
   /* Smaller on desktop */
   @media (min-width: 600px) {
-    [data-hsx-toggle] {
+    [data-toggle] {
       min-height: auto;
     }
 
-    [data-hsx-toggle] > span:last-child {
+    [data-toggle] > span:last-child {
       font-size: 0.875rem;
     }
   }
@@ -129,12 +129,12 @@
      Disabled State
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-hsx-toggle]:has(input:disabled) {
+  [data-toggle]:has(input:disabled) {
     opacity: 0.5;
     cursor: not-allowed;
   }
 
-  [data-hsx-toggle]:has(input:disabled) [data-hsx-toggle-track] {
+  [data-toggle]:has(input:disabled) [data-toggle-track] {
     cursor: not-allowed;
   }
 
@@ -142,26 +142,26 @@
      Toggle with Labels (On/Off)
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-hsx-toggle-labels] {
+  [data-toggle-labels] {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
   }
 
-  [data-hsx-toggle-labels] [data-hsx-toggle-off],
-  [data-hsx-toggle-labels] [data-hsx-toggle-on] {
+  [data-toggle-labels] [data-toggle-off],
+  [data-toggle-labels] [data-toggle-on] {
     font-size: 0.8125rem;
-    color: var(--hsx-text-muted);
+    color: var(--text-muted);
     transition: color 150ms ease;
   }
 
-  [data-hsx-toggle-labels]:has(input:not(:checked)) [data-hsx-toggle-off] {
-    color: var(--hsx-text-default);
+  [data-toggle-labels]:has(input:not(:checked)) [data-toggle-off] {
+    color: var(--text-default);
     font-weight: 500;
   }
 
-  [data-hsx-toggle-labels]:has(input:checked) [data-hsx-toggle-on] {
-    color: var(--hsx-text-default);
+  [data-toggle-labels]:has(input:checked) [data-toggle-on] {
+    color: var(--text-default);
     font-weight: 500;
   }
 }

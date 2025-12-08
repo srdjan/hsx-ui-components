@@ -1,31 +1,31 @@
 @layer components {
   [data-close-bar] {
     /* Base fallback when attr() isn't supported */
-    --hsx-close-progress: var(--hsx-close-progress, 0);
-    --hsx-close-color: color-mix(in srgb, var(--hsx-color-link) 60%, var(--hsx-color-ink));
-    --hsx-close-bg: color-mix(in srgb, var(--hsx-color-canvas) 94%, transparent);
+    --close-progress: var(--close-progress, 0);
+    --close-color: color-mix(in srgb, var(--color-link) 60%, var(--color-ink));
+    --close-bg: color-mix(in srgb, var(--color-canvas) 94%, transparent);
 
     position: relative;
     width: 100%;
     height: 0.45rem;
     border-radius: 999px;
-    background-color: var(--hsx-close-bg);
+    background-color: var(--close-bg);
     overflow: hidden;
 
     background-image: linear-gradient(
       to right,
-      var(--hsx-close-color),
-      color-mix(in srgb, var(--hsx-close-color) 80%, var(--hsx-color-ink))
+      var(--close-color),
+      color-mix(in srgb, var(--close-color) 80%, var(--color-ink))
     );
     background-repeat: no-repeat;
-    background-size: calc(var(--hsx-close-progress) * 100%) 100%;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hsx-color-ink) 10%, transparent);
+    background-size: calc(var(--close-progress) * 100%) 100%;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 10%, transparent);
   }
 
   /* Prefer typed attr() when available so authors can set data-progress instead of an inline custom property */
   @supports (color: attr(data-progress type(<number>))) {
     [data-close-bar] {
-      --hsx-close-progress: attr(data-progress type(<number>), var(--hsx-close-progress));
+      --close-progress: attr(data-progress type(<number>), var(--close-progress));
     }
   }
 
@@ -36,20 +36,20 @@
     transform: translate(-50%, -50%);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
     font-size: 0.65rem;
-    color: color-mix(in srgb, var(--hsx-color-ink) 80%, var(--hsx-color-canvas));
+    color: color-mix(in srgb, var(--color-ink) 80%, var(--color-canvas));
     text-shadow: 0 0 3px rgba(0, 0, 0, 0.7);
     pointer-events: none;
   }
 
   [data-close-bar][data-close-bucket="overdue"] {
-    --hsx-close-color: var(--hsx-color-negative);
+    --close-color: var(--color-negative);
   }
 
   [data-close-bar][data-close-bucket="soon"] {
-    --hsx-close-color: color-mix(in srgb, var(--hsx-color-negative) 70%, var(--hsx-color-link));
+    --close-color: color-mix(in srgb, var(--color-negative) 70%, var(--color-link));
   }
 
   [data-close-bar][data-close-bucket="later"] {
-    --hsx-close-color: var(--hsx-color-link);
+    --close-color: var(--color-link);
   }
 }

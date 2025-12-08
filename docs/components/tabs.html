@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -42,8 +42,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,29 +112,29 @@
 
               <div data-demo-container>
                 <div data-demo-stage>
-                  <div data-hsx-tabs>
-                    <div data-hsx-tab-list role="tablist">
-                      <label data-hsx-tab="1">
+                  <div data-tabs>
+                    <div data-tab-list role="tablist">
+                      <label data-tab="1">
                         <input type="radio" name="demo-tabs" checked />
                         Overview
                       </label>
-                      <label data-hsx-tab="2">
+                      <label data-tab="2">
                         <input type="radio" name="demo-tabs" />
                         Features
                       </label>
-                      <label data-hsx-tab="3">
+                      <label data-tab="3">
                         <input type="radio" name="demo-tabs" />
                         Pricing
                       </label>
                     </div>
-                    <div data-hsx-tab-panels>
-                      <div data-hsx-tab-panel="1" role="tabpanel">
+                    <div data-tab-panels>
+                      <div data-tab-panel="1" role="tabpanel">
                         <p>Welcome to the overview tab. This content is shown when the first tab is selected.</p>
                       </div>
-                      <div data-hsx-tab-panel="2" role="tabpanel">
+                      <div data-tab-panel="2" role="tabpanel">
                         <p>Explore our features. This panel appears when the Features tab is active.</p>
                       </div>
-                      <div data-hsx-tab-panel="3" role="tabpanel">
+                      <div data-tab-panel="3" role="tabpanel">
                         <p>View pricing options. This is the content for the Pricing tab.</p>
                       </div>
                     </div>
@@ -144,29 +144,29 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;div data-hsx-tabs&gt;
-  &lt;div data-hsx-tab-list role="tablist"&gt;
-    &lt;label data-hsx-tab="1"&gt;
+                <pre><code>&lt;div data-tabs&gt;
+  &lt;div data-tab-list role="tablist"&gt;
+    &lt;label data-tab="1"&gt;
       &lt;input type="radio" name="tabs" checked /&gt;
       Overview
     &lt;/label&gt;
-    &lt;label data-hsx-tab="2"&gt;
+    &lt;label data-tab="2"&gt;
       &lt;input type="radio" name="tabs" /&gt;
       Features
     &lt;/label&gt;
-    &lt;label data-hsx-tab="3"&gt;
+    &lt;label data-tab="3"&gt;
       &lt;input type="radio" name="tabs" /&gt;
       Pricing
     &lt;/label&gt;
   &lt;/div&gt;
-  &lt;div data-hsx-tab-panels&gt;
-    &lt;div data-hsx-tab-panel="1" role="tabpanel"&gt;
+  &lt;div data-tab-panels&gt;
+    &lt;div data-tab-panel="1" role="tabpanel"&gt;
       &lt;p&gt;Overview content...&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div data-hsx-tab-panel="2" role="tabpanel"&gt;
+    &lt;div data-tab-panel="2" role="tabpanel"&gt;
       &lt;p&gt;Features content...&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div data-hsx-tab-panel="3" role="tabpanel"&gt;
+    &lt;div data-tab-panel="3" role="tabpanel"&gt;
       &lt;p&gt;Pricing content...&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -179,33 +179,33 @@
 
               <article data-variation>
                 <h3>Boxed Tabs</h3>
-                <p>Use <code>data-hsx-tabs="boxed"</code> for a segmented control style.</p>
+                <p>Use <code>data-tabs="boxed"</code> for a segmented control style.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <div data-hsx-tabs="boxed">
-                      <div data-hsx-tab-list role="tablist">
-                        <label data-hsx-tab="1">
+                    <div data-tabs="boxed">
+                      <div data-tab-list role="tablist">
+                        <label data-tab="1">
                           <input type="radio" name="boxed-tabs" checked />
                           Day
                         </label>
-                        <label data-hsx-tab="2">
+                        <label data-tab="2">
                           <input type="radio" name="boxed-tabs" />
                           Week
                         </label>
-                        <label data-hsx-tab="3">
+                        <label data-tab="3">
                           <input type="radio" name="boxed-tabs" />
                           Month
                         </label>
                       </div>
-                      <div data-hsx-tab-panels>
-                        <div data-hsx-tab-panel="1" role="tabpanel">
+                      <div data-tab-panels>
+                        <div data-tab-panel="1" role="tabpanel">
                           <p>Daily view selected.</p>
                         </div>
-                        <div data-hsx-tab-panel="2" role="tabpanel">
+                        <div data-tab-panel="2" role="tabpanel">
                           <p>Weekly view selected.</p>
                         </div>
-                        <div data-hsx-tab-panel="3" role="tabpanel">
+                        <div data-tab-panel="3" role="tabpanel">
                           <p>Monthly view selected.</p>
                         </div>
                       </div>
@@ -215,17 +215,17 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-tabs="boxed"&gt;
-  &lt;div data-hsx-tab-list role="tablist"&gt;
-    &lt;label data-hsx-tab="1"&gt;
+                  <pre><code>&lt;div data-tabs="boxed"&gt;
+  &lt;div data-tab-list role="tablist"&gt;
+    &lt;label data-tab="1"&gt;
       &lt;input type="radio" name="view" checked /&gt;
       Day
     &lt;/label&gt;
-    &lt;label data-hsx-tab="2"&gt;
+    &lt;label data-tab="2"&gt;
       &lt;input type="radio" name="view" /&gt;
       Week
     &lt;/label&gt;
-    &lt;label data-hsx-tab="3"&gt;
+    &lt;label data-tab="3"&gt;
       &lt;input type="radio" name="view" /&gt;
       Month
     &lt;/label&gt;
@@ -237,33 +237,33 @@
 
               <article data-variation>
                 <h3>Pill Tabs</h3>
-                <p>Use <code>data-hsx-tabs="pills"</code> for rounded pill-style tabs.</p>
+                <p>Use <code>data-tabs="pills"</code> for rounded pill-style tabs.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <div data-hsx-tabs="pills">
-                      <div data-hsx-tab-list role="tablist">
-                        <label data-hsx-tab="1">
+                    <div data-tabs="pills">
+                      <div data-tab-list role="tablist">
+                        <label data-tab="1">
                           <input type="radio" name="pills-tabs" checked />
                           All
                         </label>
-                        <label data-hsx-tab="2">
+                        <label data-tab="2">
                           <input type="radio" name="pills-tabs" />
                           Active
                         </label>
-                        <label data-hsx-tab="3">
+                        <label data-tab="3">
                           <input type="radio" name="pills-tabs" />
                           Completed
                         </label>
                       </div>
-                      <div data-hsx-tab-panels>
-                        <div data-hsx-tab-panel="1" role="tabpanel">
+                      <div data-tab-panels>
+                        <div data-tab-panel="1" role="tabpanel">
                           <p>Showing all items.</p>
                         </div>
-                        <div data-hsx-tab-panel="2" role="tabpanel">
+                        <div data-tab-panel="2" role="tabpanel">
                           <p>Showing active items only.</p>
                         </div>
-                        <div data-hsx-tab-panel="3" role="tabpanel">
+                        <div data-tab-panel="3" role="tabpanel">
                           <p>Showing completed items only.</p>
                         </div>
                       </div>
@@ -273,9 +273,9 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-tabs="pills"&gt;
-  &lt;div data-hsx-tab-list role="tablist"&gt;
-    &lt;label data-hsx-tab="1"&gt;
+                  <pre><code>&lt;div data-tabs="pills"&gt;
+  &lt;div data-tab-list role="tablist"&gt;
+    &lt;label data-tab="1"&gt;
       &lt;input type="radio" name="filter" checked /&gt;
       All
     &lt;/label&gt;
@@ -288,33 +288,33 @@
 
               <article data-variation>
                 <h3>Vertical Tabs</h3>
-                <p>Use <code>data-hsx-tabs="vertical"</code> for side navigation style.</p>
+                <p>Use <code>data-tabs="vertical"</code> for side navigation style.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <div data-hsx-tabs="vertical">
-                      <div data-hsx-tab-list role="tablist">
-                        <label data-hsx-tab="1">
+                    <div data-tabs="vertical">
+                      <div data-tab-list role="tablist">
+                        <label data-tab="1">
                           <input type="radio" name="vertical-tabs" checked />
                           Profile
                         </label>
-                        <label data-hsx-tab="2">
+                        <label data-tab="2">
                           <input type="radio" name="vertical-tabs" />
                           Settings
                         </label>
-                        <label data-hsx-tab="3">
+                        <label data-tab="3">
                           <input type="radio" name="vertical-tabs" />
                           Notifications
                         </label>
                       </div>
-                      <div data-hsx-tab-panels>
-                        <div data-hsx-tab-panel="1" role="tabpanel">
+                      <div data-tab-panels>
+                        <div data-tab-panel="1" role="tabpanel">
                           <p>Edit your profile information here.</p>
                         </div>
-                        <div data-hsx-tab-panel="2" role="tabpanel">
+                        <div data-tab-panel="2" role="tabpanel">
                           <p>Configure your application settings.</p>
                         </div>
-                        <div data-hsx-tab-panel="3" role="tabpanel">
+                        <div data-tab-panel="3" role="tabpanel">
                           <p>Manage your notification preferences.</p>
                         </div>
                       </div>
@@ -324,13 +324,13 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-tabs="vertical"&gt;
-  &lt;div data-hsx-tab-list role="tablist"&gt;
-    &lt;label data-hsx-tab="1"&gt;
+                  <pre><code>&lt;div data-tabs="vertical"&gt;
+  &lt;div data-tab-list role="tablist"&gt;
+    &lt;label data-tab="1"&gt;
       &lt;input type="radio" name="settings" checked /&gt;
       Profile
     &lt;/label&gt;
-    &lt;label data-hsx-tab="2"&gt;
+    &lt;label data-tab="2"&gt;
       &lt;input type="radio" name="settings" /&gt;
       Settings
     &lt;/label&gt;
@@ -343,33 +343,33 @@
 
               <article data-variation>
                 <h3>Full Width Tabs</h3>
-                <p>Use <code>data-hsx-tab-list="full"</code> to stretch tabs across the container.</p>
+                <p>Use <code>data-tab-list="full"</code> to stretch tabs across the container.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <div data-hsx-tabs>
-                      <div data-hsx-tab-list="full" role="tablist">
-                        <label data-hsx-tab="1">
+                    <div data-tabs>
+                      <div data-tab-list="full" role="tablist">
+                        <label data-tab="1">
                           <input type="radio" name="full-tabs" checked />
                           Tab One
                         </label>
-                        <label data-hsx-tab="2">
+                        <label data-tab="2">
                           <input type="radio" name="full-tabs" />
                           Tab Two
                         </label>
-                        <label data-hsx-tab="3">
+                        <label data-tab="3">
                           <input type="radio" name="full-tabs" />
                           Tab Three
                         </label>
                       </div>
-                      <div data-hsx-tab-panels>
-                        <div data-hsx-tab-panel="1" role="tabpanel">
+                      <div data-tab-panels>
+                        <div data-tab-panel="1" role="tabpanel">
                           <p>First tab panel content.</p>
                         </div>
-                        <div data-hsx-tab-panel="2" role="tabpanel">
+                        <div data-tab-panel="2" role="tabpanel">
                           <p>Second tab panel content.</p>
                         </div>
-                        <div data-hsx-tab-panel="3" role="tabpanel">
+                        <div data-tab-panel="3" role="tabpanel">
                           <p>Third tab panel content.</p>
                         </div>
                       </div>
@@ -379,8 +379,8 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-tabs&gt;
-  &lt;div data-hsx-tab-list="full" role="tablist"&gt;
+                  <pre><code>&lt;div data-tabs&gt;
+  &lt;div data-tab-list="full" role="tablist"&gt;
     ...
   &lt;/div&gt;
   ...
@@ -394,34 +394,34 @@
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <div data-hsx-tabs>
-                      <div data-hsx-tab-list role="tablist">
-                        <label data-hsx-tab="1">
+                    <div data-tabs>
+                      <div data-tab-list role="tablist">
+                        <label data-tab="1">
                           <input type="radio" name="icon-tabs" checked />
                           <span data-icon aria-hidden="true">&#128172;</span>
                           Messages
                           <span data-badge>5</span>
                         </label>
-                        <label data-hsx-tab="2">
+                        <label data-tab="2">
                           <input type="radio" name="icon-tabs" />
                           <span data-icon aria-hidden="true">&#128276;</span>
                           Alerts
                           <span data-badge>12</span>
                         </label>
-                        <label data-hsx-tab="3">
+                        <label data-tab="3">
                           <input type="radio" name="icon-tabs" />
                           <span data-icon aria-hidden="true">&#9881;&#65039;</span>
                           Settings
                         </label>
                       </div>
-                      <div data-hsx-tab-panels>
-                        <div data-hsx-tab-panel="1" role="tabpanel">
+                      <div data-tab-panels>
+                        <div data-tab-panel="1" role="tabpanel">
                           <p>You have 5 unread messages.</p>
                         </div>
-                        <div data-hsx-tab-panel="2" role="tabpanel">
+                        <div data-tab-panel="2" role="tabpanel">
                           <p>12 alerts require your attention.</p>
                         </div>
-                        <div data-hsx-tab-panel="3" role="tabpanel">
+                        <div data-tab-panel="3" role="tabpanel">
                           <p>Configure your settings here.</p>
                         </div>
                       </div>
@@ -431,7 +431,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-hsx-tab="1"&gt;
+                  <pre><code>&lt;label data-tab="1"&gt;
   &lt;input type="radio" name="tabs" checked /&gt;
   &lt;span data-icon aria-hidden="true"&gt;&amp;#128172;&lt;/span&gt;
   Messages
@@ -446,29 +446,29 @@
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <div data-hsx-tabs>
-                      <div data-hsx-tab-list role="tablist">
-                        <label data-hsx-tab="1">
+                    <div data-tabs>
+                      <div data-tab-list role="tablist">
+                        <label data-tab="1">
                           <input type="radio" name="disabled-tabs" checked />
                           Available
                         </label>
-                        <label data-hsx-tab="2">
+                        <label data-tab="2">
                           <input type="radio" name="disabled-tabs" disabled />
                           Coming Soon
                         </label>
-                        <label data-hsx-tab="3">
+                        <label data-tab="3">
                           <input type="radio" name="disabled-tabs" />
                           Beta
                         </label>
                       </div>
-                      <div data-hsx-tab-panels>
-                        <div data-hsx-tab-panel="1" role="tabpanel">
+                      <div data-tab-panels>
+                        <div data-tab-panel="1" role="tabpanel">
                           <p>This feature is available now.</p>
                         </div>
-                        <div data-hsx-tab-panel="2" role="tabpanel">
+                        <div data-tab-panel="2" role="tabpanel">
                           <p>This tab is disabled.</p>
                         </div>
-                        <div data-hsx-tab-panel="3" role="tabpanel">
+                        <div data-tab-panel="3" role="tabpanel">
                           <p>Beta features content.</p>
                         </div>
                       </div>
@@ -478,7 +478,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-hsx-tab="2"&gt;
+                  <pre><code>&lt;label data-tab="2"&gt;
   &lt;input type="radio" name="tabs" disabled /&gt;
   Coming Soon
 &lt;/label&gt;</code></pre>
@@ -500,27 +500,27 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-tabs</td>
+                    <td data-required>data-tabs</td>
                     <td>Container</td>
                     <td>Required. Values: (none), "boxed", "pills", "vertical".</td>
                   </tr>
                   <tr>
-                    <td data-required>data-hsx-tab-list</td>
+                    <td data-required>data-tab-list</td>
                     <td>Div</td>
                     <td>Required. Container for tab buttons. Values: (none), "sm", "lg", "full".</td>
                   </tr>
                   <tr>
-                    <td data-required>data-hsx-tab</td>
+                    <td data-required>data-tab</td>
                     <td>Label</td>
                     <td>Required. Value must match corresponding panel (1-6).</td>
                   </tr>
                   <tr>
-                    <td data-required>data-hsx-tab-panels</td>
+                    <td data-required>data-tab-panels</td>
                     <td>Div</td>
                     <td>Required. Container for tab panel content.</td>
                   </tr>
                   <tr>
-                    <td data-required>data-hsx-tab-panel</td>
+                    <td data-required>data-tab-panel</td>
                     <td>Div</td>
                     <td>Required. Value must match corresponding tab (1-6).</td>
                   </tr>

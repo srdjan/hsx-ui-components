@@ -5,121 +5,121 @@
 
    Theme switching:
    - Default: follows system preference via prefers-color-scheme
-   - Override: set data-hsx-theme="light" or data-hsx-theme="dark" on <html>
+   - Override: set data-theme="light" or data-theme="dark" on <html>
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @layer base {
   /* Default: Dark theme (design system default) */
   :root {
     /* OKLCH primitives - Dark */
-    --hsx-lch-blue: 54% 0.15 255;
-    --hsx-lch-red: 51% 0.20 31;
-    --hsx-lch-green: 65% 0.23 142;
-    --hsx-lch-ink: 96% 0.03 260;
-    --hsx-lch-canvas: 18% 0.02 260;
+    --lch-blue: 54% 0.15 255;
+    --lch-red: 51% 0.20 31;
+    --lch-green: 65% 0.23 142;
+    --lch-ink: 96% 0.03 260;
+    --lch-canvas: 18% 0.02 260;
 
     /* Shadow intensity (stronger in dark mode) */
-    --hsx-shadow-opacity: 0.35;
+    --shadow-opacity: 0.35;
   }
 
   /* Light theme primitives */
-  :root[data-hsx-theme="light"] {
-    --hsx-lch-blue: 45% 0.18 255;
-    --hsx-lch-red: 45% 0.22 31;
-    --hsx-lch-green: 50% 0.20 142;
-    --hsx-lch-ink: 15% 0.02 260;
-    --hsx-lch-canvas: 98% 0.01 260;
+  :root[data-theme="light"] {
+    --lch-blue: 45% 0.18 255;
+    --lch-red: 45% 0.22 31;
+    --lch-green: 50% 0.20 142;
+    --lch-ink: 15% 0.02 260;
+    --lch-canvas: 98% 0.01 260;
 
-    --hsx-shadow-opacity: 0.12;
+    --shadow-opacity: 0.12;
   }
 
   /* System preference: light */
   @media (prefers-color-scheme: light) {
-    :root:not([data-hsx-theme]) {
-      --hsx-lch-blue: 45% 0.18 255;
-      --hsx-lch-red: 45% 0.22 31;
-      --hsx-lch-green: 50% 0.20 142;
-      --hsx-lch-ink: 15% 0.02 260;
-      --hsx-lch-canvas: 98% 0.01 260;
+    :root:not([data-theme]) {
+      --lch-blue: 45% 0.18 255;
+      --lch-red: 45% 0.22 31;
+      --lch-green: 50% 0.20 142;
+      --lch-ink: 15% 0.02 260;
+      --lch-canvas: 98% 0.01 260;
 
-      --hsx-shadow-opacity: 0.12;
+      --shadow-opacity: 0.12;
     }
   }
 
   /* Explicit dark override */
-  :root[data-hsx-theme="dark"] {
-    --hsx-lch-blue: 54% 0.15 255;
-    --hsx-lch-red: 51% 0.20 31;
-    --hsx-lch-green: 65% 0.23 142;
-    --hsx-lch-ink: 96% 0.03 260;
-    --hsx-lch-canvas: 18% 0.02 260;
+  :root[data-theme="dark"] {
+    --lch-blue: 54% 0.15 255;
+    --lch-red: 51% 0.20 31;
+    --lch-green: 65% 0.23 142;
+    --lch-ink: 96% 0.03 260;
+    --lch-canvas: 18% 0.02 260;
 
-    --hsx-shadow-opacity: 0.35;
+    --shadow-opacity: 0.35;
   }
 
   :root {
     /* Semantic colors (derived from primitives) */
-    --hsx-color-link: oklch(var(--hsx-lch-blue));
-    --hsx-color-negative: oklch(var(--hsx-lch-red));
-    --hsx-color-positive: oklch(var(--hsx-lch-green));
-    --hsx-color-ink: oklch(var(--hsx-lch-ink));
-    --hsx-color-canvas: oklch(var(--hsx-lch-canvas));
+    --color-link: oklch(var(--lch-blue));
+    --color-negative: oklch(var(--lch-red));
+    --color-positive: oklch(var(--lch-green));
+    --color-ink: oklch(var(--lch-ink));
+    --color-canvas: oklch(var(--lch-canvas));
 
     /* Column color seeds */
-    --hsx-column-color-default: oklch(var(--hsx-lch-blue));
-    --hsx-column-color-not-now: oklch(var(--hsx-lch-red));
-    --hsx-column-color-done: oklch(var(--hsx-lch-green));
+    --column-color-default: oklch(var(--lch-blue));
+    --column-color-not-now: oklch(var(--lch-red));
+    --column-color-done: oklch(var(--lch-green));
 
     /* Spacing: inline uses ch, block uses rem */
-    --hsx-inline-space: 1ch;
-    --hsx-block-space: 1rem;
+    --inline-space: 1ch;
+    --block-space: 1rem;
 
     /* Radii */
-    --hsx-radius-xs: 0.25rem;
-    --hsx-radius-sm: 0.5rem;
-    --hsx-radius-md: 0.75rem;
-    --hsx-radius-lg: 1rem;
+    --radius-xs: 0.25rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
 
     /* Shadows (intensity adapts to theme) */
-    --hsx-shadow-soft: 0 8px 24px rgba(0, 0, 0, var(--hsx-shadow-opacity));
-    --hsx-shadow-color: rgba(0, 0, 0, calc(var(--hsx-shadow-opacity) * 0.7));
+    --shadow-soft: 0 8px 24px rgba(0, 0, 0, var(--shadow-opacity));
+    --shadow-color: rgba(0, 0, 0, calc(var(--shadow-opacity) * 0.7));
 
     /* Layers */
-    --hsx-z-bottom-nav: 20;
-    --hsx-z-trays: 30;
-    --hsx-z-modal: 40;
+    --z-bottom-nav: 20;
+    --z-trays: 30;
+    --z-modal: 40;
 
     /* Durations */
-    --hsx-dialog-duration: 150ms;
+    --dialog-duration: 150ms;
 
     /* ═══════════════════════════════════════════════════════════════════════
        SEMANTIC TOKENS - Derived from primitives
        ═══════════════════════════════════════════════════════════════════════ */
 
     /* Text hierarchy */
-    --hsx-text-muted: color-mix(in srgb, var(--hsx-color-ink) 50%, var(--hsx-color-canvas));
-    --hsx-text-subtle: color-mix(in srgb, var(--hsx-color-ink) 65%, var(--hsx-color-canvas));
-    --hsx-text-secondary: color-mix(in srgb, var(--hsx-color-ink) 80%, var(--hsx-color-canvas));
-    --hsx-text-default: var(--hsx-color-ink);
+    --text-muted: color-mix(in srgb, var(--color-ink) 50%, var(--color-canvas));
+    --text-subtle: color-mix(in srgb, var(--color-ink) 65%, var(--color-canvas));
+    --text-secondary: color-mix(in srgb, var(--color-ink) 80%, var(--color-canvas));
+    --text-default: var(--color-ink);
 
     /* Border hierarchy */
-    --hsx-border-faint: color-mix(in srgb, var(--hsx-color-ink) 8%, transparent);
-    --hsx-border-subtle: color-mix(in srgb, var(--hsx-color-ink) 12%, transparent);
-    --hsx-border-default: color-mix(in srgb, var(--hsx-color-ink) 20%, transparent);
-    --hsx-border-strong: color-mix(in srgb, var(--hsx-color-ink) 35%, transparent);
+    --border-faint: color-mix(in srgb, var(--color-ink) 8%, transparent);
+    --border-subtle: color-mix(in srgb, var(--color-ink) 12%, transparent);
+    --border-default: color-mix(in srgb, var(--color-ink) 20%, transparent);
+    --border-strong: color-mix(in srgb, var(--color-ink) 35%, transparent);
 
     /* Spacing hierarchy */
-    --hsx-space-xs: calc(var(--hsx-block-space) / 4);
-    --hsx-space-sm: calc(var(--hsx-block-space) / 2);
-    --hsx-space-md: var(--hsx-block-space);
-    --hsx-space-lg: calc(var(--hsx-block-space) * 1.5);
-    --hsx-space-xl: calc(var(--hsx-block-space) * 2);
-    --hsx-space-2xl: calc(var(--hsx-block-space) * 3);
+    --space-xs: calc(var(--block-space) / 4);
+    --space-sm: calc(var(--block-space) / 2);
+    --space-md: var(--block-space);
+    --space-lg: calc(var(--block-space) * 1.5);
+    --space-xl: calc(var(--block-space) * 2);
+    --space-2xl: calc(var(--block-space) * 3);
 
     /* Auto color states via relative color syntax */
-    --hsx-color-link-hover: oklch(from var(--hsx-color-link) calc(l + 0.1) c h);
-    --hsx-color-link-active: oklch(from var(--hsx-color-link) calc(l - 0.05) c h);
-    --hsx-color-link-disabled: oklch(from var(--hsx-color-link) l calc(c * 0.3) h / 50%);
+    --color-link-hover: oklch(from var(--color-link) calc(l + 0.1) c h);
+    --color-link-active: oklch(from var(--color-link) calc(l - 0.05) c h);
+    --color-link-disabled: oklch(from var(--color-link) l calc(c * 0.3) h / 50%);
   }
 }
 
@@ -129,27 +129,27 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* Tint: lighten a color by mixing with canvas */
-@function --hsx-tint(--color, --amount: 50%) {
-  result: color-mix(in oklch, var(--color) calc(100% - var(--amount)), var(--hsx-color-canvas));
+@function --tint(--color, --amount: 50%) {
+  result: color-mix(in oklch, var(--color) calc(100% - var(--amount)), var(--color-canvas));
 }
 
 /* Shade: darken a color by mixing with ink */
-@function --hsx-shade(--color, --amount: 50%) {
-  result: color-mix(in oklch, var(--color) calc(100% - var(--amount)), var(--hsx-color-ink));
+@function --shade(--color, --amount: 50%) {
+  result: color-mix(in oklch, var(--color) calc(100% - var(--amount)), var(--color-ink));
 }
 
 /* Opacity: apply transparency to any color */
-@function --hsx-opacity(--color, --alpha: 50%) {
+@function --opacity(--color, --alpha: 50%) {
   result: color-mix(in srgb, var(--color) var(--alpha), transparent);
 }
 
 /* Spacing: parametric spacing multiplier */
-@function --hsx-space(--n: 1) {
-  result: calc(var(--hsx-block-space) * var(--n));
+@function --space(--n: 1) {
+  result: calc(var(--block-space) * var(--n));
 }
 
 /* Fluid: responsive value between min and max across viewport range */
-@function --hsx-fluid(--min, --max, --min-vw: 320px, --max-vw: 1200px) {
+@function --fluid(--min, --max, --min-vw: 320px, --max-vw: 1200px) {
   result: clamp(
     var(--min),
     calc(var(--min) + (var(--max) - var(--min)) * ((100vw - var(--min-vw)) / (var(--max-vw) - var(--min-vw)))),
@@ -158,7 +158,7 @@
 }
 
 /* Smooth shadow: layered shadow for natural iOS-like depth */
-@function --hsx-smooth-shadow(--color, --distance: 24px, --blur: 48px) {
+@function --smooth-shadow(--color, --distance: 24px, --blur: 48px) {
   result:
     0 1px 1px var(--color),
     0 2px 2px var(--color),
@@ -187,16 +187,16 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 1rem;
     line-height: 1.4;
-    color: var(--hsx-color-ink);
+    color: var(--color-ink);
     background: radial-gradient(
       circle at top left,
-      color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas) 85%),
-      var(--hsx-color-canvas)
+      color-mix(in srgb, var(--color-link) 15%, var(--color-canvas) 85%),
+      var(--color-canvas)
     );
     transition: background 200ms ease-out, color 200ms ease-out;
   }
 
-  [data-hsx-ui] {
+  [data-ui] {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -208,7 +208,7 @@
   }
 
   .hsx-text-muted {
-    color: var(--hsx-text-muted);
+    color: var(--text-muted);
   }
 
   /* Screen reader only utility */

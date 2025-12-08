@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -42,8 +42,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,20 +112,20 @@
 
               <div data-demo-container>
                 <div data-demo-stage style="max-width: 400px;">
-                  <div data-hsx-textarea>
+                  <div data-textarea>
                     <label for="demo-description">Description</label>
                     <textarea id="demo-description" rows="4" placeholder="Enter a description..."></textarea>
-                    <span data-hsx-textarea-hint>Markdown is supported</span>
+                    <span data-textarea-hint>Markdown is supported</span>
                   </div>
                 </div>
               </div>
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;div data-hsx-textarea&gt;
+                <pre><code>&lt;div data-textarea&gt;
   &lt;label for="description"&gt;Description&lt;/label&gt;
   &lt;textarea id="description" rows="4" placeholder="Enter a description..."&gt;&lt;/textarea&gt;
-  &lt;span data-hsx-textarea-hint&gt;Markdown is supported&lt;/span&gt;
+  &lt;span data-textarea-hint&gt;Markdown is supported&lt;/span&gt;
 &lt;/div&gt;</code></pre>
               </details>
             </section>
@@ -135,35 +135,35 @@
 
               <article data-variation>
                 <h3>Invalid State</h3>
-                <p>Add <code>data-hsx-invalid</code> to show validation errors.</p>
+                <p>Add <code>data-invalid</code> to show validation errors.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="max-width: 400px;">
-                    <div data-hsx-textarea data-hsx-invalid>
+                    <div data-textarea data-invalid>
                       <label for="invalid-textarea">Message</label>
                       <textarea id="invalid-textarea" aria-describedby="textarea-error"></textarea>
-                      <span data-hsx-textarea-error id="textarea-error">This field is required</span>
+                      <span data-textarea-error id="textarea-error">This field is required</span>
                     </div>
                   </div>
                 </div>
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-textarea data-hsx-invalid&gt;
+                  <pre><code>&lt;div data-textarea data-invalid&gt;
   &lt;label for="message"&gt;Message&lt;/label&gt;
   &lt;textarea id="message" aria-describedby="message-error"&gt;&lt;/textarea&gt;
-  &lt;span data-hsx-textarea-error id="message-error"&gt;This field is required&lt;/span&gt;
+  &lt;span data-textarea-error id="message-error"&gt;This field is required&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>No Resize</h3>
-                <p>Set <code>data-hsx-textarea="none"</code> to disable resizing.</p>
+                <p>Set <code>data-textarea="none"</code> to disable resizing.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="max-width: 400px;">
-                    <div data-hsx-textarea="none">
+                    <div data-textarea="none">
                       <label for="no-resize">Fixed height textarea</label>
                       <textarea id="no-resize" rows="3" placeholder="Cannot be resized"></textarea>
                     </div>
@@ -172,7 +172,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-textarea="none"&gt;
+                  <pre><code>&lt;div data-textarea="none"&gt;
   &lt;label for="fixed"&gt;Fixed height textarea&lt;/label&gt;
   &lt;textarea id="fixed" rows="3"&gt;&lt;/textarea&gt;
 &lt;/div&gt;</code></pre>
@@ -181,11 +181,11 @@
 
               <article data-variation>
                 <h3>Disabled State</h3>
-                <p>Add <code>data-hsx-disabled</code> along with the native <code>disabled</code> attribute.</p>
+                <p>Add <code>data-disabled</code> along with the native <code>disabled</code> attribute.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="max-width: 400px;">
-                    <div data-hsx-textarea data-hsx-disabled>
+                    <div data-textarea data-disabled>
                       <label for="disabled-textarea">Notes</label>
                       <textarea id="disabled-textarea" disabled>This content cannot be edited.</textarea>
                     </div>
@@ -194,7 +194,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-textarea data-hsx-disabled&gt;
+                  <pre><code>&lt;div data-textarea data-disabled&gt;
   &lt;label for="notes"&gt;Notes&lt;/label&gt;
   &lt;textarea id="notes" disabled&gt;This content cannot be edited.&lt;/textarea&gt;
 &lt;/div&gt;</code></pre>
@@ -216,32 +216,32 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-textarea</td>
+                    <td data-required>data-textarea</td>
                     <td>(none), "none", "horizontal", "both"</td>
                     <td>Required. Container marker. Value controls resize behavior.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-invalid</td>
+                    <td>data-invalid</td>
                     <td>boolean</td>
                     <td>Shows invalid/error state with red border.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-valid</td>
+                    <td>data-valid</td>
                     <td>boolean</td>
                     <td>Shows valid/success state with green border.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-disabled</td>
+                    <td>data-disabled</td>
                     <td>boolean</td>
                     <td>Applies disabled styling.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-textarea-error</td>
+                    <td>data-textarea-error</td>
                     <td>-</td>
                     <td>Error message element.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-textarea-hint</td>
+                    <td>data-textarea-hint</td>
                     <td>-</td>
                     <td>Helper text element.</td>
                   </tr>

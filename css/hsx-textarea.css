@@ -4,25 +4,25 @@
      Multi-line text input fields with labels and validation states.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  [data-hsx-textarea] {
+  [data-textarea] {
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
   }
 
-  [data-hsx-textarea] > label {
+  [data-textarea] > label {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--hsx-text-default);
+    color: var(--text-default);
   }
 
-  [data-hsx-textarea] textarea {
+  [data-textarea] textarea {
     min-height: 6rem;
     padding: 0.625rem 0.875rem;
-    border: 1px solid var(--hsx-border-default);
-    border-radius: var(--hsx-radius-sm);
-    background: var(--hsx-color-canvas);
-    color: var(--hsx-color-ink);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    background: var(--color-canvas);
+    color: var(--color-ink);
     font-size: 1rem;
     font-family: inherit;
     line-height: 1.5;
@@ -30,19 +30,19 @@
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
 
-  [data-hsx-textarea] textarea::placeholder {
-    color: var(--hsx-text-muted);
+  [data-textarea] textarea::placeholder {
+    color: var(--text-muted);
   }
 
-  [data-hsx-textarea] textarea:focus {
+  [data-textarea] textarea:focus {
     outline: none;
-    border-color: var(--hsx-color-link);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hsx-color-link) 20%, transparent);
+    border-color: var(--color-link);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 20%, transparent);
   }
 
   /* Smaller textareas on larger screens */
   @media (min-width: 600px) {
-    [data-hsx-textarea] textarea {
+    [data-textarea] textarea {
       padding: 0.5rem 0.75rem;
       font-size: 0.9rem;
     }
@@ -52,15 +52,15 @@
      Resize Variants
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-hsx-textarea="none"] textarea {
+  [data-textarea="none"] textarea {
     resize: none;
   }
 
-  [data-hsx-textarea="horizontal"] textarea {
+  [data-textarea="horizontal"] textarea {
     resize: horizontal;
   }
 
-  [data-hsx-textarea="both"] textarea {
+  [data-textarea="both"] textarea {
     resize: both;
   }
 
@@ -69,23 +69,23 @@
      ───────────────────────────────────────────────────────────────────────────── */
 
   /* Invalid state */
-  [data-hsx-textarea][data-hsx-invalid] textarea {
-    border-color: var(--hsx-color-negative);
+  [data-textarea][data-invalid] textarea {
+    border-color: var(--color-negative);
   }
 
-  [data-hsx-textarea][data-hsx-invalid] textarea:focus {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hsx-color-negative) 20%, transparent);
+  [data-textarea][data-invalid] textarea:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-negative) 20%, transparent);
   }
 
-  [data-hsx-textarea-error] {
-    color: var(--hsx-color-negative);
+  [data-textarea-error] {
+    color: var(--color-negative);
     font-size: 0.8125rem;
     display: flex;
     align-items: center;
     gap: 0.25rem;
   }
 
-  [data-hsx-textarea-error]::before {
+  [data-textarea-error]::before {
     content: "!";
     display: inline-flex;
     align-items: center;
@@ -94,47 +94,47 @@
     height: 1rem;
     font-size: 0.625rem;
     font-weight: 700;
-    background: var(--hsx-color-negative);
-    color: var(--hsx-color-canvas);
+    background: var(--color-negative);
+    color: var(--color-canvas);
     border-radius: 50%;
     flex-shrink: 0;
   }
 
   /* Valid state */
-  [data-hsx-textarea][data-hsx-valid] textarea {
-    border-color: var(--hsx-color-positive);
+  [data-textarea][data-valid] textarea {
+    border-color: var(--color-positive);
   }
 
-  [data-hsx-textarea][data-hsx-valid] textarea:focus {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hsx-color-positive) 20%, transparent);
+  [data-textarea][data-valid] textarea:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-positive) 20%, transparent);
   }
 
   /* ─────────────────────────────────────────────────────────────────────────────
      Disabled State
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-hsx-textarea][data-hsx-disabled] {
+  [data-textarea][data-disabled] {
     opacity: 0.5;
   }
 
-  [data-hsx-textarea][data-hsx-disabled] textarea {
+  [data-textarea][data-disabled] textarea {
     cursor: not-allowed;
     resize: none;
-    background: color-mix(in srgb, var(--hsx-color-canvas) 95%, var(--hsx-color-ink));
+    background: color-mix(in srgb, var(--color-canvas) 95%, var(--color-ink));
   }
 
   /* ─────────────────────────────────────────────────────────────────────────────
      Helper Text
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-hsx-textarea-hint] {
-    color: var(--hsx-text-muted);
+  [data-textarea-hint] {
+    color: var(--text-muted);
     font-size: 0.8125rem;
   }
 
   /* Character count */
-  [data-hsx-textarea-count] {
-    color: var(--hsx-text-muted);
+  [data-textarea-count] {
+    color: var(--text-muted);
     font-size: 0.75rem;
     text-align: right;
   }

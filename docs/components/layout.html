@@ -13,8 +13,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -23,7 +23,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -41,8 +41,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,11 +112,11 @@
 
               <details data-code-panel open>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;div data-hsx-ui&gt;
+                <pre><code>&lt;div data-ui&gt;
   &lt;!-- Optional: sidebar toggle for mobile --&gt;
   &lt;input type="checkbox" id="sidebar-toggle" hidden /&gt;
 
-  &lt;header data-hsx-topbar&gt;
+  &lt;header data-topbar&gt;
     &lt;div&gt;
       &lt;span class="hsx-logo"&gt;App Name&lt;/span&gt;
       &lt;span class="hsx-text-muted"&gt;Page context&lt;/span&gt;
@@ -126,8 +126,8 @@
     &lt;/nav&gt;
   &lt;/header&gt;
 
-  &lt;div data-hsx-layout&gt;
-    &lt;aside data-hsx-sidebar&gt;
+  &lt;div data-layout&gt;
+    &lt;aside data-sidebar&gt;
       &lt;header&gt;
         &lt;h2&gt;Sidebar Title&lt;/h2&gt;
       &lt;/header&gt;
@@ -141,7 +141,7 @@
     &lt;/main&gt;
   &lt;/div&gt;
 
-  &lt;nav data-hsx-bottom-nav&gt;
+  &lt;nav data-bottom-nav&gt;
     &lt;!-- Bottom navigation --&gt;
   &lt;/nav&gt;
 &lt;/div&gt;</code></pre>
@@ -154,7 +154,7 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;header data-hsx-topbar&gt;
+                <pre><code>&lt;header data-topbar&gt;
   &lt;div&gt;
     &lt;span class="hsx-logo"&gt;Brand&lt;/span&gt;
     &lt;span class="hsx-text-muted hsx-topbar-meta"&gt;
@@ -175,7 +175,7 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;aside data-hsx-sidebar aria-label="Main navigation"&gt;
+                <pre><code>&lt;aside data-sidebar aria-label="Main navigation"&gt;
   &lt;header&gt;
     &lt;h2&gt;Navigation&lt;/h2&gt;
     &lt;p&gt;Optional subtitle&lt;/p&gt;
@@ -198,7 +198,7 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;!-- At the start of data-hsx-ui --&gt;
+                <pre><code>&lt;!-- At the start of data-ui --&gt;
 &lt;input type="checkbox" id="sidebar-toggle" hidden aria-label="Toggle sidebar" /&gt;
 
 &lt;!-- In the topbar --&gt;
@@ -215,7 +215,7 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;nav data-hsx-bottom-nav aria-label="Quick actions"&gt;
+                <pre><code>&lt;nav data-bottom-nav aria-label="Quick actions"&gt;
   &lt;div data-align="left"&gt;
     &lt;!-- Left-aligned content --&gt;
   &lt;/div&gt;
@@ -247,27 +247,27 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-ui</td>
+                    <td data-required>data-ui</td>
                     <td>div</td>
                     <td>Root container. Required for all hsx-ui apps.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-topbar</td>
+                    <td>data-topbar</td>
                     <td>header</td>
                     <td>Fixed top navigation bar.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-layout</td>
+                    <td>data-layout</td>
                     <td>div</td>
                     <td>Container for sidebar + main content.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-sidebar</td>
+                    <td>data-sidebar</td>
                     <td>aside</td>
                     <td>Collapsible sidebar navigation.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-bottom-nav</td>
+                    <td>data-bottom-nav</td>
                     <td>nav</td>
                     <td>Fixed bottom navigation bar.</td>
                   </tr>

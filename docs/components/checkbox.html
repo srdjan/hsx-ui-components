@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -42,8 +42,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,15 +112,15 @@
 
               <div data-demo-container>
                 <div data-demo-stage style="display: flex; flex-direction: column; gap: 0.5rem;">
-                  <label data-hsx-checkbox>
+                  <label data-checkbox>
                     <input type="checkbox" />
                     <span>Accept terms and conditions</span>
                   </label>
-                  <label data-hsx-checkbox>
+                  <label data-checkbox>
                     <input type="checkbox" checked />
                     <span>Subscribe to newsletter</span>
                   </label>
-                  <label data-hsx-checkbox>
+                  <label data-checkbox>
                     <input type="checkbox" />
                     <span>Remember my preferences</span>
                   </label>
@@ -129,12 +129,12 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;label data-hsx-checkbox&gt;
+                <pre><code>&lt;label data-checkbox&gt;
   &lt;input type="checkbox" /&gt;
   &lt;span&gt;Accept terms and conditions&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-hsx-checkbox&gt;
+&lt;label data-checkbox&gt;
   &lt;input type="checkbox" checked /&gt;
   &lt;span&gt;Subscribe to newsletter&lt;/span&gt;
 &lt;/label&gt;</code></pre>
@@ -146,21 +146,21 @@
 
               <article data-variation>
                 <h3>Checkbox Group</h3>
-                <p>Use <code>data-hsx-checkbox-group</code> to group related checkboxes with a fieldset and legend.</p>
+                <p>Use <code>data-checkbox-group</code> to group related checkboxes with a fieldset and legend.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <fieldset data-hsx-checkbox-group>
+                    <fieldset data-checkbox-group>
                       <legend>Notification preferences</legend>
-                      <label data-hsx-checkbox>
+                      <label data-checkbox>
                         <input type="checkbox" name="notifications" value="email" checked />
                         <span>Email notifications</span>
                       </label>
-                      <label data-hsx-checkbox>
+                      <label data-checkbox>
                         <input type="checkbox" name="notifications" value="sms" />
                         <span>SMS notifications</span>
                       </label>
-                      <label data-hsx-checkbox>
+                      <label data-checkbox>
                         <input type="checkbox" name="notifications" value="push" checked />
                         <span>Push notifications</span>
                       </label>
@@ -170,13 +170,13 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;fieldset data-hsx-checkbox-group&gt;
+                  <pre><code>&lt;fieldset data-checkbox-group&gt;
   &lt;legend&gt;Notification preferences&lt;/legend&gt;
-  &lt;label data-hsx-checkbox&gt;
+  &lt;label data-checkbox&gt;
     &lt;input type="checkbox" name="notifications" value="email" checked /&gt;
     &lt;span&gt;Email notifications&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-hsx-checkbox&gt;
+  &lt;label data-checkbox&gt;
     &lt;input type="checkbox" name="notifications" value="sms" /&gt;
     &lt;span&gt;SMS notifications&lt;/span&gt;
   &lt;/label&gt;
@@ -186,21 +186,21 @@
 
               <article data-variation>
                 <h3>Horizontal Group</h3>
-                <p>Add <code>data-hsx-checkbox-group="horizontal"</code> for inline layout.</p>
+                <p>Add <code>data-checkbox-group="horizontal"</code> for inline layout.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <fieldset data-hsx-checkbox-group="horizontal">
+                    <fieldset data-checkbox-group="horizontal">
                       <legend>Select interests</legend>
-                      <label data-hsx-checkbox>
+                      <label data-checkbox>
                         <input type="checkbox" name="interests" value="tech" />
                         <span>Technology</span>
                       </label>
-                      <label data-hsx-checkbox>
+                      <label data-checkbox>
                         <input type="checkbox" name="interests" value="design" />
                         <span>Design</span>
                       </label>
-                      <label data-hsx-checkbox>
+                      <label data-checkbox>
                         <input type="checkbox" name="interests" value="business" />
                         <span>Business</span>
                       </label>
@@ -210,9 +210,9 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;fieldset data-hsx-checkbox-group="horizontal"&gt;
+                  <pre><code>&lt;fieldset data-checkbox-group="horizontal"&gt;
   &lt;legend&gt;Select interests&lt;/legend&gt;
-  &lt;label data-hsx-checkbox&gt;
+  &lt;label data-checkbox&gt;
     &lt;input type="checkbox" name="interests" value="tech" /&gt;
     &lt;span&gt;Technology&lt;/span&gt;
   &lt;/label&gt;
@@ -227,11 +227,11 @@
 
                 <div data-demo-container>
                   <div data-demo-stage style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <label data-hsx-checkbox>
+                    <label data-checkbox>
                       <input type="checkbox" disabled />
                       <span>Disabled unchecked</span>
                     </label>
-                    <label data-hsx-checkbox>
+                    <label data-checkbox>
                       <input type="checkbox" disabled checked />
                       <span>Disabled checked</span>
                     </label>
@@ -240,12 +240,12 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-hsx-checkbox&gt;
+                  <pre><code>&lt;label data-checkbox&gt;
   &lt;input type="checkbox" disabled /&gt;
   &lt;span&gt;Disabled unchecked&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-hsx-checkbox&gt;
+&lt;label data-checkbox&gt;
   &lt;input type="checkbox" disabled checked /&gt;
   &lt;span&gt;Disabled checked&lt;/span&gt;
 &lt;/label&gt;</code></pre>
@@ -258,7 +258,7 @@
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <label data-hsx-checkbox>
+                    <label data-checkbox>
                       <input type="checkbox" id="indeterminate-demo" />
                       <span>Select all items</span>
                     </label>
@@ -268,7 +268,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-hsx-checkbox&gt;
+                  <pre><code>&lt;label data-checkbox&gt;
   &lt;input type="checkbox" id="select-all" /&gt;
   &lt;span&gt;Select all items&lt;/span&gt;
 &lt;/label&gt;
@@ -294,12 +294,12 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-checkbox</td>
+                    <td data-required>data-checkbox</td>
                     <td>Label</td>
                     <td>Required. Wraps the checkbox input and label text.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-checkbox-group</td>
+                    <td>data-checkbox-group</td>
                     <td>Fieldset</td>
                     <td>Groups related checkboxes. Values: (none), "horizontal".</td>
                   </tr>

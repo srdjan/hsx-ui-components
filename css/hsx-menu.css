@@ -6,7 +6,7 @@
 
 @layer components {
   /* ===== Menu Container ===== */
-  [data-hsx-menu] {
+  [data-menu] {
     display: flex;
     align-items: stretch;
     gap: 0;
@@ -17,23 +17,23 @@
   }
 
   /* ===== Menu Item ===== */
-  [data-hsx-menu] > li {
+  [data-menu] > li {
     position: relative;
     display: flex;
     align-items: stretch;
   }
 
   /* ===== Menu Link/Button ===== */
-  [data-hsx-menu] > li > a,
-  [data-hsx-menu] > li > button,
-  [data-hsx-menu-item] {
+  [data-menu] > li > a,
+  [data-menu] > li > button,
+  [data-menu-item] {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1rem;
     font-size: inherit;
     font-weight: 500;
-    color: var(--hsx-color-ink);
+    color: var(--color-ink);
     background: transparent;
     border: none;
     text-decoration: none;
@@ -44,29 +44,29 @@
       color 0.15s ease;
   }
 
-  [data-hsx-menu] > li > a:hover,
-  [data-hsx-menu] > li > button:hover,
-  [data-hsx-menu-item]:hover {
-    background: var(--hsx-color-canvas-raised);
-    color: var(--hsx-color-link);
+  [data-menu] > li > a:hover,
+  [data-menu] > li > button:hover,
+  [data-menu-item]:hover {
+    background: var(--color-canvas-raised);
+    color: var(--color-link);
   }
 
-  [data-hsx-menu] > li > a:focus-visible,
-  [data-hsx-menu] > li > button:focus-visible,
-  [data-hsx-menu-item]:focus-visible {
-    outline: 2px solid var(--hsx-color-link);
+  [data-menu] > li > a:focus-visible,
+  [data-menu] > li > button:focus-visible,
+  [data-menu-item]:focus-visible {
+    outline: 2px solid var(--color-link);
     outline-offset: -2px;
   }
 
   /* ===== Active Menu Item ===== */
-  [data-hsx-menu] [aria-current="page"],
-  [data-hsx-menu] [data-active] {
-    color: var(--hsx-color-link);
-    background: var(--hsx-color-canvas-inset);
+  [data-menu] [aria-current="page"],
+  [data-menu] [data-active] {
+    color: var(--color-link);
+    background: var(--color-canvas-inset);
   }
 
   /* ===== Dropdown Trigger Arrow ===== */
-  [data-hsx-menu-trigger]::after {
+  [data-menu-trigger]::after {
     content: "";
     display: inline-block;
     width: 0.4em;
@@ -80,16 +80,16 @@
   }
 
   /* ===== Dropdown Menu ===== */
-  [data-hsx-dropdown] {
+  [data-dropdown] {
     position: absolute;
     top: 100%;
     left: 0;
     z-index: 100;
     min-width: 12rem;
     padding: 0.5rem 0;
-    background: var(--hsx-color-canvas);
-    border: 1px solid var(--hsx-border-default);
-    border-radius: var(--hsx-radius-md);
+    background: var(--color-canvas);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
     box-shadow:
       0 4px 6px -1px oklch(0% 0 0 / 0.1),
       0 2px 4px -2px oklch(0% 0 0 / 0.1);
@@ -104,24 +104,24 @@
   }
 
   /* Show dropdown on hover or focus-within */
-  [data-hsx-menu] > li:hover > [data-hsx-dropdown],
-  [data-hsx-menu] > li:focus-within > [data-hsx-dropdown] {
+  [data-menu] > li:hover > [data-dropdown],
+  [data-menu] > li:focus-within > [data-dropdown] {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
   }
 
   /* Rotate arrow when dropdown is open */
-  [data-hsx-menu] > li:hover > [data-hsx-menu-trigger]::after,
-  [data-hsx-menu] > li:focus-within > [data-hsx-menu-trigger]::after {
+  [data-menu] > li:hover > [data-menu-trigger]::after,
+  [data-menu] > li:focus-within > [data-menu-trigger]::after {
     transform: rotate(-135deg);
     margin-top: 0.1em;
   }
 
   /* ===== Dropdown Item ===== */
-  [data-hsx-dropdown] > li > a,
-  [data-hsx-dropdown] > li > button,
-  [data-hsx-dropdown-item] {
+  [data-dropdown] > li > a,
+  [data-dropdown] > li > button,
+  [data-dropdown-item] {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -129,7 +129,7 @@
     padding: 0.625rem 1rem;
     font-size: 0.875rem;
     font-weight: 400;
-    color: var(--hsx-color-ink);
+    color: var(--color-ink);
     background: transparent;
     border: none;
     text-decoration: none;
@@ -140,41 +140,41 @@
       color 0.1s ease;
   }
 
-  [data-hsx-dropdown] > li > a:hover,
-  [data-hsx-dropdown] > li > button:hover,
-  [data-hsx-dropdown-item]:hover {
-    background: var(--hsx-color-canvas-raised);
-    color: var(--hsx-color-link);
+  [data-dropdown] > li > a:hover,
+  [data-dropdown] > li > button:hover,
+  [data-dropdown-item]:hover {
+    background: var(--color-canvas-raised);
+    color: var(--color-link);
   }
 
-  [data-hsx-dropdown] > li > a:focus-visible,
-  [data-hsx-dropdown] > li > button:focus-visible,
-  [data-hsx-dropdown-item]:focus-visible {
-    outline: 2px solid var(--hsx-color-link);
+  [data-dropdown] > li > a:focus-visible,
+  [data-dropdown] > li > button:focus-visible,
+  [data-dropdown-item]:focus-visible {
+    outline: 2px solid var(--color-link);
     outline-offset: -2px;
-    background: var(--hsx-color-canvas-raised);
+    background: var(--color-canvas-raised);
   }
 
   /* ===== Dropdown Divider ===== */
-  [data-hsx-dropdown-divider] {
+  [data-dropdown-divider] {
     height: 1px;
     margin: 0.5rem 0;
-    background: var(--hsx-border-default);
+    background: var(--border-default);
   }
 
   /* ===== Dropdown Header ===== */
-  [data-hsx-dropdown-header] {
+  [data-dropdown-header] {
     padding: 0.5rem 1rem;
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--hsx-color-ink-muted);
+    color: var(--color-ink-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
 
   /* ===== Icon in Menu Item ===== */
-  [data-hsx-menu] [data-icon],
-  [data-hsx-dropdown] [data-icon] {
+  [data-menu] [data-icon],
+  [data-dropdown] [data-icon] {
     display: flex;
     align-items: center;
     font-size: 1.125em;
@@ -182,98 +182,98 @@
   }
 
   /* ===== Disabled Item ===== */
-  [data-hsx-menu] [data-hsx-disabled],
-  [data-hsx-dropdown] [data-hsx-disabled] {
+  [data-menu] [data-disabled],
+  [data-dropdown] [data-disabled] {
     opacity: 0.5;
     pointer-events: none;
     cursor: not-allowed;
   }
 
   /* ===== Variant: Vertical Menu ===== */
-  [data-hsx-menu="vertical"] {
+  [data-menu="vertical"] {
     flex-direction: column;
     align-items: stretch;
   }
 
-  [data-hsx-menu="vertical"] > li > a,
-  [data-hsx-menu="vertical"] > li > button {
+  [data-menu="vertical"] > li > a,
+  [data-menu="vertical"] > li > button {
     width: 100%;
     justify-content: flex-start;
   }
 
-  [data-hsx-menu="vertical"] [data-hsx-dropdown] {
+  [data-menu="vertical"] [data-dropdown] {
     top: 0;
     left: 100%;
   }
 
   /* ===== Variant: Compact ===== */
-  [data-hsx-menu="compact"] > li > a,
-  [data-hsx-menu="compact"] > li > button {
+  [data-menu="compact"] > li > a,
+  [data-menu="compact"] > li > button {
     padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
   }
 
   /* ===== Variant: Pills ===== */
-  [data-hsx-menu="pills"] {
+  [data-menu="pills"] {
     gap: 0.25rem;
   }
 
-  [data-hsx-menu="pills"] > li > a,
-  [data-hsx-menu="pills"] > li > button {
+  [data-menu="pills"] > li > a,
+  [data-menu="pills"] > li > button {
     border-radius: 9999px;
   }
 
-  [data-hsx-menu="pills"] [aria-current="page"],
-  [data-hsx-menu="pills"] [data-active] {
-    background: var(--hsx-color-link);
+  [data-menu="pills"] [aria-current="page"],
+  [data-menu="pills"] [data-active] {
+    background: var(--color-link);
     color: white;
   }
 
   /* ===== Variant: Underline ===== */
-  [data-hsx-menu="underline"] {
-    border-bottom: 1px solid var(--hsx-border-default);
+  [data-menu="underline"] {
+    border-bottom: 1px solid var(--border-default);
   }
 
-  [data-hsx-menu="underline"] > li > a,
-  [data-hsx-menu="underline"] > li > button {
+  [data-menu="underline"] > li > a,
+  [data-menu="underline"] > li > button {
     position: relative;
     border-radius: 0;
     margin-bottom: -1px;
   }
 
-  [data-hsx-menu="underline"] > li > a::after,
-  [data-hsx-menu="underline"] > li > button::after {
+  [data-menu="underline"] > li > a::after,
+  [data-menu="underline"] > li > button::after {
     content: "";
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
     height: 2px;
-    background: var(--hsx-color-link);
+    background: var(--color-link);
     transform: scaleX(0);
     transition: transform 0.15s ease;
   }
 
-  [data-hsx-menu="underline"] > li > a:hover::after,
-  [data-hsx-menu="underline"] > li > button:hover::after,
-  [data-hsx-menu="underline"] [aria-current="page"]::after,
-  [data-hsx-menu="underline"] [data-active]::after {
+  [data-menu="underline"] > li > a:hover::after,
+  [data-menu="underline"] > li > button:hover::after,
+  [data-menu="underline"] [aria-current="page"]::after,
+  [data-menu="underline"] [data-active]::after {
     transform: scaleX(1);
   }
 
-  [data-hsx-menu="underline"] [aria-current="page"],
-  [data-hsx-menu="underline"] [data-active] {
+  [data-menu="underline"] [aria-current="page"],
+  [data-menu="underline"] [data-active] {
     background: transparent;
   }
 
   /* ===== Right-aligned Dropdown ===== */
-  [data-hsx-dropdown="right"] {
+  [data-dropdown="right"] {
     left: auto;
     right: 0;
   }
 
   /* ===== Mega Menu (wide dropdown) ===== */
-  [data-hsx-dropdown="mega"] {
+  [data-dropdown="mega"] {
     min-width: 24rem;
     padding: 1rem;
     display: grid;
@@ -281,28 +281,28 @@
     gap: 0.5rem;
   }
 
-  [data-hsx-dropdown="mega"] > li {
+  [data-dropdown="mega"] > li {
     display: block;
   }
 
   /* ===== Responsive: Mobile Menu ===== */
   @media (max-width: 768px) {
-    [data-hsx-menu][data-hsx-responsive] {
+    [data-menu][data-responsive] {
       flex-direction: column;
       position: fixed;
       inset: 0;
       z-index: 1000;
       padding: 1rem;
-      background: var(--hsx-color-canvas);
+      background: var(--color-canvas);
       transform: translateX(-100%);
       transition: transform 0.3s ease;
     }
 
-    [data-hsx-menu][data-hsx-responsive][data-hsx-open] {
+    [data-menu][data-responsive][data-open] {
       transform: translateX(0);
     }
 
-    [data-hsx-menu][data-hsx-responsive] [data-hsx-dropdown] {
+    [data-menu][data-responsive] [data-dropdown] {
       position: static;
       box-shadow: none;
       border: none;
@@ -316,13 +316,13 @@
 
   /* ===== Touch Target Enhancement ===== */
   @media (pointer: coarse) {
-    [data-hsx-menu] > li > a,
-    [data-hsx-menu] > li > button {
+    [data-menu] > li > a,
+    [data-menu] > li > button {
       min-height: 2.75rem;
     }
 
-    [data-hsx-dropdown] > li > a,
-    [data-hsx-dropdown] > li > button {
+    [data-dropdown] > li > a,
+    [data-dropdown] > li > button {
       min-height: 2.75rem;
     }
   }

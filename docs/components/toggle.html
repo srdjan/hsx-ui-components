@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -42,8 +42,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,19 +112,19 @@
 
               <div data-demo-container>
                 <div data-demo-stage style="display: flex; flex-direction: column; gap: 1rem;">
-                  <label data-hsx-toggle>
+                  <label data-toggle>
                     <input type="checkbox" />
-                    <span data-hsx-toggle-track></span>
+                    <span data-toggle-track></span>
                     <span>Enable notifications</span>
                   </label>
-                  <label data-hsx-toggle>
+                  <label data-toggle>
                     <input type="checkbox" checked />
-                    <span data-hsx-toggle-track></span>
+                    <span data-toggle-track></span>
                     <span>Dark mode</span>
                   </label>
-                  <label data-hsx-toggle>
+                  <label data-toggle>
                     <input type="checkbox" />
-                    <span data-hsx-toggle-track></span>
+                    <span data-toggle-track></span>
                     <span>Auto-save drafts</span>
                   </label>
                 </div>
@@ -132,15 +132,15 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;label data-hsx-toggle&gt;
+                <pre><code>&lt;label data-toggle&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-hsx-toggle-track&gt;&lt;/span&gt;
+  &lt;span data-toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Enable notifications&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-hsx-toggle&gt;
+&lt;label data-toggle&gt;
   &lt;input type="checkbox" checked /&gt;
-  &lt;span data-hsx-toggle-track&gt;&lt;/span&gt;
+  &lt;span data-toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Dark mode&lt;/span&gt;
 &lt;/label&gt;</code></pre>
               </details>
@@ -151,23 +151,23 @@
 
               <article data-variation>
                 <h3>Size Variants</h3>
-                <p>Use <code>data-hsx-toggle="sm"</code> or <code>data-hsx-toggle="lg"</code> for different sizes.</p>
+                <p>Use <code>data-toggle="sm"</code> or <code>data-toggle="lg"</code> for different sizes.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="display: flex; flex-direction: column; gap: 1rem;">
-                    <label data-hsx-toggle="sm">
+                    <label data-toggle="sm">
                       <input type="checkbox" />
-                      <span data-hsx-toggle-track></span>
+                      <span data-toggle-track></span>
                       <span>Small toggle</span>
                     </label>
-                    <label data-hsx-toggle>
+                    <label data-toggle>
                       <input type="checkbox" checked />
-                      <span data-hsx-toggle-track></span>
+                      <span data-toggle-track></span>
                       <span>Default toggle</span>
                     </label>
-                    <label data-hsx-toggle="lg">
+                    <label data-toggle="lg">
                       <input type="checkbox" />
-                      <span data-hsx-toggle-track></span>
+                      <span data-toggle-track></span>
                       <span>Large toggle</span>
                     </label>
                   </div>
@@ -175,21 +175,21 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-hsx-toggle="sm"&gt;
+                  <pre><code>&lt;label data-toggle="sm"&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-hsx-toggle-track&gt;&lt;/span&gt;
+  &lt;span data-toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Small toggle&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-hsx-toggle&gt;
+&lt;label data-toggle&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-hsx-toggle-track&gt;&lt;/span&gt;
+  &lt;span data-toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Default toggle&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-hsx-toggle="lg"&gt;
+&lt;label data-toggle="lg"&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-hsx-toggle-track&gt;&lt;/span&gt;
+  &lt;span data-toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Large toggle&lt;/span&gt;
 &lt;/label&gt;</code></pre>
                 </details>
@@ -197,30 +197,30 @@
 
               <article data-variation>
                 <h3>With On/Off Labels</h3>
-                <p>Add explicit on/off labels using <code>data-hsx-toggle-labels</code>.</p>
+                <p>Add explicit on/off labels using <code>data-toggle-labels</code>.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <div data-hsx-toggle-labels>
-                      <span data-hsx-toggle-off>Off</span>
-                      <label data-hsx-toggle>
+                    <div data-toggle-labels>
+                      <span data-toggle-off>Off</span>
+                      <label data-toggle>
                         <input type="checkbox" />
-                        <span data-hsx-toggle-track></span>
+                        <span data-toggle-track></span>
                       </label>
-                      <span data-hsx-toggle-on>On</span>
+                      <span data-toggle-on>On</span>
                     </div>
                   </div>
                 </div>
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-toggle-labels&gt;
-  &lt;span data-hsx-toggle-off&gt;Off&lt;/span&gt;
-  &lt;label data-hsx-toggle&gt;
+                  <pre><code>&lt;div data-toggle-labels&gt;
+  &lt;span data-toggle-off&gt;Off&lt;/span&gt;
+  &lt;label data-toggle&gt;
     &lt;input type="checkbox" /&gt;
-    &lt;span data-hsx-toggle-track&gt;&lt;/span&gt;
+    &lt;span data-toggle-track&gt;&lt;/span&gt;
   &lt;/label&gt;
-  &lt;span data-hsx-toggle-on&gt;On&lt;/span&gt;
+  &lt;span data-toggle-on&gt;On&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                 </details>
               </article>
@@ -231,14 +231,14 @@
 
                 <div data-demo-container>
                   <div data-demo-stage style="display: flex; flex-direction: column; gap: 1rem;">
-                    <label data-hsx-toggle>
+                    <label data-toggle>
                       <input type="checkbox" disabled />
-                      <span data-hsx-toggle-track></span>
+                      <span data-toggle-track></span>
                       <span>Disabled off</span>
                     </label>
-                    <label data-hsx-toggle>
+                    <label data-toggle>
                       <input type="checkbox" disabled checked />
-                      <span data-hsx-toggle-track></span>
+                      <span data-toggle-track></span>
                       <span>Disabled on</span>
                     </label>
                   </div>
@@ -246,15 +246,15 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-hsx-toggle&gt;
+                  <pre><code>&lt;label data-toggle&gt;
   &lt;input type="checkbox" disabled /&gt;
-  &lt;span data-hsx-toggle-track&gt;&lt;/span&gt;
+  &lt;span data-toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Disabled off&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-hsx-toggle&gt;
+&lt;label data-toggle&gt;
   &lt;input type="checkbox" disabled checked /&gt;
-  &lt;span data-hsx-toggle-track&gt;&lt;/span&gt;
+  &lt;span data-toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Disabled on&lt;/span&gt;
 &lt;/label&gt;</code></pre>
                 </details>
@@ -266,18 +266,18 @@
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <label data-hsx-toggle aria-label="Enable feature">
+                    <label data-toggle aria-label="Enable feature">
                       <input type="checkbox" />
-                      <span data-hsx-toggle-track></span>
+                      <span data-toggle-track></span>
                     </label>
                   </div>
                 </div>
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-hsx-toggle aria-label="Enable feature"&gt;
+                  <pre><code>&lt;label data-toggle aria-label="Enable feature"&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-hsx-toggle-track&gt;&lt;/span&gt;
+  &lt;span data-toggle-track&gt;&lt;/span&gt;
 &lt;/label&gt;</code></pre>
                 </details>
               </article>
@@ -297,27 +297,27 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-toggle</td>
+                    <td data-required>data-toggle</td>
                     <td>Label</td>
                     <td>Required. Values: (none), "sm", "lg" for size variants.</td>
                   </tr>
                   <tr>
-                    <td data-required>data-hsx-toggle-track</td>
+                    <td data-required>data-toggle-track</td>
                     <td>Span</td>
                     <td>Required. The visual track element.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-toggle-labels</td>
+                    <td>data-toggle-labels</td>
                     <td>Div</td>
                     <td>Container for toggle with on/off labels.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-toggle-on</td>
+                    <td>data-toggle-on</td>
                     <td>Span</td>
                     <td>"On" label text (inside toggle-labels).</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-toggle-off</td>
+                    <td>data-toggle-off</td>
                     <td>Span</td>
                     <td>"Off" label text (inside toggle-labels).</td>
                   </tr>

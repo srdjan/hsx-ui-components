@@ -18,7 +18,7 @@
     inset-inline: -0.2ch;
     inset-block: -0.1em;
     border-radius: 999px;
-    border: 0.09em solid color-mix(in srgb, var(--hsx-color-link) 70%, var(--hsx-color-ink));
+    border: 0.09em solid color-mix(in srgb, var(--color-link) 70%, var(--color-ink));
     opacity: 0.85;
     pointer-events: none;
   }
@@ -30,16 +30,16 @@
     inset-inline: -0.2ch;
     inset-block: -0.1em;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--hsx-color-link) 10%, transparent);
+    background: color-mix(in srgb, var(--color-link) 10%, transparent);
     opacity: 0.3;
     pointer-events: none;
   }
 
   .hsx-mark--negative::before {
-    border-color: var(--hsx-color-negative);
+    border-color: var(--color-negative);
   }
 
   .hsx-mark--negative::after {
-    background: color-mix(in srgb, var(--hsx-color-negative) 12%, transparent);
+    background: color-mix(in srgb, var(--color-negative) 12%, transparent);
   }
 }

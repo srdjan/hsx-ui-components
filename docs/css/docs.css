@@ -490,11 +490,11 @@
   font-weight: 500;
 }
 
-[data-hsx-sidebar] section {
+[data-sidebar] section {
   margin-block-end: var(--hsx-space-md);
 }
 
-[data-hsx-sidebar] section h3 {
+[data-sidebar] section h3 {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -502,7 +502,7 @@
   margin: 0 0 0.5rem 0.75rem;
 }
 
-[data-hsx-sidebar] ul {
+[data-sidebar] ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -510,7 +510,7 @@
 
 /* Show sidebar by default on desktop */
 @media (min-width: 800px) {
-  [data-hsx-ui] aside[data-hsx-sidebar] {
+  [data-ui] aside[data-sidebar] {
     transform: none;
     opacity: 1;
     pointer-events: auto;

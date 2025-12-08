@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -42,8 +42,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,17 +112,17 @@
 
               <div data-demo-container>
                 <div data-demo-stage>
-                  <fieldset data-hsx-radio-group>
+                  <fieldset data-radio-group>
                     <legend>Payment method</legend>
-                    <label data-hsx-radio>
+                    <label data-radio>
                       <input type="radio" name="demo-payment" value="card" checked />
                       <span>Credit Card</span>
                     </label>
-                    <label data-hsx-radio>
+                    <label data-radio>
                       <input type="radio" name="demo-payment" value="paypal" />
                       <span>PayPal</span>
                     </label>
-                    <label data-hsx-radio>
+                    <label data-radio>
                       <input type="radio" name="demo-payment" value="bank" />
                       <span>Bank Transfer</span>
                     </label>
@@ -132,17 +132,17 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;fieldset data-hsx-radio-group&gt;
+                <pre><code>&lt;fieldset data-radio-group&gt;
   &lt;legend&gt;Payment method&lt;/legend&gt;
-  &lt;label data-hsx-radio&gt;
+  &lt;label data-radio&gt;
     &lt;input type="radio" name="payment" value="card" checked /&gt;
     &lt;span&gt;Credit Card&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-hsx-radio&gt;
+  &lt;label data-radio&gt;
     &lt;input type="radio" name="payment" value="paypal" /&gt;
     &lt;span&gt;PayPal&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-hsx-radio&gt;
+  &lt;label data-radio&gt;
     &lt;input type="radio" name="payment" value="bank" /&gt;
     &lt;span&gt;Bank Transfer&lt;/span&gt;
   &lt;/label&gt;
@@ -155,21 +155,21 @@
 
               <article data-variation>
                 <h3>Horizontal Layout</h3>
-                <p>Add <code>data-hsx-radio-group="horizontal"</code> for inline layout.</p>
+                <p>Add <code>data-radio-group="horizontal"</code> for inline layout.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <fieldset data-hsx-radio-group="horizontal">
+                    <fieldset data-radio-group="horizontal">
                       <legend>Size</legend>
-                      <label data-hsx-radio>
+                      <label data-radio>
                         <input type="radio" name="size" value="sm" />
                         <span>Small</span>
                       </label>
-                      <label data-hsx-radio>
+                      <label data-radio>
                         <input type="radio" name="size" value="md" checked />
                         <span>Medium</span>
                       </label>
-                      <label data-hsx-radio>
+                      <label data-radio>
                         <input type="radio" name="size" value="lg" />
                         <span>Large</span>
                       </label>
@@ -179,17 +179,17 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;fieldset data-hsx-radio-group="horizontal"&gt;
+                  <pre><code>&lt;fieldset data-radio-group="horizontal"&gt;
   &lt;legend&gt;Size&lt;/legend&gt;
-  &lt;label data-hsx-radio&gt;
+  &lt;label data-radio&gt;
     &lt;input type="radio" name="size" value="sm" /&gt;
     &lt;span&gt;Small&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-hsx-radio&gt;
+  &lt;label data-radio&gt;
     &lt;input type="radio" name="size" value="md" checked /&gt;
     &lt;span&gt;Medium&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-hsx-radio&gt;
+  &lt;label data-radio&gt;
     &lt;input type="radio" name="size" value="lg" /&gt;
     &lt;span&gt;Large&lt;/span&gt;
   &lt;/label&gt;
@@ -203,17 +203,17 @@
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <fieldset data-hsx-radio-group>
+                    <fieldset data-radio-group>
                       <legend>Subscription</legend>
-                      <label data-hsx-radio>
+                      <label data-radio>
                         <input type="radio" name="sub" value="free" checked />
                         <span>Free</span>
                       </label>
-                      <label data-hsx-radio>
+                      <label data-radio>
                         <input type="radio" name="sub" value="pro" disabled />
                         <span>Pro (Coming soon)</span>
                       </label>
-                      <label data-hsx-radio>
+                      <label data-radio>
                         <input type="radio" name="sub" value="enterprise" disabled />
                         <span>Enterprise (Coming soon)</span>
                       </label>
@@ -223,7 +223,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-hsx-radio&gt;
+                  <pre><code>&lt;label data-radio&gt;
   &lt;input type="radio" name="plan" value="pro" disabled /&gt;
   &lt;span&gt;Pro (Coming soon)&lt;/span&gt;
 &lt;/label&gt;</code></pre>
@@ -236,11 +236,11 @@
 
                 <div data-demo-container>
                   <div data-demo-stage style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <label data-hsx-radio>
+                    <label data-radio>
                       <input type="radio" name="standalone" value="yes" />
                       <span>Yes, I agree to the terms</span>
                     </label>
-                    <label data-hsx-radio>
+                    <label data-radio>
                       <input type="radio" name="standalone" value="no" />
                       <span>No, I do not agree</span>
                     </label>
@@ -249,11 +249,11 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-hsx-radio&gt;
+                  <pre><code>&lt;label data-radio&gt;
   &lt;input type="radio" name="agreement" value="yes" /&gt;
   &lt;span&gt;Yes, I agree to the terms&lt;/span&gt;
 &lt;/label&gt;
-&lt;label data-hsx-radio&gt;
+&lt;label data-radio&gt;
   &lt;input type="radio" name="agreement" value="no" /&gt;
   &lt;span&gt;No, I do not agree&lt;/span&gt;
 &lt;/label&gt;</code></pre>
@@ -275,12 +275,12 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-radio</td>
+                    <td data-required>data-radio</td>
                     <td>Label</td>
                     <td>Required. Wraps the radio input and label text.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-radio-group</td>
+                    <td>data-radio-group</td>
                     <td>Fieldset</td>
                     <td>Groups related radios. Values: (none), "horizontal".</td>
                   </tr>

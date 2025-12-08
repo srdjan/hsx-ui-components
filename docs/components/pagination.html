@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -42,8 +42,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,15 +112,15 @@
 
               <div data-demo-container>
                 <div data-demo-stage>
-                  <nav data-hsx-pagination aria-label="Pagination">
+                  <nav data-pagination aria-label="Pagination">
                     <ul>
-                      <li><a href="#" data-hsx-pagination-prev aria-label="Previous page">&larr; Prev</a></li>
+                      <li><a href="#" data-pagination-prev aria-label="Previous page">&larr; Prev</a></li>
                       <li><a href="#">1</a></li>
                       <li><a href="#">2</a></li>
                       <li><a href="#" aria-current="page">3</a></li>
                       <li><a href="#">4</a></li>
                       <li><a href="#">5</a></li>
-                      <li><a href="#" data-hsx-pagination-next aria-label="Next page">Next &rarr;</a></li>
+                      <li><a href="#" data-pagination-next aria-label="Next page">Next &rarr;</a></li>
                     </ul>
                   </nav>
                 </div>
@@ -128,15 +128,15 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;nav data-hsx-pagination aria-label="Pagination"&gt;
+                <pre><code>&lt;nav data-pagination aria-label="Pagination"&gt;
   &lt;ul&gt;
-    &lt;li&gt;&lt;a href="#" data-hsx-pagination-prev&gt;&amp;larr; Prev&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" data-pagination-prev&gt;&amp;larr; Prev&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#" aria-current="page"&gt;3&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;4&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;5&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href="#" data-hsx-pagination-next&gt;Next &amp;rarr;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" data-pagination-next&gt;Next &amp;rarr;&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/nav&gt;</code></pre>
               </details>
@@ -147,21 +147,21 @@
 
               <article data-variation>
                 <h3>With Ellipsis</h3>
-                <p>Use <code>data-hsx-pagination-ellipsis</code> to show gaps in page numbers.</p>
+                <p>Use <code>data-pagination-ellipsis</code> to show gaps in page numbers.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav data-hsx-pagination aria-label="Pagination">
+                    <nav data-pagination aria-label="Pagination">
                       <ul>
-                        <li><a href="#" data-hsx-pagination-prev>&larr;</a></li>
+                        <li><a href="#" data-pagination-prev>&larr;</a></li>
                         <li><a href="#">1</a></li>
-                        <li><span data-hsx-pagination-ellipsis>...</span></li>
+                        <li><span data-pagination-ellipsis>...</span></li>
                         <li><a href="#">8</a></li>
                         <li><a href="#" aria-current="page">9</a></li>
                         <li><a href="#">10</a></li>
-                        <li><span data-hsx-pagination-ellipsis>...</span></li>
+                        <li><span data-pagination-ellipsis>...</span></li>
                         <li><a href="#">25</a></li>
-                        <li><a href="#" data-hsx-pagination-next>&rarr;</a></li>
+                        <li><a href="#" data-pagination-next>&rarr;</a></li>
                       </ul>
                     </nav>
                   </div>
@@ -169,14 +169,14 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-pagination aria-label="Pagination"&gt;
+                  <pre><code>&lt;nav data-pagination aria-label="Pagination"&gt;
   &lt;ul&gt;
     &lt;li&gt;&lt;a href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;span data-hsx-pagination-ellipsis&gt;...&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span data-pagination-ellipsis&gt;...&lt;/span&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;8&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#" aria-current="page"&gt;9&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;10&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;span data-hsx-pagination-ellipsis&gt;...&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span data-pagination-ellipsis&gt;...&lt;/span&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;25&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/nav&gt;</code></pre>
@@ -185,41 +185,41 @@
 
               <article data-variation>
                 <h3>Simple (Prev/Next Only)</h3>
-                <p>Use <code>data-hsx-pagination="simple"</code> for minimal navigation.</p>
+                <p>Use <code>data-pagination="simple"</code> for minimal navigation.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav data-hsx-pagination="simple" aria-label="Pagination">
-                      <a href="#" data-hsx-pagination-prev>&larr; Previous</a>
-                      <a href="#" data-hsx-pagination-next>Next &rarr;</a>
+                    <nav data-pagination="simple" aria-label="Pagination">
+                      <a href="#" data-pagination-prev>&larr; Previous</a>
+                      <a href="#" data-pagination-next>Next &rarr;</a>
                     </nav>
                   </div>
                 </div>
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-pagination="simple" aria-label="Pagination"&gt;
-  &lt;a href="#" data-hsx-pagination-prev&gt;&amp;larr; Previous&lt;/a&gt;
-  &lt;a href="#" data-hsx-pagination-next&gt;Next &amp;rarr;&lt;/a&gt;
+                  <pre><code>&lt;nav data-pagination="simple" aria-label="Pagination"&gt;
+  &lt;a href="#" data-pagination-prev&gt;&amp;larr; Previous&lt;/a&gt;
+  &lt;a href="#" data-pagination-next&gt;Next &amp;rarr;&lt;/a&gt;
 &lt;/nav&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>Minimal (No Borders)</h3>
-                <p>Use <code>data-hsx-pagination="minimal"</code> for a cleaner look.</p>
+                <p>Use <code>data-pagination="minimal"</code> for a cleaner look.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav data-hsx-pagination="minimal" aria-label="Pagination">
+                    <nav data-pagination="minimal" aria-label="Pagination">
                       <ul>
-                        <li><a href="#" data-hsx-pagination-prev>&larr;</a></li>
+                        <li><a href="#" data-pagination-prev>&larr;</a></li>
                         <li><a href="#">1</a></li>
                         <li><a href="#">2</a></li>
                         <li><a href="#" aria-current="page">3</a></li>
                         <li><a href="#">4</a></li>
                         <li><a href="#">5</a></li>
-                        <li><a href="#" data-hsx-pagination-next>&rarr;</a></li>
+                        <li><a href="#" data-pagination-next>&rarr;</a></li>
                       </ul>
                     </nav>
                   </div>
@@ -227,25 +227,25 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-pagination="minimal"&gt;...&lt;/nav&gt;</code></pre>
+                  <pre><code>&lt;nav data-pagination="minimal"&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>Rounded</h3>
-                <p>Use <code>data-hsx-pagination="rounded"</code> for pill-shaped buttons.</p>
+                <p>Use <code>data-pagination="rounded"</code> for pill-shaped buttons.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav data-hsx-pagination="rounded" aria-label="Pagination">
+                    <nav data-pagination="rounded" aria-label="Pagination">
                       <ul>
-                        <li><a href="#" data-hsx-pagination-prev>&larr;</a></li>
+                        <li><a href="#" data-pagination-prev>&larr;</a></li>
                         <li><a href="#">1</a></li>
                         <li><a href="#">2</a></li>
                         <li><a href="#" aria-current="page">3</a></li>
                         <li><a href="#">4</a></li>
                         <li><a href="#">5</a></li>
-                        <li><a href="#" data-hsx-pagination-next>&rarr;</a></li>
+                        <li><a href="#" data-pagination-next>&rarr;</a></li>
                       </ul>
                     </nav>
                   </div>
@@ -253,19 +253,19 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-pagination="rounded"&gt;...&lt;/nav&gt;</code></pre>
+                  <pre><code>&lt;nav data-pagination="rounded"&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>Size Variants</h3>
-                <p>Use <code>data-hsx-pagination-size</code> for different sizes.</p>
+                <p>Use <code>data-pagination-size</code> for different sizes.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="display: flex; flex-direction: column; gap: 1.5rem;">
                     <div>
                       <p class="hsx-text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Small</p>
-                      <nav data-hsx-pagination data-hsx-pagination-size="sm" aria-label="Pagination">
+                      <nav data-pagination data-pagination-size="sm" aria-label="Pagination">
                         <ul>
                           <li><a href="#">&larr;</a></li>
                           <li><a href="#">1</a></li>
@@ -277,7 +277,7 @@
                     </div>
                     <div>
                       <p class="hsx-text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Large</p>
-                      <nav data-hsx-pagination data-hsx-pagination-size="lg" aria-label="Pagination">
+                      <nav data-pagination data-pagination-size="lg" aria-label="Pagination">
                         <ul>
                           <li><a href="#">&larr;</a></li>
                           <li><a href="#">1</a></li>
@@ -292,32 +292,32 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-pagination data-hsx-pagination-size="sm"&gt;...&lt;/nav&gt;
+                  <pre><code>&lt;nav data-pagination data-pagination-size="sm"&gt;...&lt;/nav&gt;
 
-&lt;nav data-hsx-pagination data-hsx-pagination-size="lg"&gt;...&lt;/nav&gt;</code></pre>
+&lt;nav data-pagination data-pagination-size="lg"&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>With Page Info</h3>
-                <p>Add page information text using <code>data-hsx-pagination-info</code>.</p>
+                <p>Add page information text using <code>data-pagination-info</code>.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav data-hsx-pagination data-hsx-spread aria-label="Pagination">
-                      <a href="#" data-hsx-pagination-prev>&larr; Previous</a>
-                      <span data-hsx-pagination-info>Page 3 of 25</span>
-                      <a href="#" data-hsx-pagination-next>Next &rarr;</a>
+                    <nav data-pagination data-spread aria-label="Pagination">
+                      <a href="#" data-pagination-prev>&larr; Previous</a>
+                      <span data-pagination-info>Page 3 of 25</span>
+                      <a href="#" data-pagination-next>Next &rarr;</a>
                     </nav>
                   </div>
                 </div>
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-pagination data-hsx-spread&gt;
-  &lt;a href="#" data-hsx-pagination-prev&gt;&amp;larr; Previous&lt;/a&gt;
-  &lt;span data-hsx-pagination-info&gt;Page 3 of 25&lt;/span&gt;
-  &lt;a href="#" data-hsx-pagination-next&gt;Next &amp;rarr;&lt;/a&gt;
+                  <pre><code>&lt;nav data-pagination data-spread&gt;
+  &lt;a href="#" data-pagination-prev&gt;&amp;larr; Previous&lt;/a&gt;
+  &lt;span data-pagination-info&gt;Page 3 of 25&lt;/span&gt;
+  &lt;a href="#" data-pagination-next&gt;Next &amp;rarr;&lt;/a&gt;
 &lt;/nav&gt;</code></pre>
                 </details>
               </article>
@@ -328,13 +328,13 @@
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav data-hsx-pagination aria-label="Pagination">
+                    <nav data-pagination aria-label="Pagination">
                       <ul>
-                        <li><a href="#" aria-disabled="true" data-hsx-pagination-prev>&larr;</a></li>
+                        <li><a href="#" aria-disabled="true" data-pagination-prev>&larr;</a></li>
                         <li><a href="#" aria-current="page">1</a></li>
                         <li><a href="#">2</a></li>
                         <li><a href="#">3</a></li>
-                        <li><a href="#" data-hsx-pagination-next>&rarr;</a></li>
+                        <li><a href="#" data-pagination-next>&rarr;</a></li>
                       </ul>
                     </nav>
                   </div>
@@ -352,11 +352,11 @@
 
               <article data-variation>
                 <h3>Centered</h3>
-                <p>Add <code>data-hsx-centered</code> to center the pagination.</p>
+                <p>Add <code>data-centered</code> to center the pagination.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav data-hsx-pagination data-hsx-centered aria-label="Pagination">
+                    <nav data-pagination data-centered aria-label="Pagination">
                       <ul>
                         <li><a href="#">&larr;</a></li>
                         <li><a href="#">1</a></li>
@@ -370,7 +370,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-pagination data-hsx-centered&gt;...&lt;/nav&gt;</code></pre>
+                  <pre><code>&lt;nav data-pagination data-centered&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
             </section>
@@ -389,42 +389,42 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-pagination</td>
+                    <td data-required>data-pagination</td>
                     <td>Nav</td>
                     <td>Required. Values: (none), "simple", "minimal", "rounded", "compact".</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-pagination-size</td>
+                    <td>data-pagination-size</td>
                     <td>Nav</td>
                     <td>Size variant. Values: "sm", "lg".</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-pagination-prev</td>
+                    <td>data-pagination-prev</td>
                     <td>A/Button</td>
                     <td>Previous page button.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-pagination-next</td>
+                    <td>data-pagination-next</td>
                     <td>A/Button</td>
                     <td>Next page button.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-pagination-ellipsis</td>
+                    <td>data-pagination-ellipsis</td>
                     <td>Span</td>
                     <td>Ellipsis indicator for skipped pages.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-pagination-info</td>
+                    <td>data-pagination-info</td>
                     <td>Span</td>
                     <td>Page information text.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-centered</td>
+                    <td>data-centered</td>
                     <td>Nav</td>
                     <td>Centers the pagination.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-spread</td>
+                    <td>data-spread</td>
                     <td>Nav</td>
                     <td>Spreads items to edges (prev left, next right).</td>
                   </tr>

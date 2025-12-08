@@ -18,16 +18,16 @@ No JS framework is required. HTMX or your own JS can be used only for fetching n
 **HTML**
 
 ```html
-<div data-hsx-ui>…</div>
+<div data-ui>…</div>
 ```
 
 **CSS**
 
-All library selectors are scoped under `[data-hsx-ui]` or `[data-board]`.
+All library selectors are scoped under `[data-ui]` or `[data-board]`.
 
 **Your responsibility**
 
-- Wrap each page using hsx-ui with a single `[data-hsx-ui]` root.
+- Wrap each page using hsx-ui with a single `[data-ui]` root.
 
 ---
 
@@ -36,13 +36,13 @@ All library selectors are scoped under `[data-hsx-ui]` or `[data-board]`.
 **HTML**
 
 ```html
-<div data-hsx-ui>
+<div data-ui>
   <input type="checkbox" id="sidebar-toggle" hidden />
-  <header data-hsx-topbar>
+  <header data-topbar>
     <label for="sidebar-toggle">…</label>
   </header>
-  <div data-hsx-layout>
-    <aside data-hsx-sidebar>…</aside>
+  <div data-layout>
+    <aside data-sidebar>…</aside>
     <main>…</main>
   </div>
 </div>
@@ -51,8 +51,8 @@ All library selectors are scoped under `[data-hsx-ui]` or `[data-board]`.
 **CSS**
 
 ```css
-[data-hsx-ui]:has(#sidebar-toggle:checked) [data-hsx-sidebar] { …slide in… }
-[data-hsx-ui]:has(#sidebar-toggle:checked) main { filter: blur(1px); /* on narrow screens */ }
+[data-ui]:has(#sidebar-toggle:checked) [data-sidebar] { …slide in… }
+[data-ui]:has(#sidebar-toggle:checked) main { filter: blur(1px); /* on narrow screens */ }
 ```
 
 **Your responsibility**
@@ -433,7 +433,7 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 **HTML**
 
 ```html
-<nav data-hsx-bottom-nav>
+<nav data-bottom-nav>
   <div data-align="left">
     <div data-pinned>
       <button type="button" data-pinned-trigger>…</button>

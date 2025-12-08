@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -42,8 +42,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,7 +112,7 @@
 
               <div data-demo-container>
                 <div data-demo-stage>
-                  <nav data-hsx-breadcrumb aria-label="Breadcrumb">
+                  <nav data-breadcrumb aria-label="Breadcrumb">
                     <ol>
                       <li><a href="#">Home</a></li>
                       <li><a href="#">Products</a></li>
@@ -125,7 +125,7 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;nav data-hsx-breadcrumb aria-label="Breadcrumb"&gt;
+                <pre><code>&lt;nav data-breadcrumb aria-label="Breadcrumb"&gt;
   &lt;ol&gt;
     &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;Products&lt;/a&gt;&lt;/li&gt;
@@ -147,7 +147,7 @@
                   <div data-demo-stage style="display: flex; flex-direction: column; gap: 1.5rem;">
                     <div>
                       <p class="hsx-text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Default (slash)</p>
-                      <nav data-hsx-breadcrumb aria-label="Breadcrumb">
+                      <nav data-breadcrumb aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Category</a></li>
@@ -157,7 +157,7 @@
                     </div>
                     <div>
                       <p class="hsx-text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Arrows</p>
-                      <nav data-hsx-breadcrumb="arrows" aria-label="Breadcrumb">
+                      <nav data-breadcrumb="arrows" aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Category</a></li>
@@ -167,7 +167,7 @@
                     </div>
                     <div>
                       <p class="hsx-text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Chevrons</p>
-                      <nav data-hsx-breadcrumb="chevrons" aria-label="Breadcrumb">
+                      <nav data-breadcrumb="chevrons" aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Category</a></li>
@@ -177,7 +177,7 @@
                     </div>
                     <div>
                       <p class="hsx-text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Dots</p>
-                      <nav data-hsx-breadcrumb="dots" aria-label="Breadcrumb">
+                      <nav data-breadcrumb="dots" aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Category</a></li>
@@ -191,16 +191,16 @@
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
                   <pre><code>&lt;!-- Default (slash) --&gt;
-&lt;nav data-hsx-breadcrumb&gt;...&lt;/nav&gt;
+&lt;nav data-breadcrumb&gt;...&lt;/nav&gt;
 
 &lt;!-- Arrows --&gt;
-&lt;nav data-hsx-breadcrumb="arrows"&gt;...&lt;/nav&gt;
+&lt;nav data-breadcrumb="arrows"&gt;...&lt;/nav&gt;
 
 &lt;!-- Chevrons --&gt;
-&lt;nav data-hsx-breadcrumb="chevrons"&gt;...&lt;/nav&gt;
+&lt;nav data-breadcrumb="chevrons"&gt;...&lt;/nav&gt;
 
 &lt;!-- Dots --&gt;
-&lt;nav data-hsx-breadcrumb="dots"&gt;...&lt;/nav&gt;</code></pre>
+&lt;nav data-breadcrumb="dots"&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
 
@@ -210,7 +210,7 @@
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav data-hsx-breadcrumb aria-label="Breadcrumb">
+                    <nav data-breadcrumb aria-label="Breadcrumb">
                       <ol>
                         <li>
                           <a href="#">
@@ -227,7 +227,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-breadcrumb aria-label="Breadcrumb"&gt;
+                  <pre><code>&lt;nav data-breadcrumb aria-label="Breadcrumb"&gt;
   &lt;ol&gt;
     &lt;li&gt;
       &lt;a href="#"&gt;
@@ -244,13 +244,13 @@
 
               <article data-variation>
                 <h3>Size Variants</h3>
-                <p>Use <code>data-hsx-breadcrumb="sm"</code> or <code>data-hsx-breadcrumb="lg"</code> for different sizes.</p>
+                <p>Use <code>data-breadcrumb="sm"</code> or <code>data-breadcrumb="lg"</code> for different sizes.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="display: flex; flex-direction: column; gap: 1.5rem;">
                     <div>
                       <p class="hsx-text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Small</p>
-                      <nav data-hsx-breadcrumb="sm" aria-label="Breadcrumb">
+                      <nav data-breadcrumb="sm" aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Products</a></li>
@@ -260,7 +260,7 @@
                     </div>
                     <div>
                       <p class="hsx-text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Large</p>
-                      <nav data-hsx-breadcrumb="lg" aria-label="Breadcrumb">
+                      <nav data-breadcrumb="lg" aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Products</a></li>
@@ -273,22 +273,22 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-breadcrumb="sm"&gt;...&lt;/nav&gt;
+                  <pre><code>&lt;nav data-breadcrumb="sm"&gt;...&lt;/nav&gt;
 
-&lt;nav data-hsx-breadcrumb="lg"&gt;...&lt;/nav&gt;</code></pre>
+&lt;nav data-breadcrumb="lg"&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>Collapsed Items</h3>
-                <p>For long paths, use <code>data-hsx-breadcrumb-collapsed</code> to show an ellipsis.</p>
+                <p>For long paths, use <code>data-breadcrumb-collapsed</code> to show an ellipsis.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav data-hsx-breadcrumb aria-label="Breadcrumb">
+                    <nav data-breadcrumb aria-label="Breadcrumb">
                       <ol>
                         <li><a href="#">Home</a></li>
-                        <li><span data-hsx-breadcrumb-collapsed title="Show more">...</span></li>
+                        <li><span data-breadcrumb-collapsed title="Show more">...</span></li>
                         <li><a href="#">Parent</a></li>
                         <li><span aria-current="page">Current Page</span></li>
                       </ol>
@@ -298,10 +298,10 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-breadcrumb aria-label="Breadcrumb"&gt;
+                  <pre><code>&lt;nav data-breadcrumb aria-label="Breadcrumb"&gt;
   &lt;ol&gt;
     &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;span data-hsx-breadcrumb-collapsed title="Show more"&gt;...&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span data-breadcrumb-collapsed title="Show more"&gt;...&lt;/span&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;Parent&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;span aria-current="page"&gt;Current Page&lt;/span&gt;&lt;/li&gt;
   &lt;/ol&gt;
@@ -311,11 +311,11 @@
 
               <article data-variation>
                 <h3>Custom Separator</h3>
-                <p>Use <code>data-hsx-breadcrumb="custom"</code> with <code>data-separator</code> elements.</p>
+                <p>Use <code>data-breadcrumb="custom"</code> with <code>data-separator</code> elements.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav data-hsx-breadcrumb="custom" aria-label="Breadcrumb">
+                    <nav data-breadcrumb="custom" aria-label="Breadcrumb">
                       <ol>
                         <li><a href="#">Home</a></li>
                         <li><span data-separator aria-hidden="true">~</span></li>
@@ -329,7 +329,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-hsx-breadcrumb="custom" aria-label="Breadcrumb"&gt;
+                  <pre><code>&lt;nav data-breadcrumb="custom" aria-label="Breadcrumb"&gt;
   &lt;ol&gt;
     &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;span data-separator aria-hidden="true"&gt;~&lt;/span&gt;&lt;/li&gt;
@@ -356,12 +356,12 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-breadcrumb</td>
+                    <td data-required>data-breadcrumb</td>
                     <td>Nav</td>
                     <td>Required. Values: (none), "arrows", "chevrons", "dots", "custom", "sm", "lg".</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-breadcrumb-collapsed</td>
+                    <td>data-breadcrumb-collapsed</td>
                     <td>Span</td>
                     <td>Collapsed items indicator (typically "...").</td>
                   </tr>
@@ -376,7 +376,7 @@
                     <td>Icon element inside a breadcrumb item.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-truncate</td>
+                    <td>data-truncate</td>
                     <td>Nav</td>
                     <td>Truncates middle items on small screens.</td>
                   </tr>

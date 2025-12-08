@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -42,8 +42,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -113,15 +113,15 @@
               <div data-demo-container>
                 <div data-demo-stage>
                   <nav aria-label="Main navigation">
-                    <ul data-hsx-menu>
+                    <ul data-menu>
                       <li><a href="#" aria-current="page">Home</a></li>
                       <li>
-                        <a href="#" data-hsx-menu-trigger>Products</a>
-                        <ul data-hsx-dropdown>
+                        <a href="#" data-menu-trigger>Products</a>
+                        <ul data-dropdown>
                           <li><a href="#">All Products</a></li>
                           <li><a href="#">New Arrivals</a></li>
                           <li><a href="#">Best Sellers</a></li>
-                          <li><div data-hsx-dropdown-divider></div></li>
+                          <li><div data-dropdown-divider></div></li>
                           <li><a href="#">Sale</a></li>
                         </ul>
                       </li>
@@ -135,15 +135,15 @@
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
                 <pre><code>&lt;nav aria-label="Main navigation"&gt;
-  &lt;ul data-hsx-menu&gt;
+  &lt;ul data-menu&gt;
     &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;
-      &lt;a href="#" data-hsx-menu-trigger&gt;Products&lt;/a&gt;
-      &lt;ul data-hsx-dropdown&gt;
+      &lt;a href="#" data-menu-trigger&gt;Products&lt;/a&gt;
+      &lt;ul data-dropdown&gt;
         &lt;li&gt;&lt;a href="#"&gt;All Products&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a href="#"&gt;New Arrivals&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a href="#"&gt;Best Sellers&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;div data-hsx-dropdown-divider&gt;&lt;/div&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;div data-dropdown-divider&gt;&lt;/div&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a href="#"&gt;Sale&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
     &lt;/li&gt;
@@ -164,7 +164,7 @@
                 <div data-demo-container>
                   <div data-demo-stage>
                     <nav aria-label="Icon navigation">
-                      <ul data-hsx-menu>
+                      <ul data-menu>
                         <li>
                           <a href="#">
                             <span data-icon aria-hidden="true">&#127968;</span>
@@ -172,11 +172,11 @@
                           </a>
                         </li>
                         <li>
-                          <a href="#" data-hsx-menu-trigger>
+                          <a href="#" data-menu-trigger>
                             <span data-icon aria-hidden="true">&#128230;</span>
                             Products
                           </a>
-                          <ul data-hsx-dropdown>
+                          <ul data-dropdown>
                             <li><a href="#"><span data-icon aria-hidden="true">&#128188;</span>Bags</a></li>
                             <li><a href="#"><span data-icon aria-hidden="true">&#128095;</span>Shoes</a></li>
                           </ul>
@@ -205,20 +205,20 @@
 
               <article data-variation>
                 <h3>Dropdown with Headers</h3>
-                <p>Use <code>data-hsx-dropdown-header</code> to group dropdown items.</p>
+                <p>Use <code>data-dropdown-header</code> to group dropdown items.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
                     <nav aria-label="Grouped navigation">
-                      <ul data-hsx-menu>
+                      <ul data-menu>
                         <li>
-                          <a href="#" data-hsx-menu-trigger>Categories</a>
-                          <ul data-hsx-dropdown>
-                            <li><div data-hsx-dropdown-header>Electronics</div></li>
+                          <a href="#" data-menu-trigger>Categories</a>
+                          <ul data-dropdown>
+                            <li><div data-dropdown-header>Electronics</div></li>
                             <li><a href="#">Phones</a></li>
                             <li><a href="#">Laptops</a></li>
-                            <li><div data-hsx-dropdown-divider></div></li>
-                            <li><div data-hsx-dropdown-header>Clothing</div></li>
+                            <li><div data-dropdown-divider></div></li>
+                            <li><div data-dropdown-header>Clothing</div></li>
                             <li><a href="#">Men</a></li>
                             <li><a href="#">Women</a></li>
                           </ul>
@@ -230,12 +230,12 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ul data-hsx-dropdown&gt;
-  &lt;li&gt;&lt;div data-hsx-dropdown-header&gt;Electronics&lt;/div&gt;&lt;/li&gt;
+                  <pre><code>&lt;ul data-dropdown&gt;
+  &lt;li&gt;&lt;div data-dropdown-header&gt;Electronics&lt;/div&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Phones&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Laptops&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;div data-hsx-dropdown-divider&gt;&lt;/div&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;div data-hsx-dropdown-header&gt;Clothing&lt;/div&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;div data-dropdown-divider&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;div data-dropdown-header&gt;Clothing&lt;/div&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Men&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
                 </details>
@@ -243,12 +243,12 @@
 
               <article data-variation>
                 <h3>Pills Style</h3>
-                <p>Use <code>data-hsx-menu="pills"</code> for rounded pill-style navigation.</p>
+                <p>Use <code>data-menu="pills"</code> for rounded pill-style navigation.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
                     <nav aria-label="Pills navigation">
-                      <ul data-hsx-menu="pills">
+                      <ul data-menu="pills">
                         <li><a href="#" aria-current="page">Dashboard</a></li>
                         <li><a href="#">Analytics</a></li>
                         <li><a href="#">Reports</a></li>
@@ -260,7 +260,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ul data-hsx-menu="pills"&gt;
+                  <pre><code>&lt;ul data-menu="pills"&gt;
   &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Analytics&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Reports&lt;/a&gt;&lt;/li&gt;
@@ -270,12 +270,12 @@
 
               <article data-variation>
                 <h3>Underline Style</h3>
-                <p>Use <code>data-hsx-menu="underline"</code> for underlined active states.</p>
+                <p>Use <code>data-menu="underline"</code> for underlined active states.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
                     <nav aria-label="Underline navigation">
-                      <ul data-hsx-menu="underline">
+                      <ul data-menu="underline">
                         <li><a href="#" aria-current="page">Overview</a></li>
                         <li><a href="#">Features</a></li>
                         <li><a href="#">Pricing</a></li>
@@ -287,18 +287,18 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ul data-hsx-menu="underline"&gt;...&lt;/ul&gt;</code></pre>
+                  <pre><code>&lt;ul data-menu="underline"&gt;...&lt;/ul&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>Vertical Menu</h3>
-                <p>Use <code>data-hsx-menu="vertical"</code> for sidebar-style navigation.</p>
+                <p>Use <code>data-menu="vertical"</code> for sidebar-style navigation.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
                     <nav aria-label="Vertical navigation" style="max-width: 16rem;">
-                      <ul data-hsx-menu="vertical">
+                      <ul data-menu="vertical">
                         <li><a href="#" aria-current="page">Dashboard</a></li>
                         <li><a href="#">Projects</a></li>
                         <li><a href="#">Team</a></li>
@@ -310,7 +310,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ul data-hsx-menu="vertical"&gt;
+                  <pre><code>&lt;ul data-menu="vertical"&gt;
   &lt;li&gt;&lt;a href="#"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Projects&lt;/a&gt;&lt;/li&gt;
   ...
@@ -320,18 +320,18 @@
 
               <article data-variation>
                 <h3>Right-aligned Dropdown</h3>
-                <p>Use <code>data-hsx-dropdown="right"</code> to align dropdown to the right.</p>
+                <p>Use <code>data-dropdown="right"</code> to align dropdown to the right.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="display: flex; justify-content: flex-end;">
                     <nav aria-label="Right-aligned navigation">
-                      <ul data-hsx-menu>
+                      <ul data-menu>
                         <li>
-                          <a href="#" data-hsx-menu-trigger>Account</a>
-                          <ul data-hsx-dropdown="right">
+                          <a href="#" data-menu-trigger>Account</a>
+                          <ul data-dropdown="right">
                             <li><a href="#">Profile</a></li>
                             <li><a href="#">Settings</a></li>
-                            <li><div data-hsx-dropdown-divider></div></li>
+                            <li><div data-dropdown-divider></div></li>
                             <li><a href="#">Sign Out</a></li>
                           </ul>
                         </li>
@@ -342,7 +342,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ul data-hsx-dropdown="right"&gt;
+                  <pre><code>&lt;ul data-dropdown="right"&gt;
   &lt;li&gt;&lt;a href="#"&gt;Profile&lt;/a&gt;&lt;/li&gt;
   ...
 &lt;/ul&gt;</code></pre>
@@ -351,12 +351,12 @@
 
               <article data-variation>
                 <h3>Compact Menu</h3>
-                <p>Use <code>data-hsx-menu="compact"</code> for smaller menu items.</p>
+                <p>Use <code>data-menu="compact"</code> for smaller menu items.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
                     <nav aria-label="Compact navigation">
-                      <ul data-hsx-menu="compact">
+                      <ul data-menu="compact">
                         <li><a href="#" aria-current="page">Home</a></li>
                         <li><a href="#">Docs</a></li>
                         <li><a href="#">API</a></li>
@@ -368,7 +368,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ul data-hsx-menu="compact"&gt;...&lt;/ul&gt;</code></pre>
+                  <pre><code>&lt;ul data-menu="compact"&gt;...&lt;/ul&gt;</code></pre>
                 </details>
               </article>
             </section>
@@ -387,27 +387,27 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-menu</td>
+                    <td data-required>data-menu</td>
                     <td>UL</td>
                     <td>Required. Values: (none), "vertical", "compact", "pills", "underline".</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-menu-trigger</td>
+                    <td>data-menu-trigger</td>
                     <td>A/Button</td>
                     <td>Marks a menu item as a dropdown trigger (adds arrow).</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-dropdown</td>
+                    <td>data-dropdown</td>
                     <td>UL</td>
                     <td>Dropdown menu container. Values: (none), "right", "mega".</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-dropdown-divider</td>
+                    <td>data-dropdown-divider</td>
                     <td>Div</td>
                     <td>Horizontal divider in dropdown.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-dropdown-header</td>
+                    <td>data-dropdown-header</td>
                     <td>Div</td>
                     <td>Section header in dropdown.</td>
                   </tr>
@@ -417,7 +417,7 @@
                     <td>Icon element inside a menu item.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-disabled</td>
+                    <td>data-disabled</td>
                     <td>A/Button</td>
                     <td>Disables a menu item.</td>
                   </tr>

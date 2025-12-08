@@ -19,25 +19,25 @@ This guide walks through the main pieces and how to drive them from your backend
 ### 1.1. Overall structure
 
 ```html
-<div data-hsx-ui>
+<div data-ui>
   <input type="checkbox" id="sidebar-toggle" hidden />
 
-  <header data-hsx-topbar>…</header>
+  <header data-topbar>…</header>
 
-  <div data-hsx-layout>
-    <aside data-hsx-sidebar>…</aside>
+  <div data-layout>
+    <aside data-sidebar>…</aside>
     <main>…board…</main>
   </div>
 
-  <nav data-hsx-bottom-nav>…</nav>
+  <nav data-bottom-nav>…</nav>
 
   <dialog class="hsx-dialog" id="card-dialog">…</dialog>
 </div>
 ```
 
-- `[data-hsx-ui]` is the root scope for the library.
+- `[data-ui]` is the root scope for the library.
 - `#sidebar-toggle` controls whether the sidebar is visible; CSS listens to
-  `[data-hsx-ui]:has(#sidebar-toggle:checked)` to animate it.
+  `[data-ui]:has(#sidebar-toggle:checked)` to animate it.
 - The rest is standard semantic layout.
 
 ---
@@ -318,7 +318,7 @@ All UI here is CSS; you only provide the numbers and bucket labels.
 Bottom nav:
 
 ```html
-<nav data-hsx-bottom-nav aria-label="Pinned, search, notifications">
+<nav data-bottom-nav aria-label="Pinned, search, notifications">
   <div data-align="left">
     <div data-pinned>
       <button type="button" data-pinned-trigger>…</button>

@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div data-ui>
+      <header data-topbar>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -24,7 +24,7 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset data-theme-switch aria-label="Theme">
             <legend class="hsx-sr-only">Color theme</legend>
             <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
@@ -42,8 +42,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div data-layout>
+        <aside data-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,7 +112,7 @@
 
               <div data-demo-container>
                 <div data-demo-stage style="max-width: 320px;">
-                  <div data-hsx-select>
+                  <div data-select>
                     <label for="demo-country">Country</label>
                     <select id="demo-country">
                       <option value="">Select a country...</option>
@@ -128,7 +128,7 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;div data-hsx-select&gt;
+                <pre><code>&lt;div data-select&gt;
   &lt;label for="country"&gt;Country&lt;/label&gt;
   &lt;select id="country"&gt;
     &lt;option value=""&gt;Select a country...&lt;/option&gt;
@@ -144,39 +144,39 @@
 
               <article data-variation>
                 <h3>Invalid State</h3>
-                <p>Add <code>data-hsx-invalid</code> to show validation errors.</p>
+                <p>Add <code>data-invalid</code> to show validation errors.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="max-width: 320px;">
-                    <div data-hsx-select data-hsx-invalid>
+                    <div data-select data-invalid>
                       <label for="invalid-select">Category</label>
                       <select id="invalid-select" aria-describedby="select-error">
                         <option value="">Select a category...</option>
                       </select>
-                      <span data-hsx-select-error id="select-error">Please select a category</span>
+                      <span data-select-error id="select-error">Please select a category</span>
                     </div>
                   </div>
                 </div>
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-select data-hsx-invalid&gt;
+                  <pre><code>&lt;div data-select data-invalid&gt;
   &lt;label for="category"&gt;Category&lt;/label&gt;
   &lt;select id="category" aria-describedby="category-error"&gt;
     &lt;option value=""&gt;Select a category...&lt;/option&gt;
   &lt;/select&gt;
-  &lt;span data-hsx-select-error id="category-error"&gt;Please select a category&lt;/span&gt;
+  &lt;span data-select-error id="category-error"&gt;Please select a category&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>Valid State</h3>
-                <p>Add <code>data-hsx-valid</code> to indicate successful validation.</p>
+                <p>Add <code>data-valid</code> to indicate successful validation.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="max-width: 320px;">
-                    <div data-hsx-select data-hsx-valid>
+                    <div data-select data-valid>
                       <label for="valid-select">Status</label>
                       <select id="valid-select">
                         <option value="active" selected>Active</option>
@@ -188,7 +188,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-select data-hsx-valid&gt;
+                  <pre><code>&lt;div data-select data-valid&gt;
   &lt;label for="status"&gt;Status&lt;/label&gt;
   &lt;select id="status"&gt;
     &lt;option value="active" selected&gt;Active&lt;/option&gt;
@@ -200,11 +200,11 @@
 
               <article data-variation>
                 <h3>Disabled State</h3>
-                <p>Add <code>data-hsx-disabled</code> along with the native <code>disabled</code> attribute.</p>
+                <p>Add <code>data-disabled</code> along with the native <code>disabled</code> attribute.</p>
 
                 <div data-demo-container>
                   <div data-demo-stage style="max-width: 320px;">
-                    <div data-hsx-select data-hsx-disabled>
+                    <div data-select data-disabled>
                       <label for="disabled-select">Region</label>
                       <select id="disabled-select" disabled>
                         <option value="na" selected>North America</option>
@@ -215,7 +215,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-select data-hsx-disabled&gt;
+                  <pre><code>&lt;div data-select data-disabled&gt;
   &lt;label for="region"&gt;Region&lt;/label&gt;
   &lt;select id="region" disabled&gt;
     &lt;option value="na" selected&gt;North America&lt;/option&gt;
@@ -230,7 +230,7 @@
 
                 <div data-demo-container>
                   <div data-demo-stage style="max-width: 320px;">
-                    <div data-hsx-select>
+                    <div data-select>
                       <label for="grouped-select">Vehicle</label>
                       <select id="grouped-select">
                         <option value="">Choose a vehicle...</option>
@@ -249,7 +249,7 @@
 
                 <details data-code-panel>
                   <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-hsx-select&gt;
+                  <pre><code>&lt;div data-select&gt;
   &lt;label for="vehicle"&gt;Vehicle&lt;/label&gt;
   &lt;select id="vehicle"&gt;
     &lt;option value=""&gt;Choose a vehicle...&lt;/option&gt;
@@ -280,32 +280,32 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-hsx-select</td>
+                    <td data-required>data-select</td>
                     <td>Container</td>
                     <td>Required. Marks the container as a select field group.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-invalid</td>
+                    <td>data-invalid</td>
                     <td>Container</td>
                     <td>Shows invalid/error state with red border.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-valid</td>
+                    <td>data-valid</td>
                     <td>Container</td>
                     <td>Shows valid/success state with green border.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-disabled</td>
+                    <td>data-disabled</td>
                     <td>Container</td>
                     <td>Applies disabled styling.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-select-error</td>
+                    <td>data-select-error</td>
                     <td>Span</td>
                     <td>Error message element.</td>
                   </tr>
                   <tr>
-                    <td>data-hsx-select-hint</td>
+                    <td>data-select-hint</td>
                     <td>Span</td>
                     <td>Helper text element.</td>
                   </tr>
