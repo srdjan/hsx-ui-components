@@ -3,16 +3,25 @@
 /* Foundation tokens and global palette */
 @layer base {
   :root {
-    /* Enable light-dark() function */
-    color-scheme: light dark;
-
-    /* OKLCH primitives using light-dark() for automatic mode switching */
-    --hsx-lch-blue: light-dark(54% 0.15 255, 72% 0.16 248);
-    --hsx-lch-red: light-dark(51% 0.20 31, 74% 0.18 29);
-    --hsx-lch-green: light-dark(65% 0.23 142, 75% 0.20 145);
+    /* OKLCH primitives */
+    --hsx-lch-blue: 54% 0.15 255;
+    --hsx-lch-red: 51% 0.20 31;
+    --hsx-lch-green: 65% 0.23 142;
     --hsx-lch-ink: 96% 0.03 260;
-    --hsx-lch-canvas: light-dark(18% 0.02 260, 12% 0.02 260);
+    --hsx-lch-canvas: 18% 0.02 260;
+  }
 
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --hsx-lch-blue: 72% 0.16 248;
+      --hsx-lch-red: 74% 0.18 29;
+      --hsx-lch-green: 75% 0.20 145;
+      --hsx-lch-ink: 96% 0.03 260;
+      --hsx-lch-canvas: 12% 0.02 260;
+    }
+  }
+
+  :root {
     /* Semantic colors */
     --hsx-color-link: oklch(var(--hsx-lch-blue));
     --hsx-color-negative: oklch(var(--hsx-lch-red));
@@ -35,9 +44,9 @@
     --hsx-radius-md: 0.75rem;
     --hsx-radius-lg: 1rem;
 
-    /* Shadows - darker in dark mode for better contrast */
-    --hsx-shadow-soft: 0 8px 24px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.45));
-    --hsx-shadow-color: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+    /* Shadows */
+    --hsx-shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --hsx-shadow-color: rgba(0, 0, 0, 0.25);
 
     /* Layers */
     --hsx-z-bottom-nav: 20;
