@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Input - hsx-ui</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="stylesheet" href="../../css/hsx-foundation.css" />
+    <link rel="stylesheet" href="../../css/hsx-layout.css" />
+    <link rel="stylesheet" href="../../css/hsx-button.css" />
+    <link rel="stylesheet" href="../../css/hsx-input.css" />
+    <link rel="stylesheet" href="../../css/hsx-theme-switch.css" />
+    <link rel="stylesheet" href="../css/docs.css" />
+  </head>
+  <body>
+    <div data-hsx-ui>
+      <header data-hsx-topbar>
+        <div>
+          <span class="hsx-logo">hsx-ui</span>
+          <span class="hsx-text-muted hsx-topbar-meta">
+            <span class="hsx-mono">v1.0</span>
+          </span>
+        </div>
+
+        <nav aria-label="Topbar controls">
+          <fieldset data-hsx-theme-switch aria-label="Theme">
+            <legend class="hsx-sr-only">Color theme</legend>
+            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
+              <span data-label>Light</span>
+            </button>
+            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
+              <span data-label>Auto</span>
+            </button>
+            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+              <span data-icon aria-hidden="true">&#127769;</span>
+              <span data-label>Dark</span>
+            </button>
+          </fieldset>
+        </nav>
+      </header>
+
+      <div data-hsx-layout>
+        <aside data-hsx-sidebar aria-label="Documentation navigation">
+          <header>
+            <h2>Documentation</h2>
+            <p>hsx-ui v1.0</p>
+          </header>
+
+          <nav aria-label="Docs sections">
+            <section>
+              <h3>Getting Started</h3>
+              <ul role="list">
+                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <h3>Foundation</h3>
+              <ul role="list">
+                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
+                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <h3>Components</h3>
+              <ul role="list">
+                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
+                <li><a href="input.html" class="hsx-sidebar-link hsx-sidebar-link--active">Input</a></li>
+                <li><a href="textarea.html" class="hsx-sidebar-link">Textarea</a></li>
+                <li><a href="select.html" class="hsx-sidebar-link">Select</a></li>
+                <li><a href="checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
+                <li><a href="radio.html" class="hsx-sidebar-link">Radio</a></li>
+                <li><a href="toggle.html" class="hsx-sidebar-link">Toggle</a></li>
+                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
+                <li><a href="board.html" class="hsx-sidebar-link">Board</a></li>
+                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
+                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
+                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
+                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
+                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
+              </ul>
+            </section>
+          </nav>
+        </aside>
+
+        <main>
+          <article data-docs-article>
+            <header data-docs-header>
+              <div data-breadcrumb aria-label="Breadcrumb">
+                <a href="../index.html">Docs</a>
+                <span aria-hidden="true">/</span>
+                <a href="input.html">Components</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Input</span>
+              </div>
+              <h1>Input <span data-status-badge="stable">Stable</span></h1>
+              <p>Text input fields with labels, validation states, and helper text.</p>
+            </header>
+
+            <section id="demo" data-docs-section>
+              <h2>Live Demo</h2>
+
+              <div data-demo-container>
+                <div data-demo-stage style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px;">
+                  <div data-hsx-input>
+                    <label for="demo-email">Email address</label>
+                    <input type="email" id="demo-email" placeholder="you@example.com" />
+                  </div>
+
+                  <div data-hsx-input>
+                    <label for="demo-password">Password</label>
+                    <input type="password" id="demo-password" placeholder="Enter password" />
+                    <span data-hsx-input-hint>Must be at least 8 characters</span>
+                  </div>
+                </div>
+              </div>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;div data-hsx-input&gt;
+  &lt;label for="email"&gt;Email address&lt;/label&gt;
+  &lt;input type="email" id="email" placeholder="you@example.com" /&gt;
+&lt;/div&gt;
+
+&lt;div data-hsx-input&gt;
+  &lt;label for="password"&gt;Password&lt;/label&gt;
+  &lt;input type="password" id="password" placeholder="Enter password" /&gt;
+  &lt;span data-hsx-input-hint&gt;Must be at least 8 characters&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+              </details>
+            </section>
+
+            <section id="variations" data-docs-section>
+              <h2>Variations</h2>
+
+              <article data-variation>
+                <h3>Invalid State</h3>
+                <p>Add <code>data-hsx-invalid</code> to show validation errors. Include an error message with <code>data-hsx-input-error</code>.</p>
+
+                <div data-demo-container>
+                  <div data-demo-stage style="max-width: 320px;">
+                    <div data-hsx-input data-hsx-invalid>
+                      <label for="invalid-email">Email address</label>
+                      <input type="email" id="invalid-email" value="invalid-email" aria-describedby="email-error" />
+                      <span data-hsx-input-error id="email-error">Please enter a valid email address</span>
+                    </div>
+                  </div>
+                </div>
+
+                <details data-code-panel>
+                  <summary><button type="button" data-copy-btn>Copy</button></summary>
+                  <pre><code>&lt;div data-hsx-input data-hsx-invalid&gt;
+  &lt;label for="email"&gt;Email address&lt;/label&gt;
+  &lt;input type="email" id="email" value="invalid-email" aria-describedby="email-error" /&gt;
+  &lt;span data-hsx-input-error id="email-error"&gt;Please enter a valid email address&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                </details>
+              </article>
+
+              <article data-variation>
+                <h3>Valid State</h3>
+                <p>Add <code>data-hsx-valid</code> to indicate successful validation with a green border.</p>
+
+                <div data-demo-container>
+                  <div data-demo-stage style="max-width: 320px;">
+                    <div data-hsx-input data-hsx-valid>
+                      <label for="valid-email">Email address</label>
+                      <input type="email" id="valid-email" value="user@example.com" />
+                    </div>
+                  </div>
+                </div>
+
+                <details data-code-panel>
+                  <summary><button type="button" data-copy-btn>Copy</button></summary>
+                  <pre><code>&lt;div data-hsx-input data-hsx-valid&gt;
+  &lt;label for="email"&gt;Email address&lt;/label&gt;
+  &lt;input type="email" id="email" value="user@example.com" /&gt;
+&lt;/div&gt;</code></pre>
+                </details>
+              </article>
+
+              <article data-variation>
+                <h3>Disabled State</h3>
+                <p>Add <code>data-hsx-disabled</code> along with the native <code>disabled</code> attribute on the input.</p>
+
+                <div data-demo-container>
+                  <div data-demo-stage style="max-width: 320px;">
+                    <div data-hsx-input data-hsx-disabled>
+                      <label for="disabled-input">Username</label>
+                      <input type="text" id="disabled-input" value="johndoe" disabled />
+                    </div>
+                  </div>
+                </div>
+
+                <details data-code-panel>
+                  <summary><button type="button" data-copy-btn>Copy</button></summary>
+                  <pre><code>&lt;div data-hsx-input data-hsx-disabled&gt;
+  &lt;label for="username"&gt;Username&lt;/label&gt;
+  &lt;input type="text" id="username" value="johndoe" disabled /&gt;
+&lt;/div&gt;</code></pre>
+                </details>
+              </article>
+
+              <article data-variation>
+                <h3>Different Input Types</h3>
+                <p>Works with any HTML input type: text, email, password, number, tel, url, search, date, etc.</p>
+
+                <div data-demo-container>
+                  <div data-demo-stage style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px;">
+                    <div data-hsx-input>
+                      <label for="search-input">Search</label>
+                      <input type="search" id="search-input" placeholder="Search..." />
+                    </div>
+                    <div data-hsx-input>
+                      <label for="number-input">Quantity</label>
+                      <input type="number" id="number-input" min="1" max="100" value="1" />
+                    </div>
+                    <div data-hsx-input>
+                      <label for="date-input">Date</label>
+                      <input type="date" id="date-input" />
+                    </div>
+                  </div>
+                </div>
+
+                <details data-code-panel>
+                  <summary><button type="button" data-copy-btn>Copy</button></summary>
+                  <pre><code>&lt;div data-hsx-input&gt;
+  &lt;label for="search"&gt;Search&lt;/label&gt;
+  &lt;input type="search" id="search" placeholder="Search..." /&gt;
+&lt;/div&gt;
+
+&lt;div data-hsx-input&gt;
+  &lt;label for="quantity"&gt;Quantity&lt;/label&gt;
+  &lt;input type="number" id="quantity" min="1" max="100" value="1" /&gt;
+&lt;/div&gt;
+
+&lt;div data-hsx-input&gt;
+  &lt;label for="date"&gt;Date&lt;/label&gt;
+  &lt;input type="date" id="date" /&gt;
+&lt;/div&gt;</code></pre>
+                </details>
+              </article>
+            </section>
+
+            <section id="api" data-docs-section>
+              <h2>API Reference</h2>
+
+              <h3>Data Attributes</h3>
+              <table data-api-table>
+                <thead>
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Element</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-required>data-hsx-input</td>
+                    <td>Container</td>
+                    <td>Required. Marks the container as an input field group.</td>
+                  </tr>
+                  <tr>
+                    <td>data-hsx-invalid</td>
+                    <td>Container</td>
+                    <td>Shows invalid/error state with red border.</td>
+                  </tr>
+                  <tr>
+                    <td>data-hsx-valid</td>
+                    <td>Container</td>
+                    <td>Shows valid/success state with green border.</td>
+                  </tr>
+                  <tr>
+                    <td>data-hsx-disabled</td>
+                    <td>Container</td>
+                    <td>Applies disabled styling. Also add <code>disabled</code> to the input.</td>
+                  </tr>
+                  <tr>
+                    <td>data-hsx-input-error</td>
+                    <td>Span</td>
+                    <td>Error message element. Displayed below the input.</td>
+                  </tr>
+                  <tr>
+                    <td>data-hsx-input-hint</td>
+                    <td>Span</td>
+                    <td>Helper text element. Displayed below the input in muted style.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="responsive" data-docs-section>
+              <h2>Responsive Behavior</h2>
+              <p>
+                Inputs are mobile-first with <strong>44px minimum height</strong> for touch targets.
+                On larger screens (600px+), inputs become more compact.
+              </p>
+
+              <table data-props-table>
+                <thead>
+                  <tr>
+                    <th>Breakpoint</th>
+                    <th>Min Height</th>
+                    <th>Padding</th>
+                    <th>Font Size</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Mobile (default)</td>
+                    <td>2.75rem (44px)</td>
+                    <td>0.625rem 0.875rem</td>
+                    <td>1rem</td>
+                  </tr>
+                  <tr>
+                    <td>Desktop (600px+)</td>
+                    <td>2.25rem (36px)</td>
+                    <td>0.5rem 0.75rem</td>
+                    <td>0.9rem</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="accessibility" data-docs-section>
+              <h2>Accessibility</h2>
+              <ul>
+                <li>Always associate <code>&lt;label&gt;</code> with input using <code>for</code> and <code>id</code> attributes</li>
+                <li>Error messages should be linked via <code>aria-describedby</code></li>
+                <li>Focus states are clearly visible with a colored ring</li>
+                <li>Disabled inputs use the native <code>disabled</code> attribute for screen reader compatibility</li>
+                <li>Color is not the only indicator - error messages provide text context</li>
+              </ul>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;!-- Good: Label properly associated --&gt;
+&lt;div data-hsx-input&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" /&gt;
+&lt;/div&gt;
+
+&lt;!-- Good: Error linked with aria-describedby --&gt;
+&lt;div data-hsx-input data-hsx-invalid&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" aria-describedby="email-error" aria-invalid="true" /&gt;
+  &lt;span data-hsx-input-error id="email-error"&gt;Invalid email&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Bad: Missing label association --&gt;
+&lt;div data-hsx-input&gt;
+  &lt;label&gt;Email&lt;/label&gt;
+  &lt;input type="email" /&gt;
+&lt;/div&gt;</code></pre>
+              </details>
+            </section>
+
+            <nav data-docs-nav>
+              <a href="button.html" data-nav-prev>
+                <span>Previous</span>
+                <strong>Button</strong>
+              </a>
+              <a href="textarea.html" data-nav-next>
+                <span>Next</span>
+                <strong>Textarea</strong>
+              </a>
+            </nav>
+          </article>
+        </main>
+      </div>
+    </div>
+
+    <script src="../js/docs.js"></script>
+  </body>
+</html>

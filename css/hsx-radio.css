@@ -1,0 +1,130 @@
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     RADIO COMPONENT - Mobile First
+     Custom radio buttons with accessible touch targets.
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  [data-hsx-radio] {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0.5rem 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-hsx-radio] input[type="radio"] {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    flex-shrink: 0;
+    border: 2px solid var(--hsx-border-strong);
+    border-radius: 50%;
+    background: var(--hsx-color-canvas);
+    cursor: pointer;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+    position: relative;
+  }
+
+  /* Inner dot */
+  [data-hsx-radio] input[type="radio"]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--hsx-color-canvas);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 150ms ease;
+  }
+
+  /* Checked state */
+  [data-hsx-radio] input[type="radio"]:checked {
+    background: var(--hsx-color-link);
+    border-color: var(--hsx-color-link);
+  }
+
+  [data-hsx-radio] input[type="radio"]:checked::after {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* Focus state */
+  [data-hsx-radio] input[type="radio"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hsx-color-link) 30%, transparent);
+  }
+
+  /* Hover state */
+  [data-hsx-radio]:hover input[type="radio"]:not(:checked):not(:disabled) {
+    border-color: var(--hsx-color-link);
+  }
+
+  /* Label text */
+  [data-hsx-radio] > span {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--hsx-text-default);
+    padding-top: 0.0625rem;
+  }
+
+  /* Smaller on desktop */
+  @media (min-width: 600px) {
+    [data-hsx-radio] {
+      min-height: auto;
+      padding: 0.25rem 0;
+    }
+
+    [data-hsx-radio] input[type="radio"] {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+    [data-hsx-radio] > span {
+      font-size: 0.875rem;
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Disabled State
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-hsx-radio]:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  [data-hsx-radio] input[type="radio"]:disabled {
+    cursor: not-allowed;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Radio Group
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-hsx-radio-group] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  [data-hsx-radio-group] > legend {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--hsx-text-default);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Horizontal layout */
+  [data-hsx-radio-group="horizontal"] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+}
