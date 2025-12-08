@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>hsx-ui Settings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="stylesheet" href="../css/hsx-foundation.css" />
+    <link rel="stylesheet" href="../css/hsx-layout.css" />
+    <link rel="stylesheet" href="../css/hsx-card.css" />
+    <link rel="stylesheet" href="../css/hsx-button.css" />
+    <link rel="stylesheet" href="../css/hsx-dialog.css" />
+    <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
+  </head>
+  <body>
+    <div data-hsx-ui>
+      <header data-hsx-topbar>
+        <div>
+          <span class="hsx-logo">Fizzy</span>
+          <span class="hsx-text-muted hsx-topbar-meta">Settings</span>
+        </div>
+
+        <nav aria-label="Topbar controls">
+          <fieldset data-hsx-theme-switch aria-label="Theme">
+            <legend class="hsx-sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme">
+              <span data-icon aria-hidden="true">☀️</span>
+              <span data-label>Light</span>
+            </button>
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme">
+              <span data-icon aria-hidden="true">⚙️</span>
+              <span data-label>Auto</span>
+            </button>
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme">
+              <span data-icon aria-hidden="true">🌙</span>
+              <span data-label>Dark</span>
+            </button>
+          </fieldset>
+        </nav>
+      </header>
+
+      <div data-hsx-layout>
+        <aside data-hsx-sidebar aria-label="Settings navigation">
+          <header>
+            <h2>Settings</h2>
+            <p>Manage your preferences</p>
+          </header>
+
+          <nav aria-label="Settings sections">
+            <ul role="list">
+              <li><a href="#profile" class="hsx-sidebar-link hsx-sidebar-link--active">Profile</a></li>
+              <li><a href="#notifications" class="hsx-sidebar-link">Notifications</a></li>
+              <li><a href="#privacy" class="hsx-sidebar-link">Privacy</a></li>
+              <li><a href="#integrations" class="hsx-sidebar-link">Integrations</a></li>
+              <li><a href="#billing" class="hsx-sidebar-link">Billing</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <main>
+          <div data-settings-page>
+            <!-- Profile Section -->
+            <section id="profile" data-settings-section aria-labelledby="profile-heading">
+              <header>
+                <h1 id="profile-heading">Profile</h1>
+                <p>Your public information and account details</p>
+              </header>
+
+              <article data-settings-card>
+                <header>
+                  <h2>Account info</h2>
+                </header>
+                <form>
+                  <div data-field>
+                    <label for="display-name">Display name</label>
+                    <input type="text" id="display-name" value="Srdjan S." />
+                  </div>
+
+                  <div data-field>
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" value="srdjan@example.com" />
+                    <p data-field-hint>We'll never share your email</p>
+                  </div>
+
+                  <div data-field>
+                    <label for="timezone">Timezone</label>
+                    <select id="timezone">
+                      <option value="utc">UTC</option>
+                      <option value="est" selected>Eastern Time (ET)</option>
+                      <option value="pst">Pacific Time (PT)</option>
+                      <option value="cet">Central European (CET)</option>
+                    </select>
+                  </div>
+
+                  <footer>
+                    <button type="submit" class="hsx-btn hsx-btn--primary">Save changes</button>
+                    <button type="reset" class="hsx-btn hsx-btn--ghost">Cancel</button>
+                  </footer>
+                </form>
+              </article>
+
+              <article data-settings-card>
+                <header>
+                  <h2>Avatar</h2>
+                </header>
+                <div data-avatar-upload>
+                  <div data-avatar-preview aria-label="Current avatar">
+                    <span data-avatar-initials>SS</span>
+                  </div>
+                  <div data-avatar-actions>
+                    <button type="button" class="hsx-btn hsx-btn--ghost">Upload photo</button>
+                    <p class="hsx-text-muted">JPG, PNG or GIF. Max 2MB.</p>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <!-- Notifications Section -->
+            <section id="notifications" data-settings-section aria-labelledby="notifications-heading">
+              <header>
+                <h1 id="notifications-heading">Notifications</h1>
+                <p>Choose what you want to be notified about</p>
+              </header>
+
+              <article data-settings-card>
+                <header>
+                  <h2>Email notifications</h2>
+                </header>
+                <ul data-toggle-list role="list">
+                  <li>
+                    <label data-toggle>
+                      <input type="checkbox" checked />
+                      <span data-toggle-track>
+                        <span data-toggle-thumb></span>
+                      </span>
+                      <span data-toggle-content>
+                        <strong>Card assignments</strong>
+                        <span class="hsx-text-muted">When someone assigns you to a card</span>
+                      </span>
+                    </label>
+                  </li>
+                  <li>
+                    <label data-toggle>
+                      <input type="checkbox" checked />
+                      <span data-toggle-track>
+                        <span data-toggle-thumb></span>
+                      </span>
+                      <span data-toggle-content>
+                        <strong>Comments & mentions</strong>
+                        <span class="hsx-text-muted">When someone mentions you in a comment</span>
+                      </span>
+                    </label>
+                  </li>
+                  <li>
+                    <label data-toggle>
+                      <input type="checkbox" />
+                      <span data-toggle-track>
+                        <span data-toggle-thumb></span>
+                      </span>
+                      <span data-toggle-content>
+                        <strong>Weekly digest</strong>
+                        <span class="hsx-text-muted">Summary of activity every Monday</span>
+                      </span>
+                    </label>
+                  </li>
+                  <li>
+                    <label data-toggle>
+                      <input type="checkbox" />
+                      <span data-toggle-track>
+                        <span data-toggle-thumb></span>
+                      </span>
+                      <span data-toggle-content>
+                        <strong>Marketing emails</strong>
+                        <span class="hsx-text-muted">Product updates and announcements</span>
+                      </span>
+                    </label>
+                  </li>
+                </ul>
+              </article>
+
+              <article data-settings-card>
+                <header>
+                  <h2>Push notifications</h2>
+                </header>
+                <ul data-toggle-list role="list">
+                  <li>
+                    <label data-toggle>
+                      <input type="checkbox" checked />
+                      <span data-toggle-track>
+                        <span data-toggle-thumb></span>
+                      </span>
+                      <span data-toggle-content>
+                        <strong>Enable push notifications</strong>
+                        <span class="hsx-text-muted">Receive notifications on this device</span>
+                      </span>
+                    </label>
+                  </li>
+                </ul>
+              </article>
+            </section>
+
+            <!-- Privacy Section -->
+            <section id="privacy" data-settings-section aria-labelledby="privacy-heading">
+              <header>
+                <h1 id="privacy-heading">Privacy</h1>
+                <p>Control who can see your information</p>
+              </header>
+
+              <article data-settings-card data-danger>
+                <header>
+                  <h2>Danger zone</h2>
+                </header>
+                <div data-danger-actions>
+                  <div>
+                    <strong>Delete account</strong>
+                    <p class="hsx-text-muted">Permanently remove your account and all data</p>
+                  </div>
+                  <button type="button" class="hsx-btn hsx-btn--danger">Delete account</button>
+                </div>
+              </article>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <style>
+      /* Settings page specific styles */
+      [data-settings-page] {
+        max-width: 48rem;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: var(--hsx-space-xl);
+        padding-block-end: var(--hsx-space-xl);
+      }
+
+      [data-settings-section] > header {
+        margin-block-end: var(--hsx-space-md);
+      }
+
+      [data-settings-section] > header h1 {
+        font-size: clamp(1.1rem, 2vw + 0.8rem, 1.5rem);
+        margin: 0 0 0.25rem;
+      }
+
+      [data-settings-section] > header p {
+        margin: 0;
+        color: var(--hsx-text-muted);
+        font-size: 0.9rem;
+      }
+
+      [data-settings-card] {
+        background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+        border: 1px solid var(--hsx-border-subtle);
+        border-radius: var(--hsx-radius-md);
+        padding: var(--hsx-space-md);
+        margin-block-end: var(--hsx-space-md);
+      }
+
+      [data-settings-card] > header {
+        margin-block-end: var(--hsx-space-md);
+        padding-block-end: var(--hsx-space-sm);
+        border-bottom: 1px solid var(--hsx-border-faint);
+      }
+
+      [data-settings-card] > header h2 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      [data-settings-card][data-danger] {
+        border-color: color-mix(in srgb, var(--hsx-color-negative) 30%, transparent);
+        background: color-mix(in srgb, var(--hsx-color-negative) 5%, var(--hsx-color-canvas));
+      }
+
+      /* Form fields */
+      [data-field] {
+        margin-block-end: var(--hsx-space-md);
+      }
+
+      [data-field] label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-block-end: 0.35rem;
+      }
+
+      [data-field] input,
+      [data-field] select {
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--hsx-border-default);
+        border-radius: var(--hsx-radius-sm);
+        background: var(--hsx-color-canvas);
+        color: var(--hsx-color-ink);
+        font-size: 1rem;
+      }
+
+      [data-field] input:focus,
+      [data-field] select:focus {
+        outline: 2px solid var(--hsx-color-link);
+        outline-offset: 1px;
+      }
+
+      [data-field-hint] {
+        margin: 0.35rem 0 0;
+        font-size: 0.75rem;
+        color: var(--hsx-text-muted);
+      }
+
+      [data-settings-card] form footer {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: var(--hsx-space-md);
+        padding-top: var(--hsx-space-md);
+        border-top: 1px solid var(--hsx-border-faint);
+      }
+
+      /* Avatar upload */
+      [data-avatar-upload] {
+        display: flex;
+        align-items: center;
+        gap: var(--hsx-space-md);
+      }
+
+      [data-avatar-preview] {
+        width: 5rem;
+        height: 5rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--hsx-color-link), var(--hsx-color-positive));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      [data-avatar-preview] [data-avatar-initials] {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      [data-avatar-actions] {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      [data-avatar-actions] p {
+        margin: 0;
+        font-size: 0.75rem;
+      }
+
+      /* Toggle list */
+      [data-toggle-list] {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      [data-toggle-list] li {
+        padding-block: var(--hsx-space-sm);
+        border-bottom: 1px solid var(--hsx-border-faint);
+      }
+
+      [data-toggle-list] li:last-child {
+        border-bottom: none;
+      }
+
+      [data-toggle-list] [data-toggle] {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--hsx-space-sm);
+        cursor: pointer;
+        min-height: 2.75rem;
+      }
+
+      [data-toggle-list] [data-toggle-content] {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        font-size: 0.9rem;
+      }
+
+      [data-toggle-list] [data-toggle-content] .hsx-text-muted {
+        font-size: 0.8rem;
+      }
+
+      /* Toggle track/thumb in settings context */
+      [data-toggle-list] [data-toggle-track] {
+        --hsx-toggle-height: 1.5rem;
+        --hsx-toggle-width: 2.75rem;
+        position: relative;
+        display: inline-block;
+        width: var(--hsx-toggle-width);
+        height: var(--hsx-toggle-height);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--hsx-color-canvas) 90%, var(--hsx-color-ink));
+        border: 1px solid var(--hsx-border-default);
+        flex-shrink: 0;
+        margin-top: 0.15rem;
+      }
+
+      [data-toggle-list] [data-toggle-thumb] {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: calc(var(--hsx-toggle-height) - 6px);
+        height: calc(var(--hsx-toggle-height) - 6px);
+        border-radius: 999px;
+        background: var(--hsx-color-ink);
+        transition: transform 120ms ease-out;
+      }
+
+      [data-toggle-list] [data-toggle]:has(input:checked) [data-toggle-track] {
+        background: color-mix(in srgb, var(--hsx-color-link) 40%, var(--hsx-color-canvas));
+        border-color: var(--hsx-color-link);
+      }
+
+      [data-toggle-list] [data-toggle]:has(input:checked) [data-toggle-thumb] {
+        transform: translateX(calc(var(--hsx-toggle-width) - var(--hsx-toggle-height)));
+        background: var(--hsx-color-canvas);
+      }
+
+      [data-toggle-list] [data-toggle] input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Danger zone */
+      [data-danger-actions] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--hsx-space-md);
+        flex-wrap: wrap;
+      }
+
+      [data-danger-actions] > div {
+        flex: 1 1 auto;
+      }
+
+      [data-danger-actions] strong {
+        display: block;
+        font-size: 0.9rem;
+      }
+
+      [data-danger-actions] p {
+        margin: 0.25rem 0 0;
+        font-size: 0.8rem;
+      }
+
+      .hsx-btn--danger {
+        background: var(--hsx-color-negative);
+        border-color: var(--hsx-color-negative);
+        color: white;
+      }
+
+      /* Sidebar links */
+      .hsx-sidebar-link {
+        display: block;
+        padding: 0.6rem 0.75rem;
+        min-height: 2.75rem;
+        display: flex;
+        align-items: center;
+        border-radius: var(--hsx-radius-sm);
+        color: var(--hsx-text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: background 100ms ease, color 100ms ease;
+      }
+
+      .hsx-sidebar-link:hover {
+        background: color-mix(in srgb, var(--hsx-color-link) 10%, var(--hsx-color-canvas));
+      }
+
+      .hsx-sidebar-link--active {
+        background: color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas));
+        color: var(--hsx-color-link);
+        font-weight: 500;
+      }
+
+      [data-hsx-sidebar] ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      [data-hsx-sidebar] li + li {
+        margin-top: 0.15rem;
+      }
+
+      /* Show sidebar by default on desktop */
+      @media (min-width: 800px) {
+        [data-hsx-ui] aside[data-hsx-sidebar] {
+          transform: none;
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+    </style>
+  </body>
+</html>

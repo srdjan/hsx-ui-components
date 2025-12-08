@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>hsx-ui Chat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="stylesheet" href="../css/hsx-foundation.css" />
+    <link rel="stylesheet" href="../css/hsx-layout.css" />
+    <link rel="stylesheet" href="../css/hsx-button.css" />
+    <link rel="stylesheet" href="../css/hsx-mark.css" />
+    <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
+  </head>
+  <body>
+    <div data-hsx-ui>
+      <header data-hsx-topbar>
+        <div>
+          <span class="hsx-logo">Fizzy</span>
+          <span class="hsx-text-muted hsx-topbar-meta">
+            Chat · <span class="hsx-mono">#general</span>
+          </span>
+        </div>
+
+        <nav aria-label="Topbar controls">
+          <fieldset data-hsx-theme-switch aria-label="Theme">
+            <legend class="hsx-sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme">
+              <span data-icon aria-hidden="true">☀️</span>
+              <span data-label>Light</span>
+            </button>
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme">
+              <span data-icon aria-hidden="true">⚙️</span>
+              <span data-label>Auto</span>
+            </button>
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme">
+              <span data-icon aria-hidden="true">🌙</span>
+              <span data-label>Dark</span>
+            </button>
+          </fieldset>
+        </nav>
+      </header>
+
+      <div data-hsx-layout>
+        <aside data-hsx-sidebar aria-label="Channels and direct messages">
+          <header>
+            <h2>Fizzy Team</h2>
+            <p>12 members online</p>
+          </header>
+
+          <nav aria-label="Channels">
+            <section>
+              <h3>Channels</h3>
+              <ul role="list">
+                <li>
+                  <a href="#" data-channel data-channel-active>
+                    <span aria-hidden="true">#</span>
+                    <span>general</span>
+                    <span data-unread aria-label="3 unread messages">3</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" data-channel>
+                    <span aria-hidden="true">#</span>
+                    <span>engineering</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" data-channel>
+                    <span aria-hidden="true">#</span>
+                    <span>design</span>
+                    <span data-unread aria-label="1 unread message">1</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" data-channel>
+                    <span aria-hidden="true">#</span>
+                    <span>random</span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h3>Direct Messages</h3>
+              <ul role="list">
+                <li>
+                  <a href="#" data-dm>
+                    <span data-avatar-initials data-status="online">JD</span>
+                    <span>Jamie Doe</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" data-dm>
+                    <span data-avatar-initials data-status="online">MK</span>
+                    <span>Maria K.</span>
+                    <span data-unread aria-label="2 unread messages">2</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" data-dm>
+                    <span data-avatar-initials data-status="away">AL</span>
+                    <span>Alex L.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" data-dm>
+                    <span data-avatar-initials data-status="offline">TC</span>
+                    <span>Tom C.</span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </nav>
+        </aside>
+
+        <main>
+          <div data-chat>
+            <!-- Channel header -->
+            <header data-chat-header>
+              <div>
+                <h1>#general</h1>
+                <p class="hsx-text-muted">Company-wide announcements and discussions</p>
+              </div>
+              <div data-chat-actions>
+                <button type="button" class="hsx-btn hsx-btn--ghost hsx-btn--icon-only" aria-label="Search messages">
+                  🔍
+                </button>
+                <button type="button" class="hsx-btn hsx-btn--ghost hsx-btn--icon-only" aria-label="Channel settings">
+                  ⚙️
+                </button>
+              </div>
+            </header>
+
+            <!-- Messages -->
+            <div data-messages role="log" aria-label="Chat messages" aria-live="polite">
+              <!-- Date separator -->
+              <div data-date-separator role="presentation">
+                <span>Today</span>
+              </div>
+
+              <article data-message>
+                <span data-message-avatar>
+                  <span data-avatar-initials>JD</span>
+                </span>
+                <div data-message-content>
+                  <header>
+                    <strong>Jamie Doe</strong>
+                    <time datetime="2025-12-08T09:15">9:15 AM</time>
+                  </header>
+                  <p>Good morning everyone! 👋 Quick update on the <mark class="hsx-mark">API v2</mark> release:</p>
+                  <p>We're on track for the deadline. All critical endpoints are done and tested.</p>
+                </div>
+              </article>
+
+              <article data-message>
+                <span data-message-avatar>
+                  <span data-avatar-initials>SS</span>
+                </span>
+                <div data-message-content>
+                  <header>
+                    <strong>Srdjan S.</strong>
+                    <time datetime="2025-12-08T09:18">9:18 AM</time>
+                  </header>
+                  <p>That's great news! 🎉</p>
+                  <p>I've finished the documentation updates. Will push them after lunch.</p>
+                </div>
+              </article>
+
+              <article data-message>
+                <span data-message-avatar>
+                  <span data-avatar-initials>MK</span>
+                </span>
+                <div data-message-content>
+                  <header>
+                    <strong>Maria K.</strong>
+                    <time datetime="2025-12-08T09:22">9:22 AM</time>
+                  </header>
+                  <p>@Srdjan can you also update the migration guide? There were a few breaking changes in the auth endpoints.</p>
+                </div>
+              </article>
+
+              <article data-message data-message-own>
+                <span data-message-avatar>
+                  <span data-avatar-initials>SS</span>
+                </span>
+                <div data-message-content>
+                  <header>
+                    <strong>You</strong>
+                    <time datetime="2025-12-08T09:25">9:25 AM</time>
+                  </header>
+                  <p>Sure thing! I'll add a section for the <mark class="hsx-mark hsx-mark--negative">breaking changes</mark>.</p>
+                </div>
+              </article>
+
+              <article data-message>
+                <span data-message-avatar>
+                  <span data-avatar-initials>AL</span>
+                </span>
+                <div data-message-content>
+                  <header>
+                    <strong>Alex L.</strong>
+                    <time datetime="2025-12-08T10:00">10:00 AM</time>
+                  </header>
+                  <p>Just pushed the mobile app beta build! 📱</p>
+                  <div data-message-attachment>
+                    <span data-attachment-icon aria-hidden="true">📦</span>
+                    <div>
+                      <strong>fizzy-mobile-1.2.0-beta.1.apk</strong>
+                      <span class="hsx-text-muted">42.3 MB</span>
+                    </div>
+                    <button type="button" class="hsx-btn hsx-btn--ghost">Download</button>
+                  </div>
+                </div>
+              </article>
+
+              <article data-message>
+                <span data-message-avatar>
+                  <span data-avatar-initials>JD</span>
+                </span>
+                <div data-message-content>
+                  <header>
+                    <strong>Jamie Doe</strong>
+                    <time datetime="2025-12-08T10:05">10:05 AM</time>
+                  </header>
+                  <p>Nice! I'll test it on my device during lunch.</p>
+                  <div data-message-reactions>
+                    <button type="button" data-reaction data-reaction-active>
+                      <span aria-hidden="true">👍</span>
+                      <span>3</span>
+                    </button>
+                    <button type="button" data-reaction>
+                      <span aria-hidden="true">🚀</span>
+                      <span>2</span>
+                    </button>
+                    <button type="button" data-reaction-add aria-label="Add reaction">+</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Typing indicator -->
+              <div data-typing-indicator aria-live="polite">
+                <span data-typing-dots aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+                <span>Maria is typing...</span>
+              </div>
+            </div>
+
+            <!-- Message input -->
+            <form data-message-form aria-label="Send a message">
+              <div data-message-input-wrapper>
+                <button type="button" class="hsx-btn hsx-btn--ghost hsx-btn--icon-only" aria-label="Attach file">
+                  📎
+                </button>
+                <label>
+                  <span class="hsx-sr-only">Message #general</span>
+                  <input
+                    type="text"
+                    placeholder="Message #general"
+                    data-message-input
+                    autocomplete="off" />
+                </label>
+                <button type="button" class="hsx-btn hsx-btn--ghost hsx-btn--icon-only" aria-label="Add emoji">
+                  😊
+                </button>
+              </div>
+              <button type="submit" class="hsx-btn hsx-btn--primary">Send</button>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <style>
+      /* Chat layout */
+      [data-chat] {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 4rem);
+        max-height: calc(100dvh - 4rem);
+      }
+
+      [data-chat-header] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--hsx-space-md);
+        padding: var(--hsx-space-sm) var(--hsx-space-md);
+        border-bottom: 1px solid var(--hsx-border-subtle);
+        flex-shrink: 0;
+      }
+
+      [data-chat-header] h1 {
+        font-size: 1.1rem;
+        margin: 0;
+      }
+
+      [data-chat-header] p {
+        margin: 0.15rem 0 0;
+        font-size: 0.8rem;
+      }
+
+      [data-chat-actions] {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      /* Messages area */
+      [data-messages] {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: var(--hsx-space-md);
+        display: flex;
+        flex-direction: column;
+        gap: var(--hsx-space-sm);
+      }
+
+      [data-date-separator] {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-block: var(--hsx-space-sm);
+        color: var(--hsx-text-muted);
+        font-size: 0.75rem;
+      }
+
+      [data-date-separator]::before,
+      [data-date-separator]::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--hsx-border-faint);
+      }
+
+      /* Message bubble */
+      [data-message] {
+        display: flex;
+        gap: var(--hsx-space-sm);
+        max-width: 85%;
+      }
+
+      [data-message-avatar] {
+        flex-shrink: 0;
+      }
+
+      [data-message-avatar] [data-avatar-initials] {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--hsx-color-link), var(--hsx-color-positive));
+        color: white;
+      }
+
+      [data-message-content] {
+        background: color-mix(in srgb, var(--hsx-color-canvas) 94%, var(--hsx-color-ink));
+        border: 1px solid var(--hsx-border-subtle);
+        border-radius: var(--hsx-radius-md);
+        padding: var(--hsx-space-sm) var(--hsx-space-md);
+      }
+
+      [data-message-content] header {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75ch;
+        margin-bottom: 0.25rem;
+      }
+
+      [data-message-content] header strong {
+        font-size: 0.9rem;
+      }
+
+      [data-message-content] header time {
+        font-size: 0.7rem;
+        color: var(--hsx-text-muted);
+      }
+
+      [data-message-content] p {
+        margin: 0.35rem 0 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      [data-message-content] p:first-of-type {
+        margin-top: 0;
+      }
+
+      /* Own messages */
+      [data-message-own] {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+      }
+
+      [data-message-own] [data-message-content] {
+        background: color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas));
+        border-color: color-mix(in srgb, var(--hsx-color-link) 30%, transparent);
+      }
+
+      /* Attachments */
+      [data-message-attachment] {
+        display: flex;
+        align-items: center;
+        gap: var(--hsx-space-sm);
+        margin-top: var(--hsx-space-sm);
+        padding: var(--hsx-space-sm);
+        background: color-mix(in srgb, var(--hsx-color-canvas) 50%, transparent);
+        border: 1px solid var(--hsx-border-faint);
+        border-radius: var(--hsx-radius-sm);
+      }
+
+      [data-attachment-icon] {
+        font-size: 1.5rem;
+      }
+
+      [data-message-attachment] > div {
+        flex: 1;
+      }
+
+      [data-message-attachment] strong {
+        display: block;
+        font-size: 0.85rem;
+      }
+
+      [data-message-attachment] .hsx-text-muted {
+        font-size: 0.75rem;
+      }
+
+      /* Reactions */
+      [data-message-reactions] {
+        display: flex;
+        gap: 0.35rem;
+        margin-top: var(--hsx-space-sm);
+      }
+
+      [data-reaction] {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3ch;
+        padding: 0.15rem 0.5rem;
+        border: 1px solid var(--hsx-border-subtle);
+        border-radius: 999px;
+        background: transparent;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: border-color 100ms ease, background 100ms ease;
+      }
+
+      [data-reaction]:hover {
+        border-color: var(--hsx-color-link);
+      }
+
+      [data-reaction][data-reaction-active] {
+        border-color: var(--hsx-color-link);
+        background: color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas));
+      }
+
+      [data-reaction-add] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border: 1px dashed var(--hsx-border-subtle);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--hsx-text-muted);
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+
+      [data-reaction-add]:hover {
+        border-color: var(--hsx-color-link);
+        color: var(--hsx-color-link);
+      }
+
+      /* Typing indicator */
+      [data-typing-indicator] {
+        display: flex;
+        align-items: center;
+        gap: 0.5ch;
+        font-size: 0.8rem;
+        color: var(--hsx-text-muted);
+        padding-left: calc(2.25rem + var(--hsx-space-sm));
+      }
+
+      [data-typing-dots] {
+        display: inline-flex;
+        gap: 0.2rem;
+      }
+
+      [data-typing-dots] span {
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 999px;
+        background: var(--hsx-text-muted);
+        animation: typing-bounce 1.4s infinite ease-in-out;
+      }
+
+      [data-typing-dots] span:nth-child(1) { animation-delay: 0s; }
+      [data-typing-dots] span:nth-child(2) { animation-delay: 0.2s; }
+      [data-typing-dots] span:nth-child(3) { animation-delay: 0.4s; }
+
+      @keyframes typing-bounce {
+        0%, 60%, 100% { transform: translateY(0); }
+        30% { transform: translateY(-0.3rem); }
+      }
+
+      /* Message input */
+      [data-message-form] {
+        display: flex;
+        gap: var(--hsx-space-sm);
+        padding: var(--hsx-space-sm) var(--hsx-space-md);
+        border-top: 1px solid var(--hsx-border-subtle);
+        background: color-mix(in srgb, var(--hsx-color-canvas) 98%, var(--hsx-color-ink));
+      }
+
+      [data-message-input-wrapper] {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-inline: 0.5rem;
+        border: 1px solid var(--hsx-border-subtle);
+        border-radius: var(--hsx-radius-md);
+        background: var(--hsx-color-canvas);
+      }
+
+      [data-message-input-wrapper]:focus-within {
+        border-color: var(--hsx-color-link);
+        outline: 2px solid color-mix(in srgb, var(--hsx-color-link) 20%, transparent);
+      }
+
+      [data-message-input-wrapper] label {
+        flex: 1;
+      }
+
+      [data-message-input] {
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.5rem;
+        border: none;
+        background: transparent;
+        color: var(--hsx-color-ink);
+        font-size: 1rem;
+      }
+
+      [data-message-input]:focus {
+        outline: none;
+      }
+
+      /* Sidebar styles */
+      [data-channel],
+      [data-dm] {
+        display: flex;
+        align-items: center;
+        gap: 0.5ch;
+        padding: 0.5rem 0.75rem;
+        min-height: 2.5rem;
+        border-radius: var(--hsx-radius-sm);
+        color: var(--hsx-text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: background 100ms ease;
+      }
+
+      [data-channel]:hover,
+      [data-dm]:hover {
+        background: color-mix(in srgb, var(--hsx-color-link) 10%, var(--hsx-color-canvas));
+      }
+
+      [data-channel-active] {
+        background: color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas));
+        color: var(--hsx-color-link);
+        font-weight: 500;
+      }
+
+      [data-unread] {
+        margin-left: auto;
+        padding: 0.1rem 0.4rem;
+        border-radius: 999px;
+        background: var(--hsx-color-link);
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      /* DM avatars with status */
+      [data-dm] [data-avatar-initials] {
+        position: relative;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.65rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--hsx-color-link), var(--hsx-color-positive));
+        color: white;
+      }
+
+      [data-dm] [data-avatar-initials]::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        right: -1px;
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 999px;
+        border: 2px solid var(--hsx-color-canvas);
+        background: var(--hsx-text-muted);
+      }
+
+      [data-dm] [data-avatar-initials][data-status="online"]::after {
+        background: var(--hsx-color-positive);
+      }
+
+      [data-dm] [data-avatar-initials][data-status="away"]::after {
+        background: oklch(70% 0.15 80);
+      }
+
+      [data-dm] [data-avatar-initials][data-status="offline"]::after {
+        background: var(--hsx-text-muted);
+      }
+
+      [data-hsx-sidebar] section {
+        margin-block-end: var(--hsx-space-md);
+      }
+
+      [data-hsx-sidebar] section h3 {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--hsx-text-muted);
+        margin: 0 0 0.5rem 0.75rem;
+      }
+
+      [data-hsx-sidebar] ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Show sidebar by default on desktop */
+      @media (min-width: 800px) {
+        [data-hsx-ui] aside[data-hsx-sidebar] {
+          transform: none;
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+
+      /* Adjust layout for chat */
+      @media (min-width: 800px) {
+        [data-hsx-ui] [data-hsx-layout] {
+          padding-block-end: 0;
+        }
+      }
+    </style>
+  </body>
+</html>

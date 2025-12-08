@@ -1,17 +1,35 @@
 @layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     DIALOG COMPONENT - Mobile First
+     Full-width on mobile, constrained on larger screens.
+     ═══════════════════════════════════════════════════════════════════════════ */
+
   .hsx-dialog {
     border: 0;
-    padding: var(--hsx-block-space);
-    border-radius: var(--hsx-radius-lg);
+    padding: var(--hsx-space-md);
+    border-radius: var(--hsx-radius-md);
     background: color-mix(in srgb, var(--hsx-color-canvas) 95%, black);
     max-width: 56rem;
-    width: min(56rem, 90vw);
+    width: calc(100vw - var(--hsx-space-md) * 2);
+    max-height: calc(100vh - var(--hsx-space-lg) * 2);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     color: var(--hsx-color-ink);
     opacity: 0;
-    transform: scale(0.9);
-    transform-origin: top center;
+    transform: translateY(1rem);
+    transform-origin: center center;
     transition: var(--hsx-dialog-duration) allow-discrete;
     transition-property: display, opacity, overlay, transform;
+  }
+
+  @media (min-width: 600px) {
+    .hsx-dialog {
+      padding: var(--hsx-block-space);
+      border-radius: var(--hsx-radius-lg);
+      width: min(56rem, 90vw);
+      transform: scale(0.9);
+      transform-origin: top center;
+    }
   }
 
   .hsx-dialog::backdrop {
@@ -23,7 +41,13 @@
 
   .hsx-dialog[open] {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
+  }
+
+  @media (min-width: 600px) {
+    .hsx-dialog[open] {
+      transform: scale(1);
+    }
   }
 
   .hsx-dialog[open]::backdrop {
@@ -33,11 +57,24 @@
   @starting-style {
     .hsx-dialog[open] {
       opacity: 0;
-      transform: scale(0.8);
+      transform: translateY(1rem);
+    }
+
+    @media (min-width: 600px) {
+      .hsx-dialog[open] {
+        transform: scale(0.8);
+      }
     }
 
     .hsx-dialog[open]::backdrop {
       opacity: 0;
     }
+  }
+
+  /* Dialog close button positioning */
+  .hsx-dialog form[method="dialog"] {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: var(--hsx-space-sm);
   }
 }

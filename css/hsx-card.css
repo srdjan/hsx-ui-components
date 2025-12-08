@@ -1,4 +1,9 @@
 @layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     CARD COMPONENT - Mobile First
+     Touch-friendly with adequate padding for tap targets.
+     ═══════════════════════════════════════════════════════════════════════════ */
+
   [data-card] {
     --hsx-card-color: var(--hsx-column-color);
     --hsx-card-bg: color-mix(in srgb, var(--hsx-card-color) 4%, var(--hsx-color-canvas));
@@ -9,15 +14,16 @@
     background: var(--hsx-card-bg);
     border-radius: var(--hsx-radius-md);
     border: 1px solid var(--hsx-card-border);
-    padding-inline: var(--hsx-card-padding-inline);
-    padding-block: var(--hsx-card-padding-block);
+    padding: var(--hsx-space-sm);
+    min-height: 3rem; /* Touch-friendly minimum */
     display: flex;
     flex-direction: column;
-    gap: var(--hsx-card-gap);
+    gap: var(--hsx-card-gap, 0.5ch);
     cursor: pointer;
     color: var(--hsx-card-text);
-    font-size: var(--hsx-card-font-size);
+    font-size: var(--hsx-card-font-size, 0.9rem);
     opacity: var(--hsx-card-dim-opacity, 1);
+    -webkit-tap-highlight-color: transparent;
     transition:
       opacity 140ms ease-out,
       background 120ms ease-out,
@@ -25,10 +31,25 @@
       transform 100ms ease-out;
   }
 
-  [data-card]:hover {
+  /* Density-aware padding (applies when board sets these vars) */
+  [data-board] [data-card] {
+    padding-inline: var(--hsx-card-padding-inline, var(--hsx-space-sm));
+    padding-block: var(--hsx-card-padding-block, var(--hsx-space-sm));
+    gap: var(--hsx-card-gap, 0.5ch);
+    font-size: var(--hsx-card-font-size, 0.9rem);
+  }
+
+  [data-card]:hover,
+  [data-card]:active {
     background: color-mix(in srgb, var(--hsx-card-bg) 60%, var(--hsx-card-color) 40%);
     border-color: var(--hsx-card-color);
-    transform: translateY(-1px);
+  }
+
+  /* Only apply transform on devices that support hover (not touch) */
+  @media (hover: hover) {
+    [data-card]:hover {
+      transform: translateY(-1px);
+    }
   }
 
   [data-card] > header {

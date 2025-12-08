@@ -2,8 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>hsx-ui lanes demo</title>
+    <title>hsx-ui Lanes Demo</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
 
     <link rel="stylesheet" href="../css/hsx-foundation.css" />
     <link rel="stylesheet" href="../css/hsx-layout.css" />
@@ -15,6 +16,7 @@
     <link rel="stylesheet" href="../css/hsx-spinner.css" />
     <link rel="stylesheet" href="../css/hsx-mark.css" />
     <link rel="stylesheet" href="../css/hsx-close-bar.css" />
+    <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
     <div data-hsx-ui>
@@ -25,6 +27,36 @@
             Board · <span class="hsx-mono">Fizzy Lanes</span>
           </span>
         </div>
+
+        <nav aria-label="Topbar controls">
+          <fieldset data-hsx-theme-switch aria-label="Theme">
+            <legend class="hsx-sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme">
+              <span data-icon aria-hidden="true">☀️</span>
+              <span data-label>Light</span>
+            </button>
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme">
+              <span data-icon aria-hidden="true">⚙️</span>
+              <span data-label>Auto</span>
+            </button>
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme">
+              <span data-icon aria-hidden="true">🌙</span>
+              <span data-label>Dark</span>
+            </button>
+          </fieldset>
+        </nav>
       </header>
 
       <div data-hsx-layout>
@@ -54,10 +86,10 @@
                   <header>
                     <h2>
                       Maybe?
-                      <span data-column-count>7</span>
+                      <span data-column-count aria-label="7 cards">7</span>
                     </h2>
                   </header>
-                  <ol>
+                  <ol role="list">
                     <li>
                       <label>
                         <input
@@ -73,7 +105,7 @@
                           </header>
                           <h3>Board keyboard navigation (↑/↓, ←/→)</h3>
                           <footer>
-                            <ul data-card-tags>
+                            <ul data-card-tags role="list">
                               <li>Accessibility</li>
                               <li>Keyboard</li>
                             </ul>
@@ -108,11 +140,11 @@
                   <header>
                     <h2>
                       Done
-                      <span data-column-count>19</span>
+                      <span data-column-count aria-label="19 cards">19</span>
                     </h2>
                     <p data-column-auto-close data-auto-close-days="7"></p>
                   </header>
-                  <ol>
+                  <ol role="list">
                     <li>
                       <label>
                         <input
@@ -130,7 +162,7 @@
                             <mark class="hsx-mark">board layout</mark>
                           </h3>
                           <footer>
-                            <ul data-card-tags>
+                            <ul data-card-tags role="list">
                               <li>CSS</li>
                             </ul>
                             <div data-card-meta>
@@ -159,10 +191,10 @@
                   <header>
                     <h2>
                       Not now
-                      <span data-column-count>3</span>
+                      <span data-column-count aria-label="3 cards">3</span>
                     </h2>
                   </header>
-                  <ol>
+                  <ol role="list">
                     <li>
                       <label>
                         <input
@@ -177,7 +209,7 @@
                           </header>
                           <h3>Legacy export format request</h3>
                           <footer>
-                            <ul data-card-tags>
+                            <ul data-card-tags role="list">
                               <li>Support</li>
                             </ul>
                             <div data-card-meta>
@@ -204,11 +236,11 @@
                   <header>
                     <h2>
                       Done
-                      <span data-column-count>11</span>
+                      <span data-column-count aria-label="11 cards">11</span>
                     </h2>
                     <p data-column-auto-close data-auto-close-days="2"></p>
                   </header>
-                  <ol>
+                  <ol role="list">
                     <li>
                       <label>
                         <input
@@ -227,7 +259,7 @@
                             in inbox
                           </h3>
                           <footer>
-                            <ul data-card-tags>
+                            <ul data-card-tags role="list">
                               <li>Support</li>
                             </ul>
                             <div data-card-meta>

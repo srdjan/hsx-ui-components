@@ -1,28 +1,64 @@
 @layer reset, base, components, utilities;
 
-/* Foundation tokens and global palette */
+/* ═══════════════════════════════════════════════════════════════════════════
+   HSX FOUNDATION - Design Tokens & Global Palette
+
+   Theme switching:
+   - Default: follows system preference via prefers-color-scheme
+   - Override: set data-hsx-theme="light" or data-hsx-theme="dark" on <html>
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 @layer base {
+  /* Default: Dark theme (design system default) */
   :root {
-    /* OKLCH primitives */
+    /* OKLCH primitives - Dark */
     --hsx-lch-blue: 54% 0.15 255;
     --hsx-lch-red: 51% 0.20 31;
     --hsx-lch-green: 65% 0.23 142;
     --hsx-lch-ink: 96% 0.03 260;
     --hsx-lch-canvas: 18% 0.02 260;
+
+    /* Shadow intensity (stronger in dark mode) */
+    --hsx-shadow-opacity: 0.35;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --hsx-lch-blue: 72% 0.16 248;
-      --hsx-lch-red: 74% 0.18 29;
-      --hsx-lch-green: 75% 0.20 145;
-      --hsx-lch-ink: 96% 0.03 260;
-      --hsx-lch-canvas: 12% 0.02 260;
+  /* Light theme primitives */
+  :root[data-hsx-theme="light"] {
+    --hsx-lch-blue: 45% 0.18 255;
+    --hsx-lch-red: 45% 0.22 31;
+    --hsx-lch-green: 50% 0.20 142;
+    --hsx-lch-ink: 15% 0.02 260;
+    --hsx-lch-canvas: 98% 0.01 260;
+
+    --hsx-shadow-opacity: 0.12;
+  }
+
+  /* System preference: light */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-hsx-theme]) {
+      --hsx-lch-blue: 45% 0.18 255;
+      --hsx-lch-red: 45% 0.22 31;
+      --hsx-lch-green: 50% 0.20 142;
+      --hsx-lch-ink: 15% 0.02 260;
+      --hsx-lch-canvas: 98% 0.01 260;
+
+      --hsx-shadow-opacity: 0.12;
     }
   }
 
+  /* Explicit dark override */
+  :root[data-hsx-theme="dark"] {
+    --hsx-lch-blue: 54% 0.15 255;
+    --hsx-lch-red: 51% 0.20 31;
+    --hsx-lch-green: 65% 0.23 142;
+    --hsx-lch-ink: 96% 0.03 260;
+    --hsx-lch-canvas: 18% 0.02 260;
+
+    --hsx-shadow-opacity: 0.35;
+  }
+
   :root {
-    /* Semantic colors */
+    /* Semantic colors (derived from primitives) */
     --hsx-color-link: oklch(var(--hsx-lch-blue));
     --hsx-color-negative: oklch(var(--hsx-lch-red));
     --hsx-color-positive: oklch(var(--hsx-lch-green));
@@ -44,9 +80,9 @@
     --hsx-radius-md: 0.75rem;
     --hsx-radius-lg: 1rem;
 
-    /* Shadows */
-    --hsx-shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
-    --hsx-shadow-color: rgba(0, 0, 0, 0.25);
+    /* Shadows (intensity adapts to theme) */
+    --hsx-shadow-soft: 0 8px 24px rgba(0, 0, 0, var(--hsx-shadow-opacity));
+    --hsx-shadow-color: rgba(0, 0, 0, calc(var(--hsx-shadow-opacity) * 0.7));
 
     /* Layers */
     --hsx-z-bottom-nav: 20;
@@ -154,9 +190,10 @@
     color: var(--hsx-color-ink);
     background: radial-gradient(
       circle at top left,
-      color-mix(in srgb, var(--hsx-color-link) 15%, #000 85%),
+      color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas) 85%),
       var(--hsx-color-canvas)
     );
+    transition: background 200ms ease-out, color 200ms ease-out;
   }
 
   [data-hsx-ui] {
@@ -172,5 +209,18 @@
 
   .hsx-text-muted {
     color: var(--hsx-text-muted);
+  }
+
+  /* Screen reader only utility */
+  .hsx-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 }
