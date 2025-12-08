@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>hsx-ui - Semantic HTML Component Library</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="A semantic HTML component library using data attributes. Framework-free, SSR-friendly, accessible by default." />
+
+    <link rel="stylesheet" href="../css/hsx-foundation.css" />
+    <link rel="stylesheet" href="../css/hsx-layout.css" />
+    <link rel="stylesheet" href="../css/hsx-button.css" />
+    <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
+    <link rel="stylesheet" href="css/docs.css" />
+  </head>
+  <body>
+    <div data-hsx-ui>
+      <header data-hsx-topbar>
+        <div>
+          <span class="hsx-logo">hsx-ui</span>
+          <span class="hsx-text-muted hsx-topbar-meta">
+            <span class="hsx-mono">v1.0</span>
+          </span>
+        </div>
+
+        <nav aria-label="Topbar controls">
+          <fieldset data-hsx-theme-switch aria-label="Theme">
+            <legend class="hsx-sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme">
+              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
+              <span data-label>Light</span>
+            </button>
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme">
+              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
+              <span data-label>Auto</span>
+            </button>
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme">
+              <span data-icon aria-hidden="true">&#127769;</span>
+              <span data-label>Dark</span>
+            </button>
+          </fieldset>
+        </nav>
+      </header>
+
+      <div data-hsx-layout>
+        <aside data-hsx-sidebar aria-label="Documentation navigation">
+          <header>
+            <h2>Documentation</h2>
+            <p>hsx-ui v1.0</p>
+          </header>
+
+          <nav aria-label="Docs sections">
+            <section>
+              <h3>Getting Started</h3>
+              <ul role="list">
+                <li><a href="index.html" class="hsx-sidebar-link hsx-sidebar-link--active">Overview</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <h3>Foundation</h3>
+              <ul role="list">
+                <li><a href="foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
+                <li><a href="foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <h3>Components</h3>
+              <ul role="list">
+                <li><a href="components/button.html" class="hsx-sidebar-link">Button</a></li>
+                <li><a href="components/card.html" class="hsx-sidebar-link">Card</a></li>
+                <li><a href="components/board.html" class="hsx-sidebar-link">Board</a></li>
+                <li><a href="components/layout.html" class="hsx-sidebar-link">Layout</a></li>
+                <li><a href="components/dialog.html" class="hsx-sidebar-link">Dialog</a></li>
+                <li><a href="components/theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
+                <li><a href="components/mark.html" class="hsx-sidebar-link">Mark</a></li>
+                <li><a href="components/close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
+                <li><a href="components/tray.html" class="hsx-sidebar-link">Tray</a></li>
+                <li><a href="components/spinner.html" class="hsx-sidebar-link">Spinner</a></li>
+              </ul>
+            </section>
+          </nav>
+        </aside>
+
+        <main>
+          <article data-docs-article>
+            <header data-docs-header>
+              <h1>hsx-ui</h1>
+              <p>A semantic HTML component library using data attributes. Framework-free, SSR-friendly, accessible by default.</p>
+            </header>
+
+            <section id="philosophy" data-docs-section>
+              <h2>Philosophy</h2>
+              <p>
+                hsx-ui takes a different approach to component styling. Instead of class names,
+                it uses <code>data-*</code> attributes to apply styles while keeping your HTML
+                semantic and meaningful.
+              </p>
+
+              <div data-quick-ref>
+                <a href="components/card.html">
+                  <strong>Semantic First</strong>
+                  <span>Use native HTML elements like article, section, nav</span>
+                </a>
+                <a href="foundation/colors.html">
+                  <strong>CSS Custom Properties</strong>
+                  <span>80+ design tokens for colors, spacing, and effects</span>
+                </a>
+                <a href="components/board.html">
+                  <strong>Data Attributes</strong>
+                  <span>65+ data attributes for component styling</span>
+                </a>
+                <a href="components/theme-switch.html">
+                  <strong>Progressive Enhancement</strong>
+                  <span>Works without JavaScript, enhanced with it</span>
+                </a>
+              </div>
+            </section>
+
+            <section id="installation" data-docs-section>
+              <h2>Installation</h2>
+
+              <div data-install-step>
+                <span>1</span>
+                <div>
+                  <strong>Copy CSS files</strong>
+                  <p>Copy the <code>css/</code> folder to your project's assets directory.</p>
+                </div>
+              </div>
+
+              <div data-install-step>
+                <span>2</span>
+                <div>
+                  <strong>Link the stylesheets</strong>
+                  <p>Include the foundation and component CSS files you need.</p>
+                </div>
+              </div>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;!-- Required: Foundation tokens --&gt;
+&lt;link rel="stylesheet" href="css/hsx-foundation.css" /&gt;
+
+&lt;!-- Required for layouts --&gt;
+&lt;link rel="stylesheet" href="css/hsx-layout.css" /&gt;
+
+&lt;!-- Component CSS (include as needed) --&gt;
+&lt;link rel="stylesheet" href="css/hsx-button.css" /&gt;
+&lt;link rel="stylesheet" href="css/hsx-card.css" /&gt;
+&lt;link rel="stylesheet" href="css/hsx-board.css" /&gt;
+&lt;link rel="stylesheet" href="css/hsx-dialog.css" /&gt;
+&lt;link rel="stylesheet" href="css/hsx-mark.css" /&gt;
+&lt;link rel="stylesheet" href="css/hsx-spinner.css" /&gt;
+&lt;link rel="stylesheet" href="css/hsx-tray.css" /&gt;
+&lt;link rel="stylesheet" href="css/hsx-close-bar.css" /&gt;
+&lt;link rel="stylesheet" href="css/hsx-theme-switch.css" /&gt;</code></pre>
+              </details>
+
+              <div data-install-step>
+                <span>3</span>
+                <div>
+                  <strong>Wrap your app</strong>
+                  <p>Add <code>data-hsx-ui</code> to your root container element.</p>
+                </div>
+              </div>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;body&gt;
+  &lt;div data-hsx-ui&gt;
+    &lt;!-- Your app content --&gt;
+  &lt;/div&gt;
+&lt;/body&gt;</code></pre>
+              </details>
+            </section>
+
+            <section id="quick-start" data-docs-section>
+              <h2>Quick Start</h2>
+              <p>Here's a minimal example showing the core patterns:</p>
+
+              <details data-code-panel open>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+    &lt;meta name="color-scheme" content="light dark" /&gt;
+    &lt;link rel="stylesheet" href="css/hsx-foundation.css" /&gt;
+    &lt;link rel="stylesheet" href="css/hsx-layout.css" /&gt;
+    &lt;link rel="stylesheet" href="css/hsx-card.css" /&gt;
+    &lt;link rel="stylesheet" href="css/hsx-button.css" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div data-hsx-ui&gt;
+      &lt;header data-hsx-topbar&gt;
+        &lt;span class="hsx-logo"&gt;My App&lt;/span&gt;
+      &lt;/header&gt;
+
+      &lt;div data-hsx-layout&gt;
+        &lt;main&gt;
+          &lt;article data-card&gt;
+            &lt;header&gt;
+              &lt;h2&gt;Hello, hsx-ui&lt;/h2&gt;
+            &lt;/header&gt;
+            &lt;p&gt;This is a card component.&lt;/p&gt;
+            &lt;footer&gt;
+              &lt;button class="hsx-btn"&gt;Action&lt;/button&gt;
+            &lt;/footer&gt;
+          &lt;/article&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+              </details>
+            </section>
+
+            <section id="theming" data-docs-section>
+              <h2>Theming</h2>
+              <p>
+                hsx-ui automatically adapts to the user's system preference (light/dark mode).
+                You can also explicitly set a theme using the <code>data-hsx-theme</code> attribute
+                on the <code>&lt;html&gt;</code> element.
+              </p>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;!-- Follow system preference (default) --&gt;
+&lt;html lang="en"&gt;
+
+&lt;!-- Force light theme --&gt;
+&lt;html lang="en" data-hsx-theme="light"&gt;
+
+&lt;!-- Force dark theme --&gt;
+&lt;html lang="en" data-hsx-theme="dark"&gt;</code></pre>
+              </details>
+
+              <p>
+                See the <a href="components/theme-switch.html">Theme Switch</a> component for
+                a ready-to-use theme toggle UI.
+              </p>
+            </section>
+
+            <section id="components" data-docs-section>
+              <h2>Components</h2>
+              <p>Browse all available components:</p>
+
+              <div data-quick-ref>
+                <a href="components/button.html">
+                  <strong>Button</strong>
+                  <span>Primary, ghost, and icon button variants</span>
+                </a>
+                <a href="components/card.html">
+                  <strong>Card</strong>
+                  <span>Cards with status, golden state, and selection</span>
+                </a>
+                <a href="components/board.html">
+                  <strong>Board</strong>
+                  <span>Kanban boards with columns, filters, and toggles</span>
+                </a>
+                <a href="components/layout.html">
+                  <strong>Layout</strong>
+                  <span>Topbar, sidebar, and responsive shell</span>
+                </a>
+                <a href="components/dialog.html">
+                  <strong>Dialog</strong>
+                  <span>Modal dialogs using native &lt;dialog&gt;</span>
+                </a>
+                <a href="components/theme-switch.html">
+                  <strong>Theme Switch</strong>
+                  <span>Light/dark/auto theme toggle</span>
+                </a>
+                <a href="components/mark.html">
+                  <strong>Mark</strong>
+                  <span>Text highlighting and emphasis</span>
+                </a>
+                <a href="components/close-bar.html">
+                  <strong>Close Bar</strong>
+                  <span>Progress indicators for auto-close</span>
+                </a>
+                <a href="components/tray.html">
+                  <strong>Tray</strong>
+                  <span>Pinned items and notifications</span>
+                </a>
+                <a href="components/spinner.html">
+                  <strong>Spinner</strong>
+                  <span>Loading indicators</span>
+                </a>
+              </div>
+            </section>
+
+            <nav data-docs-nav>
+              <div></div>
+              <a href="foundation/colors.html" data-nav-next>
+                <span>Next</span>
+                <strong>Colors</strong>
+              </a>
+            </nav>
+          </article>
+        </main>
+      </div>
+    </div>
+
+    <script src="js/docs.js"></script>
+  </body>
+</html>

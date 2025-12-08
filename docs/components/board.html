@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Board - hsx-ui</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="stylesheet" href="../../css/hsx-foundation.css" />
+    <link rel="stylesheet" href="../../css/hsx-layout.css" />
+    <link rel="stylesheet" href="../../css/hsx-button.css" />
+    <link rel="stylesheet" href="../../css/hsx-card.css" />
+    <link rel="stylesheet" href="../../css/hsx-board.css" />
+    <link rel="stylesheet" href="../../css/hsx-theme-switch.css" />
+    <link rel="stylesheet" href="../css/docs.css" />
+  </head>
+  <body>
+    <div data-hsx-ui>
+      <header data-hsx-topbar>
+        <div>
+          <span class="hsx-logo">hsx-ui</span>
+          <span class="hsx-text-muted hsx-topbar-meta">
+            <span class="hsx-mono">v1.0</span>
+          </span>
+        </div>
+
+        <nav aria-label="Topbar controls">
+          <fieldset data-hsx-theme-switch aria-label="Theme">
+            <legend class="hsx-sr-only">Color theme</legend>
+            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
+              <span data-label>Light</span>
+            </button>
+            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
+              <span data-label>Auto</span>
+            </button>
+            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+              <span data-icon aria-hidden="true">&#127769;</span>
+              <span data-label>Dark</span>
+            </button>
+          </fieldset>
+        </nav>
+      </header>
+
+      <div data-hsx-layout>
+        <aside data-hsx-sidebar aria-label="Documentation navigation">
+          <header>
+            <h2>Documentation</h2>
+            <p>hsx-ui v1.0</p>
+          </header>
+
+          <nav aria-label="Docs sections">
+            <section>
+              <h3>Getting Started</h3>
+              <ul role="list">
+                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <h3>Foundation</h3>
+              <ul role="list">
+                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
+                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <h3>Components</h3>
+              <ul role="list">
+                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
+                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
+                <li><a href="board.html" class="hsx-sidebar-link hsx-sidebar-link--active">Board</a></li>
+                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
+                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
+                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
+                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
+                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
+              </ul>
+            </section>
+          </nav>
+        </aside>
+
+        <main>
+          <article data-docs-article>
+            <header data-docs-header>
+              <div data-breadcrumb aria-label="Breadcrumb">
+                <a href="../index.html">Docs</a>
+                <span aria-hidden="true">/</span>
+                <a href="button.html">Components</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Board</span>
+              </div>
+              <h1>Board <span data-status-badge="stable">Stable</span></h1>
+              <p>Kanban-style board with columns, filters, toggles, and density controls. Mobile-first with container queries.</p>
+            </header>
+
+            <section id="demo" data-docs-section>
+              <h2>Live Demo</h2>
+
+              <div data-demo-container>
+                <div data-demo-stage style="padding: 0;">
+                  <section data-board="kanban" aria-label="Demo board">
+                    <header>
+                      <div>
+                        <h1>Project Tasks</h1>
+                        <p data-board-meta>
+                          <span>12 open</span>
+                          <span aria-hidden="true">·</span>
+                          <span>Auto close in 30d</span>
+                        </p>
+                      </div>
+                      <div data-board-controls>
+                        <label data-toggle="show-done">
+                          <input type="checkbox" checked />
+                          <span data-toggle-track><span data-toggle-thumb></span></span>
+                          <span>Show Done</span>
+                        </label>
+                        <fieldset data-density>
+                          <legend class="hsx-sr-only">Density</legend>
+                          <label data-density-option="cozy">
+                            <input type="radio" name="demo-density" value="cozy" checked />
+                            <span>Cozy</span>
+                          </label>
+                          <label data-density-option="compact">
+                            <input type="radio" name="demo-density" value="compact" />
+                            <span>Compact</span>
+                          </label>
+                        </fieldset>
+                      </div>
+                    </header>
+
+                    <div data-board-columns>
+                      <section data-column data-column-type="maybe" aria-label="Maybe column">
+                        <header>
+                          <h2>Maybe? <span data-column-count>3</span></h2>
+                        </header>
+                        <ol role="list">
+                          <li>
+                            <label>
+                              <input type="radio" name="demo-card" value="1" hidden />
+                              <article data-card data-golden>
+                                <header>
+                                  <p><span data-card-id>DEMO-1</span></p>
+                                  <span data-card-status-dot aria-hidden="true"></span>
+                                </header>
+                                <h3>Golden card example</h3>
+                              </article>
+                            </label>
+                          </li>
+                          <li>
+                            <label>
+                              <input type="radio" name="demo-card" value="2" hidden />
+                              <article data-card>
+                                <header>
+                                  <p><span data-card-id>DEMO-2</span></p>
+                                </header>
+                                <h3>Regular card</h3>
+                              </article>
+                            </label>
+                          </li>
+                        </ol>
+                      </section>
+
+                      <section data-column data-column-type="done" aria-label="Done column">
+                        <header>
+                          <h2>Done <span data-column-count>5</span></h2>
+                          <p data-column-auto-close data-auto-close-days="3"></p>
+                        </header>
+                        <ol role="list">
+                          <li>
+                            <label>
+                              <input type="radio" name="demo-card" value="3" hidden />
+                              <article data-card data-status="confirm">
+                                <header>
+                                  <p><span data-card-id>DEMO-3</span></p>
+                                  <span data-card-status-dot aria-hidden="true"></span>
+                                </header>
+                                <h3>Completed task</h3>
+                              </article>
+                            </label>
+                          </li>
+                        </ol>
+                      </section>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <section id="structure" data-docs-section>
+              <h2>Structure</h2>
+              <p>A board consists of a container, header with controls, and columns containing cards.</p>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;section data-board="kanban" aria-label="Project board"&gt;
+  &lt;header&gt;
+    &lt;div&gt;
+      &lt;h1&gt;Board Title&lt;/h1&gt;
+      &lt;p data-board-meta&gt;Metadata here&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div data-board-controls&gt;
+      &lt;!-- Toggles, density controls --&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;form data-board-filters&gt;
+    &lt;!-- Filter radio buttons --&gt;
+  &lt;/form&gt;
+
+  &lt;div data-board-columns&gt;
+    &lt;section data-column data-column-type="maybe"&gt;
+      &lt;header&gt;&lt;h2&gt;Column Title&lt;/h2&gt;&lt;/header&gt;
+      &lt;ol role="list"&gt;
+        &lt;!-- Cards go here --&gt;
+      &lt;/ol&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+              </details>
+            </section>
+
+            <section id="columns" data-docs-section>
+              <h2>Column Types</h2>
+              <p>Columns have semantic types that determine their accent color.</p>
+
+              <table data-api-table>
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Color Variable</th>
+                    <th>Usage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>data-column-type="maybe"</td>
+                    <td>--hsx-column-color-default</td>
+                    <td>Default/backlog items (blue)</td>
+                  </tr>
+                  <tr>
+                    <td>data-column-type="not-now"</td>
+                    <td>--hsx-column-color-not-now</td>
+                    <td>Deferred/blocked items (red)</td>
+                  </tr>
+                  <tr>
+                    <td>data-column-type="done"</td>
+                    <td>--hsx-column-color-done</td>
+                    <td>Completed items (green)</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <h3>Column States</h3>
+              <table data-api-table>
+                <thead>
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Effect</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>data-expanded</td>
+                    <td>Column takes more grid space, other columns shrink</td>
+                  </tr>
+                  <tr>
+                    <td>data-collapsed</td>
+                    <td>Column has reduced max-height and opacity</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="controls" data-docs-section>
+              <h2>Controls</h2>
+
+              <h3>Toggle Switch</h3>
+              <p>CSS-only toggle switches using hidden checkboxes.</p>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;label data-toggle="show-done"&gt;
+  &lt;input type="checkbox" checked /&gt;
+  &lt;span data-toggle-track&gt;
+    &lt;span data-toggle-thumb&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span&gt;Show Done&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+              </details>
+
+              <h3>Density Selector</h3>
+              <p>Radio button group for switching between cozy and compact density.</p>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;fieldset data-density&gt;
+  &lt;legend class="hsx-sr-only"&gt;Density&lt;/legend&gt;
+  &lt;label data-density-option="cozy"&gt;
+    &lt;input type="radio" name="density" value="cozy" checked /&gt;
+    &lt;span&gt;Cozy&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label data-density-option="compact"&gt;
+    &lt;input type="radio" name="density" value="compact" /&gt;
+    &lt;span&gt;Compact&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+              </details>
+
+              <h3>Filters</h3>
+              <p>Radio-based filters that can be submitted via forms (HTMX-friendly).</p>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;form data-board-filters hx-get="/boards/filter"&gt;
+  &lt;fieldset&gt;
+    &lt;legend class="hsx-sr-only"&gt;Filter cards&lt;/legend&gt;
+    &lt;label data-filter data-filter-value="all"&gt;
+      &lt;input type="radio" name="filter" value="all" checked /&gt;
+      &lt;span&gt;All&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label data-filter data-filter-value="golden"&gt;
+      &lt;input type="radio" name="filter" value="golden" /&gt;
+      &lt;span&gt;Golden&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+              </details>
+            </section>
+
+            <section id="api" data-docs-section>
+              <h2>API Reference</h2>
+
+              <h3>Board Attributes</h3>
+              <table data-api-table>
+                <thead>
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Values</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-required>data-board</td>
+                    <td>kanban | any</td>
+                    <td>Required. Marks element as a board container.</td>
+                  </tr>
+                  <tr>
+                    <td>data-board-meta</td>
+                    <td>-</td>
+                    <td>Container for board metadata text.</td>
+                  </tr>
+                  <tr>
+                    <td>data-board-controls</td>
+                    <td>-</td>
+                    <td>Container for board control elements.</td>
+                  </tr>
+                  <tr>
+                    <td>data-board-filters</td>
+                    <td>-</td>
+                    <td>Container for filter form/fieldset.</td>
+                  </tr>
+                  <tr>
+                    <td>data-board-columns</td>
+                    <td>-</td>
+                    <td>Grid container for columns.</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <h3>Column Attributes</h3>
+              <table data-api-table>
+                <thead>
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Values</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-required>data-column</td>
+                    <td>boolean</td>
+                    <td>Required. Marks element as a column.</td>
+                  </tr>
+                  <tr>
+                    <td>data-column-type</td>
+                    <td>maybe | not-now | done</td>
+                    <td>Sets column accent color.</td>
+                  </tr>
+                  <tr>
+                    <td>data-expanded</td>
+                    <td>boolean</td>
+                    <td>Column is expanded (takes more space).</td>
+                  </tr>
+                  <tr>
+                    <td>data-collapsed</td>
+                    <td>boolean</td>
+                    <td>Column is collapsed (reduced height).</td>
+                  </tr>
+                  <tr>
+                    <td>data-column-count</td>
+                    <td>-</td>
+                    <td>Card count badge in column header.</td>
+                  </tr>
+                  <tr>
+                    <td>data-column-chip</td>
+                    <td>-</td>
+                    <td>Styled chip/badge in column header.</td>
+                  </tr>
+                  <tr>
+                    <td>data-column-auto-close</td>
+                    <td>-</td>
+                    <td>Auto-close indicator element.</td>
+                  </tr>
+                  <tr>
+                    <td>data-auto-close-days</td>
+                    <td>number</td>
+                    <td>Days until auto-close (colors indicator).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="css-props" data-docs-section>
+              <h2>CSS Custom Properties</h2>
+
+              <table data-props-table>
+                <thead>
+                  <tr>
+                    <th>Property</th>
+                    <th>Default</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>--hsx-density</td>
+                    <td>1</td>
+                    <td>Density scalar (1 = cozy, 0.82 = compact)</td>
+                  </tr>
+                  <tr>
+                    <td>--hsx-column-color</td>
+                    <td>--hsx-column-color-default</td>
+                    <td>Current column accent color</td>
+                  </tr>
+                  <tr>
+                    <td>--hsx-toggle-width</td>
+                    <td>2.75rem / 2.2rem</td>
+                    <td>Toggle track width (mobile/desktop)</td>
+                  </tr>
+                  <tr>
+                    <td>--hsx-toggle-height</td>
+                    <td>1.5rem / 1.1rem</td>
+                    <td>Toggle track height (mobile/desktop)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="responsive" data-docs-section>
+              <h2>Responsive Behavior</h2>
+              <p>The board uses container queries for responsive layout:</p>
+
+              <table data-props-table>
+                <thead>
+                  <tr>
+                    <th>Container Width</th>
+                    <th>Layout</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>&lt; 50ch</td>
+                    <td>Single column, stacked controls, touch-friendly sizing</td>
+                  </tr>
+                  <tr>
+                    <td>50ch - 80ch</td>
+                    <td>Inline controls, compact toggles</td>
+                  </tr>
+                  <tr>
+                    <td>&gt; 80ch</td>
+                    <td>Three-column grid with dynamic sizing</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <nav data-docs-nav>
+              <a href="card.html" data-nav-prev>
+                <span>Previous</span>
+                <strong>Card</strong>
+              </a>
+              <a href="layout.html" data-nav-next>
+                <span>Next</span>
+                <strong>Layout</strong>
+              </a>
+            </nav>
+          </article>
+        </main>
+      </div>
+    </div>
+
+    <script src="../js/docs.js"></script>
+  </body>
+</html>

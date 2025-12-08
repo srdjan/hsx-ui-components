@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Theme Switch - hsx-ui</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="stylesheet" href="../../css/hsx-foundation.css" />
+    <link rel="stylesheet" href="../../css/hsx-layout.css" />
+    <link rel="stylesheet" href="../../css/hsx-button.css" />
+    <link rel="stylesheet" href="../../css/hsx-theme-switch.css" />
+    <link rel="stylesheet" href="../css/docs.css" />
+  </head>
+  <body>
+    <div data-hsx-ui>
+      <header data-hsx-topbar>
+        <div>
+          <span class="hsx-logo">hsx-ui</span>
+          <span class="hsx-text-muted hsx-topbar-meta">
+            <span class="hsx-mono">v1.0</span>
+          </span>
+        </div>
+
+        <nav aria-label="Topbar controls">
+          <fieldset data-hsx-theme-switch aria-label="Theme">
+            <legend class="hsx-sr-only">Color theme</legend>
+            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
+              <span data-label>Light</span>
+            </button>
+            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
+              <span data-label>Auto</span>
+            </button>
+            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+              <span data-icon aria-hidden="true">&#127769;</span>
+              <span data-label>Dark</span>
+            </button>
+          </fieldset>
+        </nav>
+      </header>
+
+      <div data-hsx-layout>
+        <aside data-hsx-sidebar aria-label="Documentation navigation">
+          <header>
+            <h2>Documentation</h2>
+            <p>hsx-ui v1.0</p>
+          </header>
+
+          <nav aria-label="Docs sections">
+            <section>
+              <h3>Getting Started</h3>
+              <ul role="list">
+                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <h3>Foundation</h3>
+              <ul role="list">
+                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
+                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <h3>Components</h3>
+              <ul role="list">
+                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
+                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
+                <li><a href="board.html" class="hsx-sidebar-link">Board</a></li>
+                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
+                <li><a href="theme-switch.html" class="hsx-sidebar-link hsx-sidebar-link--active">Theme Switch</a></li>
+                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
+                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
+                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
+              </ul>
+            </section>
+          </nav>
+        </aside>
+
+        <main>
+          <article data-docs-article>
+            <header data-docs-header>
+              <div data-breadcrumb aria-label="Breadcrumb">
+                <a href="../index.html">Docs</a>
+                <span aria-hidden="true">/</span>
+                <a href="button.html">Components</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Theme Switch</span>
+              </div>
+              <h1>Theme Switch <span data-status-badge="stable">Stable</span></h1>
+              <p>Three-way toggle for light, dark, and system theme preference.</p>
+            </header>
+
+            <section id="demo" data-docs-section>
+              <h2>Live Demo</h2>
+              <p>Try the theme switcher in the topbar above, or use this demo:</p>
+
+              <div data-demo-container>
+                <div data-demo-stage data-demo-centered>
+                  <fieldset data-hsx-theme-switch aria-label="Theme demo">
+                    <legend class="hsx-sr-only">Color theme</legend>
+                    <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+                      <span data-icon aria-hidden="true">&#9728;&#65039;</span>
+                      <span data-label>Light</span>
+                    </button>
+                    <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+                      <span data-icon aria-hidden="true">&#9881;&#65039;</span>
+                      <span data-label>Auto</span>
+                    </button>
+                    <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+                      <span data-icon aria-hidden="true">&#127769;</span>
+                      <span data-label>Dark</span>
+                    </button>
+                  </fieldset>
+                </div>
+              </div>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>&lt;fieldset data-hsx-theme-switch aria-label="Theme"&gt;
+  &lt;legend class="hsx-sr-only"&gt;Color theme&lt;/legend&gt;
+
+  &lt;button
+    type="button"
+    data-theme-light
+    onclick="document.documentElement.dataset.hsxTheme = 'light'"
+    aria-label="Light theme"&gt;
+    &lt;span data-icon aria-hidden="true"&gt;&amp;#9728;&amp;#65039;&lt;/span&gt;
+    &lt;span data-label&gt;Light&lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;button
+    type="button"
+    data-theme-auto
+    onclick="delete document.documentElement.dataset.hsxTheme"
+    aria-label="System theme"&gt;
+    &lt;span data-icon aria-hidden="true"&gt;&amp;#9881;&amp;#65039;&lt;/span&gt;
+    &lt;span data-label&gt;Auto&lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;button
+    type="button"
+    data-theme-dark
+    onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+    aria-label="Dark theme"&gt;
+    &lt;span data-icon aria-hidden="true"&gt;&amp;#127769;&lt;/span&gt;
+    &lt;span data-label&gt;Dark&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/fieldset&gt;</code></pre>
+              </details>
+            </section>
+
+            <section id="how-it-works" data-docs-section>
+              <h2>How It Works</h2>
+              <p>Theme switching uses the <code>data-hsx-theme</code> attribute on the <code>&lt;html&gt;</code> element:</p>
+
+              <table data-api-table>
+                <thead>
+                  <tr>
+                    <th>State</th>
+                    <th>HTML Attribute</th>
+                    <th>Behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Light</td>
+                    <td><code>data-hsx-theme="light"</code></td>
+                    <td>Forces light theme</td>
+                  </tr>
+                  <tr>
+                    <td>Auto (System)</td>
+                    <td><em>(no attribute)</em></td>
+                    <td>Follows <code>prefers-color-scheme</code></td>
+                  </tr>
+                  <tr>
+                    <td>Dark</td>
+                    <td><code>data-hsx-theme="dark"</code></td>
+                    <td>Forces dark theme</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="api" data-docs-section>
+              <h2>API Reference</h2>
+
+              <table data-api-table>
+                <thead>
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Element</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>data-hsx-theme-switch</td>
+                    <td>fieldset</td>
+                    <td>Container for theme switch buttons</td>
+                  </tr>
+                  <tr>
+                    <td>data-theme-light</td>
+                    <td>button</td>
+                    <td>Light theme button (highlighted when theme="light")</td>
+                  </tr>
+                  <tr>
+                    <td>data-theme-auto</td>
+                    <td>button</td>
+                    <td>Auto/system theme button (highlighted when no theme set)</td>
+                  </tr>
+                  <tr>
+                    <td>data-theme-dark</td>
+                    <td>button</td>
+                    <td>Dark theme button (highlighted when theme="dark")</td>
+                  </tr>
+                  <tr>
+                    <td>data-icon</td>
+                    <td>span</td>
+                    <td>Icon container (hidden on small screens)</td>
+                  </tr>
+                  <tr>
+                    <td>data-label</td>
+                    <td>span</td>
+                    <td>Text label (hidden on small screens)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="persistence" data-docs-section>
+              <h2>Persistence</h2>
+              <p>To persist the user's theme preference, add localStorage handling:</p>
+
+              <details data-code-panel>
+                <summary><button type="button" data-copy-btn>Copy</button></summary>
+                <pre><code>// On page load - restore saved preference
+const savedTheme = localStorage.getItem('hsx-theme');
+if (savedTheme) {
+  document.documentElement.dataset.hsxTheme = savedTheme;
+}
+
+// When setting theme - save to localStorage
+function setTheme(theme) {
+  if (theme === 'auto') {
+    delete document.documentElement.dataset.hsxTheme;
+    localStorage.removeItem('hsx-theme');
+  } else {
+    document.documentElement.dataset.hsxTheme = theme;
+    localStorage.setItem('hsx-theme', theme);
+  }
+}</code></pre>
+              </details>
+            </section>
+
+            <nav data-docs-nav>
+              <a href="dialog.html" data-nav-prev>
+                <span>Previous</span>
+                <strong>Dialog</strong>
+              </a>
+              <a href="mark.html" data-nav-next>
+                <span>Next</span>
+                <strong>Mark</strong>
+              </a>
+            </nav>
+          </article>
+        </main>
+      </div>
+    </div>
+
+    <script src="../js/docs.js"></script>
+  </body>
+</html>

@@ -1,0 +1,717 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   HSX-UI DOCUMENTATION STYLES
+
+   Extends the hsx-ui library for component documentation pages.
+   Uses data attributes for styling hooks, consistent with library philosophy.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Documentation Article Layout
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-docs-article] {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-block-end: var(--hsx-space-xl);
+}
+
+[data-docs-header] {
+  margin-block-end: var(--hsx-space-lg);
+  padding-block-end: var(--hsx-space-md);
+  border-bottom: 1px solid var(--hsx-border-subtle);
+}
+
+[data-docs-header] h1 {
+  font-size: clamp(1.5rem, 4vw + 0.8rem, 2.25rem);
+  line-height: 1.2;
+  margin: 0 0 var(--hsx-space-sm);
+}
+
+[data-docs-header] > p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--hsx-text-secondary);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Breadcrumb Navigation
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-breadcrumb] {
+  display: flex;
+  align-items: center;
+  gap: 0.5ch;
+  font-size: 0.85rem;
+  margin-block-end: var(--hsx-space-sm);
+}
+
+[data-breadcrumb] a {
+  color: var(--hsx-text-muted);
+  text-decoration: none;
+}
+
+[data-breadcrumb] a:hover {
+  color: var(--hsx-color-link);
+}
+
+[data-breadcrumb] span[aria-hidden] {
+  color: var(--hsx-text-muted);
+}
+
+[data-breadcrumb] span[aria-current] {
+  color: var(--hsx-text-secondary);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Documentation Sections
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-docs-section] {
+  margin-block-start: var(--hsx-space-xl);
+}
+
+[data-docs-section] > h2 {
+  font-size: 1.35rem;
+  margin: 0 0 var(--hsx-space-md);
+  padding-block-end: var(--hsx-space-sm);
+  border-bottom: 1px solid var(--hsx-border-faint);
+}
+
+[data-docs-section] > h3 {
+  font-size: 1.1rem;
+  margin: var(--hsx-space-lg) 0 var(--hsx-space-sm);
+}
+
+[data-docs-section] > p {
+  margin: 0 0 var(--hsx-space-md);
+  line-height: 1.6;
+  color: var(--hsx-text-secondary);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Demo Container - Live component previews
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-demo-container] {
+  margin-block: var(--hsx-space-md);
+  border: 1px solid var(--hsx-border-subtle);
+  border-radius: var(--hsx-radius-md);
+  overflow: hidden;
+}
+
+[data-demo-stage] {
+  padding: var(--hsx-space-lg);
+  background:
+    linear-gradient(45deg,
+      color-mix(in srgb, var(--hsx-color-ink) 3%, transparent) 25%,
+      transparent 25%),
+    linear-gradient(-45deg,
+      color-mix(in srgb, var(--hsx-color-ink) 3%, transparent) 25%,
+      transparent 25%),
+    linear-gradient(45deg,
+      transparent 75%,
+      color-mix(in srgb, var(--hsx-color-ink) 3%, transparent) 75%),
+    linear-gradient(-45deg,
+      transparent 75%,
+      color-mix(in srgb, var(--hsx-color-ink) 3%, transparent) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+/* Center demo content by default */
+[data-demo-stage][data-demo-centered] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 8rem;
+}
+
+/* Demo controls panel */
+[data-demo-controls] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hsx-space-sm) var(--hsx-space-md);
+  padding: var(--hsx-space-sm) var(--hsx-space-md);
+  background: color-mix(in srgb, var(--hsx-color-canvas) 94%, var(--hsx-color-ink));
+  border-top: 1px solid var(--hsx-border-faint);
+  font-size: 0.85rem;
+}
+
+[data-demo-controls] label {
+  display: flex;
+  align-items: center;
+  gap: 0.5ch;
+  cursor: pointer;
+  color: var(--hsx-text-secondary);
+}
+
+[data-demo-controls] label:has(:checked) {
+  color: var(--hsx-color-link);
+}
+
+[data-demo-controls] input[type="checkbox"],
+[data-demo-controls] input[type="radio"] {
+  margin: 0;
+  accent-color: var(--hsx-color-link);
+}
+
+[data-demo-controls] select {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--hsx-border-subtle);
+  border-radius: var(--hsx-radius-sm);
+  background: var(--hsx-color-canvas);
+  color: var(--hsx-color-ink);
+  font-size: inherit;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Code Panel - Collapsible HTML snippets
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-code-panel] {
+  margin-block: var(--hsx-space-sm);
+  background: color-mix(in srgb, var(--hsx-color-canvas) 94%, var(--hsx-color-ink));
+  border: 1px solid var(--hsx-border-subtle);
+  border-radius: var(--hsx-radius-md);
+  overflow: hidden;
+}
+
+[data-code-panel] > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  color: var(--hsx-text-secondary);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+[data-code-panel] > summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-code-panel] > summary::before {
+  content: "View HTML";
+}
+
+[data-code-panel][open] > summary::before {
+  content: "Hide HTML";
+}
+
+[data-code-panel] > summary::after {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease;
+}
+
+[data-code-panel][open] > summary::after {
+  transform: rotate(45deg);
+}
+
+[data-code-panel] > summary:hover {
+  color: var(--hsx-color-link);
+}
+
+/* Copy button inside summary */
+[data-copy-btn] {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--hsx-border-subtle);
+  border-radius: var(--hsx-radius-sm);
+  background: var(--hsx-color-canvas);
+  color: var(--hsx-text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 100ms, color 100ms;
+}
+
+[data-copy-btn]:hover {
+  border-color: var(--hsx-color-link);
+  color: var(--hsx-color-link);
+}
+
+[data-copy-btn][data-copied] {
+  border-color: var(--hsx-color-positive);
+  color: var(--hsx-color-positive);
+}
+
+/* Code block inside panel */
+[data-code-panel] pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  border-top: 1px solid var(--hsx-border-faint);
+}
+
+[data-code-panel] code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--hsx-color-ink);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   API Reference Table
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-api-table] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-block: var(--hsx-space-md);
+}
+
+[data-api-table] th,
+[data-api-table] td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--hsx-border-faint);
+}
+
+[data-api-table] th {
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hsx-text-muted);
+  background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+}
+
+[data-api-table] td:first-child {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--hsx-color-link);
+}
+
+[data-api-table] td:nth-child(2) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  color: var(--hsx-text-muted);
+}
+
+[data-api-table] tbody tr:hover {
+  background: color-mix(in srgb, var(--hsx-color-link) 5%, var(--hsx-color-canvas));
+}
+
+/* Required indicator */
+[data-required]::after {
+  content: " *";
+  color: var(--hsx-color-negative);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CSS Properties Table
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-props-table] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-block: var(--hsx-space-md);
+}
+
+[data-props-table] th,
+[data-props-table] td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--hsx-border-faint);
+}
+
+[data-props-table] th {
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hsx-text-muted);
+  background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+}
+
+[data-props-table] td:first-child {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* Color swatch for color properties */
+[data-swatch] {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  margin-inline-end: 0.5ch;
+  border-radius: 2px;
+  border: 1px solid var(--hsx-border-subtle);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Variations Grid
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-variation] {
+  margin-block: var(--hsx-space-lg);
+  padding-block-start: var(--hsx-space-md);
+  border-top: 1px solid var(--hsx-border-faint);
+}
+
+[data-variation]:first-child {
+  border-top: none;
+  padding-block-start: 0;
+}
+
+[data-variation] > h3 {
+  font-size: 1rem;
+  margin: 0 0 var(--hsx-space-sm);
+}
+
+[data-variation] > p {
+  margin: 0 0 var(--hsx-space-sm);
+  font-size: 0.9rem;
+  color: var(--hsx-text-muted);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   On This Page - Sticky navigation
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-on-this-page] {
+  position: sticky;
+  top: var(--hsx-space-md);
+  padding: var(--hsx-space-md);
+  font-size: 0.85rem;
+}
+
+[data-on-this-page] > h4 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hsx-text-muted);
+  margin: 0 0 var(--hsx-space-sm);
+}
+
+[data-on-this-page] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-on-this-page] li {
+  margin-block: 0.25rem;
+}
+
+[data-on-this-page] a {
+  display: block;
+  padding: 0.25rem 0;
+  color: var(--hsx-text-secondary);
+  text-decoration: none;
+  transition: color 100ms;
+}
+
+[data-on-this-page] a:hover {
+  color: var(--hsx-color-link);
+}
+
+[data-on-this-page] a[aria-current="true"] {
+  color: var(--hsx-color-link);
+  font-weight: 500;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Article Navigation (Prev/Next)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-docs-nav] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--hsx-space-md);
+  margin-block-start: var(--hsx-space-xl);
+  padding-block-start: var(--hsx-space-lg);
+  border-top: 1px solid var(--hsx-border-subtle);
+}
+
+[data-docs-nav] a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--hsx-space-md);
+  border: 1px solid var(--hsx-border-subtle);
+  border-radius: var(--hsx-radius-md);
+  text-decoration: none;
+  transition: border-color 100ms ease, background 100ms ease;
+}
+
+[data-docs-nav] a:hover {
+  border-color: var(--hsx-color-link);
+  background: color-mix(in srgb, var(--hsx-color-link) 5%, var(--hsx-color-canvas));
+}
+
+[data-docs-nav] a span {
+  font-size: 0.75rem;
+  color: var(--hsx-text-muted);
+}
+
+[data-docs-nav] a strong {
+  color: var(--hsx-color-ink);
+  font-size: 0.95rem;
+}
+
+[data-nav-next] {
+  text-align: right;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Sidebar Navigation - Documentation specific
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.hsx-sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  min-height: 2.25rem;
+  border-radius: var(--hsx-radius-sm);
+  color: var(--hsx-text-secondary);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: background 100ms ease, color 100ms ease;
+}
+
+.hsx-sidebar-link:hover {
+  background: color-mix(in srgb, var(--hsx-color-link) 10%, var(--hsx-color-canvas));
+}
+
+.hsx-sidebar-link--active {
+  background: color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas));
+  color: var(--hsx-color-link);
+  font-weight: 500;
+}
+
+[data-hsx-sidebar] section {
+  margin-block-end: var(--hsx-space-md);
+}
+
+[data-hsx-sidebar] section h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hsx-text-muted);
+  margin: 0 0 0.5rem 0.75rem;
+}
+
+[data-hsx-sidebar] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Show sidebar by default on desktop */
+@media (min-width: 800px) {
+  [data-hsx-ui] aside[data-hsx-sidebar] {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Color Swatches - Foundation colors page
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-color-grid] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--hsx-space-md);
+  margin-block: var(--hsx-space-md);
+}
+
+[data-color-swatch] {
+  border: 1px solid var(--hsx-border-subtle);
+  border-radius: var(--hsx-radius-md);
+  overflow: hidden;
+}
+
+[data-color-swatch] > div:first-child {
+  height: 5rem;
+}
+
+[data-color-swatch] > div:last-child {
+  padding: 0.6rem 0.8rem;
+  background: var(--hsx-color-canvas);
+}
+
+[data-color-swatch] code {
+  display: block;
+  font-size: 0.8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-color-swatch] span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--hsx-text-muted);
+  margin-block-start: 0.25rem;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Spacing Scale - Foundation spacing page
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-spacing-scale] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hsx-space-sm);
+  margin-block: var(--hsx-space-md);
+}
+
+[data-spacing-item] {
+  display: flex;
+  align-items: center;
+  gap: var(--hsx-space-md);
+}
+
+[data-spacing-item] > div:first-child {
+  width: 8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--hsx-text-secondary);
+}
+
+[data-spacing-bar] {
+  height: 1.5rem;
+  background: var(--hsx-color-link);
+  border-radius: var(--hsx-radius-sm);
+  opacity: 0.7;
+}
+
+[data-spacing-item] > div:last-child {
+  font-size: 0.8rem;
+  color: var(--hsx-text-muted);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Inline Code
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-docs-section] code:not(pre code) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.15em 0.4em;
+  border-radius: var(--hsx-radius-sm);
+  background: color-mix(in srgb, var(--hsx-color-link) 10%, var(--hsx-color-canvas));
+  color: var(--hsx-color-link);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Installation Steps
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-install-step] {
+  display: flex;
+  gap: var(--hsx-space-md);
+  margin-block: var(--hsx-space-md);
+  padding: var(--hsx-space-md);
+  background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+  border-radius: var(--hsx-radius-md);
+}
+
+[data-install-step] > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  background: var(--hsx-color-link);
+  color: var(--hsx-color-canvas);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 50%;
+}
+
+[data-install-step] > div {
+  flex: 1;
+}
+
+[data-install-step] > div > strong {
+  display: block;
+  margin-block-end: 0.25rem;
+}
+
+[data-install-step] > div > p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--hsx-text-muted);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Quick Reference Cards
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-quick-ref] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--hsx-space-md);
+  margin-block: var(--hsx-space-md);
+}
+
+[data-quick-ref] > a {
+  display: flex;
+  flex-direction: column;
+  padding: var(--hsx-space-md);
+  border: 1px solid var(--hsx-border-subtle);
+  border-radius: var(--hsx-radius-md);
+  text-decoration: none;
+  transition: border-color 100ms, background 100ms, transform 100ms;
+}
+
+[data-quick-ref] > a:hover {
+  border-color: var(--hsx-color-link);
+  background: color-mix(in srgb, var(--hsx-color-link) 5%, var(--hsx-color-canvas));
+  transform: translateY(-2px);
+}
+
+[data-quick-ref] > a > strong {
+  color: var(--hsx-color-ink);
+  margin-block-end: 0.25rem;
+}
+
+[data-quick-ref] > a > span {
+  font-size: 0.85rem;
+  color: var(--hsx-text-muted);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Component Status Badges
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-status-badge] {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 1rem;
+  margin-inline-start: 0.5rem;
+  vertical-align: middle;
+}
+
+[data-status-badge="stable"] {
+  background: color-mix(in srgb, var(--hsx-color-positive) 20%, var(--hsx-color-canvas));
+  color: var(--hsx-color-positive);
+}
+
+[data-status-badge="beta"] {
+  background: color-mix(in srgb, var(--hsx-color-link) 20%, var(--hsx-color-canvas));
+  color: var(--hsx-color-link);
+}
+
+[data-status-badge="experimental"] {
+  background: color-mix(in srgb, var(--hsx-color-negative) 20%, var(--hsx-color-canvas));
+  color: var(--hsx-color-negative);
+}
