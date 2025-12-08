@@ -1,0 +1,182 @@
+/**
+ * hsx-layout-centered.css
+ * Centered content layout for articles, marketing pages, and landing pages
+ * Max-width container with responsive padding and optional header/footer
+ */
+
+@layer components {
+  /* ===== Centered Container ===== */
+  [data-hsx-ui] [data-hsx-centered] {
+    --hsx-centered-width: 65ch;
+    --hsx-centered-padding-inline: var(--hsx-space-md);
+    --hsx-centered-padding-block: var(--hsx-space-lg);
+    --hsx-centered-header-bg: var(--hsx-color-canvas);
+    --hsx-centered-footer-bg: transparent;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    container-type: inline-size;
+    container-name: hsx-centered;
+  }
+
+  /* ===== Width Variants ===== */
+  [data-hsx-ui] [data-hsx-centered="narrow"] {
+    --hsx-centered-width: 45ch;
+  }
+
+  [data-hsx-ui] [data-hsx-centered],
+  [data-hsx-ui] [data-hsx-centered="default"] {
+    --hsx-centered-width: 65ch;
+  }
+
+  [data-hsx-ui] [data-hsx-centered="wide"] {
+    --hsx-centered-width: 90ch;
+  }
+
+  [data-hsx-ui] [data-hsx-centered="full"] {
+    --hsx-centered-width: 100%;
+  }
+
+  /* ===== Header ===== */
+  [data-hsx-ui] [data-hsx-centered-header] {
+    width: 100%;
+    max-width: var(--hsx-centered-width);
+    margin-inline: auto;
+    padding-inline: var(--hsx-centered-padding-inline);
+    padding-block: var(--hsx-space-md);
+  }
+
+  /* Sticky header variant */
+  [data-hsx-ui] [data-hsx-centered-header="sticky"] {
+    position: sticky;
+    top: 0;
+    max-width: 100%;
+    background: var(--hsx-centered-header-bg);
+    border-bottom: 1px solid var(--hsx-border-faint);
+    z-index: 10;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  [data-hsx-ui] [data-hsx-centered-header="sticky"] > * {
+    max-width: var(--hsx-centered-width);
+    margin-inline: auto;
+  }
+
+  /* ===== Content Area ===== */
+  [data-hsx-ui] [data-hsx-centered-content] {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: var(--hsx-centered-width);
+    margin-inline: auto;
+    padding-inline: var(--hsx-centered-padding-inline);
+    padding-block: var(--hsx-centered-padding-block);
+  }
+
+  /* Prose spacing for content */
+  [data-hsx-ui] [data-hsx-centered-content] > * + * {
+    margin-block-start: var(--hsx-space-md);
+  }
+
+  [data-hsx-ui] [data-hsx-centered-content] h1,
+  [data-hsx-ui] [data-hsx-centered-content] h2,
+  [data-hsx-ui] [data-hsx-centered-content] h3 {
+    margin-block-start: var(--hsx-space-xl);
+  }
+
+  [data-hsx-ui] [data-hsx-centered-content] h1:first-child,
+  [data-hsx-ui] [data-hsx-centered-content] h2:first-child,
+  [data-hsx-ui] [data-hsx-centered-content] h3:first-child {
+    margin-block-start: 0;
+  }
+
+  /* ===== Footer ===== */
+  [data-hsx-ui] [data-hsx-centered-footer] {
+    width: 100%;
+    max-width: var(--hsx-centered-width);
+    margin-inline: auto;
+    padding-inline: var(--hsx-centered-padding-inline);
+    padding-block: var(--hsx-space-md);
+    border-top: 1px solid var(--hsx-border-faint);
+    background: var(--hsx-centered-footer-bg);
+  }
+
+  /* ===== Full-Bleed Sections ===== */
+  [data-hsx-ui] [data-hsx-centered] [data-full-bleed] {
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(-50vw + 50%);
+    padding-inline: var(--hsx-centered-padding-inline);
+  }
+
+  /* Full-bleed with background */
+  [data-hsx-ui] [data-hsx-centered] [data-full-bleed="filled"] {
+    background: var(--hsx-color-canvas-inset);
+    padding-block: var(--hsx-space-xl);
+  }
+
+  /* Constrained content within full-bleed */
+  [data-hsx-ui] [data-hsx-centered] [data-full-bleed] > * {
+    max-width: var(--hsx-centered-width);
+    margin-inline: auto;
+  }
+
+  /* ===== Responsive Padding ===== */
+  @container hsx-centered (min-width: 40rem) {
+    [data-hsx-ui] [data-hsx-centered] {
+      --hsx-centered-padding-inline: var(--hsx-space-lg);
+    }
+  }
+
+  @container hsx-centered (min-width: 60rem) {
+    [data-hsx-ui] [data-hsx-centered] {
+      --hsx-centered-padding-inline: var(--hsx-space-xl);
+    }
+  }
+
+  /* ===== Hero Section ===== */
+  [data-hsx-ui] [data-hsx-centered-hero] {
+    width: 100%;
+    max-width: var(--hsx-centered-width);
+    margin-inline: auto;
+    padding-inline: var(--hsx-centered-padding-inline);
+    padding-block: var(--hsx-space-2xl);
+    text-align: center;
+  }
+
+  [data-hsx-ui] [data-hsx-centered-hero] h1 {
+    font-size: clamp(2rem, 5vw + 1rem, 3.5rem);
+    line-height: 1.1;
+    margin-block-end: var(--hsx-space-md);
+  }
+
+  [data-hsx-ui] [data-hsx-centered-hero] p {
+    font-size: 1.125rem;
+    color: var(--hsx-text-secondary);
+    max-width: 50ch;
+    margin-inline: auto;
+  }
+
+  /* ===== Two-Column Layout Within Centered ===== */
+  [data-hsx-ui] [data-hsx-centered-columns] {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--hsx-space-lg);
+  }
+
+  @container hsx-centered (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-centered-columns] {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    [data-hsx-ui] [data-hsx-centered-columns="sidebar"] {
+      grid-template-columns: 1fr 18rem;
+    }
+
+    [data-hsx-ui] [data-hsx-centered-columns="sidebar-left"] {
+      grid-template-columns: 18rem 1fr;
+    }
+  }
+}

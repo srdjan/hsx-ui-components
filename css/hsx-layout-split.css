@@ -1,0 +1,321 @@
+/**
+ * hsx-layout-split.css
+ * Two-panel split layout (horizontal or vertical)
+ * Supports various ratio presets and responsive stacking
+ */
+
+@layer components {
+  /* ===== Split Container ===== */
+  [data-hsx-ui] [data-hsx-split] {
+    --hsx-split-ratio: 0.5;
+    --hsx-split-min-primary: 12rem;
+    --hsx-split-min-secondary: 12rem;
+    --hsx-split-divider-size: 1px;
+    --hsx-split-divider-color: var(--hsx-border-default);
+    --hsx-split-gap: 0;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    container-type: inline-size;
+    container-name: hsx-split;
+  }
+
+  /* ===== Primary Pane ===== */
+  [data-hsx-ui] [data-hsx-split-primary] {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+  }
+
+  /* ===== Secondary Pane ===== */
+  [data-hsx-ui] [data-hsx-split-secondary] {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+  }
+
+  /* ===== Divider ===== */
+  [data-hsx-ui] [data-hsx-split-divider] {
+    flex: 0 0 var(--hsx-split-divider-size);
+    background: var(--hsx-split-divider-color);
+  }
+
+  /* Interactive divider for resizing (when paired with JS) */
+  [data-hsx-ui] [data-hsx-split-divider="resize"] {
+    flex: 0 0 0.5rem;
+    background: var(--hsx-color-canvas-inset);
+    cursor: col-resize;
+    transition: background-color 0.15s ease;
+  }
+
+  [data-hsx-ui] [data-hsx-split-divider="resize"]:hover {
+    background: var(--hsx-color-link);
+  }
+
+  /* ===== Desktop: Horizontal Split (side-by-side) ===== */
+  @container hsx-split (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-split] {
+      flex-direction: row;
+    }
+
+    [data-hsx-ui] [data-hsx-split-primary] {
+      flex: var(--hsx-split-ratio) 1 0;
+      min-width: var(--hsx-split-min-primary);
+    }
+
+    [data-hsx-ui] [data-hsx-split-secondary] {
+      flex: calc(1 - var(--hsx-split-ratio)) 1 0;
+      min-width: var(--hsx-split-min-secondary);
+    }
+
+    [data-hsx-ui] [data-hsx-split-divider="resize"] {
+      cursor: col-resize;
+    }
+  }
+
+  /* ===== Vertical Split (top/bottom) ===== */
+  [data-hsx-ui] [data-hsx-split="vertical"] {
+    flex-direction: column;
+  }
+
+  @container hsx-split (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-split="vertical"] {
+      flex-direction: column;
+    }
+
+    [data-hsx-ui] [data-hsx-split="vertical"] [data-hsx-split-primary] {
+      min-width: auto;
+      min-height: var(--hsx-split-min-primary);
+    }
+
+    [data-hsx-ui] [data-hsx-split="vertical"] [data-hsx-split-secondary] {
+      min-width: auto;
+      min-height: var(--hsx-split-min-secondary);
+    }
+
+    [data-hsx-ui] [data-hsx-split="vertical"] [data-hsx-split-divider="resize"] {
+      cursor: row-resize;
+    }
+  }
+
+  /* ===== Ratio Presets ===== */
+  [data-hsx-ui] [data-hsx-split="30-70"] {
+    --hsx-split-ratio: 0.3;
+  }
+
+  [data-hsx-ui] [data-hsx-split="40-60"] {
+    --hsx-split-ratio: 0.4;
+  }
+
+  [data-hsx-ui] [data-hsx-split="50-50"] {
+    --hsx-split-ratio: 0.5;
+  }
+
+  [data-hsx-ui] [data-hsx-split="60-40"] {
+    --hsx-split-ratio: 0.6;
+  }
+
+  [data-hsx-ui] [data-hsx-split="70-30"] {
+    --hsx-split-ratio: 0.7;
+  }
+
+  /* Sidebar-style presets */
+  [data-hsx-ui] [data-hsx-split="sidebar"] {
+    --hsx-split-ratio: 0.25;
+    --hsx-split-min-primary: 16rem;
+  }
+
+  [data-hsx-ui] [data-hsx-split="sidebar-right"] {
+    --hsx-split-ratio: 0.75;
+    --hsx-split-min-secondary: 16rem;
+  }
+
+  /* ===== Gapped Variant ===== */
+  [data-hsx-ui] [data-hsx-split="gapped"] {
+    --hsx-split-gap: var(--hsx-space-md);
+    gap: var(--hsx-split-gap);
+  }
+
+  [data-hsx-ui] [data-hsx-split="gapped"] [data-hsx-split-divider] {
+    display: none;
+  }
+
+  /* ===== Bordered Panes ===== */
+  [data-hsx-ui] [data-hsx-split="bordered"] [data-hsx-split-primary],
+  [data-hsx-ui] [data-hsx-split="bordered"] [data-hsx-split-secondary] {
+    border: 1px solid var(--hsx-border-default);
+    border-radius: var(--hsx-radius-md);
+  }
+
+  [data-hsx-ui] [data-hsx-split="bordered"] {
+    gap: var(--hsx-space-sm);
+    padding: var(--hsx-space-sm);
+  }
+
+  [data-hsx-ui] [data-hsx-split="bordered"] [data-hsx-split-divider] {
+    display: none;
+  }
+
+  /* ===== Filled Background Variant ===== */
+  [data-hsx-ui] [data-hsx-split="filled"] [data-hsx-split-primary] {
+    background: var(--hsx-color-canvas-inset);
+  }
+
+  /* ===== Fixed Primary Width (not ratio-based) ===== */
+  @container hsx-split (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-split="fixed-primary"] [data-hsx-split-primary] {
+      flex: 0 0 var(--hsx-split-min-primary);
+    }
+
+    [data-hsx-ui] [data-hsx-split="fixed-primary"] [data-hsx-split-secondary] {
+      flex: 1 1 auto;
+    }
+  }
+
+  /* ===== Fixed Secondary Width ===== */
+  @container hsx-split (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-split="fixed-secondary"] [data-hsx-split-primary] {
+      flex: 1 1 auto;
+    }
+
+    [data-hsx-ui] [data-hsx-split="fixed-secondary"] [data-hsx-split-secondary] {
+      flex: 0 0 var(--hsx-split-min-secondary);
+    }
+  }
+
+  /* ===== Pane Content Padding ===== */
+  [data-hsx-ui] [data-hsx-split-content] {
+    padding: var(--hsx-space-md);
+  }
+
+  [data-hsx-ui] [data-hsx-split-content="flush"] {
+    padding: 0;
+  }
+
+  [data-hsx-ui] [data-hsx-split-content="lg"] {
+    padding: var(--hsx-space-lg);
+  }
+
+  /* ===== Collapsible Pane Support ===== */
+  [data-hsx-ui] [data-hsx-split-primary][data-collapsed] {
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 3rem;
+    overflow: hidden;
+  }
+
+  [data-hsx-ui] [data-hsx-split-secondary][data-collapsed] {
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 3rem;
+    overflow: hidden;
+  }
+
+  /* Collapsed state for vertical split */
+  [data-hsx-ui] [data-hsx-split="vertical"] [data-hsx-split-primary][data-collapsed],
+  [data-hsx-ui] [data-hsx-split="vertical"] [data-hsx-split-secondary][data-collapsed] {
+    width: auto;
+    height: 3rem;
+    min-height: 0;
+  }
+
+  /* ===== Collapse Toggle Button ===== */
+  [data-hsx-ui] [data-hsx-split-toggle] {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--hsx-color-canvas);
+    border: 1px solid var(--hsx-border-default);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition:
+      background-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  [data-hsx-ui] [data-hsx-split-toggle]:hover {
+    background: var(--hsx-color-canvas-raised);
+  }
+
+  /* ===== Responsive: Always Stack on Mobile ===== */
+  @container hsx-split (max-width: 49.999rem) {
+    [data-hsx-ui] [data-hsx-split] {
+      flex-direction: column;
+    }
+
+    [data-hsx-ui] [data-hsx-split-primary],
+    [data-hsx-ui] [data-hsx-split-secondary] {
+      flex: 1 1 auto;
+      min-width: auto;
+      min-height: auto;
+    }
+
+    [data-hsx-ui] [data-hsx-split-divider="resize"] {
+      cursor: row-resize;
+      height: 0.5rem;
+      width: auto;
+    }
+
+    /* Hide collapsed state on mobile */
+    [data-hsx-ui] [data-hsx-split-primary][data-collapsed],
+    [data-hsx-ui] [data-hsx-split-secondary][data-collapsed] {
+      width: auto;
+      height: auto;
+      overflow: visible;
+    }
+  }
+
+  /* ===== Priority Variant: Hide Secondary on Mobile ===== */
+  @container hsx-split (max-width: 49.999rem) {
+    [data-hsx-ui] [data-hsx-split="priority-primary"] [data-hsx-split-secondary] {
+      display: none;
+    }
+
+    [data-hsx-ui] [data-hsx-split="priority-secondary"] [data-hsx-split-primary] {
+      display: none;
+    }
+  }
+
+  /* ===== Full Height Variant ===== */
+  [data-hsx-ui] [data-hsx-split="full-height"] {
+    height: 100vh;
+    min-height: auto;
+  }
+
+  /* ===== App-Style Split (no scroll on container) ===== */
+  [data-hsx-ui] [data-hsx-split="app"] {
+    position: fixed;
+    inset: 0;
+    min-height: auto;
+    height: 100%;
+  }
+
+  /* ===== Header/Content Split Within Pane ===== */
+  [data-hsx-ui] [data-hsx-split-pane-header] {
+    flex: 0 0 auto;
+    padding: var(--hsx-space-sm) var(--hsx-space-md);
+    border-bottom: 1px solid var(--hsx-border-faint);
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  [data-hsx-ui] [data-hsx-split-pane-body] {
+    flex: 1 1 auto;
+    overflow: auto;
+  }
+
+  /* Make panes flex containers for header/body pattern */
+  [data-hsx-ui] [data-hsx-split-primary]:has([data-hsx-split-pane-header]),
+  [data-hsx-ui] [data-hsx-split-secondary]:has([data-hsx-split-pane-header]) {
+    display: flex;
+    flex-direction: column;
+  }
+}

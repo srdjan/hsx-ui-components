@@ -1,0 +1,260 @@
+/**
+ * hsx-layout-holy-grail.css
+ * Classic "Holy Grail" layout with header, footer, optional sidebars, and main content
+ * Uses CSS Grid with :has() for automatic layout adjustments
+ */
+
+@layer components {
+  /* ===== Holy Grail Container ===== */
+  [data-hsx-ui] [data-hsx-holy-grail] {
+    --hsx-holy-grail-header-height: auto;
+    --hsx-holy-grail-footer-height: auto;
+    --hsx-holy-grail-left-width: 16rem;
+    --hsx-holy-grail-right-width: 14rem;
+    --hsx-holy-grail-gap: var(--hsx-space-md);
+    --hsx-holy-grail-header-bg: transparent;
+    --hsx-holy-grail-footer-bg: transparent;
+    --hsx-holy-grail-sidebar-bg: transparent;
+
+    display: grid;
+    grid-template-areas:
+      "header"
+      "left"
+      "main"
+      "right"
+      "footer";
+    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-columns: 1fr;
+    gap: var(--hsx-holy-grail-gap);
+    min-height: 100vh;
+
+    container-type: inline-size;
+    container-name: hsx-holy-grail;
+  }
+
+  /* ===== Header ===== */
+  [data-hsx-ui] [data-hsx-holy-grail-header] {
+    grid-area: header;
+    padding: var(--hsx-space-md);
+    background: var(--hsx-holy-grail-header-bg);
+  }
+
+  [data-hsx-ui] [data-hsx-holy-grail-header="sticky"] {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--hsx-color-canvas);
+    border-bottom: 1px solid var(--hsx-border-faint);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* ===== Footer ===== */
+  [data-hsx-ui] [data-hsx-holy-grail-footer] {
+    grid-area: footer;
+    padding: var(--hsx-space-md);
+    background: var(--hsx-holy-grail-footer-bg);
+    border-top: 1px solid var(--hsx-border-faint);
+  }
+
+  /* ===== Left Sidebar ===== */
+  [data-hsx-ui] [data-hsx-holy-grail-left] {
+    grid-area: left;
+    padding: var(--hsx-space-md);
+    background: var(--hsx-holy-grail-sidebar-bg);
+  }
+
+  /* ===== Right Sidebar ===== */
+  [data-hsx-ui] [data-hsx-holy-grail-right] {
+    grid-area: right;
+    padding: var(--hsx-space-md);
+    background: var(--hsx-holy-grail-sidebar-bg);
+  }
+
+  /* ===== Main Content ===== */
+  [data-hsx-ui] [data-hsx-holy-grail-main] {
+    grid-area: main;
+    padding: var(--hsx-space-md);
+    min-width: 0; /* Prevent grid blowout */
+    overflow: auto;
+  }
+
+  /* ===== Desktop: 3-Column Layout ===== */
+  @container hsx-holy-grail (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-holy-grail] {
+      grid-template-areas:
+        "header header header"
+        "left   main   right"
+        "footer footer footer";
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns:
+        var(--hsx-holy-grail-left-width)
+        1fr
+        var(--hsx-holy-grail-right-width);
+    }
+
+    /* Sticky sidebars on desktop */
+    [data-hsx-ui] [data-hsx-holy-grail-left],
+    [data-hsx-ui] [data-hsx-holy-grail-right] {
+      position: sticky;
+      top: var(--hsx-space-md);
+      align-self: start;
+      max-height: calc(100vh - var(--hsx-space-lg));
+      overflow-y: auto;
+    }
+  }
+
+  /* ===== Auto-Adjust When Left Sidebar Missing ===== */
+  @container hsx-holy-grail (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-holy-grail]:not(:has([data-hsx-holy-grail-left])) {
+      grid-template-areas:
+        "header header"
+        "main   right"
+        "footer footer";
+      grid-template-columns: 1fr var(--hsx-holy-grail-right-width);
+    }
+  }
+
+  /* ===== Auto-Adjust When Right Sidebar Missing ===== */
+  @container hsx-holy-grail (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-holy-grail]:not(:has([data-hsx-holy-grail-right])) {
+      grid-template-areas:
+        "header header"
+        "left   main"
+        "footer footer";
+      grid-template-columns: var(--hsx-holy-grail-left-width) 1fr;
+    }
+  }
+
+  /* ===== Auto-Adjust When Both Sidebars Missing ===== */
+  @container hsx-holy-grail (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-holy-grail]:not(:has([data-hsx-holy-grail-left])):not(:has([data-hsx-holy-grail-right])) {
+      grid-template-areas:
+        "header"
+        "main"
+        "footer";
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ===== Auto-Adjust When Header Missing ===== */
+  [data-hsx-ui] [data-hsx-holy-grail]:not(:has([data-hsx-holy-grail-header])) {
+    grid-template-areas:
+      "left"
+      "main"
+      "right"
+      "footer";
+    grid-template-rows: auto 1fr auto auto;
+  }
+
+  @container hsx-holy-grail (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-holy-grail]:not(:has([data-hsx-holy-grail-header])) {
+      grid-template-areas:
+        "left main right"
+        "footer footer footer";
+      grid-template-rows: 1fr auto;
+    }
+  }
+
+  /* ===== Auto-Adjust When Footer Missing ===== */
+  [data-hsx-ui] [data-hsx-holy-grail]:not(:has([data-hsx-holy-grail-footer])) {
+    grid-template-areas:
+      "header"
+      "left"
+      "main"
+      "right";
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  @container hsx-holy-grail (min-width: 50rem) {
+    [data-hsx-ui] [data-hsx-holy-grail]:not(:has([data-hsx-holy-grail-footer])) {
+      grid-template-areas:
+        "header header header"
+        "left   main   right";
+      grid-template-rows: auto 1fr;
+    }
+  }
+
+  /* ===== Bordered Variant ===== */
+  [data-hsx-ui] [data-hsx-holy-grail="bordered"] [data-hsx-holy-grail-left] {
+    border-right: 1px solid var(--hsx-border-faint);
+  }
+
+  [data-hsx-ui] [data-hsx-holy-grail="bordered"] [data-hsx-holy-grail-right] {
+    border-left: 1px solid var(--hsx-border-faint);
+  }
+
+  /* ===== Filled Sidebar Variant ===== */
+  [data-hsx-ui] [data-hsx-holy-grail="filled"] [data-hsx-holy-grail-left],
+  [data-hsx-ui] [data-hsx-holy-grail="filled"] [data-hsx-holy-grail-right] {
+    background: var(--hsx-color-canvas-inset);
+  }
+
+  /* ===== Compact Variant ===== */
+  [data-hsx-ui] [data-hsx-holy-grail="compact"] {
+    --hsx-holy-grail-gap: var(--hsx-space-sm);
+    --hsx-holy-grail-left-width: 12rem;
+    --hsx-holy-grail-right-width: 10rem;
+  }
+
+  [data-hsx-ui] [data-hsx-holy-grail="compact"] [data-hsx-holy-grail-header],
+  [data-hsx-ui] [data-hsx-holy-grail="compact"] [data-hsx-holy-grail-footer],
+  [data-hsx-ui] [data-hsx-holy-grail="compact"] [data-hsx-holy-grail-left],
+  [data-hsx-ui] [data-hsx-holy-grail="compact"] [data-hsx-holy-grail-right],
+  [data-hsx-ui] [data-hsx-holy-grail="compact"] [data-hsx-holy-grail-main] {
+    padding: var(--hsx-space-sm);
+  }
+
+  /* ===== Wide Sidebar Variant ===== */
+  [data-hsx-ui] [data-hsx-holy-grail="wide-sidebars"] {
+    --hsx-holy-grail-left-width: 20rem;
+    --hsx-holy-grail-right-width: 18rem;
+  }
+
+  /* ===== No Gap Variant ===== */
+  [data-hsx-ui] [data-hsx-holy-grail="flush"] {
+    --hsx-holy-grail-gap: 0;
+  }
+
+  [data-hsx-ui] [data-hsx-holy-grail="flush"] [data-hsx-holy-grail-header],
+  [data-hsx-ui] [data-hsx-holy-grail="flush"] [data-hsx-holy-grail-footer],
+  [data-hsx-ui] [data-hsx-holy-grail="flush"] [data-hsx-holy-grail-left],
+  [data-hsx-ui] [data-hsx-holy-grail="flush"] [data-hsx-holy-grail-right],
+  [data-hsx-ui] [data-hsx-holy-grail="flush"] [data-hsx-holy-grail-main] {
+    padding: 0;
+  }
+
+  /* ===== Mobile Drawer Sidebars ===== */
+  @container hsx-holy-grail (max-width: 49.999rem) {
+    [data-hsx-ui] [data-hsx-holy-grail="drawer"] [data-hsx-holy-grail-left],
+    [data-hsx-ui] [data-hsx-holy-grail="drawer"] [data-hsx-holy-grail-right] {
+      display: none;
+    }
+
+    /* Show left sidebar when triggered */
+    [data-hsx-ui] [data-hsx-holy-grail="drawer"]:has([data-show-left]:checked) [data-hsx-holy-grail-left] {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      width: 80%;
+      max-width: 20rem;
+      background: var(--hsx-color-canvas);
+      box-shadow: 2px 0 8px rgba(0, 0, 0, var(--hsx-shadow-opacity, 0.2));
+    }
+
+    /* Show right sidebar when triggered */
+    [data-hsx-ui] [data-hsx-holy-grail="drawer"]:has([data-show-right]:checked) [data-hsx-holy-grail-right] {
+      display: block;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      width: 80%;
+      max-width: 20rem;
+      background: var(--hsx-color-canvas);
+      box-shadow: -2px 0 8px rgba(0, 0, 0, var(--hsx-shadow-opacity, 0.2));
+    }
+  }
+}

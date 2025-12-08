@@ -1,0 +1,265 @@
+/**
+ * hsx-layout-dashboard.css
+ * Responsive grid layout for dashboard widgets and cards
+ * Uses CSS Grid with auto-fit for flexible column count
+ */
+
+@layer components {
+  /* ===== Dashboard Grid Container ===== */
+  [data-hsx-ui] [data-hsx-dashboard] {
+    --hsx-dashboard-min-col: 18rem;
+    --hsx-dashboard-gap: var(--hsx-space-md);
+    --hsx-dashboard-padding: var(--hsx-space-md);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--hsx-dashboard-min-col), 1fr));
+    gap: var(--hsx-dashboard-gap);
+    padding: var(--hsx-dashboard-padding);
+
+    container-type: inline-size;
+    container-name: hsx-dashboard;
+  }
+
+  /* ===== Dashboard Item ===== */
+  [data-hsx-ui] [data-hsx-dashboard-item] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--hsx-color-canvas);
+    border: 1px solid var(--hsx-border-default);
+    border-radius: var(--hsx-radius-md);
+    overflow: hidden;
+  }
+
+  /* ===== Item Header ===== */
+  [data-hsx-ui] [data-hsx-dashboard-item-header] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hsx-space-sm);
+    padding: var(--hsx-space-sm) var(--hsx-space-md);
+    border-bottom: 1px solid var(--hsx-border-faint);
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  /* ===== Item Body ===== */
+  [data-hsx-ui] [data-hsx-dashboard-item-body] {
+    flex: 1 1 auto;
+    padding: var(--hsx-space-md);
+    overflow: auto;
+  }
+
+  /* ===== Item Footer ===== */
+  [data-hsx-ui] [data-hsx-dashboard-item-footer] {
+    display: flex;
+    align-items: center;
+    gap: var(--hsx-space-sm);
+    padding: var(--hsx-space-sm) var(--hsx-space-md);
+    border-top: 1px solid var(--hsx-border-faint);
+    font-size: 0.8125rem;
+    color: var(--hsx-text-secondary);
+  }
+
+  /* ===== Span Variants ===== */
+  [data-hsx-ui] [data-hsx-dashboard-item="span-2"] {
+    grid-column: span 2;
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard-item="span-3"] {
+    grid-column: span 3;
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard-item="span-full"] {
+    grid-column: 1 / -1;
+  }
+
+  /* Row span variants */
+  [data-hsx-ui] [data-hsx-dashboard-item="span-row-2"] {
+    grid-row: span 2;
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard-item="span-row-3"] {
+    grid-row: span 3;
+  }
+
+  /* Combined span (2x2 widget) */
+  [data-hsx-ui] [data-hsx-dashboard-item="span-2x2"] {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  /* ===== Fixed Column Variants ===== */
+  [data-hsx-ui] [data-hsx-dashboard="cols-2"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard="cols-3"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard="cols-4"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* ===== Compact Variant ===== */
+  [data-hsx-ui] [data-hsx-dashboard="compact"] {
+    --hsx-dashboard-min-col: 14rem;
+    --hsx-dashboard-gap: var(--hsx-space-sm);
+    --hsx-dashboard-padding: var(--hsx-space-sm);
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard="compact"] [data-hsx-dashboard-item-header] {
+    padding: var(--hsx-space-xs) var(--hsx-space-sm);
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard="compact"] [data-hsx-dashboard-item-body] {
+    padding: var(--hsx-space-sm);
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard="compact"] [data-hsx-dashboard-item-footer] {
+    padding: var(--hsx-space-xs) var(--hsx-space-sm);
+  }
+
+  /* ===== Dense Variant (tighter grid) ===== */
+  [data-hsx-ui] [data-hsx-dashboard="dense"] {
+    grid-auto-flow: dense;
+  }
+
+  /* ===== Masonry-like Variant ===== */
+  [data-hsx-ui] [data-hsx-dashboard="masonry"] {
+    grid-template-rows: masonry;
+  }
+
+  /* Fallback for browsers without masonry support */
+  @supports not (grid-template-rows: masonry) {
+    [data-hsx-ui] [data-hsx-dashboard="masonry"] {
+      align-items: start;
+    }
+  }
+
+  /* ===== Flush Variant (no padding) ===== */
+  [data-hsx-ui] [data-hsx-dashboard="flush"] {
+    --hsx-dashboard-padding: 0;
+  }
+
+  /* ===== Borderless Item Variant ===== */
+  [data-hsx-ui] [data-hsx-dashboard-item="borderless"] {
+    border: none;
+    background: transparent;
+  }
+
+  /* ===== Elevated Item Variant ===== */
+  [data-hsx-ui] [data-hsx-dashboard-item="elevated"] {
+    border: none;
+    box-shadow:
+      0 1px 3px oklch(0% 0 0 / 0.1),
+      0 1px 2px oklch(0% 0 0 / 0.06);
+  }
+
+  /* ===== Stat Card Variant ===== */
+  [data-hsx-ui] [data-hsx-dashboard-stat] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hsx-space-xs);
+    padding: var(--hsx-space-md);
+    background: var(--hsx-color-canvas);
+    border: 1px solid var(--hsx-border-default);
+    border-radius: var(--hsx-radius-md);
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard-stat-label] {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--hsx-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard-stat-value] {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--hsx-color-ink);
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard-stat-trend] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard-stat-trend="up"] {
+    color: var(--hsx-color-success, oklch(65% 0.2 145));
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard-stat-trend="down"] {
+    color: var(--hsx-color-danger, oklch(65% 0.25 25));
+  }
+
+  /* ===== Responsive: Single Column on Mobile ===== */
+  @container hsx-dashboard (max-width: 30rem) {
+    [data-hsx-ui] [data-hsx-dashboard] {
+      grid-template-columns: 1fr;
+    }
+
+    /* Reset spans on mobile */
+    [data-hsx-ui] [data-hsx-dashboard-item="span-2"],
+    [data-hsx-ui] [data-hsx-dashboard-item="span-3"],
+    [data-hsx-ui] [data-hsx-dashboard-item="span-full"],
+    [data-hsx-ui] [data-hsx-dashboard-item="span-2x2"] {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+  }
+
+  /* ===== Responsive: Fixed Columns Fallback ===== */
+  @container hsx-dashboard (max-width: 40rem) {
+    [data-hsx-ui] [data-hsx-dashboard="cols-3"],
+    [data-hsx-ui] [data-hsx-dashboard="cols-4"] {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @container hsx-dashboard (max-width: 30rem) {
+    [data-hsx-ui] [data-hsx-dashboard="cols-2"],
+    [data-hsx-ui] [data-hsx-dashboard="cols-3"],
+    [data-hsx-ui] [data-hsx-dashboard="cols-4"] {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ===== Loading State ===== */
+  [data-hsx-ui] [data-hsx-dashboard-item][data-loading] [data-hsx-dashboard-item-body] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 8rem;
+    color: var(--hsx-text-secondary);
+  }
+
+  /* ===== Empty State ===== */
+  [data-hsx-ui] [data-hsx-dashboard-empty] {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hsx-space-sm);
+    padding: var(--hsx-space-2xl);
+    text-align: center;
+    color: var(--hsx-text-secondary);
+  }
+
+  /* ===== Sortable Item Indicator ===== */
+  [data-hsx-ui] [data-hsx-dashboard-item][data-draggable] [data-hsx-dashboard-item-header] {
+    cursor: grab;
+  }
+
+  [data-hsx-ui] [data-hsx-dashboard-item][data-dragging] {
+    opacity: 0.5;
+    outline: 2px dashed var(--hsx-color-link);
+  }
+}
