@@ -1,0 +1,217 @@
+@layer components {
+  [data-card] {
+    --fz-card-color: var(--fz-column-color);
+    --fz-card-bg: color-mix(in srgb, var(--fz-card-color) 4%, var(--fz-color-canvas));
+    --fz-card-border: color-mix(in srgb, var(--fz-card-color) 33%, transparent);
+    --fz-card-text: color-mix(in srgb, var(--fz-card-color) 30%, var(--fz-color-ink));
+
+    position: relative;
+    background: var(--fz-card-bg);
+    border-radius: var(--fz-radius-md);
+    border: 1px solid var(--fz-card-border);
+    padding-inline: var(--fz-card-padding-inline);
+    padding-block: var(--fz-card-padding-block);
+    display: flex;
+    flex-direction: column;
+    gap: var(--fz-card-gap);
+    cursor: pointer;
+    color: var(--fz-card-text);
+    font-size: var(--fz-card-font-size);
+    opacity: var(--fz-card-dim-opacity, 1);
+    transition:
+      opacity 140ms ease-out,
+      background 120ms ease-out,
+      border-color 120ms ease-out,
+      transform 100ms ease-out;
+  }
+
+  [data-card]:hover {
+    background: color-mix(in srgb, var(--fz-card-bg) 60%, var(--fz-card-color) 40%);
+    border-color: var(--fz-card-color);
+    transform: translateY(-1px);
+  }
+
+  [data-card] > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5ch;
+  }
+
+  [data-card-id] {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 0.75rem;
+    color: color-mix(in srgb, var(--fz-color-ink) 70%, var(--fz-color-canvas));
+  }
+
+  [data-card-status-dot] {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--fz-card-color) 60%, var(--fz-color-ink));
+  }
+
+  [data-card][data-status="on-hold"] [data-card-status-dot] {
+    background: var(--fz-color-negative);
+  }
+
+  [data-card][data-status="confirm"] [data-card-status-dot] {
+    background: var(--fz-color-positive);
+  }
+
+  [data-card] h3 {
+    font-size: 0.9rem;
+    line-height: 1.25;
+    font-weight: 500;
+    margin: 0.1rem 0 0.1rem;
+  }
+
+  [data-card] footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5ch;
+    margin-top: 0.05rem;
+    font-size: 0.75rem;
+  }
+
+  [data-card-tags] {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    gap: 0.4ch;
+  }
+
+  [data-card-tags] li {
+    font-size: 0.75rem;
+    padding: 0.05rem 0.5ch;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--fz-color-canvas) 90%, transparent);
+    color: color-mix(in srgb, var(--fz-color-ink) 70%, var(--fz-color-canvas));
+  }
+
+  [data-card-meta] time {
+    font-size: 0.72rem;
+    color: color-mix(in srgb, var(--fz-color-ink) 60%, var(--fz-color-canvas));
+  }
+
+  /* Card selection + summary */
+
+  [data-board] label:has(input[name="selected-card"]) {
+    position: relative;
+    display: block;
+  }
+
+  [data-card-summary] {
+    display: none;
+    margin-top: 0.25rem;
+    padding-top: 0.3rem;
+    border-top: 1px solid color-mix(in srgb, var(--fz-color-ink) 12%, transparent);
+    font-size: 0.75rem;
+    color: color-mix(in srgb, var(--fz-color-ink) 70%, var(--fz-color-canvas));
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  [data-card-summary] p {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5ch;
+  }
+
+  [data-card-summary] p strong {
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  [data-board] label:has(input[name="selected-card"]:checked) [data-card] {
+    border-color: var(--fz-color-link);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    transform: translateY(-1px);
+  }
+
+  [data-board]:has(input[name="selected-card"]:checked) [data-card] {
+    opacity: 0.85;
+  }
+
+  [data-board]:has(input[name="selected-card"]:checked)
+  label:has(input[name="selected-card"]:checked) [data-card] {
+    opacity: 1;
+  }
+
+  [data-board] label:has(input[name="selected-card"]:checked) [data-card-summary] {
+    display: flex;
+  }
+
+  /* Golden card */
+
+  [data-card][data-golden] {
+    --fz-golden-color: color-mix(in srgb, var(--fz-color-link) 40%, var(--fz-color-positive));
+    --fz-card-color: var(--fz-golden-color);
+
+    position: relative;
+    border-width: 2px;
+    border-color: color-mix(in srgb, var(--fz-golden-color) 65%, transparent);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+  }
+
+  [data-card][data-golden]::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--fz-golden-color) 26%, transparent), transparent 60%),
+      radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--fz-golden-color) 20%, transparent), transparent 70%);
+    opacity: 0.45;
+    mix-blend-mode: screen;
+  }
+
+  [data-card][data-golden]::after {
+    content: "★";
+    position: absolute;
+    top: 0.15rem;
+    right: 0.3rem;
+    font-size: 0.7rem;
+    line-height: 1;
+    color: color-mix(in srgb, var(--fz-golden-color) 90%, var(--fz-color-ink));
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
+  }
+
+  [data-card][data-golden] h3 {
+    font-weight: 600;
+  }
+}
+
+
+/* Card assignee pill --------------------------------------------------- */
+@layer components {
+  [data-card-assignee] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4ch;
+    padding: 0.05rem 0.5ch;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--fz-color-canvas) 92%, transparent);
+    color: color-mix(in srgb, var(--fz-color-ink) 80%, var(--fz-color-canvas));
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  [data-card-assignee] [data-avatar-initials] {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--fz-card-color) 50%, var(--fz-color-canvas));
+    color: var(--fz-color-canvas);
+  }
+}

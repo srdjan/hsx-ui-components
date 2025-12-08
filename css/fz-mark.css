@@ -1,0 +1,45 @@
+@layer components {
+  mark.fz-mark,
+  .fz-mark {
+    position: relative;
+    background: none;
+    color: inherit;
+    padding-inline: 0.35ch;
+    padding-block: 0.05em;
+    border-radius: 999px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  mark.fz-mark::before,
+  .fz-mark::before {
+    content: "";
+    position: absolute;
+    inset-inline: -0.2ch;
+    inset-block: -0.1em;
+    border-radius: 999px;
+    border: 0.09em solid color-mix(in srgb, var(--fz-color-link) 70%, var(--fz-color-ink));
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  mark.fz-mark::after,
+  .fz-mark::after {
+    content: "";
+    position: absolute;
+    inset-inline: -0.2ch;
+    inset-block: -0.1em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--fz-color-link) 10%, transparent);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .fz-mark--negative::before {
+    border-color: var(--fz-color-negative);
+  }
+
+  .fz-mark--negative::after {
+    background: color-mix(in srgb, var(--fz-color-negative) 12%, transparent);
+  }
+}

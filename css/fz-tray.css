@@ -1,0 +1,49 @@
+@layer components {
+  [data-pinned] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4ch;
+  }
+
+  [data-pinned-trigger] {
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--fz-color-ink) 12%, transparent);
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3ch;
+    color: color-mix(in srgb, var(--fz-color-ink) 80%, var(--fz-color-canvas));
+  }
+
+  [data-pinned-list] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2ch;
+    max-width: 14rem;
+    overflow: hidden;
+  }
+
+  [data-notifications] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4ch;
+  }
+
+  [data-notification-dot] {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--fz-color-link);
+  }
+
+  [data-notification-trigger] {
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--fz-color-ink) 12%, transparent);
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 0.78rem;
+    color: color-mix(in srgb, var(--fz-color-ink) 70%, var(--fz-color-canvas));
+  }
+}

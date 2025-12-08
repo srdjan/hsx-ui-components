@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>fz-ui semantic board demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="../css/fz-foundation.css" />
+    <link rel="stylesheet" href="../css/fz-layout.css" />
+    <link rel="stylesheet" href="../css/fz-board.css" />
+    <link rel="stylesheet" href="../css/fz-card.css" />
+    <link rel="stylesheet" href="../css/fz-button.css" />
+    <link rel="stylesheet" href="../css/fz-tray.css" />
+    <link rel="stylesheet" href="../css/fz-dialog.css" />
+    <link rel="stylesheet" href="../css/fz-spinner.css" />
+    <link rel="stylesheet" href="../css/fz-mark.css" />
+    <link rel="stylesheet" href="../css/fz-close-bar.css" />
+  </head>
+  <body>
+    <div data-fz-ui>
+      <input type="checkbox" id="sidebar-toggle" hidden />
+
+      <header data-fz-topbar>
+        <div>
+          <span class="fz-logo">Fizzy</span>
+          <span class="fz-text-muted fz-topbar-meta">
+            Board · <span class="fz-mono">Fizzy Issues</span>
+          </span>
+        </div>
+
+        <label for="sidebar-toggle">
+          <span aria-hidden="true">☰</span>
+          <span>More columns</span>
+        </label>
+      </header>
+
+      <div data-fz-layout>
+        <aside data-fz-sidebar aria-label="More columns & views">
+          <header>
+            <h2>Columns</h2>
+            <p>Hidden or secondary lanes</p>
+          </header>
+
+          <section>
+            <h3>Available columns</h3>
+            <ul>
+              <li>
+                <button type="button">
+                  <span class="sidebar-bullet sidebar-bullet--support"></span>
+                  <span>Support</span>
+                  <span class="fz-text-muted">8 cards</span>
+                </button>
+              </li>
+              <li>
+                <button type="button">
+                  <span class="sidebar-bullet sidebar-bullet--someday"></span>
+                  <span>Someday</span>
+                  <span class="fz-text-muted">3 cards</span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Saved views</h3>
+            <ul>
+              <li>
+                <button type="button">
+                  <span>Triage</span>
+                  <span class="fz-text-muted">Open &amp; unassigned</span>
+                </button>
+              </li>
+              <li>
+                <button type="button">
+                  <span>Golden cards</span>
+                  <span class="fz-text-muted">Pinned, high-impact</span>
+                </button>
+              </li>
+            </ul>
+          </section>
+        </aside>
+
+        <main>
+          <section data-board="kanban" aria-label="Kanban board">
+            <header>
+              <div>
+                <h1>Fizzy Issues</h1>
+                <p data-board-meta>
+                  <span>27 open cards</span>
+                  <span>·</span>
+                  <span>Auto close in 30 days</span>
+                </p>
+              </div>
+
+              <div data-board-controls>
+                <label data-toggle="show-done">
+                  <input type="checkbox" checked />
+                  <span data-toggle-track>
+                    <span data-toggle-thumb></span>
+                  </span>
+                  <span>Show Done</span>
+                </label>
+
+                <label data-toggle="focus">
+                  <input type="checkbox" />
+                  <span data-toggle-track>
+                    <span data-toggle-thumb></span>
+                  </span>
+                  <span>Focus expanded</span>
+                </label>
+
+                <fieldset data-density>
+                  <legend class="fz-text-muted" style="position:absolute;left:-9999px;">Density</legend>
+                  <label data-density-option="cozy">
+                    <input type="radio" name="density" value="cozy" checked />
+                    <span>Cozy</span>
+                  </label>
+                  <label data-density-option="compact">
+                    <input type="radio" name="density" value="compact" />
+                    <span>Compact</span>
+                  </label>
+                </fieldset>
+              </div>
+            </header>
+
+            <form data-board-filters aria-label="Filters">
+              <fieldset>
+                <legend class="fz-text-muted" style="position:absolute;left:-9999px;">Filter cards</legend>
+
+                <label data-filter data-filter-value="all">
+                  <input type="radio" name="filter" value="all" checked />
+                  <span>All</span>
+                </label>
+
+                <label data-filter data-filter-value="golden">
+                  <input type="radio" name="filter" value="golden" />
+                  <span>Golden</span>
+                </label>
+
+                <label data-filter data-filter-value="unassigned">
+                  <input type="radio" name="filter" value="unassigned" />
+                  <span>Unassigned</span>
+                </label>
+              </fieldset>
+            </form>
+
+            <div data-board-columns>
+              <!-- Not now -->
+              <section
+                data-column
+                data-column-type="not-now"
+                data-collapsed
+                aria-label="Not now column">
+                <header>
+                  <h2>
+                    Not now
+                    <span data-column-count>6</span>
+                  </h2>
+                  <p data-column-auto-close data-auto-close-days="10"></p>
+                </header>
+                <ol>
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="selected-card"
+                        value="FZ-019"
+                        hidden />
+
+                      <article data-card data-status="in-progress">
+                        <header>
+                          <p><span data-card-id>FZ-019</span></p>
+                          <span data-card-status-dot aria-hidden="true"></span>
+                        </header>
+                        <h3>Explore lighter color palette options</h3>
+                        <footer>
+                          <ul data-card-tags>
+                            <li>Design</li>
+                          </ul>
+                          <div data-card-meta>
+                            <time datetime="2025-12-01">3 days ago</time>
+                          </div>
+                        </footer>
+                        <div data-card-summary>
+                          <p>
+                            <strong>Stage</strong>
+                            <span>On hold</span>
+                          </p>
+                          <p>
+                            <strong>Last activity</strong>
+                            <span>Comment · 1 day ago</span>
+                          </p>
+                        </div>
+                      </article>
+                    </label>
+                  </li>
+                </ol>
+              </section>
+
+              <!-- Maybe (expanded) -->
+              <section
+                data-column
+                data-column-type="maybe"
+                data-expanded
+                aria-label="Maybe column">
+                <header>
+                  <h2>
+                    Maybe?
+                    <span data-column-count>14</span>
+                  </h2>
+                  <span data-column-chip>Default drop zone</span>
+                </header>
+                <ol>
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="selected-card"
+                        value="FZ-1024"
+                        checked
+                        hidden />
+
+                      <article data-card data-status="investigating" data-golden>
+                        <header>
+                          <p><span data-card-id>FZ-1024</span></p>
+                          <span data-card-status-dot aria-hidden="true"></span>
+                        </header>
+                        <h3>Keyboard shortcut to move card between columns</h3>
+                        <footer>
+                          <ul data-card-tags>
+                            <li>UX</li>
+                            <li>Shortcut</li>
+                          </ul>
+                          <div data-card-meta>
+                            <time datetime="2025-12-04">Today</time>
+                          </div>
+                        </footer>
+                        <div data-card-summary>
+                          <p>
+                            <strong>Stage</strong>
+                            <span>Investigating</span>
+                          </p>
+                          <p>
+                            <strong>Reporter</strong>
+                            <span>Basecamp</span>
+                          </p>
+                          <p>
+                            <strong>Auto-close</strong>
+                            <span>in 5 days</span>
+                          </p>
+                          <div
+                            data-close-bar
+                            data-close-bucket="soon"
+                            style="--fz-close-progress: 0.7;">
+                            <span data-close-bar-label>70%</span>
+                          </div>
+                        </div>
+                      </article>
+                    </label>
+                  </li>
+
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="selected-card"
+                        value="FZ-2048"
+                        hidden />
+
+                      <article data-card data-status="in-progress">
+                        <header>
+                          <p><span data-card-id>FZ-2048</span></p>
+                          <span data-card-status-dot aria-hidden="true"></span>
+                        </header>
+                        <h3>
+                          Make <mark class="fz-mark">pinned cards</mark> visible across all views
+                        </h3>
+                        <footer>
+                          <ul data-card-tags>
+                            <li>Pinned</li>
+                          </ul>
+                          <div data-card-meta>
+                            <time datetime="2025-12-03">Yesterday</time>
+                          </div>
+                        </footer>
+                        <div data-card-summary>
+                          <p>
+                            <strong>Stage</strong>
+                            <span>In progress</span>
+                          </p>
+                        </div>
+                      </article>
+                    </label>
+                  </li>
+                </ol>
+              </section>
+
+              <!-- Done -->
+              <section
+                data-column
+                data-column-type="done"
+                data-collapsed
+                aria-label="Done column">
+                <header>
+                  <h2>
+                    Done
+                    <span data-column-count>73</span>
+                  </h2>
+                  <p data-column-auto-close data-auto-close-days="3"></p>
+                </header>
+                <ol>
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="selected-card"
+                        value="FZ-0512"
+                        hidden />
+
+                      <article data-card data-status="confirm">
+                        <header>
+                          <p><span data-card-id>FZ-0512</span></p>
+                          <span data-card-status-dot aria-hidden="true"></span>
+                        </header>
+                        <h3>
+                          Auto-close cards with
+                          <mark class="fz-mark fz-mark--negative">no activity</mark>
+                          after 30 days
+                        </h3>
+                        <footer>
+                          <ul data-card-tags>
+                            <li>Auto-close</li>
+                          </ul>
+                          <div data-card-meta>
+                            <time datetime="2025-11-27">Last week</time>
+                          </div>
+                        </footer>
+                        <div data-card-summary>
+                          <p>
+                            <strong>Stage</strong>
+                            <span>Confirmed</span>
+                          </p>
+                        </div>
+                      </article>
+                    </label>
+                  </li>
+                </ol>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <nav data-fz-bottom-nav aria-label="Pinned, search, notifications">
+        <div data-align="left">
+          <div data-pinned>
+            <button type="button" data-pinned-trigger>
+              📌
+              <span>Pinned</span>
+              <span class="fz-mono">3</span>
+            </button>
+            <div data-pinned-list>
+              <span class="fz-mark fz-mark--negative">FZ-1024</span>
+              <span class="fz-mark">FZ-0099</span>
+              <span class="fz-mark">FZ-2048</span>
+            </div>
+          </div>
+        </div>
+
+        <div data-align="center">
+          <form>
+            <input
+              type="search"
+              name="q"
+              placeholder="Search Fizzy…"
+              style="
+                min-width: 220px;
+                background: rgba(255, 255, 255, 0.03);
+                border-radius: 999px;
+                border: 1px solid color-mix(in srgb, var(--fz-color-ink) 12%, transparent);
+                padding: 0.35rem 0.75rem;
+                color: var(--fz-color-ink);
+              " />
+          </form>
+        </div>
+
+        <div data-align="right">
+          <div data-notifications>
+            <span data-notification-dot aria-hidden="true"></span>
+            <button type="button" data-notification-trigger>
+              Notifications · 5
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <dialog class="fz-dialog" id="card-dialog">
+        <form method="dialog" style="display: flex; justify-content: flex-end;">
+          <button class="fz-btn fz-btn--ghost" value="close">Close</button>
+        </form>
+      </dialog>
+    </div>
+  </body>
+</html>

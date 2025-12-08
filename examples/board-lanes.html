@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>fz-ui lanes demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="../css/fz-foundation.css" />
+    <link rel="stylesheet" href="../css/fz-layout.css" />
+    <link rel="stylesheet" href="../css/fz-board.css" />
+    <link rel="stylesheet" href="../css/fz-card.css" />
+    <link rel="stylesheet" href="../css/fz-button.css" />
+    <link rel="stylesheet" href="../css/fz-tray.css" />
+    <link rel="stylesheet" href="../css/fz-dialog.css" />
+    <link rel="stylesheet" href="../css/fz-spinner.css" />
+    <link rel="stylesheet" href="../css/fz-mark.css" />
+    <link rel="stylesheet" href="../css/fz-close-bar.css" />
+  </head>
+  <body>
+    <div data-fz-ui>
+      <header data-fz-topbar>
+        <div>
+          <span class="fz-logo">Fizzy</span>
+          <span class="fz-text-muted fz-topbar-meta">
+            Board · <span class="fz-mono">Fizzy Lanes</span>
+          </span>
+        </div>
+      </header>
+
+      <div data-fz-layout>
+        <main>
+          <section data-board="kanban" aria-label="Kanban board with swimlanes">
+            <header>
+              <div>
+                <h1>Fizzy Issues (by lane)</h1>
+                <p data-board-meta>
+                  <span>Engineering &amp; Support</span>
+                </p>
+              </div>
+            </header>
+
+            <!-- Engineering lane -->
+            <section data-lane="engineering">
+              <header>
+                <h2>Engineering</h2>
+                <p>Core product work and internal tools</p>
+              </header>
+              <div data-lane-columns>
+                <section
+                  data-column
+                  data-column-type="maybe"
+                  data-expanded
+                  aria-label="Engineering – Maybe column">
+                  <header>
+                    <h2>
+                      Maybe?
+                      <span data-column-count>7</span>
+                    </h2>
+                  </header>
+                  <ol>
+                    <li>
+                      <label>
+                        <input
+                          type="radio"
+                          name="selected-card"
+                          value="ENG-100"
+                          checked
+                          hidden />
+                        <article data-card data-status="investigating" data-golden>
+                          <header>
+                            <p><span data-card-id>ENG-100</span></p>
+                            <span data-card-status-dot aria-hidden="true"></span>
+                          </header>
+                          <h3>Board keyboard navigation (↑/↓, ←/→)</h3>
+                          <footer>
+                            <ul data-card-tags>
+                              <li>Accessibility</li>
+                              <li>Keyboard</li>
+                            </ul>
+                            <div data-card-meta>
+                              <time datetime="2025-12-02">2 days ago</time>
+                            </div>
+                          </footer>
+                          <div data-card-summary>
+                            <p>
+                              <strong>Stage</strong>
+                              <span>Investigating</span>
+                            </p>
+                            <p>
+                              <strong>Assignee</strong>
+                              <span data-card-assignee>
+                                <span data-avatar-initials>JS</span>
+                                <span>Jamie</span>
+                              </span>
+                            </p>
+                          </div>
+                        </article>
+                      </label>
+                    </li>
+                  </ol>
+                </section>
+
+                <section
+                  data-column
+                  data-column-type="done"
+                  data-collapsed
+                  aria-label="Engineering – Done column">
+                  <header>
+                    <h2>
+                      Done
+                      <span data-column-count>19</span>
+                    </h2>
+                    <p data-column-auto-close data-auto-close-days="7"></p>
+                  </header>
+                  <ol>
+                    <li>
+                      <label>
+                        <input
+                          type="radio"
+                          name="selected-card"
+                          value="ENG-090"
+                          hidden />
+                        <article data-card data-status="confirm">
+                          <header>
+                            <p><span data-card-id>ENG-090</span></p>
+                            <span data-card-status-dot aria-hidden="true"></span>
+                          </header>
+                          <h3>
+                            Container queries for
+                            <mark class="fz-mark">board layout</mark>
+                          </h3>
+                          <footer>
+                            <ul data-card-tags>
+                              <li>CSS</li>
+                            </ul>
+                            <div data-card-meta>
+                              <time datetime="2025-11-30">4 days ago</time>
+                            </div>
+                          </footer>
+                        </article>
+                      </label>
+                    </li>
+                  </ol>
+                </section>
+              </div>
+            </section>
+
+            <!-- Support lane -->
+            <section data-lane="support">
+              <header>
+                <h2>Support</h2>
+                <p>Customer-facing requests and follow-up</p>
+              </header>
+              <div data-lane-columns>
+                <section
+                  data-column
+                  data-column-type="not-now"
+                  aria-label="Support – Not now column">
+                  <header>
+                    <h2>
+                      Not now
+                      <span data-column-count>3</span>
+                    </h2>
+                  </header>
+                  <ol>
+                    <li>
+                      <label>
+                        <input
+                          type="radio"
+                          name="selected-card"
+                          value="SUP-010"
+                          hidden />
+                        <article data-card data-status="on-hold">
+                          <header>
+                            <p><span data-card-id>SUP-010</span></p>
+                            <span data-card-status-dot aria-hidden="true"></span>
+                          </header>
+                          <h3>Legacy export format request</h3>
+                          <footer>
+                            <ul data-card-tags>
+                              <li>Support</li>
+                            </ul>
+                            <div data-card-meta>
+                              <time datetime="2025-11-28">Last week</time>
+                            </div>
+                          </footer>
+                          <div data-card-summary>
+                            <p>
+                              <strong>Stage</strong>
+                              <span>On hold</span>
+                            </p>
+                          </div>
+                        </article>
+                      </label>
+                    </li>
+                  </ol>
+                </section>
+
+                <section
+                  data-column
+                  data-column-type="done"
+                  data-collapsed
+                  aria-label="Support – Done column">
+                  <header>
+                    <h2>
+                      Done
+                      <span data-column-count>11</span>
+                    </h2>
+                    <p data-column-auto-close data-auto-close-days="2"></p>
+                  </header>
+                  <ol>
+                    <li>
+                      <label>
+                        <input
+                          type="radio"
+                          name="selected-card"
+                          value="SUP-001"
+                          hidden />
+                        <article data-card data-status="confirm">
+                          <header>
+                            <p><span data-card-id>SUP-001</span></p>
+                            <span data-card-status-dot aria-hidden="true"></span>
+                          </header>
+                          <h3>
+                            Highlight
+                            <mark class="fz-mark fz-mark--negative">overdue replies</mark>
+                            in inbox
+                          </h3>
+                          <footer>
+                            <ul data-card-tags>
+                              <li>Support</li>
+                            </ul>
+                            <div data-card-meta>
+                              <time datetime="2025-11-29">5 days ago</time>
+                            </div>
+                          </footer>
+                        </article>
+                      </label>
+                    </li>
+                  </ol>
+                </section>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

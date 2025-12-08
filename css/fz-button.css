@@ -1,0 +1,31 @@
+@layer components {
+  .fz-btn {
+    border-radius: 999px;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.9rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--fz-color-ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4ch;
+  }
+
+  .fz-btn--primary {
+    background: linear-gradient(135deg, var(--fz-color-link), color-mix(in srgb, var(--fz-color-link) 60%, var(--fz-color-positive)));
+    border-color: rgba(0, 0, 0, 0.6);
+    color: var(--fz-color-canvas);
+    font-weight: 600;
+  }
+
+  .fz-btn--ghost {
+    border-color: color-mix(in srgb, var(--fz-color-ink) 12%, transparent);
+    background: color-mix(in srgb, var(--fz-color-canvas) 96%, transparent);
+    color: color-mix(in srgb, var(--fz-color-ink) 75%, var(--fz-color-canvas));
+  }
+
+  .fz-btn--icon-only {
+    padding-inline: 0.5rem;
+  }
+}

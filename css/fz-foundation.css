@@ -1,0 +1,100 @@
+@layer reset, base, components, utilities;
+
+/* Foundation tokens and global palette */
+@layer base {
+  :root {
+    /* OKLCH primitives */
+    --fz-lch-blue: 54% 0.15 255;
+    --fz-lch-red: 51% 0.20 31;
+    --fz-lch-green: 65% 0.23 142;
+    --fz-lch-ink: 96% 0.03 260;
+    --fz-lch-canvas: 18% 0.02 260;
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fz-lch-blue: 72% 0.16 248;
+        --fz-lch-red: 74% 0.18 29;
+        --fz-lch-green: 75% 0.20 145;
+        --fz-lch-ink: 96% 0.03 260;
+        --fz-lch-canvas: 12% 0.02 260;
+      }
+    }
+
+    /* Semantic colors */
+    --fz-color-link: oklch(var(--fz-lch-blue));
+    --fz-color-negative: oklch(var(--fz-lch-red));
+    --fz-color-positive: oklch(var(--fz-lch-green));
+    --fz-color-ink: oklch(var(--fz-lch-ink));
+    --fz-color-canvas: oklch(var(--fz-lch-canvas));
+
+    /* Column color seeds */
+    --fz-column-color-default: oklch(var(--fz-lch-blue));
+    --fz-column-color-not-now: oklch(var(--fz-lch-red));
+    --fz-column-color-done: oklch(var(--fz-lch-green));
+
+    /* Spacing: inline uses ch, block uses rem */
+    --fz-inline-space: 1ch;
+    --fz-block-space: 1rem;
+
+    /* Radii */
+    --fz-radius-xs: 0.25rem;
+    --fz-radius-sm: 0.5rem;
+    --fz-radius-md: 0.75rem;
+    --fz-radius-lg: 1rem;
+
+    /* Shadows */
+    --fz-shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+    /* Layers */
+    --fz-z-bottom-nav: 20;
+    --fz-z-trays: 30;
+    --fz-z-modal: 40;
+
+    /* Durations */
+    --fz-dialog-duration: 150ms;
+  }
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+}
+
+@layer base {
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--fz-color-ink);
+    background: radial-gradient(
+      circle at top left,
+      color-mix(in srgb, var(--fz-color-link) 15%, #000 85%),
+      var(--fz-color-canvas)
+    );
+  }
+
+  [data-fz-ui] {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fz-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+      monospace;
+  }
+
+  .fz-text-muted {
+    color: color-mix(in srgb, var(--fz-color-ink) 60%, var(--fz-color-canvas));
+  }
+}

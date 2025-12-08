@@ -1,0 +1,43 @@
+@layer components {
+  .fz-dialog {
+    border: 0;
+    padding: var(--fz-block-space);
+    border-radius: var(--fz-radius-lg);
+    background: color-mix(in srgb, var(--fz-color-canvas) 95%, black);
+    max-width: 56rem;
+    width: min(56rem, 90vw);
+    color: var(--fz-color-ink);
+    opacity: 0;
+    transform: scale(0.9);
+    transform-origin: top center;
+    transition: var(--fz-dialog-duration) allow-discrete;
+    transition-property: display, opacity, overlay, transform;
+  }
+
+  .fz-dialog::backdrop {
+    background-color: black;
+    opacity: 0;
+    transition: var(--fz-dialog-duration) allow-discrete;
+    transition-property: display, opacity, overlay;
+  }
+
+  .fz-dialog[open] {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .fz-dialog[open]::backdrop {
+    opacity: 0.5;
+  }
+
+  @starting-style {
+    .fz-dialog[open] {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .fz-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
