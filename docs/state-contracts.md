@@ -1,8 +1,8 @@
-# fz-ui State Contracts (Semantic Edition)
+# hsx-ui State Contracts (Semantic Edition)
 
-This document defines the **data-attribute contracts** between your application and fz-ui.
+This document defines the **data-attribute contracts** between your application and hsx-ui.
 
-You render semantic HTML with specific `data-*` attributes; fz-ui’s CSS:
+You render semantic HTML with specific `data-*` attributes; hsx-ui’s CSS:
 
 - Styles the board, columns, and cards.
 - Implements local UI behaviors using `:has()`, container queries, and custom properties.
@@ -18,16 +18,16 @@ No JS framework is required. HTMX or your own JS can be used only for fetching n
 **HTML**
 
 ```html
-<div data-fz-ui>…</div>
+<div data-hsx-ui>…</div>
 ```
 
 **CSS**
 
-All library selectors are scoped under `[data-fz-ui]` or `[data-board]`.
+All library selectors are scoped under `[data-hsx-ui]` or `[data-board]`.
 
 **Your responsibility**
 
-- Wrap each page using fz-ui with a single `[data-fz-ui]` root.
+- Wrap each page using hsx-ui with a single `[data-hsx-ui]` root.
 
 ---
 
@@ -36,13 +36,13 @@ All library selectors are scoped under `[data-fz-ui]` or `[data-board]`.
 **HTML**
 
 ```html
-<div data-fz-ui>
+<div data-hsx-ui>
   <input type="checkbox" id="sidebar-toggle" hidden />
-  <header data-fz-topbar>
+  <header data-hsx-topbar>
     <label for="sidebar-toggle">…</label>
   </header>
-  <div data-fz-layout>
-    <aside data-fz-sidebar>…</aside>
+  <div data-hsx-layout>
+    <aside data-hsx-sidebar>…</aside>
     <main>…</main>
   </div>
 </div>
@@ -51,8 +51,8 @@ All library selectors are scoped under `[data-fz-ui]` or `[data-board]`.
 **CSS**
 
 ```css
-[data-fz-ui]:has(#sidebar-toggle:checked) [data-fz-sidebar] { …slide in… }
-[data-fz-ui]:has(#sidebar-toggle:checked) main { filter: blur(1px); /* on narrow screens */ }
+[data-hsx-ui]:has(#sidebar-toggle:checked) [data-hsx-sidebar] { …slide in… }
+[data-hsx-ui]:has(#sidebar-toggle:checked) main { filter: blur(1px); /* on narrow screens */ }
 ```
 
 **Your responsibility**
@@ -76,7 +76,7 @@ All library selectors are scoped under `[data-fz-ui]` or `[data-board]`.
 
 **CSS**
 
-The board container (`[data-board]`) sets layout, background, card spacing variables, and defines the `fz-board` container for `@container` queries.
+The board container (`[data-board]`) sets layout, background, card spacing variables, and defines the `hsx-board` container for `@container` queries.
 
 **Your responsibility**
 
@@ -106,13 +106,9 @@ The board container (`[data-board]`) sets layout, background, card spacing varia
 **CSS**
 
 ```css
-[data-board]:has([data-density-option="compact"] input:checked) {
-  --fz-card-padding-block: …;
-  --fz-card-padding-inline: …;
-  --fz-card-gap: …;
-  --fz-card-font-size: …;
-  --fz-column-body-gap: …;
-}
+[data-board] { --hsx-density: 1; /* cozy baseline */ }
+[data-board]:has([data-density-option="compact"] input:checked) { --hsx-density: 0.82; }
+/* Card + column internals derive padding/font-size/gaps from --hsx-density automatically */
 ```
 
 These variables are consumed by `[data-card]` and `[data-column]`.
@@ -242,9 +238,9 @@ Golden cards:
 **CSS**
 
 ```css
-[data-column][data-column-type="maybe"] { --fz-column-color: var(--fz-column-color-default); }
-[data-column][data-column-type="not-now"] { --fz-column-color: var(--fz-column-color-not-now); }
-[data-column][data-column-type="done"] { --fz-column-color: var(--fz-column-color-done); }
+[data-column][data-column-type="maybe"] { --hsx-column-color: var(--hsx-column-color-default); }
+[data-column][data-column-type="not-now"] { --hsx-column-color: var(--hsx-column-color-not-now); }
+[data-column][data-column-type="done"] { --hsx-column-color: var(--hsx-column-color-done); }
 ```
 
 **Your responsibility**
@@ -322,7 +318,7 @@ Golden cards:
 [data-board]:has(input[name="selected-card"]:checked)
 label:has(input[name="selected-card"]:checked) [data-card] {
   opacity: 1;
-  border-color: var(--fz-color-link);
+  border-color: var(--hsx-color-link);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
@@ -350,8 +346,8 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 **CSS**
 
 ```css
-[data-card][data-status="on-hold"] [data-card-status-dot] { background: var(--fz-color-negative); }
-[data-card][data-status="confirm"] [data-card-status-dot] { background: var(--fz-color-positive); }
+[data-card][data-status="on-hold"] [data-card-status-dot] { background: var(--hsx-color-negative); }
+[data-card][data-status="confirm"] [data-card-status-dot] { background: var(--hsx-color-positive); }
 ```
 
 **Your responsibility**
@@ -391,7 +387,7 @@ label:has(input[name="selected-card"]:checked) [data-card] {
   <div
     data-close-bar
     data-close-bucket="soon"
-    style="--fz-close-progress: 0.7;">
+    data-progress="0.7">
     <span data-close-bar-label>70%</span>
   </div>
 </div>
@@ -399,12 +395,12 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 
 **CSS**
 
-- Uses `--fz-close-progress` to set `background-size` of the bar.
+- Uses `data-progress` to set `background-size` of the bar (falls back to `--hsx-close-progress` where `attr()` is unavailable).
 - Uses `data-close-bucket` (`overdue`, `soon`, `later`) to adjust bar color.
 
 **Your responsibility**
 
-- Compute `--fz-close-progress` as a scalar in `[0, 1]`.
+- Compute `data-progress` as a scalar in `[0, 1]` (or set `--hsx-close-progress` for non-attr() browsers).
 - Choose a `data-close-bucket` appropriate to your thresholds.
 
 ---
@@ -437,7 +433,7 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 **HTML**
 
 ```html
-<nav data-fz-bottom-nav>
+<nav data-hsx-bottom-nav>
   <div data-align="left">
     <div data-pinned>
       <button type="button" data-pinned-trigger>…</button>
@@ -470,9 +466,9 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 **HTML**
 
 ```html
-<dialog class="fz-dialog" id="card-dialog">
+<dialog class="hsx-dialog" id="card-dialog">
   <form method="dialog">
-    <button class="fz-btn fz-btn--ghost" value="close">Close</button>
+    <button class="hsx-btn hsx-btn--ghost" value="close">Close</button>
   </form>
 </dialog>
 ```
@@ -488,6 +484,6 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 
 ---
 
-In summary, fz-ui exposes a small, stable vocabulary of `data-*` attributes.
+In summary, hsx-ui exposes a small, stable vocabulary of `data-*` attributes.
 Once you wire your backend to emit these consistently, you get a rich, stateful board UI
 with almost no imperative UI logic. 

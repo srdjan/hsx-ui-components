@@ -1,6 +1,6 @@
-// libs/hsx-fz/fz-hsx.tsx
+// libs/hsx/hsx.tsx
 //
-// Minimal HSX/JSX-style DSL for fz-ui semantic components.
+// Minimal HSX/JSX-style DSL for hsx-ui semantic components.
 // Adjust the `Node` type and import to match your SSR renderer.
 //
 
@@ -89,7 +89,7 @@ export type DensityProps = {
 
 export const DensityControl = (props: DensityProps): HNode => (
   <fieldset data-density>
-    <legend className="fz-text-muted" style={{ position: "absolute", left: "-9999px" }}>
+    <legend className="hsx-text-muted" style={{ position: "absolute", left: "-9999px" }}>
       Density
     </legend>
     <label data-density-option="cozy">
@@ -124,7 +124,7 @@ export type FiltersProps = {
 export const Filters = (props: FiltersProps): HNode => (
   <form data-board-filters aria-label="Filters">
     <fieldset>
-      <legend className="fz-text-muted" style={{ position: "absolute", left: "-9999px" }}>
+      <legend className="hsx-text-muted" style={{ position: "absolute", left: "-9999px" }}>
         Filter cards
       </legend>
 
@@ -317,19 +317,19 @@ export const Card = (props: CardProps): HNode => {
 
               {summary?.close && (
                 <>
-                  <p>
-                    <strong>Auto-close</strong>
-                    <span>{summary.close.label}</span>
-                  </p>
-                  <div
-                    data-close-bar
-                    data-close-bucket={summary.close.bucket}
-                    style={{ "--fz-close-progress": summary.close.progress as unknown as string }}
-                  >
-                    <span data-close-bar-label>
-                      {Math.round(summary.close.progress * 100)}%
-                    </span>
-                  </div>
+                <p>
+                  <strong>Auto-close</strong>
+                  <span>{summary.close.label}</span>
+                </p>
+                <div
+                  data-close-bar
+                  data-close-bucket={summary.close.bucket}
+                  data-progress={summary.close.progress}
+                >
+                  <span data-close-bar-label>
+                    {Math.round(summary.close.progress * 100)}%
+                  </span>
+                </div>
                 </>
               )}
 
@@ -357,7 +357,7 @@ export const Card = (props: CardProps): HNode => {
 // This is how you'd compose a board using the DSL:
 //
 // import { Board, BoardHeader, BoardControls, Toggle, DensityControl,
-//          Filters, Columns, Column, Card, Lane } from "./fz-hsx";
+//          Filters, Columns, Column, Card, Lane } from "./hsx";
 //
 // const node = (
 //   <Board id="kanban-fizzy" ariaLabel="Fizzy issues board">

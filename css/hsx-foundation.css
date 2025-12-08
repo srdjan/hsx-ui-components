@@ -1,0 +1,167 @@
+@layer reset, base, components, utilities;
+
+/* Foundation tokens and global palette */
+@layer base {
+  :root {
+    /* Enable light-dark() function */
+    color-scheme: light dark;
+
+    /* OKLCH primitives using light-dark() for automatic mode switching */
+    --hsx-lch-blue: light-dark(54% 0.15 255, 72% 0.16 248);
+    --hsx-lch-red: light-dark(51% 0.20 31, 74% 0.18 29);
+    --hsx-lch-green: light-dark(65% 0.23 142, 75% 0.20 145);
+    --hsx-lch-ink: 96% 0.03 260;
+    --hsx-lch-canvas: light-dark(18% 0.02 260, 12% 0.02 260);
+
+    /* Semantic colors */
+    --hsx-color-link: oklch(var(--hsx-lch-blue));
+    --hsx-color-negative: oklch(var(--hsx-lch-red));
+    --hsx-color-positive: oklch(var(--hsx-lch-green));
+    --hsx-color-ink: oklch(var(--hsx-lch-ink));
+    --hsx-color-canvas: oklch(var(--hsx-lch-canvas));
+
+    /* Column color seeds */
+    --hsx-column-color-default: oklch(var(--hsx-lch-blue));
+    --hsx-column-color-not-now: oklch(var(--hsx-lch-red));
+    --hsx-column-color-done: oklch(var(--hsx-lch-green));
+
+    /* Spacing: inline uses ch, block uses rem */
+    --hsx-inline-space: 1ch;
+    --hsx-block-space: 1rem;
+
+    /* Radii */
+    --hsx-radius-xs: 0.25rem;
+    --hsx-radius-sm: 0.5rem;
+    --hsx-radius-md: 0.75rem;
+    --hsx-radius-lg: 1rem;
+
+    /* Shadows - darker in dark mode for better contrast */
+    --hsx-shadow-soft: 0 8px 24px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.45));
+    --hsx-shadow-color: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+
+    /* Layers */
+    --hsx-z-bottom-nav: 20;
+    --hsx-z-trays: 30;
+    --hsx-z-modal: 40;
+
+    /* Durations */
+    --hsx-dialog-duration: 150ms;
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       SEMANTIC TOKENS - Derived from primitives
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    /* Text hierarchy */
+    --hsx-text-muted: color-mix(in srgb, var(--hsx-color-ink) 50%, var(--hsx-color-canvas));
+    --hsx-text-subtle: color-mix(in srgb, var(--hsx-color-ink) 65%, var(--hsx-color-canvas));
+    --hsx-text-secondary: color-mix(in srgb, var(--hsx-color-ink) 80%, var(--hsx-color-canvas));
+    --hsx-text-default: var(--hsx-color-ink);
+
+    /* Border hierarchy */
+    --hsx-border-faint: color-mix(in srgb, var(--hsx-color-ink) 8%, transparent);
+    --hsx-border-subtle: color-mix(in srgb, var(--hsx-color-ink) 12%, transparent);
+    --hsx-border-default: color-mix(in srgb, var(--hsx-color-ink) 20%, transparent);
+    --hsx-border-strong: color-mix(in srgb, var(--hsx-color-ink) 35%, transparent);
+
+    /* Spacing hierarchy */
+    --hsx-space-xs: calc(var(--hsx-block-space) / 4);
+    --hsx-space-sm: calc(var(--hsx-block-space) / 2);
+    --hsx-space-md: var(--hsx-block-space);
+    --hsx-space-lg: calc(var(--hsx-block-space) * 1.5);
+    --hsx-space-xl: calc(var(--hsx-block-space) * 2);
+    --hsx-space-2xl: calc(var(--hsx-block-space) * 3);
+
+    /* Auto color states via relative color syntax */
+    --hsx-color-link-hover: oklch(from var(--hsx-color-link) calc(l + 0.1) c h);
+    --hsx-color-link-active: oklch(from var(--hsx-color-link) calc(l - 0.05) c h);
+    --hsx-color-link-disabled: oklch(from var(--hsx-color-link) l calc(c * 0.3) h / 50%);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CSS FUNCTIONS - Chrome 141+ (experimental)
+   These provide parametric utilities for color, spacing, and effects.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Tint: lighten a color by mixing with canvas */
+@function --hsx-tint(--color, --amount: 50%) {
+  result: color-mix(in oklch, var(--color) calc(100% - var(--amount)), var(--hsx-color-canvas));
+}
+
+/* Shade: darken a color by mixing with ink */
+@function --hsx-shade(--color, --amount: 50%) {
+  result: color-mix(in oklch, var(--color) calc(100% - var(--amount)), var(--hsx-color-ink));
+}
+
+/* Opacity: apply transparency to any color */
+@function --hsx-opacity(--color, --alpha: 50%) {
+  result: color-mix(in srgb, var(--color) var(--alpha), transparent);
+}
+
+/* Spacing: parametric spacing multiplier */
+@function --hsx-space(--n: 1) {
+  result: calc(var(--hsx-block-space) * var(--n));
+}
+
+/* Fluid: responsive value between min and max across viewport range */
+@function --hsx-fluid(--min, --max, --min-vw: 320px, --max-vw: 1200px) {
+  result: clamp(
+    var(--min),
+    calc(var(--min) + (var(--max) - var(--min)) * ((100vw - var(--min-vw)) / (var(--max-vw) - var(--min-vw)))),
+    var(--max)
+  );
+}
+
+/* Smooth shadow: layered shadow for natural iOS-like depth */
+@function --hsx-smooth-shadow(--color, --distance: 24px, --blur: 48px) {
+  result:
+    0 1px 1px var(--color),
+    0 2px 2px var(--color),
+    0 4px 4px var(--color),
+    0 8px 8px var(--color),
+    0 var(--distance) var(--blur) var(--color);
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+}
+
+@layer base {
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--hsx-color-ink);
+    background: radial-gradient(
+      circle at top left,
+      color-mix(in srgb, var(--hsx-color-link) 15%, #000 85%),
+      var(--hsx-color-canvas)
+    );
+  }
+
+  [data-hsx-ui] {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hsx-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+      monospace;
+  }
+
+  .hsx-text-muted {
+    color: var(--hsx-text-muted);
+  }
+}

@@ -1,6 +1,6 @@
 @layer components {
-  mark.fz-mark,
-  .fz-mark {
+  mark.hsx-mark,
+  .hsx-mark {
     position: relative;
     background: none;
     color: inherit;
@@ -11,35 +11,35 @@
     text-decoration: none;
   }
 
-  mark.fz-mark::before,
-  .fz-mark::before {
+  mark.hsx-mark::before,
+  .hsx-mark::before {
     content: "";
     position: absolute;
     inset-inline: -0.2ch;
     inset-block: -0.1em;
     border-radius: 999px;
-    border: 0.09em solid color-mix(in srgb, var(--fz-color-link) 70%, var(--fz-color-ink));
+    border: 0.09em solid color-mix(in srgb, var(--hsx-color-link) 70%, var(--hsx-color-ink));
     opacity: 0.85;
     pointer-events: none;
   }
 
-  mark.fz-mark::after,
-  .fz-mark::after {
+  mark.hsx-mark::after,
+  .hsx-mark::after {
     content: "";
     position: absolute;
     inset-inline: -0.2ch;
     inset-block: -0.1em;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--fz-color-link) 10%, transparent);
+    background: color-mix(in srgb, var(--hsx-color-link) 10%, transparent);
     opacity: 0.3;
     pointer-events: none;
   }
 
-  .fz-mark--negative::before {
-    border-color: var(--fz-color-negative);
+  .hsx-mark--negative::before {
+    border-color: var(--hsx-color-negative);
   }
 
-  .fz-mark--negative::after {
-    background: color-mix(in srgb, var(--fz-color-negative) 12%, transparent);
+  .hsx-mark--negative::after {
+    background: color-mix(in srgb, var(--hsx-color-negative) 12%, transparent);
   }
 }

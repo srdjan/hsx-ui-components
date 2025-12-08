@@ -2,29 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>fz-ui semantic board demo</title>
+    <title>hsx-ui semantic board demo</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <link rel="stylesheet" href="../css/fz-foundation.css" />
-    <link rel="stylesheet" href="../css/fz-layout.css" />
-    <link rel="stylesheet" href="../css/fz-board.css" />
-    <link rel="stylesheet" href="../css/fz-card.css" />
-    <link rel="stylesheet" href="../css/fz-button.css" />
-    <link rel="stylesheet" href="../css/fz-tray.css" />
-    <link rel="stylesheet" href="../css/fz-dialog.css" />
-    <link rel="stylesheet" href="../css/fz-spinner.css" />
-    <link rel="stylesheet" href="../css/fz-mark.css" />
-    <link rel="stylesheet" href="../css/fz-close-bar.css" />
+    <link rel="stylesheet" href="../css/hsx-foundation.css" />
+    <link rel="stylesheet" href="../css/hsx-layout.css" />
+    <link rel="stylesheet" href="../css/hsx-board.css" />
+    <link rel="stylesheet" href="../css/hsx-card.css" />
+    <link rel="stylesheet" href="../css/hsx-button.css" />
+    <link rel="stylesheet" href="../css/hsx-tray.css" />
+    <link rel="stylesheet" href="../css/hsx-dialog.css" />
+    <link rel="stylesheet" href="../css/hsx-spinner.css" />
+    <link rel="stylesheet" href="../css/hsx-mark.css" />
+    <link rel="stylesheet" href="../css/hsx-close-bar.css" />
   </head>
   <body>
-    <div data-fz-ui>
+    <div data-hsx-ui>
       <input type="checkbox" id="sidebar-toggle" hidden />
 
-      <header data-fz-topbar>
+      <header data-hsx-topbar>
         <div>
-          <span class="fz-logo">Fizzy</span>
-          <span class="fz-text-muted fz-topbar-meta">
-            Board · <span class="fz-mono">Fizzy Issues</span>
+          <span class="hsx-logo">Fizzy</span>
+          <span class="hsx-text-muted hsx-topbar-meta">
+            Board · <span class="hsx-mono">Fizzy Issues</span>
           </span>
         </div>
 
@@ -34,8 +34,8 @@
         </label>
       </header>
 
-      <div data-fz-layout>
-        <aside data-fz-sidebar aria-label="More columns & views">
+      <div data-hsx-layout>
+        <aside data-hsx-sidebar aria-label="More columns & views">
           <header>
             <h2>Columns</h2>
             <p>Hidden or secondary lanes</p>
@@ -48,14 +48,14 @@
                 <button type="button">
                   <span class="sidebar-bullet sidebar-bullet--support"></span>
                   <span>Support</span>
-                  <span class="fz-text-muted">8 cards</span>
+                  <span class="hsx-text-muted">8 cards</span>
                 </button>
               </li>
               <li>
                 <button type="button">
                   <span class="sidebar-bullet sidebar-bullet--someday"></span>
                   <span>Someday</span>
-                  <span class="fz-text-muted">3 cards</span>
+                  <span class="hsx-text-muted">3 cards</span>
                 </button>
               </li>
             </ul>
@@ -67,13 +67,13 @@
               <li>
                 <button type="button">
                   <span>Triage</span>
-                  <span class="fz-text-muted">Open &amp; unassigned</span>
+                  <span class="hsx-text-muted">Open &amp; unassigned</span>
                 </button>
               </li>
               <li>
                 <button type="button">
                   <span>Golden cards</span>
-                  <span class="fz-text-muted">Pinned, high-impact</span>
+                  <span class="hsx-text-muted">Pinned, high-impact</span>
                 </button>
               </li>
             </ul>
@@ -110,7 +110,7 @@
                 </label>
 
                 <fieldset data-density>
-                  <legend class="fz-text-muted" style="position:absolute;left:-9999px;">Density</legend>
+                  <legend class="hsx-text-muted" style="position:absolute;left:-9999px;">Density</legend>
                   <label data-density-option="cozy">
                     <input type="radio" name="density" value="cozy" checked />
                     <span>Cozy</span>
@@ -125,7 +125,7 @@
 
             <form data-board-filters aria-label="Filters">
               <fieldset>
-                <legend class="fz-text-muted" style="position:absolute;left:-9999px;">Filter cards</legend>
+                <legend class="hsx-text-muted" style="position:absolute;left:-9999px;">Filter cards</legend>
 
                 <label data-filter data-filter-value="all">
                   <input type="radio" name="filter" value="all" checked />
@@ -251,7 +251,7 @@
                           <div
                             data-close-bar
                             data-close-bucket="soon"
-                            style="--fz-close-progress: 0.7;">
+                            data-progress="0.7">
                             <span data-close-bar-label>70%</span>
                           </div>
                         </div>
@@ -273,7 +273,7 @@
                           <span data-card-status-dot aria-hidden="true"></span>
                         </header>
                         <h3>
-                          Make <mark class="fz-mark">pinned cards</mark> visible across all views
+                          Make <mark class="hsx-mark">pinned cards</mark> visible across all views
                         </h3>
                         <footer>
                           <ul data-card-tags>
@@ -324,7 +324,7 @@
                         </header>
                         <h3>
                           Auto-close cards with
-                          <mark class="fz-mark fz-mark--negative">no activity</mark>
+                          <mark class="hsx-mark hsx-mark--negative">no activity</mark>
                           after 30 days
                         </h3>
                         <footer>
@@ -351,18 +351,18 @@
         </main>
       </div>
 
-      <nav data-fz-bottom-nav aria-label="Pinned, search, notifications">
+      <nav data-hsx-bottom-nav aria-label="Pinned, search, notifications">
         <div data-align="left">
           <div data-pinned>
             <button type="button" data-pinned-trigger>
               📌
               <span>Pinned</span>
-              <span class="fz-mono">3</span>
+              <span class="hsx-mono">3</span>
             </button>
             <div data-pinned-list>
-              <span class="fz-mark fz-mark--negative">FZ-1024</span>
-              <span class="fz-mark">FZ-0099</span>
-              <span class="fz-mark">FZ-2048</span>
+              <span class="hsx-mark hsx-mark--negative">FZ-1024</span>
+              <span class="hsx-mark">FZ-0099</span>
+              <span class="hsx-mark">FZ-2048</span>
             </div>
           </div>
         </div>
@@ -377,9 +377,9 @@
                 min-width: 220px;
                 background: rgba(255, 255, 255, 0.03);
                 border-radius: 999px;
-                border: 1px solid color-mix(in srgb, var(--fz-color-ink) 12%, transparent);
+                border: 1px solid color-mix(in srgb, var(--hsx-color-ink) 12%, transparent);
                 padding: 0.35rem 0.75rem;
-                color: var(--fz-color-ink);
+                color: var(--hsx-color-ink);
               " />
           </form>
         </div>
@@ -394,9 +394,9 @@
         </div>
       </nav>
 
-      <dialog class="fz-dialog" id="card-dialog">
+      <dialog class="hsx-dialog" id="card-dialog">
         <form method="dialog" style="display: flex; justify-content: flex-end;">
-          <button class="fz-btn fz-btn--ghost" value="close">Close</button>
+          <button class="hsx-btn hsx-btn--ghost" value="close">Close</button>
         </form>
       </dialog>
     </div>

@@ -1,6 +1,6 @@
-# fz-ui User Guide (Semantic Edition)
+# hsx-ui User Guide (Semantic Edition)
 
-fz-ui is a **vanilla HTML/CSS** component library for building a Fizzy-style board UI
+hsx-ui is a **vanilla HTML/CSS** component library for building a Fizzy-style board UI
 with **semantic HTML** and **data-attribute–driven CSS**.
 
 Core ideas:
@@ -8,7 +8,7 @@ Core ideas:
 - Use native elements for structure: `header`, `main`, `nav`, `section`, `article`, `ol/li`, `time`, `form`, `fieldset`.
 - Use a small, well-defined set of `data-*` attributes to express UI state and structure.
 - Let CSS handle behavioral concerns using `:has()`, custom properties, and container queries.
-- Keep classes only where they are clearly “skins” (e.g. `.fz-btn`, `.fz-mark`).
+- Keep classes only where they are clearly “skins” (e.g. `.hsx-btn`, `.hsx-mark`).
 
 This guide walks through the main pieces and how to drive them from your backend / HTMX.
 
@@ -19,25 +19,25 @@ This guide walks through the main pieces and how to drive them from your backend
 ### 1.1. Overall structure
 
 ```html
-<div data-fz-ui>
+<div data-hsx-ui>
   <input type="checkbox" id="sidebar-toggle" hidden />
 
-  <header data-fz-topbar>…</header>
+  <header data-hsx-topbar>…</header>
 
-  <div data-fz-layout>
-    <aside data-fz-sidebar>…</aside>
+  <div data-hsx-layout>
+    <aside data-hsx-sidebar>…</aside>
     <main>…board…</main>
   </div>
 
-  <nav data-fz-bottom-nav>…</nav>
+  <nav data-hsx-bottom-nav>…</nav>
 
-  <dialog class="fz-dialog" id="card-dialog">…</dialog>
+  <dialog class="hsx-dialog" id="card-dialog">…</dialog>
 </div>
 ```
 
-- `[data-fz-ui]` is the root scope for the library.
+- `[data-hsx-ui]` is the root scope for the library.
 - `#sidebar-toggle` controls whether the sidebar is visible; CSS listens to
-  `[data-fz-ui]:has(#sidebar-toggle:checked)` to animate it.
+  `[data-hsx-ui]:has(#sidebar-toggle:checked)` to animate it.
 - The rest is standard semantic layout.
 
 ---
@@ -61,7 +61,7 @@ Key attributes:
 
 CSS:
 
-- Uses `container-name: fz-board` so column layout responds to **board width** (not just viewport).
+- Uses `container-name: hsx-board` so column layout responds to **board width** (not just viewport).
 - Applies base padding, border, shadow, and density variables.
 
 ### 2.2. Columns
@@ -93,7 +93,7 @@ Attributes:
 CSS:
 
 - Maps `data-column-type` to column color variables.
-- Uses `@container fz-board` queries to define column grid layouts.
+- Uses `@container hsx-board` queries to define column grid layouts.
 - When Focus is on and an expanded column exists:
 
   ```css
@@ -261,13 +261,9 @@ Density control uses `data-density` and `data-density-option`:
 CSS:
 
 ```css
-[data-board]:has([data-density-option="compact"] input:checked) {
-  --fz-card-padding-block: …;
-  --fz-card-padding-inline: …;
-  --fz-card-gap: …;
-  --fz-card-font-size: …;
-  --fz-column-body-gap: …;
-}
+[data-board] { --hsx-density: 1; /* cozy baseline */ }
+[data-board]:has([data-density-option="compact"] input:checked) { --hsx-density: 0.82; }
+/* Card + column internals derive padding/font-size/gaps from --hsx-density automatically */
 ```
 
 Cards and columns read these variables to adjust layout, no JS required.
@@ -302,13 +298,13 @@ A card can show a time-until-close microbar:
   <div
     data-close-bar
     data-close-bucket="soon"
-    style="--fz-close-progress: 0.7;">
+    data-progress="0.7">
     <span data-close-bar-label>70%</span>
   </div>
 </div>
 ```
 
-- `--fz-close-progress` – a 0–1 scalar (e.g., `0.7` for 70% elapsed).
+- `data-progress` – a 0–1 scalar (e.g., `0.7` for 70% elapsed); falls back to `--hsx-close-progress` when attr() isn’t supported.
 - `data-close-bucket` – chooses color bucket (`overdue`, `soon`, `later`).
 
 All UI here is CSS; you only provide the numbers and bucket labels.
@@ -322,7 +318,7 @@ All UI here is CSS; you only provide the numbers and bucket labels.
 Bottom nav:
 
 ```html
-<nav data-fz-bottom-nav aria-label="Pinned, search, notifications">
+<nav data-hsx-bottom-nav aria-label="Pinned, search, notifications">
   <div data-align="left">
     <div data-pinned>
       <button type="button" data-pinned-trigger>…</button>
@@ -350,9 +346,9 @@ All styling is driven by the `data-*` attributes; behavior (e.g. opening a tray)
 Dialog skin:
 
 ```html
-<dialog class="fz-dialog" id="card-dialog">
+<dialog class="hsx-dialog" id="card-dialog">
   <form method="dialog" style="display:flex;justify-content:flex-end;">
-    <button class="fz-btn fz-btn--ghost" value="close">Close</button>
+    <button class="hsx-btn hsx-btn--ghost" value="close">Close</button>
   </form>
 </dialog>
 ```
@@ -361,8 +357,8 @@ Use minimal JS or HTMX `hx-on` to call `.showModal()` and `.close()`; CSS takes 
 
 ### 6.3. Spinner & mark
 
-- `.fz-spinner` – 3-dot inline loading indicator, ideal in buttons or near card actions.
-- `.fz-mark` – circled-text highlight for keywords like “pinned cards” or “no activity”.
+- `.hsx-spinner` – 3-dot inline loading indicator, ideal in buttons or near card actions.
+- `.hsx-mark` – circled-text highlight for keywords like “pinned cards” or “no activity”.
 
 ---
 
@@ -374,7 +370,7 @@ The attribute contract is intentionally small and backend-friendly:
   - Which `data-column`s exist and their `data-column-type`.
   - Which column (if any) has `data-expanded`.
   - Which cards have `data-golden`, `data-status`.
-  - Values for `data-auto-close-days`, `--fz-close-progress`, `data-close-bucket`.
+  - Values for `data-auto-close-days`, `data-progress` (or `--hsx-close-progress` fallback), `data-close-bucket`.
   - Which radios/checkboxes are `checked` based on user preferences.
 
 HTMX is optional but plays nicely:
@@ -404,4 +400,4 @@ See `examples/board-htmx.html` for a concrete wiring.
 ## 9. Swimlanes and assignees
 
 - `examples/board-lanes.html` shows a **swimlane layout** using `[data-lane]` and `[data-lane-columns]`.
-- Card assignee pills use `[data-card-assignee]` and `[data-avatar-initials]` and are styled in `fz-card.css`.
+- Card assignee pills use `[data-card-assignee]` and `[data-avatar-initials]` and are styled in `hsx-card.css`.
