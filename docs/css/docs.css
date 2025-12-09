@@ -490,11 +490,11 @@
   font-weight: 500;
 }
 
-[data-sidebar] section {
+[data-layout] > aside section {
   margin-block-end: var(--hsx-space-md);
 }
 
-[data-sidebar] section h3 {
+[data-layout] > aside section h3 {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -502,7 +502,7 @@
   margin: 0 0 0.5rem 0.75rem;
 }
 
-[data-sidebar] ul {
+[data-layout] > aside ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -510,7 +510,7 @@
 
 /* Show sidebar by default on desktop */
 @media (min-width: 800px) {
-  [data-ui] aside[data-sidebar] {
+   aside[data-layout] > aside {
     transform: none;
     opacity: 1;
     pointer-events: auto;

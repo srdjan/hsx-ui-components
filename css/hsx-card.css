@@ -59,7 +59,8 @@
     gap: 0.5ch;
   }
 
-  [data-card-id] {
+  /* Card ID - use <code> element in header */
+  [data-card] > header code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
     font-size: 0.75rem;
     color: var(--text-subtle);
@@ -96,7 +97,8 @@
     font-size: 0.75rem;
   }
 
-  [data-card-tags] {
+  /* Card tags - use <ul> in footer */
+  [data-card] > footer > ul {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -104,7 +106,7 @@
     gap: 0.4ch;
   }
 
-  [data-card-tags] li {
+  [data-card] > footer > ul li {
     font-size: 0.75rem;
     padding: 0.05rem 0.5ch;
     border-radius: 999px;
@@ -112,7 +114,8 @@
     color: var(--text-subtle);
   }
 
-  [data-card-meta] time {
+  /* Card meta - non-list element in footer */
+  [data-card] > footer > :not(ul) time {
     font-size: 0.72rem;
     color: var(--text-muted);
   }

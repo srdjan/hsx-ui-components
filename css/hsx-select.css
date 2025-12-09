@@ -68,11 +68,11 @@
      ───────────────────────────────────────────────────────────────────────────── */
 
   /* Invalid state */
-  [data-select][data-invalid] select {
+  [data-select]:has(:user-invalid) select {
     border-color: var(--color-negative);
   }
 
-  [data-select][data-invalid] select:focus {
+  [data-select]:has(:user-invalid) select:focus {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-negative) 20%, transparent);
   }
 
@@ -100,11 +100,11 @@
   }
 
   /* Valid state */
-  [data-select][data-valid] select {
+  [data-select]:has(:user-valid) select {
     border-color: var(--color-positive);
   }
 
-  [data-select][data-valid] select:focus {
+  [data-select]:has(:user-valid) select:focus {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-positive) 20%, transparent);
   }
 
@@ -112,11 +112,11 @@
      Disabled State
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-select][data-disabled] {
+  [data-select]:has(:disabled) {
     opacity: 0.5;
   }
 
-  [data-select][data-disabled] select {
+  [data-select]:has(:disabled) select {
     cursor: not-allowed;
     background-color: color-mix(in srgb, var(--color-canvas) 95%, var(--color-ink));
   }

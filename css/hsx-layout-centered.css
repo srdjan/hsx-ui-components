@@ -6,7 +6,7 @@
 
 @layer components {
   /* ===== Centered Container ===== */
-  [data-ui] [data-centered] {
+  [data-centered] {
     --centered-width: 65ch;
     --centered-padding-inline: var(--space-md);
     --centered-padding-block: var(--space-lg);
@@ -22,25 +22,25 @@
   }
 
   /* ===== Width Variants ===== */
-  [data-ui] [data-centered="narrow"] {
+  [data-centered="narrow"] {
     --centered-width: 45ch;
   }
 
-  [data-ui] [data-centered],
-  [data-ui] [data-centered="default"] {
+  [data-centered],
+  [data-centered="default"] {
     --centered-width: 65ch;
   }
 
-  [data-ui] [data-centered="wide"] {
+  [data-centered="wide"] {
     --centered-width: 90ch;
   }
 
-  [data-ui] [data-centered="full"] {
+  [data-centered="full"] {
     --centered-width: 100%;
   }
 
   /* ===== Header ===== */
-  [data-ui] [data-centered-header] {
+  [data-centered-header] {
     width: 100%;
     max-width: var(--centered-width);
     margin-inline: auto;
@@ -49,7 +49,7 @@
   }
 
   /* Sticky header variant */
-  [data-ui] [data-centered-header="sticky"] {
+  [data-centered-header="sticky"] {
     position: sticky;
     top: 0;
     max-width: 100%;
@@ -60,13 +60,13 @@
     -webkit-backdrop-filter: blur(8px);
   }
 
-  [data-ui] [data-centered-header="sticky"] > * {
+  [data-centered-header="sticky"] > * {
     max-width: var(--centered-width);
     margin-inline: auto;
   }
 
   /* ===== Content Area ===== */
-  [data-ui] [data-centered-content] {
+  [data-centered-content] {
     flex: 1 1 auto;
     width: 100%;
     max-width: var(--centered-width);
@@ -76,24 +76,24 @@
   }
 
   /* Prose spacing for content */
-  [data-ui] [data-centered-content] > * + * {
+  [data-centered-content] > * + * {
     margin-block-start: var(--space-md);
   }
 
-  [data-ui] [data-centered-content] h1,
-  [data-ui] [data-centered-content] h2,
-  [data-ui] [data-centered-content] h3 {
+  [data-centered-content] h1,
+  [data-centered-content] h2,
+  [data-centered-content] h3 {
     margin-block-start: var(--space-xl);
   }
 
-  [data-ui] [data-centered-content] h1:first-child,
-  [data-ui] [data-centered-content] h2:first-child,
-  [data-ui] [data-centered-content] h3:first-child {
+  [data-centered-content] h1:first-child,
+  [data-centered-content] h2:first-child,
+  [data-centered-content] h3:first-child {
     margin-block-start: 0;
   }
 
   /* ===== Footer ===== */
-  [data-ui] [data-centered-footer] {
+  [data-centered-footer] {
     width: 100%;
     max-width: var(--centered-width);
     margin-inline: auto;
@@ -104,7 +104,7 @@
   }
 
   /* ===== Full-Bleed Sections ===== */
-  [data-ui] [data-centered] [data-full-bleed] {
+  [data-centered] [data-full-bleed] {
     width: 100vw;
     max-width: none;
     margin-inline: calc(-50vw + 50%);
@@ -112,32 +112,32 @@
   }
 
   /* Full-bleed with background */
-  [data-ui] [data-centered] [data-full-bleed="filled"] {
+  [data-centered] [data-full-bleed="filled"] {
     background: var(--color-canvas-inset);
     padding-block: var(--space-xl);
   }
 
   /* Constrained content within full-bleed */
-  [data-ui] [data-centered] [data-full-bleed] > * {
+  [data-centered] [data-full-bleed] > * {
     max-width: var(--centered-width);
     margin-inline: auto;
   }
 
   /* ===== Responsive Padding ===== */
   @container centered (min-width: 40rem) {
-    [data-ui] [data-centered] {
+    [data-centered] {
       --centered-padding-inline: var(--space-lg);
     }
   }
 
   @container centered (min-width: 60rem) {
-    [data-ui] [data-centered] {
+    [data-centered] {
       --centered-padding-inline: var(--space-xl);
     }
   }
 
   /* ===== Hero Section ===== */
-  [data-ui] [data-centered-hero] {
+  [data-centered-hero] {
     width: 100%;
     max-width: var(--centered-width);
     margin-inline: auto;
@@ -146,13 +146,13 @@
     text-align: center;
   }
 
-  [data-ui] [data-centered-hero] h1 {
+  [data-centered-hero] h1 {
     font-size: clamp(2rem, 5vw + 1rem, 3.5rem);
     line-height: 1.1;
     margin-block-end: var(--space-md);
   }
 
-  [data-ui] [data-centered-hero] p {
+  [data-centered-hero] p {
     font-size: 1.125rem;
     color: var(--text-secondary);
     max-width: 50ch;
@@ -160,22 +160,22 @@
   }
 
   /* ===== Two-Column Layout Within Centered ===== */
-  [data-ui] [data-centered-columns] {
+  [data-centered-columns] {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-lg);
   }
 
   @container centered (min-width: 50rem) {
-    [data-ui] [data-centered-columns] {
+    [data-centered-columns] {
       grid-template-columns: 1fr 1fr;
     }
 
-    [data-ui] [data-centered-columns="sidebar"] {
+    [data-centered-columns="sidebar"] {
       grid-template-columns: 1fr 18rem;
     }
 
-    [data-ui] [data-centered-columns="sidebar-left"] {
+    [data-centered-columns="sidebar-left"] {
       grid-template-columns: 18rem 1fr;
     }
   }

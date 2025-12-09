@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="css/docs.css" />
   </head>
   <body>
-    <div data-ui>
-      <header data-topbar>
+    <div>
+      <header>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -55,7 +55,7 @@
       </header>
 
       <div data-layout>
-        <aside data-sidebar aria-label="Documentation navigation">
+        <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -192,16 +192,18 @@
               <div data-install-step>
                 <span>3</span>
                 <div>
-                  <strong>Wrap your app</strong>
-                  <p>Add <code>data-ui</code> to your root container element.</p>
+                  <strong>Add the layout container</strong>
+                  <p>Use <code>data-layout</code> around your sidebar and main content.</p>
                 </div>
               </div>
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
                 <pre><code>&lt;body&gt;
-  &lt;div data-ui&gt;
-    &lt;!-- Your app content --&gt;
+  &lt;header&gt;...&lt;/header&gt;
+  &lt;div data-layout&gt;
+    &lt;aside&gt;...&lt;/aside&gt;
+    &lt;main&gt;...&lt;/main&gt;
   &lt;/div&gt;
 &lt;/body&gt;</code></pre>
               </details>
@@ -225,24 +227,22 @@
     &lt;link rel="stylesheet" href="css/hsx-button.css" /&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;div data-ui&gt;
-      &lt;header data-topbar&gt;
-        &lt;span class="hsx-logo"&gt;My App&lt;/span&gt;
-      &lt;/header&gt;
+    &lt;header&gt;
+      &lt;span class="hsx-logo"&gt;My App&lt;/span&gt;
+    &lt;/header&gt;
 
-      &lt;div data-layout&gt;
-        &lt;main&gt;
-          &lt;article data-card&gt;
-            &lt;header&gt;
-              &lt;h2&gt;Hello, hsx-ui&lt;/h2&gt;
-            &lt;/header&gt;
-            &lt;p&gt;This is a card component.&lt;/p&gt;
-            &lt;footer&gt;
-              &lt;button class="hsx-btn"&gt;Action&lt;/button&gt;
-            &lt;/footer&gt;
-          &lt;/article&gt;
-        &lt;/main&gt;
-      &lt;/div&gt;
+    &lt;div data-layout&gt;
+      &lt;main&gt;
+        &lt;article data-card&gt;
+          &lt;header&gt;
+            &lt;h2&gt;Hello, hsx-ui&lt;/h2&gt;
+          &lt;/header&gt;
+          &lt;p&gt;This is a card component.&lt;/p&gt;
+          &lt;footer&gt;
+            &lt;button class="hsx-btn"&gt;Action&lt;/button&gt;
+          &lt;/footer&gt;
+        &lt;/article&gt;
+      &lt;/main&gt;
     &lt;/div&gt;
   &lt;/body&gt;
 &lt;/html&gt;</code></pre>

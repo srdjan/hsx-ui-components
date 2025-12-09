@@ -52,11 +52,11 @@
      ───────────────────────────────────────────────────────────────────────────── */
 
   /* Invalid state */
-  [data-input][data-invalid] input {
+  [data-input]:has(:user-invalid) input {
     border-color: var(--color-negative);
   }
 
-  [data-input][data-invalid] input:focus {
+  [data-input]:has(:user-invalid) input:focus {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-negative) 20%, transparent);
   }
 
@@ -84,11 +84,11 @@
   }
 
   /* Valid state */
-  [data-input][data-valid] input {
+  [data-input]:has(:user-valid) input {
     border-color: var(--color-positive);
   }
 
-  [data-input][data-valid] input:focus {
+  [data-input]:has(:user-valid) input:focus {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-positive) 20%, transparent);
   }
 
@@ -96,11 +96,11 @@
      Disabled State
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-input][data-disabled] {
+  [data-input]:has(:disabled) {
     opacity: 0.5;
   }
 
-  [data-input][data-disabled] input {
+  [data-input]:has(:disabled) input {
     cursor: not-allowed;
     background: color-mix(in srgb, var(--color-canvas) 95%, var(--color-ink));
   }

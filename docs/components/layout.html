@@ -13,8 +13,8 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <div data-ui>
-      <header data-topbar>
+    <div>
+      <header>
         <div>
           <span class="hsx-logo">hsx-ui</span>
           <span class="hsx-text-muted hsx-topbar-meta">
@@ -42,7 +42,7 @@
       </header>
 
       <div data-layout>
-        <aside data-sidebar aria-label="Documentation navigation">
+        <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -112,11 +112,11 @@
 
               <details data-code-panel open>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;div data-ui&gt;
+                <pre><code>&lt;body&gt;
   &lt;!-- Optional: sidebar toggle for mobile --&gt;
   &lt;input type="checkbox" id="sidebar-toggle" hidden /&gt;
 
-  &lt;header data-topbar&gt;
+  &lt;header&gt;
     &lt;div&gt;
       &lt;span class="hsx-logo"&gt;App Name&lt;/span&gt;
       &lt;span class="hsx-text-muted"&gt;Page context&lt;/span&gt;
@@ -127,7 +127,7 @@
   &lt;/header&gt;
 
   &lt;div data-layout&gt;
-    &lt;aside data-sidebar&gt;
+    &lt;aside&gt;
       &lt;header&gt;
         &lt;h2&gt;Sidebar Title&lt;/h2&gt;
       &lt;/header&gt;
@@ -141,10 +141,10 @@
     &lt;/main&gt;
   &lt;/div&gt;
 
-  &lt;nav data-bottom-nav&gt;
+  &lt;nav&gt;
     &lt;!-- Bottom navigation --&gt;
   &lt;/nav&gt;
-&lt;/div&gt;</code></pre>
+&lt;/body&gt;</code></pre>
               </details>
             </section>
 
@@ -154,7 +154,7 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;header data-topbar&gt;
+                <pre><code>&lt;header &gt;
   &lt;div&gt;
     &lt;span class="hsx-logo"&gt;Brand&lt;/span&gt;
     &lt;span class="hsx-text-muted hsx-topbar-meta"&gt;
@@ -175,7 +175,7 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;aside data-sidebar aria-label="Main navigation"&gt;
+                <pre><code>&lt;aside  aria-label="Main navigation"&gt;
   &lt;header&gt;
     &lt;h2&gt;Navigation&lt;/h2&gt;
     &lt;p&gt;Optional subtitle&lt;/p&gt;
@@ -198,7 +198,7 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;!-- At the start of data-ui --&gt;
+                <pre><code>&lt;!-- At the start of body --&gt;
 &lt;input type="checkbox" id="sidebar-toggle" hidden aria-label="Toggle sidebar" /&gt;
 
 &lt;!-- In the topbar --&gt;
@@ -215,7 +215,7 @@
 
               <details data-code-panel>
                 <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;nav data-bottom-nav aria-label="Quick actions"&gt;
+                <pre><code>&lt;nav  aria-label="Quick actions"&gt;
   &lt;div data-align="left"&gt;
     &lt;!-- Left-aligned content --&gt;
   &lt;/div&gt;
@@ -247,27 +247,22 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-ui</td>
-                    <td>div</td>
-                    <td>Root container. Required for all hsx-ui apps.</td>
-                  </tr>
-                  <tr>
-                    <td>data-topbar</td>
-                    <td>header</td>
-                    <td>Fixed top navigation bar.</td>
-                  </tr>
-                  <tr>
-                    <td>data-layout</td>
+                    <td data-required>data-layout</td>
                     <td>div</td>
                     <td>Container for sidebar + main content.</td>
                   </tr>
                   <tr>
-                    <td>data-sidebar</td>
+                    <td></td>
+                    <td>body &gt; header</td>
+                    <td>Fixed top navigation bar (first header in body).</td>
+                  </tr>
+                  <tr>
+                    <td></td>
                     <td>aside</td>
                     <td>Collapsible sidebar navigation.</td>
                   </tr>
                   <tr>
-                    <td>data-bottom-nav</td>
+                    <td></td>
                     <td>nav</td>
                     <td>Fixed bottom navigation bar.</td>
                   </tr>

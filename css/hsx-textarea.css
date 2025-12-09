@@ -69,11 +69,11 @@
      ───────────────────────────────────────────────────────────────────────────── */
 
   /* Invalid state */
-  [data-textarea][data-invalid] textarea {
+  [data-textarea]:has(:user-invalid) textarea {
     border-color: var(--color-negative);
   }
 
-  [data-textarea][data-invalid] textarea:focus {
+  [data-textarea]:has(:user-invalid) textarea:focus {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-negative) 20%, transparent);
   }
 
@@ -101,11 +101,11 @@
   }
 
   /* Valid state */
-  [data-textarea][data-valid] textarea {
+  [data-textarea]:has(:user-valid) textarea {
     border-color: var(--color-positive);
   }
 
-  [data-textarea][data-valid] textarea:focus {
+  [data-textarea]:has(:user-valid) textarea:focus {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-positive) 20%, transparent);
   }
 
@@ -113,11 +113,11 @@
      Disabled State
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-textarea][data-disabled] {
+  [data-textarea]:has(:disabled) {
     opacity: 0.5;
   }
 
-  [data-textarea][data-disabled] textarea {
+  [data-textarea]:has(:disabled) textarea {
     cursor: not-allowed;
     resize: none;
     background: color-mix(in srgb, var(--color-canvas) 95%, var(--color-ink));

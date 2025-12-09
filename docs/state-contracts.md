@@ -13,21 +13,31 @@ No JS framework is required. HTMX or your own JS can be used only for fetching n
 
 ## 1. Root & layout
 
-### 1.1. Root scope
+### 1.1. Layout container
 
 **HTML**
 
 ```html
-<div data-ui>…</div>
+<body>
+  <header>…</header>
+  <div data-layout>
+    <aside>…</aside>
+    <main>…</main>
+  </div>
+  <nav>…</nav>
+</body>
 ```
 
 **CSS**
 
-All library selectors are scoped under `[data-ui]` or `[data-board]`.
+Layout children are targeted by semantic elements:
+- `body > header:first-child` - Topbar
+- `[data-layout] > aside` - Sidebar
+- `body > nav:last-of-type` - Bottom navigation
 
 **Your responsibility**
 
-- Wrap each page using hsx-ui with a single `[data-ui]` root.
+- Use `data-layout` around your sidebar and main content area.
 
 ---
 
@@ -36,23 +46,23 @@ All library selectors are scoped under `[data-ui]` or `[data-board]`.
 **HTML**
 
 ```html
-<div data-ui>
+<body>
   <input type="checkbox" id="sidebar-toggle" hidden />
-  <header data-topbar>
+  <header>
     <label for="sidebar-toggle">…</label>
   </header>
   <div data-layout>
-    <aside data-sidebar>…</aside>
+    <aside>…</aside>
     <main>…</main>
   </div>
-</div>
+</body>
 ```
 
 **CSS**
 
 ```css
-[data-ui]:has(#sidebar-toggle:checked) [data-sidebar] { …slide in… }
-[data-ui]:has(#sidebar-toggle:checked) main { filter: blur(1px); /* on narrow screens */ }
+:root:has(#sidebar-toggle:checked) [data-layout] > aside { …slide in… }
+:root:has(#sidebar-toggle:checked) main { filter: blur(1px); /* on narrow screens */ }
 ```
 
 **Your responsibility**
@@ -433,7 +443,7 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 **HTML**
 
 ```html
-<nav data-bottom-nav>
+<nav>
   <div data-align="left">
     <div data-pinned>
       <button type="button" data-pinned-trigger>…</button>

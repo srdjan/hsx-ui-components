@@ -196,7 +196,7 @@
     transition: background 200ms ease-out, color 200ms ease-out;
   }
 
-  [data-ui] {
+  [data-layout] {
     min-height: 100vh;
     display: flex;
     flex-direction: column;

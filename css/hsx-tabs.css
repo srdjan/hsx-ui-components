@@ -188,7 +188,7 @@
   }
 
   /* ===== Disabled Tab ===== */
-  [data-tab][data-disabled],
+  [data-tab]:has(:disabled),
   [data-tab]:has(input:disabled) {
     opacity: 0.5;
     pointer-events: none;

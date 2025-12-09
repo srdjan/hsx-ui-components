@@ -6,7 +6,7 @@
 
 @layer components {
   /* ===== Split Container ===== */
-  [data-ui] [data-split] {
+  [data-split] {
     --split-ratio: 0.5;
     --split-min-primary: 12rem;
     --split-min-secondary: 12rem;
@@ -23,7 +23,7 @@
   }
 
   /* ===== Primary Pane ===== */
-  [data-ui] [data-split-primary] {
+  [data-split] > :first-child {
     flex: 1 1 auto;
     min-height: 0;
     min-width: 0;
@@ -31,7 +31,7 @@
   }
 
   /* ===== Secondary Pane ===== */
-  [data-ui] [data-split-secondary] {
+  [data-split] > :last-child {
     flex: 1 1 auto;
     min-height: 0;
     min-width: 0;
@@ -39,176 +39,176 @@
   }
 
   /* ===== Divider ===== */
-  [data-ui] [data-split-divider] {
+  [data-split] > hr {
     flex: 0 0 var(--split-divider-size);
     background: var(--split-divider-color);
   }
 
   /* Interactive divider for resizing (when paired with JS) */
-  [data-ui] [data-split-divider="resize"] {
+  [data-split] > hr[data-resize] {
     flex: 0 0 0.5rem;
     background: var(--color-canvas-inset);
     cursor: col-resize;
     transition: background-color 0.15s ease;
   }
 
-  [data-ui] [data-split-divider="resize"]:hover {
+  [data-split] > hr[data-resize]:hover {
     background: var(--color-link);
   }
 
   /* ===== Desktop: Horizontal Split (side-by-side) ===== */
   @container split (min-width: 50rem) {
-    [data-ui] [data-split] {
+    [data-split] {
       flex-direction: row;
     }
 
-    [data-ui] [data-split-primary] {
+    [data-split] > :first-child {
       flex: var(--split-ratio) 1 0;
       min-width: var(--split-min-primary);
     }
 
-    [data-ui] [data-split-secondary] {
+    [data-split] > :last-child {
       flex: calc(1 - var(--split-ratio)) 1 0;
       min-width: var(--split-min-secondary);
     }
 
-    [data-ui] [data-split-divider="resize"] {
+    [data-split] > hr[data-resize] {
       cursor: col-resize;
     }
   }
 
   /* ===== Vertical Split (top/bottom) ===== */
-  [data-ui] [data-split="vertical"] {
+  [data-split="vertical"] {
     flex-direction: column;
   }
 
   @container split (min-width: 50rem) {
-    [data-ui] [data-split="vertical"] {
+    [data-split="vertical"] {
       flex-direction: column;
     }
 
-    [data-ui] [data-split="vertical"] [data-split-primary] {
+    [data-split="vertical"] [data-split] > :first-child {
       min-width: auto;
       min-height: var(--split-min-primary);
     }
 
-    [data-ui] [data-split="vertical"] [data-split-secondary] {
+    [data-split="vertical"] [data-split] > :last-child {
       min-width: auto;
       min-height: var(--split-min-secondary);
     }
 
-    [data-ui] [data-split="vertical"] [data-split-divider="resize"] {
+    [data-split="vertical"] [data-split] > hr[data-resize] {
       cursor: row-resize;
     }
   }
 
   /* ===== Ratio Presets ===== */
-  [data-ui] [data-split="30-70"] {
+  [data-split="30-70"] {
     --split-ratio: 0.3;
   }
 
-  [data-ui] [data-split="40-60"] {
+  [data-split="40-60"] {
     --split-ratio: 0.4;
   }
 
-  [data-ui] [data-split="50-50"] {
+  [data-split="50-50"] {
     --split-ratio: 0.5;
   }
 
-  [data-ui] [data-split="60-40"] {
+  [data-split="60-40"] {
     --split-ratio: 0.6;
   }
 
-  [data-ui] [data-split="70-30"] {
+  [data-split="70-30"] {
     --split-ratio: 0.7;
   }
 
   /* Sidebar-style presets */
-  [data-ui] [data-split="sidebar"] {
+  [data-split="sidebar"] {
     --split-ratio: 0.25;
     --split-min-primary: 16rem;
   }
 
-  [data-ui] [data-split="sidebar-right"] {
+  [data-split="sidebar-right"] {
     --split-ratio: 0.75;
     --split-min-secondary: 16rem;
   }
 
   /* ===== Gapped Variant ===== */
-  [data-ui] [data-split="gapped"] {
+  [data-split="gapped"] {
     --split-gap: var(--space-md);
     gap: var(--split-gap);
   }
 
-  [data-ui] [data-split="gapped"] [data-split-divider] {
+  [data-split="gapped"] [data-split] > hr {
     display: none;
   }
 
   /* ===== Bordered Panes ===== */
-  [data-ui] [data-split="bordered"] [data-split-primary],
-  [data-ui] [data-split="bordered"] [data-split-secondary] {
+  [data-split="bordered"] [data-split] > :first-child,
+  [data-split="bordered"] [data-split] > :last-child {
     border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
   }
 
-  [data-ui] [data-split="bordered"] {
+  [data-split="bordered"] {
     gap: var(--space-sm);
     padding: var(--space-sm);
   }
 
-  [data-ui] [data-split="bordered"] [data-split-divider] {
+  [data-split="bordered"] [data-split] > hr {
     display: none;
   }
 
   /* ===== Filled Background Variant ===== */
-  [data-ui] [data-split="filled"] [data-split-primary] {
+  [data-split="filled"] [data-split] > :first-child {
     background: var(--color-canvas-inset);
   }
 
   /* ===== Fixed Primary Width (not ratio-based) ===== */
   @container split (min-width: 50rem) {
-    [data-ui] [data-split="fixed-primary"] [data-split-primary] {
+    [data-split="fixed-primary"] [data-split] > :first-child {
       flex: 0 0 var(--split-min-primary);
     }
 
-    [data-ui] [data-split="fixed-primary"] [data-split-secondary] {
+    [data-split="fixed-primary"] [data-split] > :last-child {
       flex: 1 1 auto;
     }
   }
 
   /* ===== Fixed Secondary Width ===== */
   @container split (min-width: 50rem) {
-    [data-ui] [data-split="fixed-secondary"] [data-split-primary] {
+    [data-split="fixed-secondary"] [data-split] > :first-child {
       flex: 1 1 auto;
     }
 
-    [data-ui] [data-split="fixed-secondary"] [data-split-secondary] {
+    [data-split="fixed-secondary"] [data-split] > :last-child {
       flex: 0 0 var(--split-min-secondary);
     }
   }
 
   /* ===== Pane Content Padding ===== */
-  [data-ui] [data-split-content] {
+  [data-split-content] {
     padding: var(--space-md);
   }
 
-  [data-ui] [data-split-content="flush"] {
+  [data-split-content="flush"] {
     padding: 0;
   }
 
-  [data-ui] [data-split-content="lg"] {
+  [data-split-content="lg"] {
     padding: var(--space-lg);
   }
 
   /* ===== Collapsible Pane Support ===== */
-  [data-ui] [data-split-primary][data-collapsed] {
+  [data-split] > :first-child[data-collapsed] {
     flex: 0 0 auto;
     min-width: 0;
     width: 3rem;
     overflow: hidden;
   }
 
-  [data-ui] [data-split-secondary][data-collapsed] {
+  [data-split] > :last-child[data-collapsed] {
     flex: 0 0 auto;
     min-width: 0;
     width: 3rem;
@@ -216,15 +216,15 @@
   }
 
   /* Collapsed state for vertical split */
-  [data-ui] [data-split="vertical"] [data-split-primary][data-collapsed],
-  [data-ui] [data-split="vertical"] [data-split-secondary][data-collapsed] {
+  [data-split="vertical"] [data-split] > :first-child[data-collapsed],
+  [data-split="vertical"] [data-split] > :last-child[data-collapsed] {
     width: auto;
     height: 3rem;
     min-height: 0;
   }
 
   /* ===== Collapse Toggle Button ===== */
-  [data-ui] [data-split-toggle] {
+  [data-split-toggle] {
     position: absolute;
     display: flex;
     align-items: center;
@@ -241,32 +241,32 @@
       transform 0.15s ease;
   }
 
-  [data-ui] [data-split-toggle]:hover {
+  [data-split-toggle]:hover {
     background: var(--color-canvas-raised);
   }
 
   /* ===== Responsive: Always Stack on Mobile ===== */
   @container split (max-width: 49.999rem) {
-    [data-ui] [data-split] {
+    [data-split] {
       flex-direction: column;
     }
 
-    [data-ui] [data-split-primary],
-    [data-ui] [data-split-secondary] {
+    [data-split] > :first-child,
+    [data-split] > :last-child {
       flex: 1 1 auto;
       min-width: auto;
       min-height: auto;
     }
 
-    [data-ui] [data-split-divider="resize"] {
+    [data-split] > hr[data-resize] {
       cursor: row-resize;
       height: 0.5rem;
       width: auto;
     }
 
     /* Hide collapsed state on mobile */
-    [data-ui] [data-split-primary][data-collapsed],
-    [data-ui] [data-split-secondary][data-collapsed] {
+    [data-split] > :first-child[data-collapsed],
+    [data-split] > :last-child[data-collapsed] {
       width: auto;
       height: auto;
       overflow: visible;
@@ -275,23 +275,23 @@
 
   /* ===== Priority Variant: Hide Secondary on Mobile ===== */
   @container split (max-width: 49.999rem) {
-    [data-ui] [data-split="priority-primary"] [data-split-secondary] {
+    [data-split="priority-primary"] [data-split] > :last-child {
       display: none;
     }
 
-    [data-ui] [data-split="priority-secondary"] [data-split-primary] {
+    [data-split="priority-secondary"] [data-split] > :first-child {
       display: none;
     }
   }
 
   /* ===== Full Height Variant ===== */
-  [data-ui] [data-split="full-height"] {
+  [data-split="full-height"] {
     height: 100vh;
     min-height: auto;
   }
 
   /* ===== App-Style Split (no scroll on container) ===== */
-  [data-ui] [data-split="app"] {
+  [data-split="app"] {
     position: fixed;
     inset: 0;
     min-height: auto;
@@ -299,7 +299,7 @@
   }
 
   /* ===== Header/Content Split Within Pane ===== */
-  [data-ui] [data-split-pane-header] {
+  [data-split] > :first-child > header, [data-split] > :last-child > header {
     flex: 0 0 auto;
     padding: var(--space-sm) var(--space-md);
     border-bottom: 1px solid var(--border-faint);
@@ -307,14 +307,14 @@
     font-size: 0.875rem;
   }
 
-  [data-ui] [data-split-pane-body] {
+  [data-split] > :first-child > :not(header), [data-split] > :last-child > :not(header) {
     flex: 1 1 auto;
     overflow: auto;
   }
 
   /* Make panes flex containers for header/body pattern */
-  [data-ui] [data-split-primary]:has([data-split-pane-header]),
-  [data-ui] [data-split-secondary]:has([data-split-pane-header]) {
+  [data-split] > :first-child:has([data-split] > :first-child > header, [data-split] > :last-child > header),
+  [data-split] > :last-child:has([data-split] > :first-child > header, [data-split] > :last-child > header) {
     display: flex;
     flex-direction: column;
   }
