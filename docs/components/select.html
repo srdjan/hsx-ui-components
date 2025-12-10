@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -14,28 +14,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -54,41 +69,67 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a href="../foundation/colors.html" class="sidebar-link"
+                  >Colors</a>
+                </li>
+                <li>
+                  <a href="../foundation/spacing.html" class="sidebar-link"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="select.html" class="hsx-sidebar-link hsx-sidebar-link--active">Select</a></li>
-                <li><a href="checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li><a href="button.html" class="sidebar-link">Button</a></li>
+                <li><a href="input.html" class="sidebar-link">Input</a></li>
+                <li>
+                  <a href="textarea.html" class="sidebar-link">Textarea</a>
+                </li>
+                <li>
+                  <a
+                    href="select.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Select</a>
+                </li>
+                <li>
+                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+                </li>
+                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
+                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
+                <li><a href="card.html" class="sidebar-link">Card</a></li>
+                <li><a href="board.html" class="sidebar-link">Board</a></li>
+                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
+                <li>
+                  <a href="theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
+                <li>
+                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+                </li>
+                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
+                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
+                <li>
+                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="pagination.html" class="sidebar-link">Pagination</a>
+                </li>
+                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
               </ul>
             </section>
           </nav>
@@ -105,14 +146,16 @@
                 <span aria-current="page">Select</span>
               </div>
               <h1>Select <span data-status-badge="stable">Stable</span></h1>
-              <p>Custom-styled native select dropdown with validation states.</p>
+              <p>
+                Custom-styled native select dropdown with validation states.
+              </p>
             </header>
 
             <section id="demo" data-docs-section>
               <h2>Live Demo</h2>
 
               <div data-demo-container>
-                <div data-demo-stage style="max-width: 320px;">
+                <div data-demo-stage style="max-width: 320px">
                   <div data-select>
                     <label for="demo-country">Country</label>
                     <select id="demo-country">
@@ -128,8 +171,11 @@
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;div data-select&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;div data-select&gt;
   &lt;label for="country"&gt;Country&lt;/label&gt;
   &lt;select id="country"&gt;
     &lt;option value=""&gt;Select a country...&lt;/option&gt;
@@ -148,20 +194,27 @@
                 <p>Add <code>data-invalid</code> to show validation errors.</p>
 
                 <div data-demo-container>
-                  <div data-demo-stage style="max-width: 320px;">
+                  <div data-demo-stage style="max-width: 320px">
                     <div data-select data-invalid>
                       <label for="invalid-select">Category</label>
-                      <select id="invalid-select" aria-describedby="select-error">
+                      <select
+                        id="invalid-select"
+                        aria-describedby="select-error"
+                      >
                         <option value="">Select a category...</option>
                       </select>
-                      <span data-select-error id="select-error">Please select a category</span>
+                      <span data-select-error id="select-error"
+                      >Please select a category</span>
                     </div>
                   </div>
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-select data-invalid&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;div data-select data-invalid&gt;
   &lt;label for="category"&gt;Category&lt;/label&gt;
   &lt;select id="category" aria-describedby="category-error"&gt;
     &lt;option value=""&gt;Select a category...&lt;/option&gt;
@@ -173,10 +226,12 @@
 
               <article data-variation>
                 <h3>Valid State</h3>
-                <p>Add <code>data-valid</code> to indicate successful validation.</p>
+                <p>
+                  Add <code>data-valid</code> to indicate successful validation.
+                </p>
 
                 <div data-demo-container>
-                  <div data-demo-stage style="max-width: 320px;">
+                  <div data-demo-stage style="max-width: 320px">
                     <div data-select data-valid>
                       <label for="valid-select">Status</label>
                       <select id="valid-select">
@@ -188,8 +243,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-select data-valid&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;div data-select data-valid&gt;
   &lt;label for="status"&gt;Status&lt;/label&gt;
   &lt;select id="status"&gt;
     &lt;option value="active" selected&gt;Active&lt;/option&gt;
@@ -201,10 +259,13 @@
 
               <article data-variation>
                 <h3>Disabled State</h3>
-                <p>Add <code>data-disabled</code> along with the native <code>disabled</code> attribute.</p>
+                <p>
+                  Add <code>data-disabled</code> along with the native <code
+                  >disabled</code> attribute.
+                </p>
 
                 <div data-demo-container>
-                  <div data-demo-stage style="max-width: 320px;">
+                  <div data-demo-stage style="max-width: 320px">
                     <div data-select data-disabled>
                       <label for="disabled-select">Region</label>
                       <select id="disabled-select" disabled>
@@ -215,8 +276,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-select data-disabled&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;div data-select data-disabled&gt;
   &lt;label for="region"&gt;Region&lt;/label&gt;
   &lt;select id="region" disabled&gt;
     &lt;option value="na" selected&gt;North America&lt;/option&gt;
@@ -227,10 +291,12 @@
 
               <article data-variation>
                 <h3>With Option Groups</h3>
-                <p>Use <code>&lt;optgroup&gt;</code> for categorized options.</p>
+                <p>
+                  Use <code>&lt;optgroup&gt;</code> for categorized options.
+                </p>
 
                 <div data-demo-container>
-                  <div data-demo-stage style="max-width: 320px;">
+                  <div data-demo-stage style="max-width: 320px">
                     <div data-select>
                       <label for="grouped-select">Vehicle</label>
                       <select id="grouped-select">
@@ -249,8 +315,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-select&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;div data-select&gt;
   &lt;label for="vehicle"&gt;Vehicle&lt;/label&gt;
   &lt;select id="vehicle"&gt;
     &lt;option value=""&gt;Choose a vehicle...&lt;/option&gt;
@@ -283,7 +352,9 @@
                   <tr>
                     <td data-required>data-select</td>
                     <td>Container</td>
-                    <td>Required. Marks the container as a select field group.</td>
+                    <td>
+                      Required. Marks the container as a select field group.
+                    </td>
                   </tr>
                   <tr>
                     <td>data-invalid</td>
@@ -317,10 +388,22 @@
             <section id="accessibility" data-docs-section>
               <h2>Accessibility</h2>
               <ul>
-                <li>Always associate <code>&lt;label&gt;</code> with select using <code>for</code> and <code>id</code></li>
-                <li>Use a placeholder option with empty value for "Select..." prompts</li>
-                <li>Use <code>&lt;optgroup&gt;</code> to organize long option lists</li>
-                <li>Error messages should be linked via <code>aria-describedby</code></li>
+                <li>
+                  Always associate <code>&lt;label&gt;</code> with select using
+                  <code>for</code> and <code>id</code>
+                </li>
+                <li>
+                  Use a placeholder option with empty value for "Select..."
+                  prompts
+                </li>
+                <li>
+                  Use <code>&lt;optgroup&gt;</code> to organize long option
+                  lists
+                </li>
+                <li>
+                  Error messages should be linked via <code
+                  >aria-describedby</code>
+                </li>
               </ul>
             </section>
 

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -14,28 +14,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -54,41 +69,67 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a href="../foundation/colors.html" class="sidebar-link"
+                  >Colors</a>
+                </li>
+                <li>
+                  <a href="../foundation/spacing.html" class="sidebar-link"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="mark.html" class="hsx-sidebar-link hsx-sidebar-link--active">Mark</a></li>
-                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li><a href="button.html" class="sidebar-link">Button</a></li>
+                <li><a href="input.html" class="sidebar-link">Input</a></li>
+                <li>
+                  <a href="textarea.html" class="sidebar-link">Textarea</a>
+                </li>
+                <li><a href="select.html" class="sidebar-link">Select</a></li>
+                <li>
+                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+                </li>
+                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
+                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
+                <li><a href="card.html" class="sidebar-link">Card</a></li>
+                <li><a href="board.html" class="sidebar-link">Board</a></li>
+                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
+                <li>
+                  <a href="theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li>
+                  <a
+                    href="mark.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Mark</a>
+                </li>
+                <li>
+                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+                </li>
+                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
+                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
+                <li>
+                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="pagination.html" class="sidebar-link">Pagination</a>
+                </li>
+                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
               </ul>
             </section>
           </nav>
@@ -105,7 +146,10 @@
                 <span aria-current="page">Mark</span>
               </div>
               <h1>Mark <span data-status-badge="stable">Stable</span></h1>
-              <p>Text highlighting using the semantic <code>&lt;mark&gt;</code> element with color variants.</p>
+              <p>
+                Text highlighting using the semantic <code>&lt;mark&gt;</code>
+                element with color variants.
+              </p>
             </header>
 
             <section id="demo" data-docs-section>
@@ -113,24 +157,30 @@
 
               <div data-demo-container>
                 <div data-demo-stage>
-                  <p style="font-size: 1.1rem; line-height: 1.6;">
-                    This is a paragraph with <mark class="hsx-mark">highlighted text</mark> using the default style.
-                    You can also use <mark class="hsx-mark hsx-mark--negative">negative highlighting</mark> for warnings
-                    or <mark class="hsx-mark hsx-mark--positive">positive highlighting</mark> for success states.
+                  <p style="font-size: 1.1rem; line-height: 1.6">
+                    This is a paragraph with <mark class="mark"
+                    >highlighted text</mark> using the default style. You can
+                    also use <mark class="mark hsx-mark--negative"
+                    >negative highlighting</mark> for warnings or <mark
+                      class="mark hsx-mark--positive"
+                    >positive highlighting</mark> for success states.
                   </p>
                 </div>
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;!-- Default (primary/link color) --&gt;
-&lt;mark class="hsx-mark"&gt;highlighted text&lt;/mark&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;!-- Default (primary/link color) --&gt;
+&lt;mark class="mark"&gt;highlighted text&lt;/mark&gt;
 
 &lt;!-- Negative (warning/error) --&gt;
-&lt;mark class="hsx-mark hsx-mark--negative"&gt;warning text&lt;/mark&gt;
+&lt;mark class="mark hsx-mark--negative"&gt;warning text&lt;/mark&gt;
 
 &lt;!-- Positive (success) --&gt;
-&lt;mark class="hsx-mark hsx-mark--positive"&gt;success text&lt;/mark&gt;</code></pre>
+&lt;mark class="mark hsx-mark--positive"&gt;success text&lt;/mark&gt;</code></pre>
               </details>
             </section>
 
@@ -143,8 +193,8 @@
 
                 <div data-demo-container>
                   <div data-demo-stage data-demo-centered>
-                    <span style="font-size: 1.2rem;">
-                      <mark class="hsx-mark">Important keyword</mark>
+                    <span style="font-size: 1.2rem">
+                      <mark class="mark">Important keyword</mark>
                     </span>
                   </div>
                 </div>
@@ -152,12 +202,15 @@
 
               <article data-variation>
                 <h3>Negative Mark</h3>
-                <p>Uses the negative/error color for warnings, errors, or destructive content.</p>
+                <p>
+                  Uses the negative/error color for warnings, errors, or
+                  destructive content.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage data-demo-centered>
-                    <span style="font-size: 1.2rem;">
-                      <mark class="hsx-mark hsx-mark--negative">Overdue</mark>
+                    <span style="font-size: 1.2rem">
+                      <mark class="mark hsx-mark--negative">Overdue</mark>
                     </span>
                   </div>
                 </div>
@@ -165,12 +218,15 @@
 
               <article data-variation>
                 <h3>Positive Mark</h3>
-                <p>Uses the positive/success color for confirmations or positive outcomes.</p>
+                <p>
+                  Uses the positive/success color for confirmations or positive
+                  outcomes.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage data-demo-centered>
-                    <span style="font-size: 1.2rem;">
-                      <mark class="hsx-mark hsx-mark--positive">Completed</mark>
+                    <span style="font-size: 1.2rem">
+                      <mark class="mark hsx-mark--positive">Completed</mark>
                     </span>
                   </div>
                 </div>
@@ -182,17 +238,22 @@
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <h3 style="font-size: 1rem; margin: 0;">
-                      Auto-close cards with <mark class="hsx-mark hsx-mark--negative">no activity</mark> after 30 days
+                    <h3 style="font-size: 1rem; margin: 0">
+                      Auto-close cards with <mark
+                        class="mark hsx-mark--negative"
+                      >no activity</mark> after 30 days
                     </h3>
                   </div>
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;h3&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;h3&gt;
   Auto-close cards with
-  &lt;mark class="hsx-mark hsx-mark--negative"&gt;no activity&lt;/mark&gt;
+  &lt;mark class="mark hsx-mark--negative"&gt;no activity&lt;/mark&gt;
   after 30 days
 &lt;/h3&gt;</code></pre>
                 </details>
@@ -212,17 +273,17 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>.hsx-mark</td>
+                    <td>mark</td>
                     <td>--hsx-color-link</td>
                     <td>Default highlighting, general emphasis</td>
                   </tr>
                   <tr>
-                    <td>.hsx-mark--negative</td>
+                    <td>mark--negative</td>
                     <td>--hsx-color-negative</td>
                     <td>Warnings, errors, overdue items</td>
                   </tr>
                   <tr>
-                    <td>.hsx-mark--positive</td>
+                    <td>mark--positive</td>
                     <td>--hsx-color-positive</td>
                     <td>Success states, completions</td>
                   </tr>
@@ -233,9 +294,18 @@
             <section id="accessibility" data-docs-section>
               <h2>Accessibility</h2>
               <ul>
-                <li>Always use the semantic <code>&lt;mark&gt;</code> element, not <code>&lt;span&gt;</code></li>
-                <li>Screen readers announce <code>&lt;mark&gt;</code> content as highlighted</li>
-                <li>Color alone shouldn't convey meaning - the text content should be clear</li>
+                <li>
+                  Always use the semantic <code>&lt;mark&gt;</code> element, not
+                  <code>&lt;span&gt;</code>
+                </li>
+                <li>
+                  Screen readers announce <code>&lt;mark&gt;</code> content as
+                  highlighted
+                </li>
+                <li>
+                  Color alone shouldn't convey meaning - the text content should
+                  be clear
+                </li>
               </ul>
             </section>
 

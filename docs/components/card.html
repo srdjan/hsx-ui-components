@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -15,28 +15,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -55,41 +70,67 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a href="../foundation/colors.html" class="sidebar-link"
+                  >Colors</a>
+                </li>
+                <li>
+                  <a href="../foundation/spacing.html" class="sidebar-link"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="hsx-sidebar-link hsx-sidebar-link--active">Card</a></li>
-                <li><a href="board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li><a href="button.html" class="sidebar-link">Button</a></li>
+                <li><a href="input.html" class="sidebar-link">Input</a></li>
+                <li>
+                  <a href="textarea.html" class="sidebar-link">Textarea</a>
+                </li>
+                <li><a href="select.html" class="sidebar-link">Select</a></li>
+                <li>
+                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+                </li>
+                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
+                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
+                <li>
+                  <a
+                    href="card.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Card</a>
+                </li>
+                <li><a href="board.html" class="sidebar-link">Board</a></li>
+                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
+                <li>
+                  <a href="theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
+                <li>
+                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+                </li>
+                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
+                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
+                <li>
+                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="pagination.html" class="sidebar-link">Pagination</a>
+                </li>
+                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
               </ul>
             </section>
           </nav>
@@ -106,7 +147,10 @@
                 <span aria-current="page">Card</span>
               </div>
               <h1>Card <span data-status-badge="stable">Stable</span></h1>
-              <p>Cards for displaying content with status indicators, selection state, and golden highlighting.</p>
+              <p>
+                Cards for displaying content with status indicators, selection
+                state, and golden highlighting.
+              </p>
             </header>
 
             <section id="demo" data-docs-section>
@@ -114,7 +158,7 @@
 
               <div data-demo-container>
                 <div data-demo-stage>
-                  <article data-card style="max-width: 20rem;">
+                  <article data-card style="max-width: 20rem">
                     <header>
                       <p><span data-card-id>FZ-1024</span></p>
                       <span data-card-status-dot aria-hidden="true"></span>
@@ -134,8 +178,11 @@
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;article data-card&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;article data-card&gt;
   &lt;header&gt;
     &lt;p&gt;&lt;span data-card-id&gt;FZ-1024&lt;/span&gt;&lt;/p&gt;
     &lt;span data-card-status-dot aria-hidden="true"&gt;&lt;/span&gt;
@@ -159,11 +206,14 @@
 
               <article data-variation>
                 <h3>Golden Card</h3>
-                <p>Use <code>data-golden</code> to highlight high-priority or pinned cards with a special glow effect and star indicator.</p>
+                <p>
+                  Use <code>data-golden</code> to highlight high-priority or
+                  pinned cards with a special glow effect and star indicator.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <article data-card data-golden style="max-width: 20rem;">
+                    <article data-card data-golden style="max-width: 20rem">
                       <header>
                         <p><span data-card-id>FZ-0001</span></p>
                         <span data-card-status-dot aria-hidden="true"></span>
@@ -183,8 +233,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;article data-card data-golden&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;article data-card data-golden&gt;
   &lt;header&gt;
     &lt;p&gt;&lt;span data-card-id&gt;FZ-0001&lt;/span&gt;&lt;/p&gt;
     &lt;span data-card-status-dot aria-hidden="true"&gt;&lt;/span&gt;
@@ -197,25 +250,43 @@
 
               <article data-variation>
                 <h3>Status Indicators</h3>
-                <p>Use <code>data-status</code> to show different workflow states via the status dot color.</p>
+                <p>
+                  Use <code>data-status</code> to show different workflow states
+                  via the status dot color.
+                </p>
 
                 <div data-demo-container>
-                  <div data-demo-stage style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                    <article data-card data-status="investigating" style="max-width: 14rem;">
+                  <div
+                    data-demo-stage
+                    style="display: flex; gap: 1rem; flex-wrap: wrap"
+                  >
+                    <article
+                      data-card
+                      data-status="investigating"
+                      style="max-width: 14rem"
+                    >
                       <header>
                         <p><span data-card-id>Investigating</span></p>
                         <span data-card-status-dot aria-hidden="true"></span>
                       </header>
                       <h3>Default status color</h3>
                     </article>
-                    <article data-card data-status="on-hold" style="max-width: 14rem;">
+                    <article
+                      data-card
+                      data-status="on-hold"
+                      style="max-width: 14rem"
+                    >
                       <header>
                         <p><span data-card-id>On Hold</span></p>
                         <span data-card-status-dot aria-hidden="true"></span>
                       </header>
                       <h3>Red status indicator</h3>
                     </article>
-                    <article data-card data-status="confirm" style="max-width: 14rem;">
+                    <article
+                      data-card
+                      data-status="confirm"
+                      style="max-width: 14rem"
+                    >
                       <header>
                         <p><span data-card-id>Confirmed</span></p>
                         <span data-card-status-dot aria-hidden="true"></span>
@@ -226,8 +297,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;!-- Default status --&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;!-- Default status --&gt;
 &lt;article data-card data-status="investigating"&gt;...&lt;/article&gt;
 
 &lt;!-- On hold (red) --&gt;
@@ -240,11 +314,18 @@
 
               <article data-variation>
                 <h3>Card with Summary</h3>
-                <p>Include <code>data-card-summary</code> for expandable details shown when the card is selected.</p>
+                <p>
+                  Include <code>data-card-summary</code> for expandable details
+                  shown when the card is selected.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <article data-card data-status="investigating" style="max-width: 20rem;">
+                    <article
+                      data-card
+                      data-status="investigating"
+                      style="max-width: 20rem"
+                    >
                       <header>
                         <p><span data-card-id>FZ-2048</span></p>
                         <span data-card-status-dot aria-hidden="true"></span>
@@ -258,7 +339,7 @@
                           <time datetime="2025-12-05">3 days ago</time>
                         </div>
                       </footer>
-                      <div data-card-summary style="display: flex;">
+                      <div data-card-summary style="display: flex">
                         <p>
                           <strong>Stage</strong>
                           <span>Investigating</span>
@@ -276,8 +357,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;article data-card data-status="investigating"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;article data-card data-status="investigating"&gt;
   &lt;header&gt;...&lt;/header&gt;
   &lt;h3&gt;Add keyboard navigation&lt;/h3&gt;
   &lt;footer&gt;...&lt;/footer&gt;
@@ -300,15 +384,30 @@
 
               <article data-variation>
                 <h3>Selectable Cards (Radio Pattern)</h3>
-                <p>Wrap cards in labels with hidden radio inputs for CSS-only single selection.</p>
+                <p>
+                  Wrap cards in labels with hidden radio inputs for CSS-only
+                  single selection.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <div data-board style="--hsx-column-color: var(--hsx-column-color-default);">
-                      <ol role="list" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; max-width: 20rem;">
+                    <div
+                      data-board
+                      style="--hsx-column-color: var(--hsx-column-color-default)"
+                    >
+                      <ol
+                        role="list"
+                        style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; max-width: 20rem"
+                      >
                         <li>
                           <label>
-                            <input type="radio" name="demo-selected" value="1" checked hidden />
+                            <input
+                              type="radio"
+                              name="demo-selected"
+                              value="1"
+                              checked
+                              hidden
+                            />
                             <article data-card>
                               <header>
                                 <p><span data-card-id>DEMO-1</span></p>
@@ -319,7 +418,12 @@
                         </li>
                         <li>
                           <label>
-                            <input type="radio" name="demo-selected" value="2" hidden />
+                            <input
+                              type="radio"
+                              name="demo-selected"
+                              value="2"
+                              hidden
+                            />
                             <article data-card>
                               <header>
                                 <p><span data-card-id>DEMO-2</span></p>
@@ -334,8 +438,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ol role="list"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;ol role="list"&gt;
   &lt;li&gt;
     &lt;label&gt;
       &lt;input type="radio" name="selected-card" value="1" checked hidden /&gt;
@@ -383,7 +490,9 @@
                   <tr>
                     <td>data-status</td>
                     <td>investigating | on-hold | confirm</td>
-                    <td>Sets the status dot color. Default uses column color.</td>
+                    <td>
+                      Sets the status dot color. Default uses column color.
+                    </td>
                   </tr>
                   <tr>
                     <td>data-card-id</td>

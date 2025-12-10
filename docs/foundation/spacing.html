@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -13,28 +13,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -53,41 +68,108 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="spacing.html" class="hsx-sidebar-link hsx-sidebar-link--active">Spacing</a></li>
+                <li><a href="colors.html" class="sidebar-link">Colors</a></li>
+                <li>
+                  <a
+                    href="spacing.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="../components/button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="../components/input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="../components/textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="../components/select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="../components/checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="../components/radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="../components/toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="../components/card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="../components/board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="../components/layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="../components/dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="../components/theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="../components/mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="../components/close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="../components/tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="../components/spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="../components/tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="../components/breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="../components/pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="../components/menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li>
+                  <a href="../components/button.html" class="sidebar-link"
+                  >Button</a>
+                </li>
+                <li>
+                  <a href="../components/input.html" class="sidebar-link"
+                  >Input</a>
+                </li>
+                <li>
+                  <a href="../components/textarea.html" class="sidebar-link"
+                  >Textarea</a>
+                </li>
+                <li>
+                  <a href="../components/select.html" class="sidebar-link"
+                  >Select</a>
+                </li>
+                <li>
+                  <a href="../components/checkbox.html" class="sidebar-link"
+                  >Checkbox</a>
+                </li>
+                <li>
+                  <a href="../components/radio.html" class="sidebar-link"
+                  >Radio</a>
+                </li>
+                <li>
+                  <a href="../components/toggle.html" class="sidebar-link"
+                  >Toggle</a>
+                </li>
+                <li>
+                  <a href="../components/card.html" class="sidebar-link"
+                  >Card</a>
+                </li>
+                <li>
+                  <a href="../components/board.html" class="sidebar-link"
+                  >Board</a>
+                </li>
+                <li>
+                  <a href="../components/layout.html" class="sidebar-link"
+                  >Layout</a>
+                </li>
+                <li>
+                  <a href="../components/dialog.html" class="sidebar-link"
+                  >Dialog</a>
+                </li>
+                <li>
+                  <a href="../components/theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li>
+                  <a href="../components/mark.html" class="sidebar-link"
+                  >Mark</a>
+                </li>
+                <li>
+                  <a href="../components/close-bar.html" class="sidebar-link"
+                  >Close Bar</a>
+                </li>
+                <li>
+                  <a href="../components/tray.html" class="sidebar-link"
+                  >Tray</a>
+                </li>
+                <li>
+                  <a href="../components/spinner.html" class="sidebar-link"
+                  >Spinner</a>
+                </li>
+                <li>
+                  <a href="../components/tabs.html" class="sidebar-link"
+                  >Tabs</a>
+                </li>
+                <li>
+                  <a href="../components/breadcrumb.html" class="sidebar-link"
+                  >Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="../components/pagination.html" class="sidebar-link"
+                  >Pagination</a>
+                </li>
+                <li>
+                  <a href="../components/menu.html" class="sidebar-link"
+                  >Menu</a>
+                </li>
               </ul>
             </section>
           </nav>
@@ -104,42 +186,72 @@
                 <span aria-current="page">Spacing</span>
               </div>
               <h1>Spacing</h1>
-              <p>A consistent spacing scale based on rem units for vertical rhythm and ch units for inline spacing.</p>
+              <p>
+                A consistent spacing scale based on rem units for vertical
+                rhythm and ch units for inline spacing.
+              </p>
             </header>
 
             <section id="scale" data-docs-section>
               <h2>Spacing Scale</h2>
-              <p>The spacing scale provides six steps from extra-small to extra-extra-large.</p>
+              <p>
+                The spacing scale provides six steps from extra-small to
+                extra-extra-large.
+              </p>
 
               <div data-spacing-scale>
                 <div data-spacing-item>
                   <div><code>--hsx-space-xs</code></div>
-                  <div data-spacing-bar style="width: calc(var(--hsx-space-xs) * 8);"></div>
+                  <div
+                    data-spacing-bar
+                    style="width: calc(var(--hsx-space-xs) * 8)"
+                  >
+                  </div>
                   <div>0.25rem (4px)</div>
                 </div>
                 <div data-spacing-item>
                   <div><code>--hsx-space-sm</code></div>
-                  <div data-spacing-bar style="width: calc(var(--hsx-space-sm) * 8);"></div>
+                  <div
+                    data-spacing-bar
+                    style="width: calc(var(--hsx-space-sm) * 8)"
+                  >
+                  </div>
                   <div>0.5rem (8px)</div>
                 </div>
                 <div data-spacing-item>
                   <div><code>--hsx-space-md</code></div>
-                  <div data-spacing-bar style="width: calc(var(--hsx-space-md) * 8);"></div>
+                  <div
+                    data-spacing-bar
+                    style="width: calc(var(--hsx-space-md) * 8)"
+                  >
+                  </div>
                   <div>1rem (16px)</div>
                 </div>
                 <div data-spacing-item>
                   <div><code>--hsx-space-lg</code></div>
-                  <div data-spacing-bar style="width: calc(var(--hsx-space-lg) * 8);"></div>
+                  <div
+                    data-spacing-bar
+                    style="width: calc(var(--hsx-space-lg) * 8)"
+                  >
+                  </div>
                   <div>1.5rem (24px)</div>
                 </div>
                 <div data-spacing-item>
                   <div><code>--hsx-space-xl</code></div>
-                  <div data-spacing-bar style="width: calc(var(--hsx-space-xl) * 8);"></div>
+                  <div
+                    data-spacing-bar
+                    style="width: calc(var(--hsx-space-xl) * 8)"
+                  >
+                  </div>
                   <div>2rem (32px)</div>
                 </div>
                 <div data-spacing-item>
                   <div><code>--hsx-space-2xl</code></div>
-                  <div data-spacing-bar style="width: calc(var(--hsx-space-2xl) * 8);"></div>
+                  <div
+                    data-spacing-bar
+                    style="width: calc(var(--hsx-space-2xl) * 8)"
+                  >
+                  </div>
                   <div>3rem (48px)</div>
                 </div>
               </div>
@@ -166,14 +278,18 @@
                   <tr>
                     <td>--hsx-inline-space</td>
                     <td>1ch</td>
-                    <td>Base unit for horizontal spacing (gaps between inline items)</td>
+                    <td>
+                      Base unit for horizontal spacing (gaps between inline
+                      items)
+                    </td>
                   </tr>
                 </tbody>
               </table>
 
               <p>
-                Using <code>rem</code> for block spacing ensures consistent vertical rhythm,
-                while <code>ch</code> for inline spacing scales naturally with the font.
+                Using <code>rem</code> for block spacing ensures consistent
+                vertical rhythm, while <code>ch</code> for inline spacing scales
+                naturally with the font.
               </p>
             </section>
 
@@ -184,22 +300,38 @@
               <div data-spacing-scale>
                 <div data-spacing-item>
                   <div><code>--hsx-radius-xs</code></div>
-                  <div data-spacing-bar style="width: 2rem; border-radius: var(--hsx-radius-xs);"></div>
+                  <div
+                    data-spacing-bar
+                    style="width: 2rem; border-radius: var(--hsx-radius-xs)"
+                  >
+                  </div>
                   <div>0.25rem (4px)</div>
                 </div>
                 <div data-spacing-item>
                   <div><code>--hsx-radius-sm</code></div>
-                  <div data-spacing-bar style="width: 2rem; border-radius: var(--hsx-radius-sm);"></div>
+                  <div
+                    data-spacing-bar
+                    style="width: 2rem; border-radius: var(--hsx-radius-sm)"
+                  >
+                  </div>
                   <div>0.5rem (8px)</div>
                 </div>
                 <div data-spacing-item>
                   <div><code>--hsx-radius-md</code></div>
-                  <div data-spacing-bar style="width: 2rem; border-radius: var(--hsx-radius-md);"></div>
+                  <div
+                    data-spacing-bar
+                    style="width: 2rem; border-radius: var(--hsx-radius-md)"
+                  >
+                  </div>
                   <div>0.75rem (12px)</div>
                 </div>
                 <div data-spacing-item>
                   <div><code>--hsx-radius-lg</code></div>
-                  <div data-spacing-bar style="width: 2rem; border-radius: var(--hsx-radius-lg);"></div>
+                  <div
+                    data-spacing-bar
+                    style="width: 2rem; border-radius: var(--hsx-radius-lg)"
+                  >
+                  </div>
                   <div>1rem (16px)</div>
                 </div>
               </div>
@@ -207,7 +339,10 @@
 
             <section id="shadows" data-docs-section>
               <h2>Shadows</h2>
-              <p>Shadow tokens that adapt their intensity based on the current theme.</p>
+              <p>
+                Shadow tokens that adapt their intensity based on the current
+                theme.
+              </p>
 
               <table data-props-table>
                 <thead>
@@ -219,7 +354,10 @@
                 <tbody>
                   <tr>
                     <td>--hsx-shadow-soft</td>
-                    <td>Soft, diffuse shadow for elevated elements (dialogs, cards)</td>
+                    <td>
+                      Soft, diffuse shadow for elevated elements (dialogs,
+                      cards)
+                    </td>
                   </tr>
                   <tr>
                     <td>--hsx-shadow-color</td>
@@ -269,8 +407,11 @@
               <h2>Usage</h2>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>/* Use spacing tokens in your CSS */
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>/* Use spacing tokens in your CSS */
 .my-component {
   padding: var(--hsx-space-md);
   margin-block-end: var(--hsx-space-lg);

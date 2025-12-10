@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -17,18 +17,19 @@
     <div data-hsx-ui>
       <header data-hsx-topbar>
         <div>
-          <span class="hsx-logo">Fizzy</span>
-          <span class="hsx-text-muted hsx-topbar-meta">Dashboard</span>
+          <span class="logo">Fizzy</span>
+          <span class="text-muted hsx-topbar-meta">Dashboard</span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-hsx-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
+            <legend class="sr-only">Color theme</legend>
             <button
               type="button"
               data-theme-light
               onclick="document.documentElement.dataset.hsxTheme = 'light'"
-              aria-label="Light theme">
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">☀️</span>
               <span data-label>Light</span>
             </button>
@@ -36,7 +37,8 @@
               type="button"
               data-theme-auto
               onclick="delete document.documentElement.dataset.hsxTheme"
-              aria-label="System theme">
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">⚙️</span>
               <span data-label>Auto</span>
             </button>
@@ -44,7 +46,8 @@
               type="button"
               data-theme-dark
               onclick="document.documentElement.dataset.hsxTheme = 'dark'"
-              aria-label="Dark theme">
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">🌙</span>
               <span data-label>Dark</span>
             </button>
@@ -59,63 +62,67 @@
             <header data-dashboard-header>
               <div>
                 <h1>Good morning, Srdjan</h1>
-                <p class="hsx-text-muted">Here's what's happening with your projects</p>
+                <p class="text-muted">
+                  Here's what's happening with your projects
+                </p>
               </div>
               <div data-header-actions>
-                <button type="button" class="hsx-btn hsx-btn--ghost">Export</button>
-                <button type="button" class="hsx-btn hsx-btn--primary">New project</button>
+                <button type="button" class="btn hsx-btn--ghost">Export</button>
+                <button type="button" class="btn hsx-btn--primary">
+                  New project
+                </button>
               </div>
             </header>
 
             <!-- Stats grid -->
             <section aria-labelledby="stats-heading">
-              <h2 id="stats-heading" class="hsx-sr-only">Key metrics</h2>
+              <h2 id="stats-heading" class="sr-only">Key metrics</h2>
               <div data-stats-grid>
                 <article data-stat-card>
                   <header>
                     <span data-stat-icon aria-hidden="true">📊</span>
-                    <span class="hsx-text-muted">Total cards</span>
+                    <span class="text-muted">Total cards</span>
                   </header>
                   <p data-stat-value>1,284</p>
                   <footer>
                     <span data-stat-trend data-trend="up">+12%</span>
-                    <span class="hsx-text-muted">from last month</span>
+                    <span class="text-muted">from last month</span>
                   </footer>
                 </article>
 
                 <article data-stat-card>
                   <header>
                     <span data-stat-icon aria-hidden="true">✅</span>
-                    <span class="hsx-text-muted">Completed</span>
+                    <span class="text-muted">Completed</span>
                   </header>
                   <p data-stat-value>847</p>
                   <footer>
                     <span data-stat-trend data-trend="up">+8%</span>
-                    <span class="hsx-text-muted">from last month</span>
+                    <span class="text-muted">from last month</span>
                   </footer>
                 </article>
 
                 <article data-stat-card>
                   <header>
                     <span data-stat-icon aria-hidden="true">⏳</span>
-                    <span class="hsx-text-muted">In progress</span>
+                    <span class="text-muted">In progress</span>
                   </header>
                   <p data-stat-value>156</p>
                   <footer>
                     <span data-stat-trend data-trend="down">-3%</span>
-                    <span class="hsx-text-muted">from last month</span>
+                    <span class="text-muted">from last month</span>
                   </footer>
                 </article>
 
                 <article data-stat-card>
                   <header>
                     <span data-stat-icon aria-hidden="true">👥</span>
-                    <span class="hsx-text-muted">Team members</span>
+                    <span class="text-muted">Team members</span>
                   </header>
                   <p data-stat-value>12</p>
                   <footer>
                     <span data-stat-trend data-trend="neutral">+0</span>
-                    <span class="hsx-text-muted">from last month</span>
+                    <span class="text-muted">from last month</span>
                   </footer>
                 </article>
               </div>
@@ -127,7 +134,7 @@
               <section aria-labelledby="activity-heading">
                 <header data-section-header>
                   <h2 id="activity-heading">Recent activity</h2>
-                  <a href="#" class="hsx-text-link">View all</a>
+                  <a href="#" class="text-link">View all</a>
                 </header>
                 <ul data-activity-list role="list">
                   <li data-activity-item>
@@ -135,8 +142,12 @@
                       <span data-avatar-initials>JD</span>
                     </span>
                     <div data-activity-content>
-                      <p><strong>Jamie Doe</strong> completed <mark class="hsx-mark">FZ-1024</mark></p>
-                      <time datetime="2025-12-08T10:30" class="hsx-text-muted">2 hours ago</time>
+                      <p>
+                        <strong>Jamie Doe</strong> completed <mark class="mark"
+                        >FZ-1024</mark>
+                      </p>
+                      <time datetime="2025-12-08T10:30" class="text-muted"
+                      >2 hours ago</time>
                     </div>
                   </li>
                   <li data-activity-item>
@@ -144,8 +155,12 @@
                       <span data-avatar-initials>SS</span>
                     </span>
                     <div data-activity-content>
-                      <p><strong>Srdjan S.</strong> created <mark class="hsx-mark">FZ-2048</mark></p>
-                      <time datetime="2025-12-08T09:15" class="hsx-text-muted">3 hours ago</time>
+                      <p>
+                        <strong>Srdjan S.</strong> created <mark class="mark"
+                        >FZ-2048</mark>
+                      </p>
+                      <time datetime="2025-12-08T09:15" class="text-muted"
+                      >3 hours ago</time>
                     </div>
                   </li>
                   <li data-activity-item>
@@ -153,8 +168,13 @@
                       <span data-avatar-initials>MK</span>
                     </span>
                     <div data-activity-content>
-                      <p><strong>Maria K.</strong> commented on <mark class="hsx-mark hsx-mark--negative">FZ-0512</mark></p>
-                      <time datetime="2025-12-08T08:00" class="hsx-text-muted">5 hours ago</time>
+                      <p>
+                        <strong>Maria K.</strong> commented on <mark
+                          class="mark hsx-mark--negative"
+                        >FZ-0512</mark>
+                      </p>
+                      <time datetime="2025-12-08T08:00" class="text-muted"
+                      >5 hours ago</time>
                     </div>
                   </li>
                   <li data-activity-item>
@@ -162,8 +182,12 @@
                       <span data-avatar-initials>AL</span>
                     </span>
                     <div data-activity-content>
-                      <p><strong>Alex L.</strong> moved <mark class="hsx-mark">FZ-0099</mark> to Done</p>
-                      <time datetime="2025-12-07T16:45" class="hsx-text-muted">Yesterday</time>
+                      <p>
+                        <strong>Alex L.</strong> moved <mark class="mark"
+                        >FZ-0099</mark> to Done
+                      </p>
+                      <time datetime="2025-12-07T16:45" class="text-muted"
+                      >Yesterday</time>
                     </div>
                   </li>
                   <li data-activity-item>
@@ -171,8 +195,12 @@
                       <span data-avatar-initials>TC</span>
                     </span>
                     <div data-activity-content>
-                      <p><strong>Tom C.</strong> assigned <mark class="hsx-mark">FZ-3001</mark> to Jamie</p>
-                      <time datetime="2025-12-07T14:20" class="hsx-text-muted">Yesterday</time>
+                      <p>
+                        <strong>Tom C.</strong> assigned <mark class="mark"
+                        >FZ-3001</mark> to Jamie
+                      </p>
+                      <time datetime="2025-12-07T14:20" class="text-muted"
+                      >Yesterday</time>
                     </div>
                   </li>
                 </ul>
@@ -182,7 +210,7 @@
               <section aria-labelledby="deadlines-heading">
                 <header data-section-header>
                   <h2 id="deadlines-heading">Upcoming deadlines</h2>
-                  <a href="#" class="hsx-text-link">View calendar</a>
+                  <a href="#" class="text-link">View calendar</a>
                 </header>
                 <ul data-deadline-list role="list">
                   <li data-deadline-item data-urgency="critical">
@@ -192,7 +220,7 @@
                     </div>
                     <div data-deadline-content>
                       <strong>API v2 release</strong>
-                      <p class="hsx-text-muted">3 cards remaining</p>
+                      <p class="text-muted">3 cards remaining</p>
                     </div>
                     <span data-deadline-badge>Today</span>
                   </li>
@@ -203,7 +231,7 @@
                     </div>
                     <div data-deadline-content>
                       <strong>Mobile app beta</strong>
-                      <p class="hsx-text-muted">7 cards remaining</p>
+                      <p class="text-muted">7 cards remaining</p>
                     </div>
                     <span data-deadline-badge>2 days</span>
                   </li>
@@ -214,7 +242,7 @@
                     </div>
                     <div data-deadline-content>
                       <strong>Q4 retrospective</strong>
-                      <p class="hsx-text-muted">Documentation</p>
+                      <p class="text-muted">Documentation</p>
                     </div>
                     <span data-deadline-badge>1 week</span>
                   </li>
@@ -225,7 +253,7 @@
                     </div>
                     <div data-deadline-content>
                       <strong>Holiday feature freeze</strong>
-                      <p class="hsx-text-muted">All projects</p>
+                      <p class="text-muted">All projects</p>
                     </div>
                     <span data-deadline-badge>12 days</span>
                   </li>
@@ -237,15 +265,20 @@
             <section aria-labelledby="projects-heading">
               <header data-section-header>
                 <h2 id="projects-heading">Active projects</h2>
-                <a href="#" class="hsx-text-link">View all projects</a>
+                <a href="#" class="text-link">View all projects</a>
               </header>
               <div data-projects-grid>
                 <article data-project-card>
                   <header>
-                    <span data-project-icon style="--project-color: var(--hsx-color-link)">🚀</span>
+                    <span
+                      data-project-icon
+                      style="--project-color: var(--hsx-color-link)"
+                    >🚀</span>
                     <h3>Fizzy Core</h3>
                   </header>
-                  <p class="hsx-text-muted">Main product development and infrastructure</p>
+                  <p class="text-muted">
+                    Main product development and infrastructure
+                  </p>
                   <div data-project-progress>
                     <div data-progress-bar style="--progress: 0.72"></div>
                     <span>72% complete</span>
@@ -257,16 +290,19 @@
                       <span data-avatar-initials>MK</span>
                       <span data-avatar-more>+4</span>
                     </div>
-                    <span class="hsx-text-muted">24 cards</span>
+                    <span class="text-muted">24 cards</span>
                   </footer>
                 </article>
 
                 <article data-project-card>
                   <header>
-                    <span data-project-icon style="--project-color: var(--hsx-color-positive)">📱</span>
+                    <span
+                      data-project-icon
+                      style="--project-color: var(--hsx-color-positive)"
+                    >📱</span>
                     <h3>Mobile App</h3>
                   </header>
-                  <p class="hsx-text-muted">iOS and Android native applications</p>
+                  <p class="text-muted">iOS and Android native applications</p>
                   <div data-project-progress>
                     <div data-progress-bar style="--progress: 0.45"></div>
                     <span>45% complete</span>
@@ -276,16 +312,19 @@
                       <span data-avatar-initials>AL</span>
                       <span data-avatar-initials>TC</span>
                     </div>
-                    <span class="hsx-text-muted">18 cards</span>
+                    <span class="text-muted">18 cards</span>
                   </footer>
                 </article>
 
                 <article data-project-card>
                   <header>
-                    <span data-project-icon style="--project-color: var(--hsx-color-negative)">📚</span>
+                    <span
+                      data-project-icon
+                      style="--project-color: var(--hsx-color-negative)"
+                    >📚</span>
                     <h3>Documentation</h3>
                   </header>
-                  <p class="hsx-text-muted">API docs, guides, and tutorials</p>
+                  <p class="text-muted">API docs, guides, and tutorials</p>
                   <div data-project-progress>
                     <div data-progress-bar style="--progress: 0.88"></div>
                     <span>88% complete</span>
@@ -294,7 +333,7 @@
                     <div data-avatar-stack aria-label="Team members">
                       <span data-avatar-initials>MK</span>
                     </div>
-                    <span class="hsx-text-muted">8 cards</span>
+                    <span class="text-muted">8 cards</span>
                   </footer>
                 </article>
               </div>
@@ -347,12 +386,17 @@
       /* Stats grid */
       [data-stats-grid] {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        grid-template-columns:
+          repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
         gap: var(--hsx-space-md);
       }
 
       [data-stat-card] {
-        background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 96%,
+          var(--hsx-color-ink)
+        );
         border: 1px solid var(--hsx-border-subtle);
         border-radius: var(--hsx-radius-md);
         padding: var(--hsx-space-md);
@@ -426,13 +470,13 @@
         margin: 0;
       }
 
-      .hsx-text-link {
+      text-link {
         color: var(--hsx-color-link);
         font-size: 0.85rem;
         text-decoration: none;
       }
 
-      .hsx-text-link:hover {
+      text-link:hover {
         text-decoration: underline;
       }
 
@@ -441,7 +485,11 @@
         list-style: none;
         margin: 0;
         padding: 0;
-        background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 96%,
+          var(--hsx-color-ink)
+        );
         border: 1px solid var(--hsx-border-subtle);
         border-radius: var(--hsx-radius-md);
       }
@@ -471,7 +519,11 @@
         justify-content: center;
         font-size: 0.75rem;
         font-weight: 600;
-        background: linear-gradient(135deg, var(--hsx-color-link), var(--hsx-color-positive));
+        background: linear-gradient(
+          135deg,
+          var(--hsx-color-link),
+          var(--hsx-color-positive)
+        );
         color: white;
       }
 
@@ -489,7 +541,11 @@
         list-style: none;
         margin: 0;
         padding: 0;
-        background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 96%,
+          var(--hsx-color-ink)
+        );
         border: 1px solid var(--hsx-border-subtle);
         border-radius: var(--hsx-radius-md);
       }
@@ -512,7 +568,11 @@
         align-items: center;
         min-width: 3rem;
         padding: 0.4rem;
-        background: color-mix(in srgb, var(--hsx-color-link) 10%, var(--hsx-color-canvas));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 10%,
+          var(--hsx-color-canvas)
+        );
         border-radius: var(--hsx-radius-sm);
       }
 
@@ -529,11 +589,19 @@
       }
 
       [data-deadline-item][data-urgency="critical"] [data-deadline-date] {
-        background: color-mix(in srgb, var(--hsx-color-negative) 15%, var(--hsx-color-canvas));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-negative) 15%,
+          var(--hsx-color-canvas)
+        );
       }
 
       [data-deadline-item][data-urgency="warning"] [data-deadline-date] {
-        background: color-mix(in srgb, oklch(70% 0.15 80) 15%, var(--hsx-color-canvas));
+        background: color-mix(
+          in srgb,
+          oklch(70% 0.15 80) 15%,
+          var(--hsx-color-canvas)
+        );
       }
 
       [data-deadline-content] {
@@ -566,12 +634,17 @@
       /* Projects grid */
       [data-projects-grid] {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        grid-template-columns:
+          repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
         gap: var(--hsx-space-md);
       }
 
       [data-project-card] {
-        background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 96%,
+          var(--hsx-color-ink)
+        );
         border: 1px solid var(--hsx-border-subtle);
         border-radius: var(--hsx-radius-md);
         padding: var(--hsx-space-md);
@@ -594,7 +667,11 @@
         align-items: center;
         justify-content: center;
         border-radius: var(--hsx-radius-sm);
-        background: color-mix(in srgb, var(--project-color, var(--hsx-color-link)) 15%, var(--hsx-color-canvas));
+        background: color-mix(
+          in srgb,
+          var(--project-color, var(--hsx-color-link)) 15%,
+          var(--hsx-color-canvas)
+        );
       }
 
       [data-project-card] h3 {
@@ -656,7 +733,11 @@
         justify-content: center;
         font-size: 0.6rem;
         font-weight: 600;
-        background: linear-gradient(135deg, var(--hsx-color-link), var(--hsx-color-positive));
+        background: linear-gradient(
+          135deg,
+          var(--hsx-color-link),
+          var(--hsx-color-positive)
+        );
         color: white;
         border: 2px solid var(--hsx-color-canvas);
         margin-left: -0.5rem;

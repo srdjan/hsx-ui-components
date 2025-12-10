@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -13,28 +13,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -53,41 +68,108 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="colors.html" class="hsx-sidebar-link hsx-sidebar-link--active">Colors</a></li>
-                <li><a href="spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a
+                    href="colors.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Colors</a>
+                </li>
+                <li><a href="spacing.html" class="sidebar-link">Spacing</a></li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="../components/button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="../components/input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="../components/textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="../components/select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="../components/checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="../components/radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="../components/toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="../components/card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="../components/board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="../components/layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="../components/dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="../components/theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="../components/mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="../components/close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="../components/tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="../components/spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="../components/tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="../components/breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="../components/pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="../components/menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li>
+                  <a href="../components/button.html" class="sidebar-link"
+                  >Button</a>
+                </li>
+                <li>
+                  <a href="../components/input.html" class="sidebar-link"
+                  >Input</a>
+                </li>
+                <li>
+                  <a href="../components/textarea.html" class="sidebar-link"
+                  >Textarea</a>
+                </li>
+                <li>
+                  <a href="../components/select.html" class="sidebar-link"
+                  >Select</a>
+                </li>
+                <li>
+                  <a href="../components/checkbox.html" class="sidebar-link"
+                  >Checkbox</a>
+                </li>
+                <li>
+                  <a href="../components/radio.html" class="sidebar-link"
+                  >Radio</a>
+                </li>
+                <li>
+                  <a href="../components/toggle.html" class="sidebar-link"
+                  >Toggle</a>
+                </li>
+                <li>
+                  <a href="../components/card.html" class="sidebar-link"
+                  >Card</a>
+                </li>
+                <li>
+                  <a href="../components/board.html" class="sidebar-link"
+                  >Board</a>
+                </li>
+                <li>
+                  <a href="../components/layout.html" class="sidebar-link"
+                  >Layout</a>
+                </li>
+                <li>
+                  <a href="../components/dialog.html" class="sidebar-link"
+                  >Dialog</a>
+                </li>
+                <li>
+                  <a href="../components/theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li>
+                  <a href="../components/mark.html" class="sidebar-link"
+                  >Mark</a>
+                </li>
+                <li>
+                  <a href="../components/close-bar.html" class="sidebar-link"
+                  >Close Bar</a>
+                </li>
+                <li>
+                  <a href="../components/tray.html" class="sidebar-link"
+                  >Tray</a>
+                </li>
+                <li>
+                  <a href="../components/spinner.html" class="sidebar-link"
+                  >Spinner</a>
+                </li>
+                <li>
+                  <a href="../components/tabs.html" class="sidebar-link"
+                  >Tabs</a>
+                </li>
+                <li>
+                  <a href="../components/breadcrumb.html" class="sidebar-link"
+                  >Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="../components/pagination.html" class="sidebar-link"
+                  >Pagination</a>
+                </li>
+                <li>
+                  <a href="../components/menu.html" class="sidebar-link"
+                  >Menu</a>
+                </li>
               </ul>
             </section>
           </nav>
@@ -104,7 +186,10 @@
                 <span aria-current="page">Colors</span>
               </div>
               <h1>Colors</h1>
-              <p>The color system uses OKLCH for perceptual consistency across light and dark themes.</p>
+              <p>
+                The color system uses OKLCH for perceptual consistency across
+                light and dark themes.
+              </p>
             </header>
 
             <section id="semantic-colors" data-docs-section>
@@ -113,7 +198,7 @@
 
               <div data-color-grid>
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-color-link);"></div>
+                  <div style="background: var(--hsx-color-link)"></div>
                   <div>
                     <code>--hsx-color-link</code>
                     <span>Primary accent, links, interactive elements</span>
@@ -121,7 +206,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-color-positive);"></div>
+                  <div style="background: var(--hsx-color-positive)"></div>
                   <div>
                     <code>--hsx-color-positive</code>
                     <span>Success states, confirmations</span>
@@ -129,7 +214,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-color-negative);"></div>
+                  <div style="background: var(--hsx-color-negative)"></div>
                   <div>
                     <code>--hsx-color-negative</code>
                     <span>Errors, warnings, destructive actions</span>
@@ -137,7 +222,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-color-ink);"></div>
+                  <div style="background: var(--hsx-color-ink)"></div>
                   <div>
                     <code>--hsx-color-ink</code>
                     <span>Primary text color</span>
@@ -145,7 +230,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-color-canvas);"></div>
+                  <div style="background: var(--hsx-color-canvas)"></div>
                   <div>
                     <code>--hsx-color-canvas</code>
                     <span>Background color</span>
@@ -156,11 +241,13 @@
 
             <section id="text-hierarchy" data-docs-section>
               <h2>Text Hierarchy</h2>
-              <p>Text colors derived from ink and canvas for consistent contrast.</p>
+              <p>
+                Text colors derived from ink and canvas for consistent contrast.
+              </p>
 
               <div data-color-grid>
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-text-default);"></div>
+                  <div style="background: var(--hsx-text-default)"></div>
                   <div>
                     <code>--hsx-text-default</code>
                     <span>Primary text (100% ink)</span>
@@ -168,7 +255,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-text-secondary);"></div>
+                  <div style="background: var(--hsx-text-secondary)"></div>
                   <div>
                     <code>--hsx-text-secondary</code>
                     <span>Secondary text (80% ink)</span>
@@ -176,7 +263,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-text-subtle);"></div>
+                  <div style="background: var(--hsx-text-subtle)"></div>
                   <div>
                     <code>--hsx-text-subtle</code>
                     <span>Subtle text (65% ink)</span>
@@ -184,7 +271,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-text-muted);"></div>
+                  <div style="background: var(--hsx-text-muted)"></div>
                   <div>
                     <code>--hsx-text-muted</code>
                     <span>Muted text (50% ink)</span>
@@ -193,14 +280,17 @@
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;p style="color: var(--hsx-text-default);"&gt;Primary text&lt;/p&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;p style="color: var(--hsx-text-default);"&gt;Primary text&lt;/p&gt;
 &lt;p style="color: var(--hsx-text-secondary);"&gt;Secondary text&lt;/p&gt;
 &lt;p style="color: var(--hsx-text-subtle);"&gt;Subtle text&lt;/p&gt;
 &lt;p style="color: var(--hsx-text-muted);"&gt;Muted text&lt;/p&gt;
 
 &lt;!-- Or use the utility class --&gt;
-&lt;p class="hsx-text-muted"&gt;Muted text&lt;/p&gt;</code></pre>
+&lt;p class="text-muted"&gt;Muted text&lt;/p&gt;</code></pre>
               </details>
             </section>
 
@@ -210,7 +300,7 @@
 
               <div data-color-grid>
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-border-faint);"></div>
+                  <div style="background: var(--hsx-border-faint)"></div>
                   <div>
                     <code>--hsx-border-faint</code>
                     <span>Barely visible (8% ink)</span>
@@ -218,7 +308,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-border-subtle);"></div>
+                  <div style="background: var(--hsx-border-subtle)"></div>
                   <div>
                     <code>--hsx-border-subtle</code>
                     <span>Subtle separation (12% ink)</span>
@@ -226,7 +316,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-border-default);"></div>
+                  <div style="background: var(--hsx-border-default)"></div>
                   <div>
                     <code>--hsx-border-default</code>
                     <span>Default borders (20% ink)</span>
@@ -234,7 +324,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-border-strong);"></div>
+                  <div style="background: var(--hsx-border-strong)"></div>
                   <div>
                     <code>--hsx-border-strong</code>
                     <span>Strong emphasis (35% ink)</span>
@@ -249,7 +339,8 @@
 
               <div data-color-grid>
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-column-color-default);"></div>
+                  <div style="background: var(--hsx-column-color-default)">
+                  </div>
                   <div>
                     <code>--hsx-column-color-default</code>
                     <span>Default/Maybe columns</span>
@@ -257,7 +348,8 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-column-color-not-now);"></div>
+                  <div style="background: var(--hsx-column-color-not-now)">
+                  </div>
                   <div>
                     <code>--hsx-column-color-not-now</code>
                     <span>Not Now/Deferred columns</span>
@@ -265,7 +357,7 @@
                 </div>
 
                 <div data-color-swatch>
-                  <div style="background: var(--hsx-column-color-done);"></div>
+                  <div style="background: var(--hsx-column-color-done)"></div>
                   <div>
                     <code>--hsx-column-color-done</code>
                     <span>Done/Complete columns</span>
@@ -277,8 +369,9 @@
             <section id="oklch-primitives" data-docs-section>
               <h2>OKLCH Primitives</h2>
               <p>
-                The color system is built on OKLCH primitives that define lightness, chroma, and hue.
-                These adapt between light and dark themes.
+                The color system is built on OKLCH primitives that define
+                lightness, chroma, and hue. These adapt between light and dark
+                themes.
               </p>
 
               <table data-props-table>
@@ -329,8 +422,11 @@
               <h2>Usage</h2>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>/* Use semantic colors in your CSS */
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>/* Use semantic colors in your CSS */
 .my-component {
   color: var(--hsx-color-ink);
   background: var(--hsx-color-canvas);

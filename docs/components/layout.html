@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -13,28 +13,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -53,41 +68,67 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a href="../foundation/colors.html" class="sidebar-link"
+                  >Colors</a>
+                </li>
+                <li>
+                  <a href="../foundation/spacing.html" class="sidebar-link"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="hsx-sidebar-link hsx-sidebar-link--active">Layout</a></li>
-                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li><a href="button.html" class="sidebar-link">Button</a></li>
+                <li><a href="input.html" class="sidebar-link">Input</a></li>
+                <li>
+                  <a href="textarea.html" class="sidebar-link">Textarea</a>
+                </li>
+                <li><a href="select.html" class="sidebar-link">Select</a></li>
+                <li>
+                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+                </li>
+                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
+                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
+                <li><a href="card.html" class="sidebar-link">Card</a></li>
+                <li><a href="board.html" class="sidebar-link">Board</a></li>
+                <li>
+                  <a
+                    href="layout.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Layout</a>
+                </li>
+                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
+                <li>
+                  <a href="theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
+                <li>
+                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+                </li>
+                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
+                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
+                <li>
+                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="pagination.html" class="sidebar-link">Pagination</a>
+                </li>
+                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
               </ul>
             </section>
           </nav>
@@ -104,23 +145,32 @@
                 <span aria-current="page">Layout</span>
               </div>
               <h1>Layout <span data-status-badge="stable">Stable</span></h1>
-              <p>Application shell with topbar, sidebar, main content area, and bottom navigation.</p>
+              <p>
+                Application shell with topbar, sidebar, main content area, and
+                bottom navigation.
+              </p>
             </header>
 
             <section id="structure" data-docs-section>
               <h2>Structure</h2>
-              <p>The layout system provides a complete application shell with responsive sidebar behavior.</p>
+              <p>
+                The layout system provides a complete application shell with
+                responsive sidebar behavior.
+              </p>
 
               <details data-code-panel open>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;body&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;body&gt;
   &lt;!-- Optional: sidebar toggle for mobile --&gt;
   &lt;input type="checkbox" id="sidebar-toggle" hidden /&gt;
 
   &lt;header&gt;
     &lt;div&gt;
-      &lt;span class="hsx-logo"&gt;App Name&lt;/span&gt;
-      &lt;span class="hsx-text-muted"&gt;Page context&lt;/span&gt;
+      &lt;span class="logo"&gt;App Name&lt;/span&gt;
+      &lt;span class="text-muted"&gt;Page context&lt;/span&gt;
     &lt;/div&gt;
     &lt;nav&gt;
       &lt;!-- Topbar controls --&gt;
@@ -151,15 +201,20 @@
 
             <section id="topbar" data-docs-section>
               <h2>Topbar</h2>
-              <p>Fixed header with logo, contextual information, and controls.</p>
+              <p>
+                Fixed header with logo, contextual information, and controls.
+              </p>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;header &gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;header &gt;
   &lt;div&gt;
-    &lt;span class="hsx-logo"&gt;Brand&lt;/span&gt;
-    &lt;span class="hsx-text-muted hsx-topbar-meta"&gt;
-      Context · &lt;span class="hsx-mono"&gt;Details&lt;/span&gt;
+    &lt;span class="logo"&gt;Brand&lt;/span&gt;
+    &lt;span class="text-muted hsx-topbar-meta"&gt;
+      Context · &lt;span class="mono"&gt;Details&lt;/span&gt;
     &lt;/span&gt;
   &lt;/div&gt;
 
@@ -172,11 +227,17 @@
 
             <section id="sidebar" data-docs-section>
               <h2>Sidebar</h2>
-              <p>Collapsible sidebar with header and navigation sections. Hidden on mobile, visible on desktop (800px+).</p>
+              <p>
+                Collapsible sidebar with header and navigation sections. Hidden
+                on mobile, visible on desktop (800px+).
+              </p>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;aside  aria-label="Main navigation"&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;aside  aria-label="Main navigation"&gt;
   &lt;header&gt;
     &lt;h2&gt;Navigation&lt;/h2&gt;
     &lt;p&gt;Optional subtitle&lt;/p&gt;
@@ -186,8 +247,8 @@
     &lt;section&gt;
       &lt;h3&gt;Section Title&lt;/h3&gt;
       &lt;ul role="list"&gt;
-        &lt;li&gt;&lt;a href="#" class="hsx-sidebar-link"&gt;Link&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#" class="hsx-sidebar-link hsx-sidebar-link--active"&gt;Active&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#" class="sidebar-link"&gt;Link&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#" class="sidebar-link hsx-sidebar-link--active"&gt;Active&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
     &lt;/section&gt;
   &lt;/nav&gt;
@@ -195,11 +256,16 @@
               </details>
 
               <h3>Mobile Toggle</h3>
-              <p>Use a hidden checkbox to toggle sidebar visibility on mobile:</p>
+              <p>
+                Use a hidden checkbox to toggle sidebar visibility on mobile:
+              </p>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;!-- At the start of body --&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;!-- At the start of body --&gt;
 &lt;input type="checkbox" id="sidebar-toggle" hidden aria-label="Toggle sidebar" /&gt;
 
 &lt;!-- In the topbar --&gt;
@@ -212,11 +278,16 @@
 
             <section id="bottom-nav" data-docs-section>
               <h2>Bottom Navigation</h2>
-              <p>Fixed bottom bar with left, center, and right aligned sections.</p>
+              <p>
+                Fixed bottom bar with left, center, and right aligned sections.
+              </p>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;nav  aria-label="Quick actions"&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;nav  aria-label="Quick actions"&gt;
   &lt;div data-align="left"&gt;
     &lt;!-- Left-aligned content --&gt;
   &lt;/div&gt;
@@ -288,31 +359,31 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>.hsx-logo</td>
+                    <td>logo</td>
                     <td>Brand/logo text styling</td>
                   </tr>
                   <tr>
-                    <td>.hsx-topbar-meta</td>
+                    <td>topbar-meta</td>
                     <td>Contextual metadata in topbar</td>
                   </tr>
                   <tr>
-                    <td>.hsx-sidebar-link</td>
+                    <td>sidebar-link</td>
                     <td>Sidebar navigation link</td>
                   </tr>
                   <tr>
-                    <td>.hsx-sidebar-link--active</td>
+                    <td>sidebar-link--active</td>
                     <td>Active state for sidebar link</td>
                   </tr>
                   <tr>
-                    <td>.hsx-text-muted</td>
+                    <td>text-muted</td>
                     <td>Muted text color</td>
                   </tr>
                   <tr>
-                    <td>.hsx-mono</td>
+                    <td>mono</td>
                     <td>Monospace font</td>
                   </tr>
                   <tr>
-                    <td>.hsx-sr-only</td>
+                    <td>sr-only</td>
                     <td>Screen reader only (visually hidden)</td>
                   </tr>
                 </tbody>

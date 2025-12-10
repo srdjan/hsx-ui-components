@@ -1,13 +1,16 @@
 # hsx-ui State Contracts (Semantic Edition)
 
-This document defines the **data-attribute contracts** between your application and hsx-ui.
+This document defines the **data-attribute contracts** between your application
+and hsx-ui.
 
 You render semantic HTML with specific `data-*` attributes; hsx-ui’s CSS:
 
 - Styles the board, columns, and cards.
-- Implements local UI behaviors using `:has()`, container queries, and custom properties.
+- Implements local UI behaviors using `:has()`, container queries, and custom
+  properties.
 
-No JS framework is required. HTMX or your own JS can be used only for fetching new HTML.
+No JS framework is required. HTMX or your own JS can be used only for fetching
+new HTML.
 
 ---
 
@@ -31,6 +34,7 @@ No JS framework is required. HTMX or your own JS can be used only for fetching n
 **CSS**
 
 Layout children are targeted by semantic elements:
+
 - `body > header:first-child` - Topbar
 - `[data-layout] > aside` - Sidebar
 - `body > nav:last-of-type` - Bottom navigation
@@ -86,7 +90,8 @@ Layout children are targeted by semantic elements:
 
 **CSS**
 
-The board container (`[data-board]`) sets layout, background, card spacing variables, and defines the `hsx-board` container for `@container` queries.
+The board container (`[data-board]`) sets layout, background, card spacing
+variables, and defines the `hsx-board` container for `@container` queries.
 
 **Your responsibility**
 
@@ -116,8 +121,12 @@ The board container (`[data-board]`) sets layout, background, card spacing varia
 **CSS**
 
 ```css
-[data-board] { --hsx-density: 1; /* cozy baseline */ }
-[data-board]:has([data-density-option="compact"] input:checked) { --hsx-density: 0.82; }
+[data-board] {
+  --hsx-density: 1; /* cozy baseline */
+}
+[data-board]:has([data-density-option="compact"] input:checked) {
+  --hsx-density: 0.82;
+}
 /* Card + column internals derive padding/font-size/gaps from --hsx-density automatically */
 ```
 
@@ -146,7 +155,7 @@ These variables are consumed by `[data-card]` and `[data-column]`.
 
 ```css
 [data-board]:not(:has([data-toggle="show-done"] input:checked))
-[data-column][data-column-type="done"] {
+  [data-column][data-column-type="done"] {
   display: none;
 }
 ```
@@ -213,13 +222,14 @@ Golden cards:
 **CSS**
 
 ```css
-[data-board]:has([data-filter][data-filter-value="golden"] input:checked) [data-card] {
+[data-board]:has([data-filter][data-filter-value="golden"] input:checked)
+  [data-card] {
   opacity: 0.55;
   transform: scale(0.98);
 }
 
 [data-board]:has([data-filter][data-filter-value="golden"] input:checked)
-[data-card][data-golden] {
+  [data-card][data-golden] {
   opacity: 1;
   transform: scale(1.02);
   z-index: 1;
@@ -248,9 +258,15 @@ Golden cards:
 **CSS**
 
 ```css
-[data-column][data-column-type="maybe"] { --hsx-column-color: var(--hsx-column-color-default); }
-[data-column][data-column-type="not-now"] { --hsx-column-color: var(--hsx-column-color-not-now); }
-[data-column][data-column-type="done"] { --hsx-column-color: var(--hsx-column-color-done); }
+[data-column][data-column-type="maybe"] {
+  --hsx-column-color: var(--hsx-column-color-default);
+}
+[data-column][data-column-type="not-now"] {
+  --hsx-column-color: var(--hsx-column-color-not-now);
+}
+[data-column][data-column-type="done"] {
+  --hsx-column-color: var(--hsx-column-color-done);
+}
 ```
 
 **Your responsibility**
@@ -279,7 +295,8 @@ Golden cards:
 
 **Your responsibility**
 
-- Decide rules for `data-expanded` and `data-collapsed` and render them server-side.
+- Decide rules for `data-expanded` and `data-collapsed` and render them
+  server-side.
 
 ---
 
@@ -315,7 +332,8 @@ Golden cards:
     name="selected-card"
     value="FZ-1024"
     checked
-    hidden />
+    hidden
+  />
   <article data-card data-status="investigating">…</article>
 </label>
 ```
@@ -323,16 +341,21 @@ Golden cards:
 **CSS**
 
 ```css
-[data-board]:has(input[name="selected-card"]:checked) [data-card] { opacity: 0.85; }
+[data-board]:has(input[name="selected-card"]:checked) [data-card] {
+  opacity: 0.85;
+}
 
 [data-board]:has(input[name="selected-card"]:checked)
-label:has(input[name="selected-card"]:checked) [data-card] {
+  label:has(input[name="selected-card"]:checked)
+  [data-card] {
   opacity: 1;
   border-color: var(--hsx-color-link);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
-[data-board] label:has(input[name="selected-card"]:checked) [data-card-summary] {
+[data-board]
+  label:has(input[name="selected-card"]:checked)
+  [data-card-summary] {
   display: flex;
 }
 ```
@@ -356,13 +379,18 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 **CSS**
 
 ```css
-[data-card][data-status="on-hold"] [data-card-status-dot] { background: var(--hsx-color-negative); }
-[data-card][data-status="confirm"] [data-card-status-dot] { background: var(--hsx-color-positive); }
+[data-card][data-status="on-hold"] [data-card-status-dot] {
+  background: var(--hsx-color-negative);
+}
+[data-card][data-status="confirm"] [data-card-status-dot] {
+  background: var(--hsx-color-positive);
+}
 ```
 
 **Your responsibility**
 
-- Map your domain statuses to a small vocabulary of `data-status` values and extend CSS if needed.
+- Map your domain statuses to a small vocabulary of `data-status` values and
+  extend CSS if needed.
 
 ---
 
@@ -376,7 +404,8 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 
 **CSS**
 
-- Adds glow, gold badge, and interacts with the Golden filter as described earlier.
+- Adds glow, gold badge, and interacts with the Golden filter as described
+  earlier.
 
 **Your responsibility**
 
@@ -397,7 +426,8 @@ label:has(input[name="selected-card"]:checked) [data-card] {
   <div
     data-close-bar
     data-close-bucket="soon"
-    data-progress="0.7">
+    data-progress="0.7"
+  >
     <span data-close-bar-label>70%</span>
   </div>
 </div>
@@ -405,12 +435,14 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 
 **CSS**
 
-- Uses `data-progress` to set `background-size` of the bar (falls back to `--hsx-close-progress` where `attr()` is unavailable).
+- Uses `data-progress` to set `background-size` of the bar (falls back to
+  `--hsx-close-progress` where `attr()` is unavailable).
 - Uses `data-close-bucket` (`overdue`, `soon`, `later`) to adjust bar color.
 
 **Your responsibility**
 
-- Compute `data-progress` as a scalar in `[0, 1]` (or set `--hsx-close-progress` for non-attr() browsers).
+- Compute `data-progress` as a scalar in `[0, 1]` (or set `--hsx-close-progress`
+  for non-attr() browsers).
 - Choose a `data-close-bucket` appropriate to your thresholds.
 
 ---
@@ -462,8 +494,9 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 
 **CSS**
 
-- Applies layout and simple styling to `[data-pinned]`, `[data-pinned-trigger]`, `[data-pinned-list]`,
-  `[data-notifications]`, `[data-notification-dot]`, and `[data-notification-trigger]`.
+- Applies layout and simple styling to `[data-pinned]`, `[data-pinned-trigger]`,
+  `[data-pinned-list]`, `[data-notifications]`, `[data-notification-dot]`, and
+  `[data-notification-trigger]`.
 
 **Your responsibility**
 
@@ -476,16 +509,17 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 **HTML**
 
 ```html
-<dialog class="hsx-dialog" id="card-dialog">
+<dialog class="dialog" id="card-dialog">
   <form method="dialog">
-    <button class="hsx-btn hsx-btn--ghost" value="close">Close</button>
+    <button class="btn hsx-btn--ghost" value="close">Close</button>
   </form>
 </dialog>
 ```
 
 **CSS**
 
-- Styles the dialog and backdrop and animates open/close using `@starting-style`.
+- Styles the dialog and backdrop and animates open/close using
+  `@starting-style`.
 
 **Your responsibility**
 
@@ -495,5 +529,5 @@ label:has(input[name="selected-card"]:checked) [data-card] {
 ---
 
 In summary, hsx-ui exposes a small, stable vocabulary of `data-*` attributes.
-Once you wire your backend to emit these consistently, you get a rich, stateful board UI
-with almost no imperative UI logic. 
+Once you wire your backend to emit these consistently, you get a rich, stateful
+board UI with almost no imperative UI logic.

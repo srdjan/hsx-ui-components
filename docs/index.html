@@ -1,11 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>hsx-ui - Semantic HTML Component Library</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="A semantic HTML component library using data attributes. Framework-free, SSR-friendly, accessible by default." />
+    <meta
+      name="description"
+      content="A semantic HTML component library using data attributes. Framework-free, SSR-friendly, accessible by default."
+    />
 
     <link rel="stylesheet" href="../css/hsx-foundation.css" />
     <link rel="stylesheet" href="../css/hsx-layout.css" />
@@ -14,24 +17,25 @@
     <link rel="stylesheet" href="css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
+            <legend class="sr-only">Color theme</legend>
             <button
               type="button"
               data-theme-light
               onclick="document.documentElement.dataset.hsxTheme = 'light'"
-              aria-label="Light theme">
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
@@ -39,7 +43,8 @@
               type="button"
               data-theme-auto
               onclick="delete document.documentElement.dataset.hsxTheme"
-              aria-label="System theme">
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
@@ -47,7 +52,8 @@
               type="button"
               data-theme-dark
               onclick="document.documentElement.dataset.hsxTheme = 'dark'"
-              aria-label="Dark theme">
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -66,41 +72,104 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="index.html" class="hsx-sidebar-link hsx-sidebar-link--active">Overview</a></li>
+                <li>
+                  <a
+                    href="index.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a href="foundation/colors.html" class="sidebar-link"
+                  >Colors</a>
+                </li>
+                <li>
+                  <a href="foundation/spacing.html" class="sidebar-link"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="components/button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="components/input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="components/textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="components/select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="components/checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="components/radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="components/toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="components/card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="components/board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="components/layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="components/dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="components/theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="components/mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="components/close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="components/tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="components/spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="components/tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="components/breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="components/pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="components/menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li>
+                  <a href="components/button.html" class="sidebar-link"
+                  >Button</a>
+                </li>
+                <li>
+                  <a href="components/input.html" class="sidebar-link">Input</a>
+                </li>
+                <li>
+                  <a href="components/textarea.html" class="sidebar-link"
+                  >Textarea</a>
+                </li>
+                <li>
+                  <a href="components/select.html" class="sidebar-link"
+                  >Select</a>
+                </li>
+                <li>
+                  <a href="components/checkbox.html" class="sidebar-link"
+                  >Checkbox</a>
+                </li>
+                <li>
+                  <a href="components/radio.html" class="sidebar-link">Radio</a>
+                </li>
+                <li>
+                  <a href="components/toggle.html" class="sidebar-link"
+                  >Toggle</a>
+                </li>
+                <li>
+                  <a href="components/card.html" class="sidebar-link">Card</a>
+                </li>
+                <li>
+                  <a href="components/board.html" class="sidebar-link">Board</a>
+                </li>
+                <li>
+                  <a href="components/layout.html" class="sidebar-link"
+                  >Layout</a>
+                </li>
+                <li>
+                  <a href="components/dialog.html" class="sidebar-link"
+                  >Dialog</a>
+                </li>
+                <li>
+                  <a href="components/theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li>
+                  <a href="components/mark.html" class="sidebar-link">Mark</a>
+                </li>
+                <li>
+                  <a href="components/close-bar.html" class="sidebar-link"
+                  >Close Bar</a>
+                </li>
+                <li>
+                  <a href="components/tray.html" class="sidebar-link">Tray</a>
+                </li>
+                <li>
+                  <a href="components/spinner.html" class="sidebar-link"
+                  >Spinner</a>
+                </li>
+                <li>
+                  <a href="components/tabs.html" class="sidebar-link">Tabs</a>
+                </li>
+                <li>
+                  <a href="components/breadcrumb.html" class="sidebar-link"
+                  >Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="components/pagination.html" class="sidebar-link"
+                  >Pagination</a>
+                </li>
+                <li>
+                  <a href="components/menu.html" class="sidebar-link">Menu</a>
+                </li>
               </ul>
             </section>
           </nav>
@@ -110,25 +179,30 @@
           <article data-docs-article>
             <header data-docs-header>
               <h1>hsx-ui</h1>
-              <p>A semantic HTML component library using data attributes. Framework-free, SSR-friendly, accessible by default.</p>
+              <p>
+                A semantic HTML component library using data attributes.
+                Framework-free, SSR-friendly, accessible by default.
+              </p>
             </header>
 
             <section id="philosophy" data-docs-section>
               <h2>Philosophy</h2>
               <p>
-                hsx-ui takes a different approach to component styling. Instead of class names,
-                it uses <code>data-*</code> attributes to apply styles while keeping your HTML
-                semantic and meaningful.
+                hsx-ui takes a different approach to component styling. Instead
+                of class names, it uses <code>data-*</code> attributes to apply
+                styles while keeping your HTML semantic and meaningful.
               </p>
 
               <div data-quick-ref>
                 <a href="components/card.html">
                   <strong>Semantic First</strong>
-                  <span>Use native HTML elements like article, section, nav</span>
+                  <span>Use native HTML elements like article, section,
+                    nav</span>
                 </a>
                 <a href="foundation/colors.html">
                   <strong>CSS Custom Properties</strong>
-                  <span>80+ design tokens for colors, spacing, and effects</span>
+                  <span>80+ design tokens for colors, spacing, and
+                    effects</span>
                 </a>
                 <a href="components/board.html">
                   <strong>Data Attributes</strong>
@@ -148,7 +222,10 @@
                 <span>1</span>
                 <div>
                   <strong>Copy CSS files</strong>
-                  <p>Copy the <code>css/</code> folder to your project's assets directory.</p>
+                  <p>
+                    Copy the <code>css/</code> folder to your project's assets
+                    directory.
+                  </p>
                 </div>
               </div>
 
@@ -156,13 +233,18 @@
                 <span>2</span>
                 <div>
                   <strong>Link the stylesheets</strong>
-                  <p>Include the foundation and component CSS files you need.</p>
+                  <p>
+                    Include the foundation and component CSS files you need.
+                  </p>
                 </div>
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;!-- Required: Foundation tokens --&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;!-- Required: Foundation tokens --&gt;
 &lt;link rel="stylesheet" href="css/hsx-foundation.css" /&gt;
 
 &lt;!-- Required for layouts --&gt;
@@ -194,13 +276,19 @@
                 <span>3</span>
                 <div>
                   <strong>Add the layout container</strong>
-                  <p>Use <code>data-layout</code> around your sidebar and main content.</p>
+                  <p>
+                    Use <code>data-layout</code> around your sidebar and main
+                    content.
+                  </p>
                 </div>
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;body&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;body&gt;
   &lt;header&gt;...&lt;/header&gt;
   &lt;div data-layout&gt;
     &lt;aside&gt;...&lt;/aside&gt;
@@ -215,8 +303,11 @@
               <p>Here's a minimal example showing the core patterns:</p>
 
               <details data-code-panel open>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;!doctype html&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;!doctype html&gt;
 &lt;html lang="en"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8" /&gt;
@@ -229,7 +320,7 @@
   &lt;/head&gt;
   &lt;body&gt;
     &lt;header&gt;
-      &lt;span class="hsx-logo"&gt;My App&lt;/span&gt;
+      &lt;span class="logo"&gt;My App&lt;/span&gt;
     &lt;/header&gt;
 
     &lt;div data-layout&gt;
@@ -240,7 +331,7 @@
           &lt;/header&gt;
           &lt;p&gt;This is a card component.&lt;/p&gt;
           &lt;footer&gt;
-            &lt;button class="hsx-btn"&gt;Action&lt;/button&gt;
+            &lt;button class="btn"&gt;Action&lt;/button&gt;
           &lt;/footer&gt;
         &lt;/article&gt;
       &lt;/main&gt;
@@ -253,14 +344,18 @@
             <section id="theming" data-docs-section>
               <h2>Theming</h2>
               <p>
-                hsx-ui automatically adapts to the user's system preference (light/dark mode).
-                You can also explicitly set a theme using the <code>data-theme</code> attribute
-                on the <code>&lt;html&gt;</code> element.
+                hsx-ui automatically adapts to the user's system preference
+                (light/dark mode). You can also explicitly set a theme using the
+                <code>data-theme</code> attribute on the <code
+                >&lt;html&gt;</code> element.
               </p>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;!-- Follow system preference (default) --&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;!-- Follow system preference (default) --&gt;
 &lt;html lang="en"&gt;
 
 &lt;!-- Force light theme --&gt;
@@ -271,8 +366,8 @@
               </details>
 
               <p>
-                See the <a href="components/theme-switch.html">Theme Switch</a> component for
-                a ready-to-use theme toggle UI.
+                See the <a href="components/theme-switch.html">Theme Switch</a>
+                component for a ready-to-use theme toggle UI.
               </p>
             </section>
 

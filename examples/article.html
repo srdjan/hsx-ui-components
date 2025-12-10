@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -17,20 +17,21 @@
     <div data-hsx-ui>
       <header data-hsx-topbar>
         <div>
-          <span class="hsx-logo">Fizzy</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            Docs · <span class="hsx-mono">Guide</span>
+          <span class="logo">Fizzy</span>
+          <span class="text-muted hsx-topbar-meta">
+            Docs · <span class="mono">Guide</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-hsx-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
+            <legend class="sr-only">Color theme</legend>
             <button
               type="button"
               data-theme-light
               onclick="document.documentElement.dataset.hsxTheme = 'light'"
-              aria-label="Light theme">
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">☀️</span>
               <span data-label>Light</span>
             </button>
@@ -38,7 +39,8 @@
               type="button"
               data-theme-auto
               onclick="delete document.documentElement.dataset.hsxTheme"
-              aria-label="System theme">
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">⚙️</span>
               <span data-label>Auto</span>
             </button>
@@ -46,7 +48,8 @@
               type="button"
               data-theme-dark
               onclick="document.documentElement.dataset.hsxTheme = 'dark'"
-              aria-label="Dark theme">
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">🌙</span>
               <span data-label>Dark</span>
             </button>
@@ -65,28 +68,31 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="#" class="hsx-sidebar-link">Installation</a></li>
-                <li><a href="#" class="hsx-sidebar-link">Quick Start</a></li>
-                <li><a href="#" class="hsx-sidebar-link hsx-sidebar-link--active">Semantic HTML</a></li>
+                <li><a href="#" class="sidebar-link">Installation</a></li>
+                <li><a href="#" class="sidebar-link">Quick Start</a></li>
+                <li>
+                  <a href="#" class="sidebar-link hsx-sidebar-link--active"
+                  >Semantic HTML</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="#" class="hsx-sidebar-link">Cards</a></li>
-                <li><a href="#" class="hsx-sidebar-link">Buttons</a></li>
-                <li><a href="#" class="hsx-sidebar-link">Dialogs</a></li>
-                <li><a href="#" class="hsx-sidebar-link">Forms</a></li>
+                <li><a href="#" class="sidebar-link">Cards</a></li>
+                <li><a href="#" class="sidebar-link">Buttons</a></li>
+                <li><a href="#" class="sidebar-link">Dialogs</a></li>
+                <li><a href="#" class="sidebar-link">Forms</a></li>
               </ul>
             </section>
 
             <section>
               <h3>Layouts</h3>
               <ul role="list">
-                <li><a href="#" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="#" class="hsx-sidebar-link">Sidebar</a></li>
-                <li><a href="#" class="hsx-sidebar-link">Navigation</a></li>
+                <li><a href="#" class="sidebar-link">Board</a></li>
+                <li><a href="#" class="sidebar-link">Sidebar</a></li>
+                <li><a href="#" class="sidebar-link">Navigation</a></li>
               </ul>
             </section>
           </nav>
@@ -111,40 +117,48 @@
             </header>
 
             <div data-article-content>
-              <p class="hsx-lead">
-                Learn how to build accessible, semantic HTML components that work without JavaScript.
-                This guide covers the core principles behind hsx-ui's <mark class="hsx-mark">HTML-first approach</mark>.
+              <p class="lead">
+                Learn how to build accessible, semantic HTML components that
+                work without JavaScript. This guide covers the core principles
+                behind hsx-ui's <mark class="mark">HTML-first approach</mark>.
               </p>
 
               <h2 id="why-semantic">Why Semantic HTML?</h2>
               <p>
-                Semantic HTML provides meaning to your content, making it accessible to screen readers,
-                search engines, and other assistive technologies. It also creates a solid foundation
-                that works even when CSS or JavaScript fails to load.
+                Semantic HTML provides meaning to your content, making it
+                accessible to screen readers, search engines, and other
+                assistive technologies. It also creates a solid foundation that
+                works even when CSS or JavaScript fails to load.
               </p>
 
               <blockquote data-callout>
                 <p>
-                  "The best UI is one that works for everyone, regardless of how they access it."
+                  "The best UI is one that works for everyone, regardless of how
+                  they access it."
                 </p>
               </blockquote>
 
               <p>
-                The hsx-ui library embraces this philosophy by using <mark class="hsx-mark">data attributes</mark>
-                for styling hooks while keeping the underlying HTML semantic and meaningful.
+                The hsx-ui library embraces this philosophy by using <mark
+                  class="mark"
+                >data attributes</mark>
+                for styling hooks while keeping the underlying HTML semantic and
+                meaningful.
               </p>
 
               <h2 id="core-principles">Core Principles</h2>
 
               <h3 id="use-native-elements">1. Use Native Elements</h3>
               <p>
-                Instead of creating custom components from <code>&lt;div&gt;</code> elements,
-                use the appropriate native HTML element:
+                Instead of creating custom components from <code
+                >&lt;div&gt;</code> elements, use the appropriate native HTML
+                element:
               </p>
 
               <figure data-code-block>
                 <figcaption>Using native HTML elements</figcaption>
-                <pre><code>&lt;!-- Bad: Generic divs --&gt;
+                <pre>
+<code>&lt;!-- Bad: Generic divs --&gt;
 &lt;div class="button" onclick="..."&gt;Click me&lt;/div&gt;
 
 &lt;!-- Good: Semantic elements --&gt;
@@ -153,14 +167,15 @@
 
               <h3 id="data-attributes">2. Data Attributes for Styling</h3>
               <p>
-                Use <code>data-*</code> attributes to apply component styles without
-                conflicting with semantic meaning. This keeps your HTML readable and
-                your CSS maintainable:
+                Use <code>data-*</code> attributes to apply component styles
+                without conflicting with semantic meaning. This keeps your HTML
+                readable and your CSS maintainable:
               </p>
 
               <figure data-code-block>
                 <figcaption>Component styling with data attributes</figcaption>
-                <pre><code>&lt;article data-card data-status="investigating"&gt;
+                <pre>
+<code>&lt;article data-card data-status="investigating"&gt;
   &lt;header&gt;
     &lt;h3&gt;Card title&lt;/h3&gt;
   &lt;/header&gt;
@@ -170,23 +185,32 @@
 
               <h3 id="progressive-enhancement">3. Progressive Enhancement</h3>
               <p>
-                Build a baseline experience that works everywhere, then enhance it
-                with CSS and JavaScript. The core content and functionality should
-                be accessible without any enhancements.
+                Build a baseline experience that works everywhere, then enhance
+                it with CSS and JavaScript. The core content and functionality
+                should be accessible without any enhancements.
               </p>
 
               <div data-feature-grid>
                 <article data-feature>
                   <h4>Works Without CSS</h4>
-                  <p>Content remains readable and structured even if stylesheets fail to load.</p>
+                  <p>
+                    Content remains readable and structured even if stylesheets
+                    fail to load.
+                  </p>
                 </article>
                 <article data-feature>
                   <h4>Works Without JS</h4>
-                  <p>Core interactions use native HTML patterns like checkboxes and radio buttons.</p>
+                  <p>
+                    Core interactions use native HTML patterns like checkboxes
+                    and radio buttons.
+                  </p>
                 </article>
                 <article data-feature>
                   <h4>Accessible by Default</h4>
-                  <p>Screen readers understand the content structure from semantic markup.</p>
+                  <p>
+                    Screen readers understand the content structure from
+                    semantic markup.
+                  </p>
                 </article>
               </div>
 
@@ -200,7 +224,8 @@
 
               <figure data-code-block>
                 <figcaption>CSS-only toggle switch</figcaption>
-                <pre><code>&lt;label data-toggle&gt;
+                <pre>
+<code>&lt;label data-toggle&gt;
   &lt;input type="checkbox" /&gt;
   &lt;span data-toggle-track&gt;
     &lt;span data-toggle-thumb&gt;&lt;/span&gt;
@@ -216,13 +241,16 @@
 
               <h3>Radio Groups for Selection</h3>
               <p>
-                Card selection in hsx-ui uses <mark class="hsx-mark hsx-mark--negative">radio inputs</mark>
+                Card selection in hsx-ui uses <mark
+                  class="mark hsx-mark--negative"
+                >radio inputs</mark>
                 to manage single selection state:
               </p>
 
               <figure data-code-block>
                 <figcaption>Card selection with radio buttons</figcaption>
-                <pre><code>&lt;label&gt;
+                <pre>
+<code>&lt;label&gt;
   &lt;input type="radio" name="selected-card" value="FZ-1024" hidden /&gt;
   &lt;article data-card&gt;
     &lt;h3&gt;Card Title&lt;/h3&gt;
@@ -234,29 +262,33 @@
 
               <ul data-checklist role="list">
                 <li>
-                  <strong>Use ARIA labels sparingly</strong>—semantic HTML usually provides
-                  enough context. Only add ARIA when native semantics aren't sufficient.
+                  <strong>Use ARIA labels sparingly</strong>—semantic HTML
+                  usually provides enough context. Only add ARIA when native
+                  semantics aren't sufficient.
                 </li>
                 <li>
-                  <strong>Ensure color contrast</strong>—the hsx-ui color system is designed
-                  to meet WCAG AA contrast requirements.
+                  <strong>Ensure color contrast</strong>—the hsx-ui color system
+                  is designed to meet WCAG AA contrast requirements.
                 </li>
                 <li>
-                  <strong>Support keyboard navigation</strong>—all interactive elements should
-                  be reachable and operable via keyboard.
+                  <strong>Support keyboard navigation</strong>—all interactive
+                  elements should be reachable and operable via keyboard.
                 </li>
                 <li>
-                  <strong>Use <code>role="list"</code> on styled lists</strong>—some CSS (like
-                  <code>list-style: none</code>) can remove list semantics in VoiceOver.
+                  <strong>Use <code>role="list"</code> on styled
+                    lists</strong>—some CSS (like
+                  <code>list-style: none</code>) can remove list semantics in
+                  VoiceOver.
                 </li>
               </ul>
 
               <h2 id="conclusion">Conclusion</h2>
               <p>
                 Semantic HTML isn't just about accessibility—it's about building
-                resilient, maintainable interfaces that work for everyone.
-                By starting with meaningful markup and enhancing with CSS and JavaScript,
-                you create experiences that degrade gracefully and scale confidently.
+                resilient, maintainable interfaces that work for everyone. By
+                starting with meaningful markup and enhancing with CSS and
+                JavaScript, you create experiences that degrade gracefully and
+                scale confidently.
               </p>
 
               <footer data-article-footer>
@@ -274,8 +306,10 @@
                 <div data-article-feedback>
                   <p>Was this page helpful?</p>
                   <div>
-                    <button type="button" class="hsx-btn hsx-btn--ghost">Yes</button>
-                    <button type="button" class="hsx-btn hsx-btn--ghost">No</button>
+                    <button type="button" class="btn hsx-btn--ghost">
+                      Yes
+                    </button>
+                    <button type="button" class="btn hsx-btn--ghost">No</button>
                   </div>
                 </div>
               </footer>
@@ -348,7 +382,7 @@
         margin-block-start: 1.25em;
       }
 
-      .hsx-lead {
+      lead {
         font-size: 1.2rem;
         color: var(--hsx-text-secondary);
         line-height: 1.6;
@@ -375,11 +409,16 @@
       }
 
       [data-article-content] code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 0.9em;
         padding: 0.15em 0.4em;
         border-radius: var(--hsx-radius-sm);
-        background: color-mix(in srgb, var(--hsx-color-link) 10%, var(--hsx-color-canvas));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 10%,
+          var(--hsx-color-canvas)
+        );
         color: var(--hsx-color-link);
       }
 
@@ -394,7 +433,11 @@
         margin-block: 1.5em;
         padding: var(--hsx-space-md) var(--hsx-space-lg);
         border-left: 4px solid var(--hsx-color-link);
-        background: color-mix(in srgb, var(--hsx-color-link) 8%, var(--hsx-color-canvas));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 8%,
+          var(--hsx-color-canvas)
+        );
         border-radius: 0 var(--hsx-radius-md) var(--hsx-radius-md) 0;
         font-style: italic;
       }
@@ -406,7 +449,11 @@
       /* Code blocks */
       [data-code-block] {
         margin-block: 1.5em;
-        background: color-mix(in srgb, var(--hsx-color-canvas) 94%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 94%,
+          var(--hsx-color-ink)
+        );
         border: 1px solid var(--hsx-border-subtle);
         border-radius: var(--hsx-radius-md);
         overflow: hidden;
@@ -416,7 +463,11 @@
         padding: 0.5rem 1rem;
         font-size: 0.8rem;
         color: var(--hsx-text-muted);
-        background: color-mix(in srgb, var(--hsx-color-canvas) 90%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 90%,
+          var(--hsx-color-ink)
+        );
         border-bottom: 1px solid var(--hsx-border-faint);
       }
 
@@ -431,14 +482,19 @@
       /* Feature grid */
       [data-feature-grid] {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        grid-template-columns:
+          repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
         gap: var(--hsx-space-md);
         margin-block: 1.5em;
       }
 
       [data-feature] {
         padding: var(--hsx-space-md);
-        background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 96%,
+          var(--hsx-color-ink)
+        );
         border: 1px solid var(--hsx-border-subtle);
         border-radius: var(--hsx-radius-md);
       }
@@ -502,7 +558,11 @@
 
       [data-article-nav] a:hover {
         border-color: var(--hsx-color-link);
-        background: color-mix(in srgb, var(--hsx-color-link) 5%, var(--hsx-color-canvas));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 5%,
+          var(--hsx-color-canvas)
+        );
       }
 
       [data-article-nav] a span {
@@ -525,7 +585,11 @@
         justify-content: center;
         gap: var(--hsx-space-md);
         padding: var(--hsx-space-md);
-        background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 96%,
+          var(--hsx-color-ink)
+        );
         border-radius: var(--hsx-radius-md);
       }
 
@@ -541,7 +605,7 @@
       }
 
       /* Sidebar styles */
-      .hsx-sidebar-link {
+      sidebar-link {
         display: block;
         padding: 0.5rem 0.75rem;
         min-height: 2.5rem;
@@ -554,12 +618,20 @@
         transition: background 100ms ease, color 100ms ease;
       }
 
-      .hsx-sidebar-link:hover {
-        background: color-mix(in srgb, var(--hsx-color-link) 10%, var(--hsx-color-canvas));
+      sidebar-link:hover {
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 10%,
+          var(--hsx-color-canvas)
+        );
       }
 
-      .hsx-sidebar-link--active {
-        background: color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas));
+      sidebar-link--active {
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 15%,
+          var(--hsx-color-canvas)
+        );
         color: var(--hsx-color-link);
         font-weight: 500;
       }

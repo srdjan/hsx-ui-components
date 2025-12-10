@@ -1,6 +1,6 @@
 @layer components {
-  mark.hsx-mark,
-  .hsx-mark {
+  markmark,
+  mark {
     position: relative;
     background: none;
     color: inherit;
@@ -11,20 +11,21 @@
     text-decoration: none;
   }
 
-  mark.hsx-mark::before,
-  .hsx-mark::before {
+  markmark::before,
+  mark::before {
     content: "";
     position: absolute;
     inset-inline: -0.2ch;
     inset-block: -0.1em;
     border-radius: 999px;
-    border: 0.09em solid color-mix(in srgb, var(--color-link) 70%, var(--color-ink));
+    border: 0.09em solid
+      color-mix(in srgb, var(--color-link) 70%, var(--color-ink));
     opacity: 0.85;
     pointer-events: none;
   }
 
-  mark.hsx-mark::after,
-  .hsx-mark::after {
+  markmark::after,
+  mark::after {
     content: "";
     position: absolute;
     inset-inline: -0.2ch;
@@ -35,11 +36,11 @@
     pointer-events: none;
   }
 
-  .hsx-mark--negative::before {
+  mark--negative::before {
     border-color: var(--color-negative);
   }
 
-  .hsx-mark--negative::after {
+  mark--negative::after {
     background: color-mix(in srgb, var(--color-negative) 12%, transparent);
   }
 }

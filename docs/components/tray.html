@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -15,28 +15,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -55,41 +70,67 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a href="../foundation/colors.html" class="sidebar-link"
+                  >Colors</a>
+                </li>
+                <li>
+                  <a href="../foundation/spacing.html" class="sidebar-link"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="tray.html" class="hsx-sidebar-link hsx-sidebar-link--active">Tray</a></li>
-                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li><a href="button.html" class="sidebar-link">Button</a></li>
+                <li><a href="input.html" class="sidebar-link">Input</a></li>
+                <li>
+                  <a href="textarea.html" class="sidebar-link">Textarea</a>
+                </li>
+                <li><a href="select.html" class="sidebar-link">Select</a></li>
+                <li>
+                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+                </li>
+                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
+                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
+                <li><a href="card.html" class="sidebar-link">Card</a></li>
+                <li><a href="board.html" class="sidebar-link">Board</a></li>
+                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
+                <li>
+                  <a href="theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
+                <li>
+                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+                </li>
+                <li>
+                  <a
+                    href="tray.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Tray</a>
+                </li>
+                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
+                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
+                <li>
+                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="pagination.html" class="sidebar-link">Pagination</a>
+                </li>
+                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
               </ul>
             </section>
           </nav>
@@ -106,42 +147,55 @@
                 <span aria-current="page">Tray</span>
               </div>
               <h1>Tray <span data-status-badge="stable">Stable</span></h1>
-              <p>Pinned items and notifications displays for the bottom navigation bar.</p>
+              <p>
+                Pinned items and notifications displays for the bottom
+                navigation bar.
+              </p>
             </header>
 
             <section id="pinned" data-docs-section>
               <h2>Pinned Items</h2>
-              <p>Display pinned/bookmarked items with a trigger button and expandable list.</p>
+              <p>
+                Display pinned/bookmarked items with a trigger button and
+                expandable list.
+              </p>
 
               <div data-demo-container>
                 <div data-demo-stage data-demo-centered>
-                  <div data-pinned style="position: relative;">
+                  <div data-pinned style="position: relative">
                     <button type="button" data-pinned-trigger>
                       <span aria-hidden="true">&#128204;</span>
                       <span>Pinned</span>
-                      <span class="hsx-mono">3</span>
+                      <span class="mono">3</span>
                     </button>
-                    <div data-pinned-list aria-label="Pinned cards" style="position: static; opacity: 1; pointer-events: auto; transform: none;">
-                      <span class="hsx-mark hsx-mark--negative">FZ-1024</span>
-                      <span class="hsx-mark">FZ-0099</span>
-                      <span class="hsx-mark">FZ-2048</span>
+                    <div
+                      data-pinned-list
+                      aria-label="Pinned cards"
+                      style="position: static; opacity: 1; pointer-events: auto; transform: none"
+                    >
+                      <span class="mark hsx-mark--negative">FZ-1024</span>
+                      <span class="mark">FZ-0099</span>
+                      <span class="mark">FZ-2048</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;div data-pinned&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;div data-pinned&gt;
   &lt;button type="button" data-pinned-trigger&gt;
     &lt;span aria-hidden="true"&gt;&amp;#128204;&lt;/span&gt;
     &lt;span&gt;Pinned&lt;/span&gt;
-    &lt;span class="hsx-mono"&gt;3&lt;/span&gt;
+    &lt;span class="mono"&gt;3&lt;/span&gt;
   &lt;/button&gt;
   &lt;div data-pinned-list aria-label="Pinned cards"&gt;
-    &lt;span class="hsx-mark hsx-mark--negative"&gt;FZ-1024&lt;/span&gt;
-    &lt;span class="hsx-mark"&gt;FZ-0099&lt;/span&gt;
-    &lt;span class="hsx-mark"&gt;FZ-2048&lt;/span&gt;
+    &lt;span class="mark hsx-mark--negative"&gt;FZ-1024&lt;/span&gt;
+    &lt;span class="mark"&gt;FZ-0099&lt;/span&gt;
+    &lt;span class="mark"&gt;FZ-2048&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
               </details>
@@ -153,9 +207,13 @@
 
               <div data-demo-container>
                 <div data-demo-stage data-demo-centered>
-                  <div data-notifications style="position: relative;">
+                  <div data-notifications style="position: relative">
                     <span data-notification-dot aria-hidden="true"></span>
-                    <button type="button" data-notification-trigger aria-label="5 notifications">
+                    <button
+                      type="button"
+                      data-notification-trigger
+                      aria-label="5 notifications"
+                    >
                       Notifications · 5
                     </button>
                   </div>
@@ -163,8 +221,11 @@
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;div data-notifications&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;div data-notifications&gt;
   &lt;span data-notification-dot aria-hidden="true"&gt;&lt;/span&gt;
   &lt;button
     type="button"
@@ -178,17 +239,22 @@
 
             <section id="bottom-nav-context" data-docs-section>
               <h2>In Bottom Navigation</h2>
-              <p>Trays are typically placed within the bottom navigation bar:</p>
+              <p>
+                Trays are typically placed within the bottom navigation bar:
+              </p>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;nav  aria-label="Quick actions"&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;nav  aria-label="Quick actions"&gt;
   &lt;div data-align="left"&gt;
     &lt;div data-pinned&gt;
       &lt;button type="button" data-pinned-trigger&gt;
         &lt;span aria-hidden="true"&gt;&amp;#128204;&lt;/span&gt;
         &lt;span&gt;Pinned&lt;/span&gt;
-        &lt;span class="hsx-mono"&gt;3&lt;/span&gt;
+        &lt;span class="mono"&gt;3&lt;/span&gt;
       &lt;/button&gt;
       &lt;div data-pinned-list aria-label="Pinned cards"&gt;
         &lt;!-- Pinned items --&gt;

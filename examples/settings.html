@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -17,18 +17,19 @@
     <div data-hsx-ui>
       <header data-hsx-topbar>
         <div>
-          <span class="hsx-logo">Fizzy</span>
-          <span class="hsx-text-muted hsx-topbar-meta">Settings</span>
+          <span class="logo">Fizzy</span>
+          <span class="text-muted hsx-topbar-meta">Settings</span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-hsx-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
+            <legend class="sr-only">Color theme</legend>
             <button
               type="button"
               data-theme-light
               onclick="document.documentElement.dataset.hsxTheme = 'light'"
-              aria-label="Light theme">
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">☀️</span>
               <span data-label>Light</span>
             </button>
@@ -36,7 +37,8 @@
               type="button"
               data-theme-auto
               onclick="delete document.documentElement.dataset.hsxTheme"
-              aria-label="System theme">
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">⚙️</span>
               <span data-label>Auto</span>
             </button>
@@ -44,7 +46,8 @@
               type="button"
               data-theme-dark
               onclick="document.documentElement.dataset.hsxTheme = 'dark'"
-              aria-label="Dark theme">
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">🌙</span>
               <span data-label>Dark</span>
             </button>
@@ -61,11 +64,18 @@
 
           <nav aria-label="Settings sections">
             <ul role="list">
-              <li><a href="#profile" class="hsx-sidebar-link hsx-sidebar-link--active">Profile</a></li>
-              <li><a href="#notifications" class="hsx-sidebar-link">Notifications</a></li>
-              <li><a href="#privacy" class="hsx-sidebar-link">Privacy</a></li>
-              <li><a href="#integrations" class="hsx-sidebar-link">Integrations</a></li>
-              <li><a href="#billing" class="hsx-sidebar-link">Billing</a></li>
+              <li>
+                <a href="#profile" class="sidebar-link hsx-sidebar-link--active"
+                >Profile</a>
+              </li>
+              <li>
+                <a href="#notifications" class="sidebar-link">Notifications</a>
+              </li>
+              <li><a href="#privacy" class="sidebar-link">Privacy</a></li>
+              <li>
+                <a href="#integrations" class="sidebar-link">Integrations</a>
+              </li>
+              <li><a href="#billing" class="sidebar-link">Billing</a></li>
             </ul>
           </nav>
         </aside>
@@ -73,7 +83,11 @@
         <main>
           <div data-settings-page>
             <!-- Profile Section -->
-            <section id="profile" data-settings-section aria-labelledby="profile-heading">
+            <section
+              id="profile"
+              data-settings-section
+              aria-labelledby="profile-heading"
+            >
               <header>
                 <h1 id="profile-heading">Profile</h1>
                 <p>Your public information and account details</p>
@@ -106,8 +120,12 @@
                   </div>
 
                   <footer>
-                    <button type="submit" class="hsx-btn hsx-btn--primary">Save changes</button>
-                    <button type="reset" class="hsx-btn hsx-btn--ghost">Cancel</button>
+                    <button type="submit" class="btn hsx-btn--primary">
+                      Save changes
+                    </button>
+                    <button type="reset" class="btn hsx-btn--ghost">
+                      Cancel
+                    </button>
                   </footer>
                 </form>
               </article>
@@ -121,15 +139,21 @@
                     <span data-avatar-initials>SS</span>
                   </div>
                   <div data-avatar-actions>
-                    <button type="button" class="hsx-btn hsx-btn--ghost">Upload photo</button>
-                    <p class="hsx-text-muted">JPG, PNG or GIF. Max 2MB.</p>
+                    <button type="button" class="btn hsx-btn--ghost">
+                      Upload photo
+                    </button>
+                    <p class="text-muted">JPG, PNG or GIF. Max 2MB.</p>
                   </div>
                 </div>
               </article>
             </section>
 
             <!-- Notifications Section -->
-            <section id="notifications" data-settings-section aria-labelledby="notifications-heading">
+            <section
+              id="notifications"
+              data-settings-section
+              aria-labelledby="notifications-heading"
+            >
               <header>
                 <h1 id="notifications-heading">Notifications</h1>
                 <p>Choose what you want to be notified about</p>
@@ -148,7 +172,8 @@
                       </span>
                       <span data-toggle-content>
                         <strong>Card assignments</strong>
-                        <span class="hsx-text-muted">When someone assigns you to a card</span>
+                        <span class="text-muted"
+                        >When someone assigns you to a card</span>
                       </span>
                     </label>
                   </li>
@@ -160,7 +185,8 @@
                       </span>
                       <span data-toggle-content>
                         <strong>Comments & mentions</strong>
-                        <span class="hsx-text-muted">When someone mentions you in a comment</span>
+                        <span class="text-muted"
+                        >When someone mentions you in a comment</span>
                       </span>
                     </label>
                   </li>
@@ -172,7 +198,8 @@
                       </span>
                       <span data-toggle-content>
                         <strong>Weekly digest</strong>
-                        <span class="hsx-text-muted">Summary of activity every Monday</span>
+                        <span class="text-muted"
+                        >Summary of activity every Monday</span>
                       </span>
                     </label>
                   </li>
@@ -184,7 +211,8 @@
                       </span>
                       <span data-toggle-content>
                         <strong>Marketing emails</strong>
-                        <span class="hsx-text-muted">Product updates and announcements</span>
+                        <span class="text-muted"
+                        >Product updates and announcements</span>
                       </span>
                     </label>
                   </li>
@@ -204,7 +232,8 @@
                       </span>
                       <span data-toggle-content>
                         <strong>Enable push notifications</strong>
-                        <span class="hsx-text-muted">Receive notifications on this device</span>
+                        <span class="text-muted"
+                        >Receive notifications on this device</span>
                       </span>
                     </label>
                   </li>
@@ -213,7 +242,11 @@
             </section>
 
             <!-- Privacy Section -->
-            <section id="privacy" data-settings-section aria-labelledby="privacy-heading">
+            <section
+              id="privacy"
+              data-settings-section
+              aria-labelledby="privacy-heading"
+            >
               <header>
                 <h1 id="privacy-heading">Privacy</h1>
                 <p>Control who can see your information</p>
@@ -226,9 +259,13 @@
                 <div data-danger-actions>
                   <div>
                     <strong>Delete account</strong>
-                    <p class="hsx-text-muted">Permanently remove your account and all data</p>
+                    <p class="text-muted">
+                      Permanently remove your account and all data
+                    </p>
                   </div>
-                  <button type="button" class="hsx-btn hsx-btn--danger">Delete account</button>
+                  <button type="button" class="btn hsx-btn--danger">
+                    Delete account
+                  </button>
                 </div>
               </article>
             </section>
@@ -264,7 +301,11 @@
       }
 
       [data-settings-card] {
-        background: color-mix(in srgb, var(--hsx-color-canvas) 96%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 96%,
+          var(--hsx-color-ink)
+        );
         border: 1px solid var(--hsx-border-subtle);
         border-radius: var(--hsx-radius-md);
         padding: var(--hsx-space-md);
@@ -284,8 +325,16 @@
       }
 
       [data-settings-card][data-danger] {
-        border-color: color-mix(in srgb, var(--hsx-color-negative) 30%, transparent);
-        background: color-mix(in srgb, var(--hsx-color-negative) 5%, var(--hsx-color-canvas));
+        border-color: color-mix(
+          in srgb,
+          var(--hsx-color-negative) 30%,
+          transparent
+        );
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-negative) 5%,
+          var(--hsx-color-canvas)
+        );
       }
 
       /* Form fields */
@@ -343,7 +392,11 @@
         width: 5rem;
         height: 5rem;
         border-radius: 999px;
-        background: linear-gradient(135deg, var(--hsx-color-link), var(--hsx-color-positive));
+        background: linear-gradient(
+          135deg,
+          var(--hsx-color-link),
+          var(--hsx-color-positive)
+        );
         display: flex;
         align-items: center;
         justify-content: center;
@@ -398,7 +451,7 @@
         font-size: 0.9rem;
       }
 
-      [data-toggle-list] [data-toggle-content] .hsx-text-muted {
+      [data-toggle-list] [data-toggle-content] text-muted {
         font-size: 0.8rem;
       }
 
@@ -411,7 +464,11 @@
         width: var(--hsx-toggle-width);
         height: var(--hsx-toggle-height);
         border-radius: 999px;
-        background: color-mix(in srgb, var(--hsx-color-canvas) 90%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 90%,
+          var(--hsx-color-ink)
+        );
         border: 1px solid var(--hsx-border-default);
         flex-shrink: 0;
         margin-top: 0.15rem;
@@ -428,13 +485,23 @@
         transition: transform 120ms ease-out;
       }
 
-      [data-toggle-list] [data-toggle]:has(input:checked) [data-toggle-track] {
-        background: color-mix(in srgb, var(--hsx-color-link) 40%, var(--hsx-color-canvas));
+      [data-toggle-list]
+        [data-toggle]:has(input:checked)
+        [data-toggle-track] {
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 40%,
+          var(--hsx-color-canvas)
+        );
         border-color: var(--hsx-color-link);
       }
 
-      [data-toggle-list] [data-toggle]:has(input:checked) [data-toggle-thumb] {
-        transform: translateX(calc(var(--hsx-toggle-width) - var(--hsx-toggle-height)));
+      [data-toggle-list]
+        [data-toggle]:has(input:checked)
+        [data-toggle-thumb] {
+        transform: translateX(
+          calc(var(--hsx-toggle-width) - var(--hsx-toggle-height))
+        );
         background: var(--hsx-color-canvas);
       }
 
@@ -467,14 +534,14 @@
         font-size: 0.8rem;
       }
 
-      .hsx-btn--danger {
+      btn--danger {
         background: var(--hsx-color-negative);
         border-color: var(--hsx-color-negative);
         color: white;
       }
 
       /* Sidebar links */
-      .hsx-sidebar-link {
+      sidebar-link {
         display: block;
         padding: 0.6rem 0.75rem;
         min-height: 2.75rem;
@@ -487,12 +554,20 @@
         transition: background 100ms ease, color 100ms ease;
       }
 
-      .hsx-sidebar-link:hover {
-        background: color-mix(in srgb, var(--hsx-color-link) 10%, var(--hsx-color-canvas));
+      sidebar-link:hover {
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 10%,
+          var(--hsx-color-canvas)
+        );
       }
 
-      .hsx-sidebar-link--active {
-        background: color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas));
+      sidebar-link--active {
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 15%,
+          var(--hsx-color-canvas)
+        );
         color: var(--hsx-color-link);
         font-weight: 500;
       }

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -16,20 +16,21 @@
     <div data-hsx-ui>
       <header data-hsx-topbar>
         <div>
-          <span class="hsx-logo">Fizzy</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            Chat · <span class="hsx-mono">#general</span>
+          <span class="logo">Fizzy</span>
+          <span class="text-muted hsx-topbar-meta">
+            Chat · <span class="mono">#general</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-hsx-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
+            <legend class="sr-only">Color theme</legend>
             <button
               type="button"
               data-theme-light
               onclick="document.documentElement.dataset.hsxTheme = 'light'"
-              aria-label="Light theme">
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">☀️</span>
               <span data-label>Light</span>
             </button>
@@ -37,7 +38,8 @@
               type="button"
               data-theme-auto
               onclick="delete document.documentElement.dataset.hsxTheme"
-              aria-label="System theme">
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">⚙️</span>
               <span data-label>Auto</span>
             </button>
@@ -45,7 +47,8 @@
               type="button"
               data-theme-dark
               onclick="document.documentElement.dataset.hsxTheme = 'dark'"
-              aria-label="Dark theme">
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">🌙</span>
               <span data-label>Dark</span>
             </button>
@@ -132,20 +135,35 @@
             <header data-chat-header>
               <div>
                 <h1>#general</h1>
-                <p class="hsx-text-muted">Company-wide announcements and discussions</p>
+                <p class="text-muted">
+                  Company-wide announcements and discussions
+                </p>
               </div>
               <div data-chat-actions>
-                <button type="button" class="hsx-btn hsx-btn--ghost hsx-btn--icon-only" aria-label="Search messages">
+                <button
+                  type="button"
+                  class="btn hsx-btn--ghost hsx-btn--icon-only"
+                  aria-label="Search messages"
+                >
                   🔍
                 </button>
-                <button type="button" class="hsx-btn hsx-btn--ghost hsx-btn--icon-only" aria-label="Channel settings">
+                <button
+                  type="button"
+                  class="btn hsx-btn--ghost hsx-btn--icon-only"
+                  aria-label="Channel settings"
+                >
                   ⚙️
                 </button>
               </div>
             </header>
 
             <!-- Messages -->
-            <div data-messages role="log" aria-label="Chat messages" aria-live="polite">
+            <div
+              data-messages
+              role="log"
+              aria-label="Chat messages"
+              aria-live="polite"
+            >
               <!-- Date separator -->
               <div data-date-separator role="presentation">
                 <span>Today</span>
@@ -160,8 +178,15 @@
                     <strong>Jamie Doe</strong>
                     <time datetime="2025-12-08T09:15">9:15 AM</time>
                   </header>
-                  <p>Good morning everyone! 👋 Quick update on the <mark class="hsx-mark">API v2</mark> release:</p>
-                  <p>We're on track for the deadline. All critical endpoints are done and tested.</p>
+                  <p>
+                    Good morning everyone! 👋 Quick update on the <mark
+                      class="mark"
+                    >API v2</mark> release:
+                  </p>
+                  <p>
+                    We're on track for the deadline. All critical endpoints are
+                    done and tested.
+                  </p>
                 </div>
               </article>
 
@@ -175,7 +200,10 @@
                     <time datetime="2025-12-08T09:18">9:18 AM</time>
                   </header>
                   <p>That's great news! 🎉</p>
-                  <p>I've finished the documentation updates. Will push them after lunch.</p>
+                  <p>
+                    I've finished the documentation updates. Will push them
+                    after lunch.
+                  </p>
                 </div>
               </article>
 
@@ -188,7 +216,10 @@
                     <strong>Maria K.</strong>
                     <time datetime="2025-12-08T09:22">9:22 AM</time>
                   </header>
-                  <p>@Srdjan can you also update the migration guide? There were a few breaking changes in the auth endpoints.</p>
+                  <p>
+                    @Srdjan can you also update the migration guide? There were
+                    a few breaking changes in the auth endpoints.
+                  </p>
                 </div>
               </article>
 
@@ -201,7 +232,11 @@
                     <strong>You</strong>
                     <time datetime="2025-12-08T09:25">9:25 AM</time>
                   </header>
-                  <p>Sure thing! I'll add a section for the <mark class="hsx-mark hsx-mark--negative">breaking changes</mark>.</p>
+                  <p>
+                    Sure thing! I'll add a section for the <mark
+                      class="mark hsx-mark--negative"
+                    >breaking changes</mark>.
+                  </p>
                 </div>
               </article>
 
@@ -219,9 +254,11 @@
                     <span data-attachment-icon aria-hidden="true">📦</span>
                     <div>
                       <strong>fizzy-mobile-1.2.0-beta.1.apk</strong>
-                      <span class="hsx-text-muted">42.3 MB</span>
+                      <span class="text-muted">42.3 MB</span>
                     </div>
-                    <button type="button" class="hsx-btn hsx-btn--ghost">Download</button>
+                    <button type="button" class="btn hsx-btn--ghost">
+                      Download
+                    </button>
                   </div>
                 </div>
               </article>
@@ -245,7 +282,13 @@
                       <span aria-hidden="true">🚀</span>
                       <span>2</span>
                     </button>
-                    <button type="button" data-reaction-add aria-label="Add reaction">+</button>
+                    <button
+                      type="button"
+                      data-reaction-add
+                      aria-label="Add reaction"
+                    >
+                      +
+                    </button>
                   </div>
                 </div>
               </article>
@@ -262,22 +305,31 @@
             <!-- Message input -->
             <form data-message-form aria-label="Send a message">
               <div data-message-input-wrapper>
-                <button type="button" class="hsx-btn hsx-btn--ghost hsx-btn--icon-only" aria-label="Attach file">
+                <button
+                  type="button"
+                  class="btn hsx-btn--ghost hsx-btn--icon-only"
+                  aria-label="Attach file"
+                >
                   📎
                 </button>
                 <label>
-                  <span class="hsx-sr-only">Message #general</span>
+                  <span class="sr-only">Message #general</span>
                   <input
                     type="text"
                     placeholder="Message #general"
                     data-message-input
-                    autocomplete="off" />
+                    autocomplete="off"
+                  />
                 </label>
-                <button type="button" class="hsx-btn hsx-btn--ghost hsx-btn--icon-only" aria-label="Add emoji">
+                <button
+                  type="button"
+                  class="btn hsx-btn--ghost hsx-btn--icon-only"
+                  aria-label="Add emoji"
+                >
                   😊
                 </button>
               </div>
-              <button type="submit" class="hsx-btn hsx-btn--primary">Send</button>
+              <button type="submit" class="btn hsx-btn--primary">Send</button>
             </form>
           </div>
         </main>
@@ -365,12 +417,20 @@
         justify-content: center;
         font-size: 0.75rem;
         font-weight: 600;
-        background: linear-gradient(135deg, var(--hsx-color-link), var(--hsx-color-positive));
+        background: linear-gradient(
+          135deg,
+          var(--hsx-color-link),
+          var(--hsx-color-positive)
+        );
         color: white;
       }
 
       [data-message-content] {
-        background: color-mix(in srgb, var(--hsx-color-canvas) 94%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 94%,
+          var(--hsx-color-ink)
+        );
         border: 1px solid var(--hsx-border-subtle);
         border-radius: var(--hsx-radius-md);
         padding: var(--hsx-space-sm) var(--hsx-space-md);
@@ -409,8 +469,16 @@
       }
 
       [data-message-own] [data-message-content] {
-        background: color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas));
-        border-color: color-mix(in srgb, var(--hsx-color-link) 30%, transparent);
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 15%,
+          var(--hsx-color-canvas)
+        );
+        border-color: color-mix(
+          in srgb,
+          var(--hsx-color-link) 30%,
+          transparent
+        );
       }
 
       /* Attachments */
@@ -420,7 +488,11 @@
         gap: var(--hsx-space-sm);
         margin-top: var(--hsx-space-sm);
         padding: var(--hsx-space-sm);
-        background: color-mix(in srgb, var(--hsx-color-canvas) 50%, transparent);
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 50%,
+          transparent
+        );
         border: 1px solid var(--hsx-border-faint);
         border-radius: var(--hsx-radius-sm);
       }
@@ -438,7 +510,7 @@
         font-size: 0.85rem;
       }
 
-      [data-message-attachment] .hsx-text-muted {
+      [data-message-attachment] text-muted {
         font-size: 0.75rem;
       }
 
@@ -468,7 +540,11 @@
 
       [data-reaction][data-reaction-active] {
         border-color: var(--hsx-color-link);
-        background: color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 15%,
+          var(--hsx-color-canvas)
+        );
       }
 
       [data-reaction-add] {
@@ -513,13 +589,23 @@
         animation: typing-bounce 1.4s infinite ease-in-out;
       }
 
-      [data-typing-dots] span:nth-child(1) { animation-delay: 0s; }
-      [data-typing-dots] span:nth-child(2) { animation-delay: 0.2s; }
-      [data-typing-dots] span:nth-child(3) { animation-delay: 0.4s; }
+      [data-typing-dots] span:nth-child(1) {
+        animation-delay: 0s;
+      }
+      [data-typing-dots] span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      [data-typing-dots] span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
 
       @keyframes typing-bounce {
-        0%, 60%, 100% { transform: translateY(0); }
-        30% { transform: translateY(-0.3rem); }
+        0%, 60%, 100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-0.3rem);
+        }
       }
 
       /* Message input */
@@ -528,7 +614,11 @@
         gap: var(--hsx-space-sm);
         padding: var(--hsx-space-sm) var(--hsx-space-md);
         border-top: 1px solid var(--hsx-border-subtle);
-        background: color-mix(in srgb, var(--hsx-color-canvas) 98%, var(--hsx-color-ink));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-canvas) 98%,
+          var(--hsx-color-ink)
+        );
       }
 
       [data-message-input-wrapper] {
@@ -544,7 +634,8 @@
 
       [data-message-input-wrapper]:focus-within {
         border-color: var(--hsx-color-link);
-        outline: 2px solid color-mix(in srgb, var(--hsx-color-link) 20%, transparent);
+        outline: 2px solid
+          color-mix(in srgb, var(--hsx-color-link) 20%, transparent);
       }
 
       [data-message-input-wrapper] label {
@@ -582,11 +673,19 @@
 
       [data-channel]:hover,
       [data-dm]:hover {
-        background: color-mix(in srgb, var(--hsx-color-link) 10%, var(--hsx-color-canvas));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 10%,
+          var(--hsx-color-canvas)
+        );
       }
 
       [data-channel-active] {
-        background: color-mix(in srgb, var(--hsx-color-link) 15%, var(--hsx-color-canvas));
+        background: color-mix(
+          in srgb,
+          var(--hsx-color-link) 15%,
+          var(--hsx-color-canvas)
+        );
         color: var(--hsx-color-link);
         font-weight: 500;
       }
@@ -612,7 +711,11 @@
         justify-content: center;
         font-size: 0.65rem;
         font-weight: 600;
-        background: linear-gradient(135deg, var(--hsx-color-link), var(--hsx-color-positive));
+        background: linear-gradient(
+          135deg,
+          var(--hsx-color-link),
+          var(--hsx-color-positive)
+        );
         color: white;
       }
 

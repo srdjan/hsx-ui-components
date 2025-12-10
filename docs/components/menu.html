@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -14,28 +14,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -54,41 +69,67 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a href="../foundation/colors.html" class="sidebar-link"
+                  >Colors</a>
+                </li>
+                <li>
+                  <a href="../foundation/spacing.html" class="sidebar-link"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="menu.html" class="hsx-sidebar-link hsx-sidebar-link--active">Menu</a></li>
+                <li><a href="button.html" class="sidebar-link">Button</a></li>
+                <li><a href="input.html" class="sidebar-link">Input</a></li>
+                <li>
+                  <a href="textarea.html" class="sidebar-link">Textarea</a>
+                </li>
+                <li><a href="select.html" class="sidebar-link">Select</a></li>
+                <li>
+                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+                </li>
+                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
+                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
+                <li><a href="card.html" class="sidebar-link">Card</a></li>
+                <li><a href="board.html" class="sidebar-link">Board</a></li>
+                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
+                <li>
+                  <a href="theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
+                <li>
+                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+                </li>
+                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
+                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
+                <li>
+                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="pagination.html" class="sidebar-link">Pagination</a>
+                </li>
+                <li>
+                  <a
+                    href="menu.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Menu</a>
+                </li>
               </ul>
             </section>
           </nav>
@@ -105,7 +146,10 @@
                 <span aria-current="page">Menu</span>
               </div>
               <h1>Menu <span data-status-badge="stable">Stable</span></h1>
-              <p>Navigation menu with CSS-only dropdown support using :focus-within.</p>
+              <p>
+                Navigation menu with CSS-only dropdown support using
+                :focus-within.
+              </p>
             </header>
 
             <section id="demo" data-docs-section>
@@ -134,8 +178,11 @@
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;nav aria-label="Main navigation"&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;nav aria-label="Main navigation"&gt;
   &lt;ul data-menu&gt;
     &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;
@@ -178,13 +225,20 @@
                             Products
                           </a>
                           <ul data-dropdown>
-                            <li><a href="#"><span data-icon aria-hidden="true">&#128188;</span>Bags</a></li>
-                            <li><a href="#"><span data-icon aria-hidden="true">&#128095;</span>Shoes</a></li>
+                            <li>
+                              <a href="#"><span data-icon aria-hidden="true"
+                                >&#128188;</span>Bags</a>
+                            </li>
+                            <li>
+                              <a href="#"><span data-icon aria-hidden="true"
+                                >&#128095;</span>Shoes</a>
+                            </li>
                           </ul>
                         </li>
                         <li>
                           <a href="#">
-                            <span data-icon aria-hidden="true">&#9881;&#65039;</span>
+                            <span data-icon aria-hidden="true"
+                            >&#9881;&#65039;</span>
                             Settings
                           </a>
                         </li>
@@ -194,8 +248,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;li&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;li&gt;
   &lt;a href="#"&gt;
     &lt;span data-icon aria-hidden="true"&gt;&amp;#127968;&lt;/span&gt;
     Home
@@ -206,7 +263,9 @@
 
               <article data-variation>
                 <h3>Dropdown with Headers</h3>
-                <p>Use <code>data-dropdown-header</code> to group dropdown items.</p>
+                <p>
+                  Use <code>data-dropdown-header</code> to group dropdown items.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -230,8 +289,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ul data-dropdown&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;ul data-dropdown&gt;
   &lt;li&gt;&lt;div data-dropdown-header&gt;Electronics&lt;/div&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Phones&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Laptops&lt;/a&gt;&lt;/li&gt;
@@ -244,7 +306,10 @@
 
               <article data-variation>
                 <h3>Pills Style</h3>
-                <p>Use <code>data-menu="pills"</code> for rounded pill-style navigation.</p>
+                <p>
+                  Use <code>data-menu="pills"</code> for rounded pill-style
+                  navigation.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -260,8 +325,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ul data-menu="pills"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;ul data-menu="pills"&gt;
   &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Analytics&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Reports&lt;/a&gt;&lt;/li&gt;
@@ -271,7 +339,10 @@
 
               <article data-variation>
                 <h3>Underline Style</h3>
-                <p>Use <code>data-menu="underline"</code> for underlined active states.</p>
+                <p>
+                  Use <code>data-menu="underline"</code> for underlined active
+                  states.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -287,18 +358,26 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
                   <pre><code>&lt;ul data-menu="underline"&gt;...&lt;/ul&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>Vertical Menu</h3>
-                <p>Use <code>data-menu="vertical"</code> for sidebar-style navigation.</p>
+                <p>
+                  Use <code>data-menu="vertical"</code> for sidebar-style
+                  navigation.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
-                    <nav aria-label="Vertical navigation" style="max-width: 16rem;">
+                    <nav
+                      aria-label="Vertical navigation"
+                      style="max-width: 16rem"
+                    >
                       <ul data-menu="vertical">
                         <li><a href="#" aria-current="page">Dashboard</a></li>
                         <li><a href="#">Projects</a></li>
@@ -310,8 +389,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ul data-menu="vertical"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;ul data-menu="vertical"&gt;
   &lt;li&gt;&lt;a href="#"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href="#"&gt;Projects&lt;/a&gt;&lt;/li&gt;
   ...
@@ -321,10 +403,16 @@
 
               <article data-variation>
                 <h3>Right-aligned Dropdown</h3>
-                <p>Use <code>data-dropdown="right"</code> to align dropdown to the right.</p>
+                <p>
+                  Use <code>data-dropdown="right"</code> to align dropdown to
+                  the right.
+                </p>
 
                 <div data-demo-container>
-                  <div data-demo-stage style="display: flex; justify-content: flex-end;">
+                  <div
+                    data-demo-stage
+                    style="display: flex; justify-content: flex-end"
+                  >
                     <nav aria-label="Right-aligned navigation">
                       <ul data-menu>
                         <li>
@@ -342,8 +430,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;ul data-dropdown="right"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;ul data-dropdown="right"&gt;
   &lt;li&gt;&lt;a href="#"&gt;Profile&lt;/a&gt;&lt;/li&gt;
   ...
 &lt;/ul&gt;</code></pre>
@@ -352,7 +443,9 @@
 
               <article data-variation>
                 <h3>Compact Menu</h3>
-                <p>Use <code>data-menu="compact"</code> for smaller menu items.</p>
+                <p>
+                  Use <code>data-menu="compact"</code> for smaller menu items.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -368,7 +461,9 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
                   <pre><code>&lt;ul data-menu="compact"&gt;...&lt;/ul&gt;</code></pre>
                 </details>
               </article>
@@ -390,17 +485,24 @@
                   <tr>
                     <td data-required>data-menu</td>
                     <td>UL</td>
-                    <td>Required. Values: (none), "vertical", "compact", "pills", "underline".</td>
+                    <td>
+                      Required. Values: (none), "vertical", "compact", "pills",
+                      "underline".
+                    </td>
                   </tr>
                   <tr>
                     <td>data-menu-trigger</td>
                     <td>A/Button</td>
-                    <td>Marks a menu item as a dropdown trigger (adds arrow).</td>
+                    <td>
+                      Marks a menu item as a dropdown trigger (adds arrow).
+                    </td>
                   </tr>
                   <tr>
                     <td>data-dropdown</td>
                     <td>UL</td>
-                    <td>Dropdown menu container. Values: (none), "right", "mega".</td>
+                    <td>
+                      Dropdown menu container. Values: (none), "right", "mega".
+                    </td>
                   </tr>
                   <tr>
                     <td>data-dropdown-divider</td>
@@ -430,12 +532,16 @@
               <h2>How It Works</h2>
               <p>
                 This menu uses CSS-only dropdowns with <code>:hover</code> and
-                <code>:focus-within</code> selectors. When you hover over a menu item
-                or tab into it, the dropdown appears. This works without JavaScript.
+                <code>:focus-within</code> selectors. When you hover over a menu
+                item or tab into it, the dropdown appears. This works without
+                JavaScript.
               </p>
               <ul>
                 <li>Dropdowns show on <code>:hover</code> for mouse users</li>
-                <li>Dropdowns show on <code>:focus-within</code> for keyboard users</li>
+                <li>
+                  Dropdowns show on <code>:focus-within</code> for keyboard
+                  users
+                </li>
                 <li>Smooth transitions with opacity and transform</li>
                 <li>Proper z-indexing for layered content</li>
               </ul>
@@ -446,7 +552,9 @@
               <ul>
                 <li>Wrap the menu in a <code>&lt;nav&gt;</code> element</li>
                 <li>Add <code>aria-label</code> to describe the navigation</li>
-                <li>Mark the current page with <code>aria-current="page"</code></li>
+                <li>
+                  Mark the current page with <code>aria-current="page"</code>
+                </li>
                 <li>Tab key navigates through menu items</li>
                 <li>Dropdowns open on focus for keyboard navigation</li>
                 <li>Touch targets are minimum 44px on mobile</li>

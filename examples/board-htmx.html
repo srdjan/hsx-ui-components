@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -23,24 +23,30 @@
   </head>
   <body>
     <div data-hsx-ui>
-      <input type="checkbox" id="sidebar-toggle" hidden aria-label="Toggle sidebar" />
+      <input
+        type="checkbox"
+        id="sidebar-toggle"
+        hidden
+        aria-label="Toggle sidebar"
+      />
 
       <header data-hsx-topbar>
         <div>
-          <span class="hsx-logo">Fizzy</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            Board · <span class="hsx-mono">Fizzy Issues (HTMX)</span>
+          <span class="logo">Fizzy</span>
+          <span class="text-muted hsx-topbar-meta">
+            Board · <span class="mono">Fizzy Issues (HTMX)</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-hsx-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
+            <legend class="sr-only">Color theme</legend>
             <button
               type="button"
               data-theme-light
               onclick="document.documentElement.dataset.hsxTheme = 'light'"
-              aria-label="Light theme">
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">☀️</span>
               <span data-label>Light</span>
             </button>
@@ -48,7 +54,8 @@
               type="button"
               data-theme-auto
               onclick="delete document.documentElement.dataset.hsxTheme"
-              aria-label="System theme">
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">⚙️</span>
               <span data-label>Auto</span>
             </button>
@@ -56,7 +63,8 @@
               type="button"
               data-theme-dark
               onclick="document.documentElement.dataset.hsxTheme = 'dark'"
-              aria-label="Dark theme">
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">🌙</span>
               <span data-label>Dark</span>
             </button>
@@ -85,9 +93,10 @@
                   type="button"
                   hx-get="/boards/fizzy/triage"
                   hx-target="[data-board]"
-                  hx-swap="outerHTML">
+                  hx-swap="outerHTML"
+                >
                   <span>Triage</span>
-                  <span class="hsx-text-muted">Open &amp; unassigned</span>
+                  <span class="text-muted">Open &amp; unassigned</span>
                 </button>
               </li>
               <li>
@@ -95,9 +104,10 @@
                   type="button"
                   hx-get="/boards/fizzy/golden"
                   hx-target="[data-board]"
-                  hx-swap="outerHTML">
+                  hx-swap="outerHTML"
+                >
                   <span>Golden cards</span>
-                  <span class="hsx-text-muted">Pinned, high-impact</span>
+                  <span class="text-muted">Pinned, high-impact</span>
                 </button>
               </li>
             </ul>
@@ -114,7 +124,8 @@
             data-board="kanban"
             aria-label="Kanban board"
             hx-target="this"
-            hx-swap="outerHTML">
+            hx-swap="outerHTML"
+          >
             <header>
               <div>
                 <h1>Fizzy Issues</h1>
@@ -145,7 +156,7 @@
 
                 <!-- Density is also local-only; you could persist via HTMX if desired -->
                 <fieldset data-density>
-                  <legend class="hsx-sr-only">Density</legend>
+                  <legend class="sr-only">Density</legend>
                   <label data-density-option="cozy">
                     <input type="radio" name="density" value="cozy" checked />
                     <span>Cozy</span>
@@ -164,9 +175,10 @@
               aria-label="Filter cards"
               hx-get="/boards/fizzy"
               hx-target="[data-board]"
-              hx-swap="outerHTML">
+              hx-swap="outerHTML"
+            >
               <fieldset>
-                <legend class="hsx-sr-only">Filter cards</legend>
+                <legend class="sr-only">Filter cards</legend>
 
                 <label data-filter data-filter-value="all">
                   <input type="radio" name="filter" value="all" checked />
@@ -191,7 +203,8 @@
                 data-column
                 data-column-type="maybe"
                 data-expanded
-                aria-label="Maybe column">
+                aria-label="Maybe column"
+              >
                 <header>
                   <h2>
                     Maybe?
@@ -209,15 +222,21 @@
                       hx-get="/cards/FZ-1024"
                       hx-target="#card-dialog"
                       hx-swap="innerHTML"
-                      hx-on="htmx:afterOnLoad: document.getElementById('card-dialog').showModal()">
+                      hx-on="htmx:afterOnLoad: document.getElementById('card-dialog').showModal()"
+                    >
                       <input
                         type="radio"
                         name="selected-card"
                         value="FZ-1024"
                         checked
-                        hidden />
+                        hidden
+                      />
 
-                      <article data-card data-status="investigating" data-golden>
+                      <article
+                        data-card
+                        data-status="investigating"
+                        data-golden
+                      >
                         <header>
                           <p><span data-card-id>FZ-1024</span></p>
                           <span data-card-status-dot aria-hidden="true"></span>
@@ -252,7 +271,8 @@
                             role="progressbar"
                             aria-valuenow="70"
                             aria-valuemin="0"
-                            aria-valuemax="100">
+                            aria-valuemax="100"
+                          >
                             <span data-close-bar-label>70%</span>
                           </div>
                           <p>
@@ -274,7 +294,8 @@
                 data-column
                 data-column-type="done"
                 data-collapsed
-                aria-label="Done column">
+                aria-label="Done column"
+              >
                 <header>
                   <h2>
                     Done
@@ -289,7 +310,8 @@
                         type="radio"
                         name="selected-card"
                         value="FZ-0512"
-                        hidden />
+                        hidden
+                      />
 
                       <article data-card data-status="confirm">
                         <header>
@@ -298,7 +320,8 @@
                         </header>
                         <h3>
                           Auto-close cards with
-                          <mark class="hsx-mark hsx-mark--negative">no activity</mark>
+                          <mark class="mark hsx-mark--negative"
+                          >no activity</mark>
                           after 30 days
                         </h3>
                         <footer>
@@ -331,12 +354,12 @@
             <button type="button" data-pinned-trigger>
               <span aria-hidden="true">📌</span>
               <span>Pinned</span>
-              <span class="hsx-mono">3</span>
+              <span class="mono">3</span>
             </button>
             <div data-pinned-list aria-label="Pinned cards">
-              <span class="hsx-mark hsx-mark--negative">FZ-1024</span>
-              <span class="hsx-mark">FZ-0099</span>
-              <span class="hsx-mark">FZ-2048</span>
+              <span class="mark hsx-mark--negative">FZ-1024</span>
+              <span class="mark">FZ-0099</span>
+              <span class="mark">FZ-2048</span>
             </div>
           </div>
         </div>
@@ -346,13 +369,15 @@
             role="search"
             hx-get="/boards/fizzy/search"
             hx-target="[data-board]"
-            hx-swap="outerHTML">
+            hx-swap="outerHTML"
+          >
             <label>
-              <span class="hsx-sr-only">Search cards</span>
+              <span class="sr-only">Search cards</span>
               <input
                 type="search"
                 name="q"
-                placeholder="Search Fizzy…" />
+                placeholder="Search Fizzy…"
+              />
             </label>
           </form>
         </div>
@@ -367,7 +392,8 @@
               hx-target="#card-dialog"
               hx-swap="innerHTML"
               hx-on="htmx:afterOnLoad: document.getElementById('card-dialog').showModal()"
-              aria-label="5 notifications">
+              aria-label="5 notifications"
+            >
               Notifications · 5
             </button>
           </div>
@@ -375,12 +401,16 @@
       </nav>
 
       <!-- Dialog body will be populated by HTMX responses -->
-      <dialog class="hsx-dialog" id="card-dialog" aria-labelledby="card-dialog-title">
+      <dialog
+        class="dialog"
+        id="card-dialog"
+        aria-labelledby="card-dialog-title"
+      >
         <form method="dialog">
-          <button class="hsx-btn hsx-btn--ghost" value="close">Close</button>
+          <button class="btn hsx-btn--ghost" value="close">Close</button>
         </form>
-        <h2 id="card-dialog-title" class="hsx-sr-only">Card details</h2>
-        <p class="hsx-text-muted">
+        <h2 id="card-dialog-title" class="sr-only">Card details</h2>
+        <p class="text-muted">
           Card or notification details will load here via HTMX.
         </p>
       </dialog>

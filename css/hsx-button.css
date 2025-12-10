@@ -4,7 +4,7 @@
      Touch-friendly with 44px minimum tap targets.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  .hsx-btn {
+  btn {
     border-radius: 999px;
     font-size: 0.9rem;
     min-height: 2.75rem; /* 44px touch target */
@@ -18,55 +18,64 @@
     justify-content: center;
     gap: 0.5ch;
     -webkit-tap-highlight-color: transparent;
-    transition: background 100ms ease, border-color 100ms ease, transform 100ms ease;
+    transition:
+      background 100ms ease,
+      border-color 100ms ease,
+      transform 100ms ease;
   }
 
-  .hsx-btn:active {
+  btn:active {
     transform: scale(0.98);
   }
 
   /* Smaller buttons on larger screens */
   @media (min-width: 600px) {
-    .hsx-btn {
+    btn {
       font-size: 0.85rem;
       min-height: auto;
       padding: 0.25rem 0.9rem;
     }
   }
 
-  .hsx-btn--primary {
-    background: linear-gradient(135deg, var(--color-link), color-mix(in srgb, var(--color-link) 60%, var(--color-positive)));
+  btn--primary {
+    background: linear-gradient(
+      135deg,
+      var(--color-link),
+      color-mix(in srgb, var(--color-link) 60%, var(--color-positive))
+    );
     border-color: rgba(0, 0, 0, 0.6);
     color: var(--color-canvas);
     font-weight: 600;
   }
 
-  .hsx-btn--primary:hover,
-  .hsx-btn--primary:active {
-    background: linear-gradient(135deg,
+  btn--primary:hover,
+  btn--primary:active {
+    background: linear-gradient(
+      135deg,
       oklch(from var(--color-link) calc(l + 0.05) c h),
-      color-mix(in srgb, var(--color-link) 50%, var(--color-positive)));
+      color-mix(in srgb, var(--color-link) 50%, var(--color-positive))
+    );
   }
 
-  .hsx-btn--ghost {
+  btn--ghost {
     border-color: var(--border-subtle);
     background: color-mix(in srgb, var(--color-canvas) 96%, transparent);
     color: var(--text-secondary);
   }
 
-  .hsx-btn--ghost:hover,
-  .hsx-btn--ghost:active {
+  btn--ghost:hover,
+  btn--ghost:active {
     border-color: var(--color-link);
     background: color-mix(in srgb, var(--color-link) 10%, var(--color-canvas));
   }
 
-  .hsx-btn--icon-only {
+  btn--icon-only {
     min-width: 2.75rem;
     padding-inline: 0.75rem;
   }
 
   @media (min-width: 600px) {
-    .hsx-btn--icon-only {
+    btn--icon-only {
       min-width: auto;
       padding-inline: 0.5rem;
     }

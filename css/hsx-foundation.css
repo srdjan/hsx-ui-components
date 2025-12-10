@@ -98,8 +98,16 @@
 
     /* Text hierarchy */
     --text-muted: color-mix(in srgb, var(--color-ink) 50%, var(--color-canvas));
-    --text-subtle: color-mix(in srgb, var(--color-ink) 65%, var(--color-canvas));
-    --text-secondary: color-mix(in srgb, var(--color-ink) 80%, var(--color-canvas));
+    --text-subtle: color-mix(
+      in srgb,
+      var(--color-ink) 65%,
+      var(--color-canvas)
+    );
+    --text-secondary: color-mix(
+      in srgb,
+      var(--color-ink) 80%,
+      var(--color-canvas)
+    );
     --text-default: var(--color-ink);
 
     /* Border hierarchy */
@@ -119,7 +127,15 @@
     /* Auto color states via relative color syntax */
     --color-link-hover: oklch(from var(--color-link) calc(l + 0.1) c h);
     --color-link-active: oklch(from var(--color-link) calc(l - 0.05) c h);
-    --color-link-disabled: oklch(from var(--color-link) l calc(c * 0.3) h / 50%);
+    --color-link-disabled: oklch(
+      from
+      var(--color-link)
+      l
+      calc(c * 0.3)
+      h
+      /
+      50%
+    );
   }
 }
 
@@ -130,12 +146,20 @@
 
 /* Tint: lighten a color by mixing with canvas */
 @function --tint(--color, --amount: 50%) {
-  result: color-mix(in oklch, var(--color) calc(100% - var(--amount)), var(--color-canvas));
+  result: color-mix(
+    in oklch,
+    var(--color) calc(100% - var(--amount)),
+    var(--color-canvas)
+  );
 }
 
 /* Shade: darken a color by mixing with ink */
 @function --shade(--color, --amount: 50%) {
-  result: color-mix(in oklch, var(--color) calc(100% - var(--amount)), var(--color-ink));
+  result: color-mix(
+    in oklch,
+    var(--color) calc(100% - var(--amount)),
+    var(--color-ink)
+  );
 }
 
 /* Opacity: apply transparency to any color */
@@ -152,7 +176,15 @@
 @function --fluid(--min, --max, --min-vw: 320px, --max-vw: 1200px) {
   result: clamp(
     var(--min),
-    calc(var(--min) + (var(--max) - var(--min)) * ((100vw - var(--min-vw)) / (var(--max-vw) - var(--min-vw)))),
+    calc(
+      var(--min)
+        + (
+        var(--max) - var(--min)
+      )
+        * (
+        (100vw - var(--min-vw)) / (var(--max-vw) - var(--min-vw))
+      )
+    ),
     var(--max)
   );
 }
@@ -184,7 +216,8 @@
 
 @layer base {
   body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family:
+      system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 1rem;
     line-height: 1.4;
     color: var(--color-ink);
@@ -202,17 +235,18 @@
     flex-direction: column;
   }
 
-  .hsx-mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
-      monospace;
+  mono {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
   }
 
-  .hsx-text-muted {
+  text-muted {
     color: var(--text-muted);
   }
 
   /* Screen reader only utility */
-  .hsx-sr-only {
+  sr-only {
     position: absolute;
     width: 1px;
     height: 1px;

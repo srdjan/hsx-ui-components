@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -15,28 +15,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -55,41 +70,67 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a href="../foundation/colors.html" class="sidebar-link"
+                  >Colors</a>
+                </li>
+                <li>
+                  <a href="../foundation/spacing.html" class="sidebar-link"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="board.html" class="hsx-sidebar-link hsx-sidebar-link--active">Board</a></li>
-                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li><a href="button.html" class="sidebar-link">Button</a></li>
+                <li><a href="input.html" class="sidebar-link">Input</a></li>
+                <li>
+                  <a href="textarea.html" class="sidebar-link">Textarea</a>
+                </li>
+                <li><a href="select.html" class="sidebar-link">Select</a></li>
+                <li>
+                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+                </li>
+                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
+                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
+                <li><a href="card.html" class="sidebar-link">Card</a></li>
+                <li>
+                  <a
+                    href="board.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Board</a>
+                </li>
+                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
+                <li>
+                  <a href="theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
+                <li>
+                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+                </li>
+                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
+                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
+                <li>
+                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="pagination.html" class="sidebar-link">Pagination</a>
+                </li>
+                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
               </ul>
             </section>
           </nav>
@@ -106,14 +147,17 @@
                 <span aria-current="page">Board</span>
               </div>
               <h1>Board <span data-status-badge="stable">Stable</span></h1>
-              <p>Kanban-style board with columns, filters, toggles, and density controls. Mobile-first with container queries.</p>
+              <p>
+                Kanban-style board with columns, filters, toggles, and density
+                controls. Mobile-first with container queries.
+              </p>
             </header>
 
             <section id="demo" data-docs-section>
               <h2>Live Demo</h2>
 
               <div data-demo-container>
-                <div data-demo-stage style="padding: 0;">
+                <div data-demo-stage style="padding: 0">
                   <section data-board="kanban" aria-label="Demo board">
                     <header>
                       <div>
@@ -127,17 +171,28 @@
                       <div data-board-controls>
                         <label data-toggle="show-done">
                           <input type="checkbox" checked />
-                          <span data-toggle-track><span data-toggle-thumb></span></span>
+                          <span data-toggle-track><span
+                              data-toggle-thumb
+                            ></span></span>
                           <span>Show Done</span>
                         </label>
                         <fieldset data-density>
-                          <legend class="hsx-sr-only">Density</legend>
+                          <legend class="sr-only">Density</legend>
                           <label data-density-option="cozy">
-                            <input type="radio" name="demo-density" value="cozy" checked />
+                            <input
+                              type="radio"
+                              name="demo-density"
+                              value="cozy"
+                              checked
+                            />
                             <span>Cozy</span>
                           </label>
                           <label data-density-option="compact">
-                            <input type="radio" name="demo-density" value="compact" />
+                            <input
+                              type="radio"
+                              name="demo-density"
+                              value="compact"
+                            />
                             <span>Compact</span>
                           </label>
                         </fieldset>
@@ -145,18 +200,30 @@
                     </header>
 
                     <div data-board-columns>
-                      <section data-column data-column-type="maybe" aria-label="Maybe column">
+                      <section
+                        data-column
+                        data-column-type="maybe"
+                        aria-label="Maybe column"
+                      >
                         <header>
                           <h2>Maybe? <span data-column-count>3</span></h2>
                         </header>
                         <ol role="list">
                           <li>
                             <label>
-                              <input type="radio" name="demo-card" value="1" hidden />
+                              <input
+                                type="radio"
+                                name="demo-card"
+                                value="1"
+                                hidden
+                              />
                               <article data-card data-golden>
                                 <header>
                                   <p><span data-card-id>DEMO-1</span></p>
-                                  <span data-card-status-dot aria-hidden="true"></span>
+                                  <span
+                                    data-card-status-dot
+                                    aria-hidden="true"
+                                  ></span>
                                 </header>
                                 <h3>Golden card example</h3>
                               </article>
@@ -164,7 +231,12 @@
                           </li>
                           <li>
                             <label>
-                              <input type="radio" name="demo-card" value="2" hidden />
+                              <input
+                                type="radio"
+                                name="demo-card"
+                                value="2"
+                                hidden
+                              />
                               <article data-card>
                                 <header>
                                   <p><span data-card-id>DEMO-2</span></p>
@@ -176,19 +248,32 @@
                         </ol>
                       </section>
 
-                      <section data-column data-column-type="done" aria-label="Done column">
+                      <section
+                        data-column
+                        data-column-type="done"
+                        aria-label="Done column"
+                      >
                         <header>
                           <h2>Done <span data-column-count>5</span></h2>
-                          <p data-column-auto-close data-auto-close-days="3"></p>
+                          <p data-column-auto-close data-auto-close-days="3">
+                          </p>
                         </header>
                         <ol role="list">
                           <li>
                             <label>
-                              <input type="radio" name="demo-card" value="3" hidden />
+                              <input
+                                type="radio"
+                                name="demo-card"
+                                value="3"
+                                hidden
+                              />
                               <article data-card data-status="confirm">
                                 <header>
                                   <p><span data-card-id>DEMO-3</span></p>
-                                  <span data-card-status-dot aria-hidden="true"></span>
+                                  <span
+                                    data-card-status-dot
+                                    aria-hidden="true"
+                                  ></span>
                                 </header>
                                 <h3>Completed task</h3>
                               </article>
@@ -204,11 +289,17 @@
 
             <section id="structure" data-docs-section>
               <h2>Structure</h2>
-              <p>A board consists of a container, header with controls, and columns containing cards.</p>
+              <p>
+                A board consists of a container, header with controls, and
+                columns containing cards.
+              </p>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;section data-board="kanban" aria-label="Project board"&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;section data-board="kanban" aria-label="Project board"&gt;
   &lt;header&gt;
     &lt;div&gt;
       &lt;h1&gt;Board Title&lt;/h1&gt;
@@ -237,7 +328,9 @@
 
             <section id="columns" data-docs-section>
               <h2>Column Types</h2>
-              <p>Columns have semantic types that determine their accent color.</p>
+              <p>
+                Columns have semantic types that determine their accent color.
+              </p>
 
               <table data-api-table>
                 <thead>
@@ -294,8 +387,11 @@
               <p>CSS-only toggle switches using hidden checkboxes.</p>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;label data-toggle="show-done"&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;label data-toggle="show-done"&gt;
   &lt;input type="checkbox" checked /&gt;
   &lt;span data-toggle-track&gt;
     &lt;span data-toggle-thumb&gt;&lt;/span&gt;
@@ -305,12 +401,18 @@
               </details>
 
               <h3>Density Selector</h3>
-              <p>Radio button group for switching between cozy and compact density.</p>
+              <p>
+                Radio button group for switching between cozy and compact
+                density.
+              </p>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;fieldset data-density&gt;
-  &lt;legend class="hsx-sr-only"&gt;Density&lt;/legend&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;fieldset data-density&gt;
+  &lt;legend class="sr-only"&gt;Density&lt;/legend&gt;
   &lt;label data-density-option="cozy"&gt;
     &lt;input type="radio" name="density" value="cozy" checked /&gt;
     &lt;span&gt;Cozy&lt;/span&gt;
@@ -323,13 +425,19 @@
               </details>
 
               <h3>Filters</h3>
-              <p>Radio-based filters that can be submitted via forms (HTMX-friendly).</p>
+              <p>
+                Radio-based filters that can be submitted via forms
+                (HTMX-friendly).
+              </p>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;form data-board-filters hx-get="/boards/filter"&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;form data-board-filters hx-get="/boards/filter"&gt;
   &lt;fieldset&gt;
-    &lt;legend class="hsx-sr-only"&gt;Filter cards&lt;/legend&gt;
+    &lt;legend class="sr-only"&gt;Filter cards&lt;/legend&gt;
     &lt;label data-filter data-filter-value="all"&gt;
       &lt;input type="radio" name="filter" value="all" checked /&gt;
       &lt;span&gt;All&lt;/span&gt;
@@ -488,7 +596,9 @@
                 <tbody>
                   <tr>
                     <td>&lt; 50ch</td>
-                    <td>Single column, stacked controls, touch-friendly sizing</td>
+                    <td>
+                      Single column, stacked controls, touch-friendly sizing
+                    </td>
                   </tr>
                   <tr>
                     <td>50ch - 80ch</td>

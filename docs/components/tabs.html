@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -14,28 +14,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -54,41 +69,67 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a href="../foundation/colors.html" class="sidebar-link"
+                  >Colors</a>
+                </li>
+                <li>
+                  <a href="../foundation/spacing.html" class="sidebar-link"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="hsx-sidebar-link hsx-sidebar-link--active">Tabs</a></li>
-                <li><a href="breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="pagination.html" class="hsx-sidebar-link">Pagination</a></li>
-                <li><a href="menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li><a href="button.html" class="sidebar-link">Button</a></li>
+                <li><a href="input.html" class="sidebar-link">Input</a></li>
+                <li>
+                  <a href="textarea.html" class="sidebar-link">Textarea</a>
+                </li>
+                <li><a href="select.html" class="sidebar-link">Select</a></li>
+                <li>
+                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+                </li>
+                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
+                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
+                <li><a href="card.html" class="sidebar-link">Card</a></li>
+                <li><a href="board.html" class="sidebar-link">Board</a></li>
+                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
+                <li>
+                  <a href="theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
+                <li>
+                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+                </li>
+                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
+                <li>
+                  <a
+                    href="tabs.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Tabs</a>
+                </li>
+                <li>
+                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+                </li>
+                <li>
+                  <a href="pagination.html" class="sidebar-link">Pagination</a>
+                </li>
+                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
               </ul>
             </section>
           </nav>
@@ -105,7 +146,10 @@
                 <span aria-current="page">Tabs</span>
               </div>
               <h1>Tabs <span data-status-badge="stable">Stable</span></h1>
-              <p>CSS-only tab navigation using radio buttons and the :has() selector.</p>
+              <p>
+                CSS-only tab navigation using radio buttons and the :has()
+                selector.
+              </p>
             </header>
 
             <section id="demo" data-docs-section>
@@ -130,13 +174,22 @@
                     </div>
                     <div data-tab-panels>
                       <div data-tab-panel="1" role="tabpanel">
-                        <p>Welcome to the overview tab. This content is shown when the first tab is selected.</p>
+                        <p>
+                          Welcome to the overview tab. This content is shown
+                          when the first tab is selected.
+                        </p>
                       </div>
                       <div data-tab-panel="2" role="tabpanel">
-                        <p>Explore our features. This panel appears when the Features tab is active.</p>
+                        <p>
+                          Explore our features. This panel appears when the
+                          Features tab is active.
+                        </p>
                       </div>
                       <div data-tab-panel="3" role="tabpanel">
-                        <p>View pricing options. This is the content for the Pricing tab.</p>
+                        <p>
+                          View pricing options. This is the content for the
+                          Pricing tab.
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -144,8 +197,11 @@
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;div data-tabs&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;div data-tabs&gt;
   &lt;div data-tab-list role="tablist"&gt;
     &lt;label data-tab="1"&gt;
       &lt;input type="radio" name="tabs" checked /&gt;
@@ -180,7 +236,10 @@
 
               <article data-variation>
                 <h3>Boxed Tabs</h3>
-                <p>Use <code>data-tabs="boxed"</code> for a segmented control style.</p>
+                <p>
+                  Use <code>data-tabs="boxed"</code> for a segmented control
+                  style.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -215,8 +274,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-tabs="boxed"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;div data-tabs="boxed"&gt;
   &lt;div data-tab-list role="tablist"&gt;
     &lt;label data-tab="1"&gt;
       &lt;input type="radio" name="view" checked /&gt;
@@ -238,7 +300,10 @@
 
               <article data-variation>
                 <h3>Pill Tabs</h3>
-                <p>Use <code>data-tabs="pills"</code> for rounded pill-style tabs.</p>
+                <p>
+                  Use <code>data-tabs="pills"</code> for rounded pill-style
+                  tabs.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -273,8 +338,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-tabs="pills"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;div data-tabs="pills"&gt;
   &lt;div data-tab-list role="tablist"&gt;
     &lt;label data-tab="1"&gt;
       &lt;input type="radio" name="filter" checked /&gt;
@@ -289,7 +357,10 @@
 
               <article data-variation>
                 <h3>Vertical Tabs</h3>
-                <p>Use <code>data-tabs="vertical"</code> for side navigation style.</p>
+                <p>
+                  Use <code>data-tabs="vertical"</code> for side navigation
+                  style.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -324,8 +395,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-tabs="vertical"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;div data-tabs="vertical"&gt;
   &lt;div data-tab-list role="tablist"&gt;
     &lt;label data-tab="1"&gt;
       &lt;input type="radio" name="settings" checked /&gt;
@@ -344,7 +418,10 @@
 
               <article data-variation>
                 <h3>Full Width Tabs</h3>
-                <p>Use <code>data-tab-list="full"</code> to stretch tabs across the container.</p>
+                <p>
+                  Use <code>data-tab-list="full"</code> to stretch tabs across
+                  the container.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -379,8 +456,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;div data-tabs&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;div data-tabs&gt;
   &lt;div data-tab-list="full" role="tablist"&gt;
     ...
   &lt;/div&gt;
@@ -391,7 +471,10 @@
 
               <article data-variation>
                 <h3>With Icons and Badges</h3>
-                <p>Add icons using <code>data-icon</code> and counts using <code>data-badge</code>.</p>
+                <p>
+                  Add icons using <code>data-icon</code> and counts using <code
+                  >data-badge</code>.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -411,7 +494,8 @@
                         </label>
                         <label data-tab="3">
                           <input type="radio" name="icon-tabs" />
-                          <span data-icon aria-hidden="true">&#9881;&#65039;</span>
+                          <span data-icon aria-hidden="true"
+                          >&#9881;&#65039;</span>
                           Settings
                         </label>
                       </div>
@@ -431,8 +515,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-tab="1"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;label data-tab="1"&gt;
   &lt;input type="radio" name="tabs" checked /&gt;
   &lt;span data-icon aria-hidden="true"&gt;&amp;#128172;&lt;/span&gt;
   Messages
@@ -443,7 +530,9 @@
 
               <article data-variation>
                 <h3>Disabled Tab</h3>
-                <p>Add <code>disabled</code> to the radio input to disable a tab.</p>
+                <p>
+                  Add <code>disabled</code> to the radio input to disable a tab.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -478,8 +567,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;label data-tab="2"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;label data-tab="2"&gt;
   &lt;input type="radio" name="tabs" disabled /&gt;
   Coming Soon
 &lt;/label&gt;</code></pre>
@@ -503,17 +595,24 @@
                   <tr>
                     <td data-required>data-tabs</td>
                     <td>Container</td>
-                    <td>Required. Values: (none), "boxed", "pills", "vertical".</td>
+                    <td>
+                      Required. Values: (none), "boxed", "pills", "vertical".
+                    </td>
                   </tr>
                   <tr>
                     <td data-required>data-tab-list</td>
                     <td>Div</td>
-                    <td>Required. Container for tab buttons. Values: (none), "sm", "lg", "full".</td>
+                    <td>
+                      Required. Container for tab buttons. Values: (none), "sm",
+                      "lg", "full".
+                    </td>
                   </tr>
                   <tr>
                     <td data-required>data-tab</td>
                     <td>Label</td>
-                    <td>Required. Value must match corresponding panel (1-6).</td>
+                    <td>
+                      Required. Value must match corresponding panel (1-6).
+                    </td>
                   </tr>
                   <tr>
                     <td data-required>data-tab-panels</td>
@@ -542,19 +641,28 @@
             <section id="how-it-works" data-docs-section>
               <h2>How It Works</h2>
               <p>
-                This component uses CSS-only tab switching with radio buttons and the
-                <code>:has()</code> selector. Each tab contains a radio input, and when
-                checked, the corresponding panel is shown using sibling selectors.
+                This component uses CSS-only tab switching with radio buttons
+                and the
+                <code>:has()</code> selector. Each tab contains a radio input,
+                and when checked, the corresponding panel is shown using sibling
+                selectors.
               </p>
               <ul>
-                <li>Radio inputs with the same <code>name</code> ensure only one tab is active</li>
-                <li>The <code>:has()</code> selector detects which tab is checked</li>
-                <li>Panels are shown/hidden with <code>display: block/none</code></li>
+                <li>
+                  Radio inputs with the same <code>name</code> ensure only one
+                  tab is active
+                </li>
+                <li>
+                  The <code>:has()</code> selector detects which tab is checked
+                </li>
+                <li>
+                  Panels are shown/hidden with <code>display: block/none</code>
+                </li>
                 <li>No JavaScript required for basic functionality</li>
               </ul>
               <p>
-                <strong>Note:</strong> This component supports up to 6 tabs by default.
-                For more tabs, add additional CSS selectors.
+                <strong>Note:</strong> This component supports up to 6 tabs by
+                default. For more tabs, add additional CSS selectors.
               </p>
             </section>
 
@@ -562,11 +670,16 @@
               <h2>Accessibility</h2>
               <ul>
                 <li>Uses native radio inputs for keyboard navigation</li>
-                <li>Add <code>role="tablist"</code> to the tab list container</li>
+                <li>
+                  Add <code>role="tablist"</code> to the tab list container
+                </li>
                 <li>Add <code>role="tabpanel"</code> to each panel</li>
                 <li>Tab/Shift+Tab navigates between tabs</li>
                 <li>Focus states are clearly visible</li>
-                <li>Consider adding <code>aria-selected</code> via JavaScript for better screen reader support</li>
+                <li>
+                  Consider adding <code>aria-selected</code> via JavaScript for
+                  better screen reader support
+                </li>
               </ul>
             </section>
 

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -14,28 +14,43 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="hsx-skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
-          <span class="hsx-logo">hsx-ui</span>
-          <span class="hsx-text-muted hsx-topbar-meta">
-            <span class="hsx-mono">v1.0</span>
+          <span class="logo">hsx-ui</span>
+          <span class="text-muted hsx-topbar-meta">
+            <span class="mono">v1.0</span>
           </span>
         </div>
 
         <nav aria-label="Topbar controls">
           <fieldset data-theme-switch aria-label="Theme">
-            <legend class="hsx-sr-only">Color theme</legend>
-            <button type="button" data-theme-light onclick="document.documentElement.dataset.hsxTheme = 'light'" aria-label="Light theme">
+            <legend class="sr-only">Color theme</legend>
+            <button
+              type="button"
+              data-theme-light
+              onclick="document.documentElement.dataset.hsxTheme = 'light'"
+              aria-label="Light theme"
+            >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
               <span data-label>Light</span>
             </button>
-            <button type="button" data-theme-auto onclick="delete document.documentElement.dataset.hsxTheme" aria-label="System theme">
+            <button
+              type="button"
+              data-theme-auto
+              onclick="delete document.documentElement.dataset.hsxTheme"
+              aria-label="System theme"
+            >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
               <span data-label>Auto</span>
             </button>
-            <button type="button" data-theme-dark onclick="document.documentElement.dataset.hsxTheme = 'dark'" aria-label="Dark theme">
+            <button
+              type="button"
+              data-theme-dark
+              onclick="document.documentElement.dataset.hsxTheme = 'dark'"
+              aria-label="Dark theme"
+            >
               <span data-icon aria-hidden="true">&#127769;</span>
               <span data-label>Dark</span>
             </button>
@@ -54,41 +69,65 @@
             <section>
               <h3>Getting Started</h3>
               <ul role="list">
-                <li><a href="../index.html" class="hsx-sidebar-link">Overview</a></li>
+                <li>
+                  <a href="../index.html" class="sidebar-link">Overview</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Foundation</h3>
               <ul role="list">
-                <li><a href="../foundation/colors.html" class="hsx-sidebar-link">Colors</a></li>
-                <li><a href="../foundation/spacing.html" class="hsx-sidebar-link">Spacing</a></li>
+                <li>
+                  <a href="../foundation/colors.html" class="sidebar-link"
+                  >Colors</a>
+                </li>
+                <li>
+                  <a href="../foundation/spacing.html" class="sidebar-link"
+                  >Spacing</a>
+                </li>
               </ul>
             </section>
 
             <section>
               <h3>Components</h3>
               <ul role="list">
-                <li><a href="button.html" class="hsx-sidebar-link">Button</a></li>
-                <li><a href="input.html" class="hsx-sidebar-link">Input</a></li>
-                <li><a href="textarea.html" class="hsx-sidebar-link">Textarea</a></li>
-                <li><a href="select.html" class="hsx-sidebar-link">Select</a></li>
-                <li><a href="checkbox.html" class="hsx-sidebar-link">Checkbox</a></li>
-                <li><a href="radio.html" class="hsx-sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="hsx-sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="hsx-sidebar-link">Card</a></li>
-                <li><a href="board.html" class="hsx-sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="hsx-sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="hsx-sidebar-link">Dialog</a></li>
-                <li><a href="theme-switch.html" class="hsx-sidebar-link">Theme Switch</a></li>
-                <li><a href="mark.html" class="hsx-sidebar-link">Mark</a></li>
-                <li><a href="close-bar.html" class="hsx-sidebar-link">Close Bar</a></li>
-                <li><a href="tray.html" class="hsx-sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="hsx-sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="hsx-sidebar-link">Tabs</a></li>
-                <li><a href="breadcrumb.html" class="hsx-sidebar-link">Breadcrumb</a></li>
-                <li><a href="pagination.html" class="hsx-sidebar-link hsx-sidebar-link--active">Pagination</a></li>
-                <li><a href="menu.html" class="hsx-sidebar-link">Menu</a></li>
+                <li><a href="button.html" class="sidebar-link">Button</a></li>
+                <li><a href="input.html" class="sidebar-link">Input</a></li>
+                <li>
+                  <a href="textarea.html" class="sidebar-link">Textarea</a>
+                </li>
+                <li><a href="select.html" class="sidebar-link">Select</a></li>
+                <li>
+                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+                </li>
+                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
+                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
+                <li><a href="card.html" class="sidebar-link">Card</a></li>
+                <li><a href="board.html" class="sidebar-link">Board</a></li>
+                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
+                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
+                <li>
+                  <a href="theme-switch.html" class="sidebar-link"
+                  >Theme Switch</a>
+                </li>
+                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
+                <li>
+                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+                </li>
+                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
+                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
+                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
+                <li>
+                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+                </li>
+                <li>
+                  <a
+                    href="pagination.html"
+                    class="sidebar-link hsx-sidebar-link--active"
+                  >Pagination</a>
+                </li>
+                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
               </ul>
             </section>
           </nav>
@@ -115,21 +154,33 @@
                 <div data-demo-stage>
                   <nav data-pagination aria-label="Pagination">
                     <ul>
-                      <li><a href="#" data-pagination-prev aria-label="Previous page">&larr; Prev</a></li>
+                      <li>
+                        <a
+                          href="#"
+                          data-pagination-prev
+                          aria-label="Previous page"
+                        >&larr; Prev</a>
+                      </li>
                       <li><a href="#">1</a></li>
                       <li><a href="#">2</a></li>
                       <li><a href="#" aria-current="page">3</a></li>
                       <li><a href="#">4</a></li>
                       <li><a href="#">5</a></li>
-                      <li><a href="#" data-pagination-next aria-label="Next page">Next &rarr;</a></li>
+                      <li>
+                        <a href="#" data-pagination-next aria-label="Next page"
+                        >Next &rarr;</a>
+                      </li>
                     </ul>
                   </nav>
                 </div>
               </div>
 
               <details data-code-panel>
-                <summary><button type="button" data-copy-btn>Copy</button></summary>
-                <pre><code>&lt;nav data-pagination aria-label="Pagination"&gt;
+                <summary>
+                  <button type="button" data-copy-btn>Copy</button>
+                </summary>
+                <pre>
+<code>&lt;nav data-pagination aria-label="Pagination"&gt;
   &lt;ul&gt;
     &lt;li&gt;&lt;a href="#" data-pagination-prev&gt;&amp;larr; Prev&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
@@ -148,7 +199,10 @@
 
               <article data-variation>
                 <h3>With Ellipsis</h3>
-                <p>Use <code>data-pagination-ellipsis</code> to show gaps in page numbers.</p>
+                <p>
+                  Use <code>data-pagination-ellipsis</code> to show gaps in page
+                  numbers.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -169,8 +223,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-pagination aria-label="Pagination"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;nav data-pagination aria-label="Pagination"&gt;
   &lt;ul&gt;
     &lt;li&gt;&lt;a href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;span data-pagination-ellipsis&gt;...&lt;/span&gt;&lt;/li&gt;
@@ -186,7 +243,10 @@
 
               <article data-variation>
                 <h3>Simple (Prev/Next Only)</h3>
-                <p>Use <code>data-pagination="simple"</code> for minimal navigation.</p>
+                <p>
+                  Use <code>data-pagination="simple"</code> for minimal
+                  navigation.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -198,8 +258,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-pagination="simple" aria-label="Pagination"&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;nav data-pagination="simple" aria-label="Pagination"&gt;
   &lt;a href="#" data-pagination-prev&gt;&amp;larr; Previous&lt;/a&gt;
   &lt;a href="#" data-pagination-next&gt;Next &amp;rarr;&lt;/a&gt;
 &lt;/nav&gt;</code></pre>
@@ -208,7 +271,9 @@
 
               <article data-variation>
                 <h3>Minimal (No Borders)</h3>
-                <p>Use <code>data-pagination="minimal"</code> for a cleaner look.</p>
+                <p>
+                  Use <code>data-pagination="minimal"</code> for a cleaner look.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -227,14 +292,19 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
                   <pre><code>&lt;nav data-pagination="minimal"&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>Rounded</h3>
-                <p>Use <code>data-pagination="rounded"</code> for pill-shaped buttons.</p>
+                <p>
+                  Use <code>data-pagination="rounded"</code> for pill-shaped
+                  buttons.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -253,20 +323,36 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
                   <pre><code>&lt;nav data-pagination="rounded"&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
 
               <article data-variation>
                 <h3>Size Variants</h3>
-                <p>Use <code>data-pagination-size</code> for different sizes.</p>
+                <p>
+                  Use <code>data-pagination-size</code> for different sizes.
+                </p>
 
                 <div data-demo-container>
-                  <div data-demo-stage style="display: flex; flex-direction: column; gap: 1.5rem;">
+                  <div
+                    data-demo-stage
+                    style="display: flex; flex-direction: column; gap: 1.5rem"
+                  >
                     <div>
-                      <p class="hsx-text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Small</p>
-                      <nav data-pagination data-pagination-size="sm" aria-label="Pagination">
+                      <p
+                        class="text-muted"
+                        style="font-size: 0.75rem; margin-bottom: 0.5rem"
+                      >
+                        Small
+                      </p>
+                      <nav
+                        data-pagination
+                        data-pagination-size="sm"
+                        aria-label="Pagination"
+                      >
                         <ul>
                           <li><a href="#">&larr;</a></li>
                           <li><a href="#">1</a></li>
@@ -277,8 +363,17 @@
                       </nav>
                     </div>
                     <div>
-                      <p class="hsx-text-muted" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Large</p>
-                      <nav data-pagination data-pagination-size="lg" aria-label="Pagination">
+                      <p
+                        class="text-muted"
+                        style="font-size: 0.75rem; margin-bottom: 0.5rem"
+                      >
+                        Large
+                      </p>
+                      <nav
+                        data-pagination
+                        data-pagination-size="lg"
+                        aria-label="Pagination"
+                      >
                         <ul>
                           <li><a href="#">&larr;</a></li>
                           <li><a href="#">1</a></li>
@@ -292,8 +387,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-pagination data-pagination-size="sm"&gt;...&lt;/nav&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;nav data-pagination data-pagination-size="sm"&gt;...&lt;/nav&gt;
 
 &lt;nav data-pagination data-pagination-size="lg"&gt;...&lt;/nav&gt;</code></pre>
                 </details>
@@ -301,7 +399,10 @@
 
               <article data-variation>
                 <h3>With Page Info</h3>
-                <p>Add page information text using <code>data-pagination-info</code>.</p>
+                <p>
+                  Add page information text using <code
+                  >data-pagination-info</code>.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
@@ -314,8 +415,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;nav data-pagination data-spread&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;nav data-pagination data-spread&gt;
   &lt;a href="#" data-pagination-prev&gt;&amp;larr; Previous&lt;/a&gt;
   &lt;span data-pagination-info&gt;Page 3 of 25&lt;/span&gt;
   &lt;a href="#" data-pagination-next&gt;Next &amp;rarr;&lt;/a&gt;
@@ -325,13 +429,19 @@
 
               <article data-variation>
                 <h3>Disabled Navigation</h3>
-                <p>Add <code>disabled</code> or <code>aria-disabled="true"</code> to disable links.</p>
+                <p>
+                  Add <code>disabled</code> or <code>aria-disabled="true"</code>
+                  to disable links.
+                </p>
 
                 <div data-demo-container>
                   <div data-demo-stage>
                     <nav data-pagination aria-label="Pagination">
                       <ul>
-                        <li><a href="#" aria-disabled="true" data-pagination-prev>&larr;</a></li>
+                        <li>
+                          <a href="#" aria-disabled="true" data-pagination-prev
+                          >&larr;</a>
+                        </li>
                         <li><a href="#" aria-current="page">1</a></li>
                         <li><a href="#">2</a></li>
                         <li><a href="#">3</a></li>
@@ -342,8 +452,11 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
-                  <pre><code>&lt;!-- First page: disable previous --&gt;
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
+                  <pre>
+<code>&lt;!-- First page: disable previous --&gt;
 &lt;a href="#" aria-disabled="true"&gt;&amp;larr;&lt;/a&gt;
 
 &lt;!-- Last page: disable next --&gt;
@@ -370,7 +483,9 @@
                 </div>
 
                 <details data-code-panel>
-                  <summary><button type="button" data-copy-btn>Copy</button></summary>
+                  <summary>
+                    <button type="button" data-copy-btn>Copy</button>
+                  </summary>
                   <pre><code>&lt;nav data-pagination data-centered&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
@@ -392,7 +507,10 @@
                   <tr>
                     <td data-required>data-pagination</td>
                     <td>Nav</td>
-                    <td>Required. Values: (none), "simple", "minimal", "rounded", "compact".</td>
+                    <td>
+                      Required. Values: (none), "simple", "minimal", "rounded",
+                      "compact".
+                    </td>
                   </tr>
                   <tr>
                     <td>data-pagination-size</td>
@@ -438,9 +556,13 @@
               <ul>
                 <li>Wrap pagination in a <code>&lt;nav&gt;</code> element</li>
                 <li>Add <code>aria-label="Pagination"</code> to the nav</li>
-                <li>Mark the current page with <code>aria-current="page"</code></li>
+                <li>
+                  Mark the current page with <code>aria-current="page"</code>
+                </li>
                 <li>Add <code>aria-label</code> to prev/next buttons</li>
-                <li>Use <code>aria-disabled="true"</code> for disabled links</li>
+                <li>
+                  Use <code>aria-disabled="true"</code> for disabled links
+                </li>
                 <li>Touch targets are minimum 44px on mobile</li>
               </ul>
             </section>

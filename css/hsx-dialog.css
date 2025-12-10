@@ -4,7 +4,7 @@
      Full-width on mobile, constrained on larger screens.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  .hsx-dialog {
+  dialog {
     border: 0;
     padding: var(--space-md);
     border-radius: var(--radius-md);
@@ -23,7 +23,7 @@
   }
 
   @media (min-width: 600px) {
-    .hsx-dialog {
+    dialog {
       padding: var(--block-space);
       border-radius: var(--radius-lg);
       width: min(56rem, 90vw);
@@ -32,47 +32,47 @@
     }
   }
 
-  .hsx-dialog::backdrop {
+  dialog::backdrop {
     background-color: black;
     opacity: 0;
     transition: var(--dialog-duration) allow-discrete;
     transition-property: display, opacity, overlay;
   }
 
-  .hsx-dialog[open] {
+  dialog[open] {
     opacity: 1;
     transform: translateY(0);
   }
 
   @media (min-width: 600px) {
-    .hsx-dialog[open] {
+    dialog[open] {
       transform: scale(1);
     }
   }
 
-  .hsx-dialog[open]::backdrop {
+  dialog[open]::backdrop {
     opacity: 0.5;
   }
 
   @starting-style {
-    .hsx-dialog[open] {
+    dialog[open] {
       opacity: 0;
       transform: translateY(1rem);
     }
 
     @media (min-width: 600px) {
-      .hsx-dialog[open] {
+      dialog[open] {
         transform: scale(0.8);
       }
     }
 
-    .hsx-dialog[open]::backdrop {
+    dialog[open]::backdrop {
       opacity: 0;
     }
   }
 
   /* Dialog close button positioning */
-  .hsx-dialog form[method="dialog"] {
+  dialog form[method="dialog"] {
     display: flex;
     justify-content: flex-end;
     margin-bottom: var(--space-sm);

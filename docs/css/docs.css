@@ -20,7 +20,7 @@
    Skip Link - Accessibility
    ───────────────────────────────────────────────────────────────────────────── */
 
-.hsx-skip-link {
+skip-link {
   position: absolute;
   top: -100%;
   left: var(--space-sm, 0.5rem);
@@ -35,7 +35,7 @@
   transition: top 150ms ease;
 }
 
-.hsx-skip-link:focus {
+skip-link:focus {
   top: var(--space-sm, 0.5rem);
 }
 
@@ -523,7 +523,7 @@
    Sidebar Navigation - Enhanced visual hierarchy
    ───────────────────────────────────────────────────────────────────────────── */
 
-.hsx-sidebar-link {
+sidebar-link {
   display: flex;
   align-items: center;
   padding: 0.5rem 0.75rem;
@@ -535,17 +535,17 @@
   transition: background 100ms ease, color 100ms ease, border-color 100ms ease;
 }
 
-.hsx-sidebar-link:hover {
+sidebar-link:hover {
   background: color-mix(in srgb, var(--color-link) 12%, var(--color-canvas));
   color: var(--text-default);
 }
 
-.hsx-sidebar-link:focus-visible {
+sidebar-link:focus-visible {
   outline: 2px solid var(--color-link);
   outline-offset: 2px;
 }
 
-.hsx-sidebar-link--active {
+sidebar-link--active {
   background: color-mix(in srgb, var(--color-link) 15%, var(--color-canvas));
   color: var(--color-link);
   font-weight: 500;
@@ -739,7 +739,10 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
   text-decoration: none;
-  transition: border-color 100ms ease, background 100ms ease, transform 100ms ease;
+  transition:
+    border-color 100ms ease,
+    background 100ms ease,
+    transform 100ms ease;
 }
 
 [data-quick-ref] > a:hover {
@@ -781,7 +784,11 @@
 }
 
 [data-status-badge="stable"] {
-  background: color-mix(in srgb, var(--color-positive) 25%, var(--color-canvas));
+  background: color-mix(
+    in srgb,
+    var(--color-positive) 25%,
+    var(--color-canvas)
+  );
   color: var(--color-positive);
 }
 
@@ -791,7 +798,11 @@
 }
 
 [data-status-badge="experimental"] {
-  background: color-mix(in srgb, var(--color-negative) 25%, var(--color-canvas));
+  background: color-mix(
+    in srgb,
+    var(--color-negative) 25%,
+    var(--color-canvas)
+  );
   color: var(--color-negative);
 }
 
