@@ -289,7 +289,7 @@
     gap: var(--space-xs);
     padding: var(--space-sm);
     border-radius: var(--radius-lg);
-    background: rgba(9, 11, 26, 0.95);
+    background: color-mix(in srgb, var(--color-canvas) 95%, var(--color-ink));
     border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-soft);
     z-index: var(--z-bottom-nav);
@@ -365,7 +365,7 @@
     padding-inline: 1rem;
     border-radius: 999px;
     border: 1px solid var(--border-subtle);
-    background: rgba(255, 255, 255, 0.03);
+    background: color-mix(in srgb, var(--color-ink) 5%, transparent);
     color: var(--color-ink);
     font-size: 1rem; /* Prevents iOS zoom on focus */
   }

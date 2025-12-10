@@ -31,6 +31,17 @@
     --lch-canvas: 98% 0.01 260;
 
     --shadow-opacity: 0.12;
+
+    /* Light theme text hierarchy - use transparent mix for better contrast on white */
+    --text-muted: color-mix(in srgb, var(--color-ink) 55%, transparent);
+    --text-subtle: color-mix(in srgb, var(--color-ink) 70%, transparent);
+    --text-secondary: color-mix(in srgb, var(--color-ink) 85%, transparent);
+
+    /* Light theme border hierarchy - higher opacity for visibility on white */
+    --border-faint: color-mix(in srgb, var(--color-ink) 12%, transparent);
+    --border-subtle: color-mix(in srgb, var(--color-ink) 18%, transparent);
+    --border-default: color-mix(in srgb, var(--color-ink) 25%, transparent);
+    --border-strong: color-mix(in srgb, var(--color-ink) 40%, transparent);
   }
 
   /* System preference: light */
@@ -43,6 +54,17 @@
       --lch-canvas: 98% 0.01 260;
 
       --shadow-opacity: 0.12;
+
+      /* Light theme text hierarchy - use transparent mix for better contrast on white */
+      --text-muted: color-mix(in srgb, var(--color-ink) 55%, transparent);
+      --text-subtle: color-mix(in srgb, var(--color-ink) 70%, transparent);
+      --text-secondary: color-mix(in srgb, var(--color-ink) 85%, transparent);
+
+      /* Light theme border hierarchy - higher opacity for visibility on white */
+      --border-faint: color-mix(in srgb, var(--color-ink) 12%, transparent);
+      --border-subtle: color-mix(in srgb, var(--color-ink) 18%, transparent);
+      --border-default: color-mix(in srgb, var(--color-ink) 25%, transparent);
+      --border-strong: color-mix(in srgb, var(--color-ink) 40%, transparent);
     }
   }
 
@@ -221,11 +243,7 @@
     font-size: 1rem;
     line-height: 1.4;
     color: var(--color-ink);
-    background: radial-gradient(
-      circle at top left,
-      color-mix(in srgb, var(--color-link) 15%, var(--color-canvas) 85%),
-      var(--color-canvas)
-    );
+    background: var(--color-canvas);
     transition: background 200ms ease-out, color 200ms ease-out;
   }
 

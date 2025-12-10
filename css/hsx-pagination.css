@@ -68,7 +68,7 @@
   [data-pagination] [data-active] {
     background: var(--color-link);
     border-color: var(--color-link);
-    color: white;
+    color: var(--color-canvas);
     cursor: default;
   }
 
@@ -140,7 +140,7 @@
   [data-pagination="minimal"] [aria-current="page"],
   [data-pagination="minimal"] [data-active] {
     background: var(--color-link);
-    color: white;
+    color: var(--color-canvas);
   }
 
   /* ===== Variant: Rounded ===== */

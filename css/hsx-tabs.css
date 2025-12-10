@@ -131,7 +131,7 @@
 
   [data-tabs="pills"] [data-tab]:has(input:checked) {
     background: var(--color-link);
-    color: white;
+    color: var(--color-canvas);
   }
 
   /* ===== Variant: Vertical ===== */

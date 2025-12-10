@@ -226,7 +226,7 @@
   [data-menu="pills"] [aria-current="page"],
   [data-menu="pills"] [data-active] {
     background: var(--color-link);
-    color: white;
+    color: var(--color-canvas);
   }
 
   /* ===== Variant: Underline ===== */
