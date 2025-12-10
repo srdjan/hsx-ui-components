@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <script>
+      (function () {
+        var t = localStorage.getItem("hsx-theme");
+        if (t) document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <meta charset="utf-8" />
     <title>Tabs - hsx-ui</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,7 +20,6 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
-    <a href="#main-content" class="skip-link">Skip to content</a>
     <div>
       <header>
         <div>
@@ -30,29 +35,29 @@
             <button
               type="button"
               data-theme-light
-              onclick="document.documentElement.dataset.theme = 'light'"
+              onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
               <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <span data-label>Light</span>
+              <!-- <span data-label>Light</span> -->
             </button>
             <button
               type="button"
               data-theme-auto
-              onclick="delete document.documentElement.dataset.theme"
+              onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
               <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <span data-label>Auto</span>
+              <!-- <span data-label>Auto</span> -->
             </button>
             <button
               type="button"
               data-theme-dark
-              onclick="document.documentElement.dataset.theme = 'dark'"
+              onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
               <span data-icon aria-hidden="true">&#127769;</span>
-              <span data-label>Dark</span>
+              <!-- <span data-label>Dark</span> -->
             </button>
           </fieldset>
         </nav>

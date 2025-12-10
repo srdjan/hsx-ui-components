@@ -28,7 +28,7 @@
     --lch-red: 45% 0.22 31;
     --lch-green: 50% 0.20 142;
     --lch-ink: 15% 0.02 260;
-    --lch-canvas: 98% 0.01 260;
+    --lch-canvas: 97% 0.012 85; /* Off-white with warm tint */
 
     --shadow-opacity: 0.12;
 
@@ -51,7 +51,7 @@
       --lch-red: 45% 0.22 31;
       --lch-green: 50% 0.20 142;
       --lch-ink: 15% 0.02 260;
-      --lch-canvas: 98% 0.01 260;
+      --lch-canvas: 97% 0.012 85; /* Off-white with warm tint */
 
       --shadow-opacity: 0.12;
 
@@ -149,6 +149,7 @@
     /* Auto color states via relative color syntax */
     --color-link-hover: oklch(from var(--color-link) calc(l + 0.1) c h);
     --color-link-active: oklch(from var(--color-link) calc(l - 0.05) c h);
+    --color-link-visited: oklch(from var(--color-link) calc(l - 0.08) calc(c * 0.7) h);
     --color-link-disabled: oklch(
       from
       var(--color-link)
@@ -158,6 +159,21 @@
       /
       50%
     );
+  }
+
+  /* Light theme link adjustments - darker hover/active for contrast */
+  :root[data-theme="light"] {
+    --color-link-hover: oklch(from var(--color-link) calc(l - 0.08) c h);
+    --color-link-active: oklch(from var(--color-link) calc(l - 0.15) c h);
+    --color-link-visited: oklch(from var(--color-link) calc(l - 0.12) calc(c * 0.6) h);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      --color-link-hover: oklch(from var(--color-link) calc(l - 0.08) c h);
+      --color-link-active: oklch(from var(--color-link) calc(l - 0.15) c h);
+      --color-link-visited: oklch(from var(--color-link) calc(l - 0.12) calc(c * 0.6) h);
+    }
   }
 }
 
@@ -245,6 +261,32 @@
     color: var(--color-ink);
     background: var(--color-canvas);
     transition: background 200ms ease-out, color 200ms ease-out;
+  }
+
+  /* Link styles - override browser defaults */
+  a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    transition: color 150ms ease;
+  }
+
+  a:visited {
+    color: var(--color-link-visited);
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
+  }
+
+  a:active {
+    color: var(--color-link-active);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 
   [data-layout] {

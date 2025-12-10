@@ -50,7 +50,7 @@
     background: color-mix(in srgb, var(--color-canvas) 88%, var(--color-link));
   }
 
-  /* Icons via pseudo-elements - no markup needed */
+  /* Icons via pseudo-elements - disabled when using explicit [data-icon] spans
   [data-theme-switch] [data-theme-light]::before {
     content: "☀️";
     font-size: 1rem;
@@ -68,6 +68,7 @@
     font-size: 1rem;
     line-height: 1;
   }
+  */
 
   /* Legacy icon styling (for backward compat with explicit icons) */
   [data-theme-switch] [data-icon] {
@@ -80,11 +81,13 @@
     /* Label text after icon, hidden on mobile */
   }
 
+  /* Labels hidden - icon only
   @media (min-width: 600px) {
     [data-theme-switch] [data-theme-light]::after { content: " Light"; }
     [data-theme-switch] [data-theme-auto]::after { content: " Auto"; }
     [data-theme-switch] [data-theme-dark]::after { content: " Dark"; }
   }
+  */
 
   /* Legacy label styling */
   [data-theme-switch] [data-label] {
