@@ -1,17 +1,18 @@
 # hsx-ui User Guide (Semantic Edition)
 
 hsx-ui is a **vanilla HTML/CSS** component library for building a Fizzy-style
-board UI with **semantic HTML** and **data-attribute–driven CSS**.
+board UI with **semantic HTML** and **attribute-driven CSS**.
 
 Core ideas:
 
 - Use native elements for structure: `header`, `main`, `nav`, `section`,
   `article`, `ol/li`, `time`, `form`, `fieldset`.
-- Use a small, well-defined set of `data-*` attributes to express UI state and
-  structure.
+- Use a small vocabulary of attributes to express component structure and state.
+- Component attributes (no prefix): `board`, `column`, `card`, `toggle`, `filter`, etc.
+- State attributes (`data-` prefix): `data-expanded`, `data-collapsed`, `data-progress`, etc.
 - Let CSS handle behavioral concerns using `:has()`, custom properties, and
   container queries.
-- Keep classes only where they are clearly “skins” (e.g. `btn`, `mark`).
+- Keep classes only where they are clearly "skins" (e.g. `btn`, `mark`).
 
 This guide walks through the main pieces and how to drive them from your backend
 / HTMX.
@@ -39,7 +40,7 @@ This guide walks through the main pieces and how to drive them from your backend
 </body>
 ```
 
-- `data-layout` is the main container for sidebar and main content.
+- `layout` is the main container for sidebar and main content.
 - `#sidebar-toggle` controls whether the sidebar is visible; CSS listens to
   `:root:has(#sidebar-toggle:checked)` to animate it.
 - Layout children are targeted by semantic element: `body > header`,
@@ -61,8 +62,8 @@ This guide walks through the main pieces and how to drive them from your backend
 
 Key attributes:
 
-- `data-board="kanban"` – marks the board scope.
-- `[board-columns]` – grid container for columns.
+- `board="kanban"` – marks the board scope.
+- `board-columns` – grid container for columns.
 
 CSS:
 
@@ -92,16 +93,16 @@ CSS:
 
 Attributes:
 
-- `data-column` – identifies a column.
-- `data-column-type="maybe" | "not-now" | "done"` – picks a base color token.
-- `data-expanded` – visually emphasize this column (when Focus mode is on).
-- `data-collapsed` – optional, to clamp height and reduce contrast.
+- `column` – identifies a column.
+- `column-type="maybe" | "not-now" | "done"` – picks a base color token.
+- `data-expanded` – visually emphasize this column (when Focus mode is on). *State attribute.*
+- `data-collapsed` – optional, to clamp height and reduce contrast. *State attribute.*
 
 CSS:
 
-- Maps `data-column-type` to column color variables.
+- Maps `column-type` to column color variables.
 - Uses `@container hsx-board` queries to define column grid layouts.
-- When Focus is on and an data-expanded column exists:
+- When Focus is on and a `data-expanded` column exists:
 
   ```css
   [board]:has([toggle="focus"] input:checked):has([column][data-expanded])
@@ -158,16 +159,16 @@ input.
 
 Attributes:
 
-- `data-card` – marks the card container.
-- `data-status` – optional status (`investigating`, `in-progress`, `on-hold`,
+- `card` – marks the card container.
+- `status` – optional status (`investigating`, `in-progress`, `on-hold`,
   `qa`, `confirm`).
-- `data-golden` – highlights the card as “golden”.
-- `data-card-summary` – inline summary panel.
+- `golden` – highlights the card as "golden".
+- `card-summary` – inline summary panel.
 
 CSS:
 
 - Styles `[card]` as the main card block.
-- Reacts to `data-status` for status dot colors.
+- Reacts to `status` for status dot colors.
 - Applies a golden glow & badge to `[card][golden]`.
 - Uses `label:has(input[name="selected-card"]:checked)` to:
 
@@ -206,8 +207,8 @@ Filters live in a form inside `[board-filters]`:
 
 Attributes:
 
-- `data-filter` – marks a filter pill.
-- `data-filter-value` – the logical filter key (`all`, `golden`, `unassigned`,
+- `filter` – marks a filter pill.
+- `filter-value` – the logical filter key (`all`, `golden`, `unassigned`,
   etc.).
 
 CSS:
@@ -232,7 +233,7 @@ CSS:
 
 ### 4.2. Show Done & Focus toggles
 
-Toggles use `data-toggle` attributes:
+Toggles use the `toggle` attribute:
 
 ```html
 <div board-controls>
@@ -267,7 +268,7 @@ CSS:
 
 ### 4.3. Density
 
-Density control uses `data-density` and `data-density-option`:
+Density control uses `density` and `density-option` attributes:
 
 ```html
 <fieldset density>
@@ -305,8 +306,8 @@ Each column header can show how soon its cards auto-close:
 
 CSS:
 
-- Uses `::before` and `::after` to render “Auto-close in 3d”.
-- Colors change based on `data-auto-close-days` ranges (`0`, `1–3`, `4–7`,
+- Uses `::before` and `::after` to render "Auto-close in 3d".
+- Colors change based on `auto-close-days` ranges (`0`, `1–3`, `4–7`,
   etc.).
 
 ### 5.2. Card-level close bar
@@ -329,9 +330,9 @@ A card can show a time-until-close microbar:
 </div>
 ```
 
-- `data-progress` – a 0–1 scalar (e.g., `0.7` for 70% elapsed); falls back to
-  `--hsx-close-progress` when attr() isn’t supported.
-- `data-close-bucket` – chooses color bucket (`overdue`, `soon`, `later`).
+- `data-progress` – a 0–1 scalar (e.g., `0.7` for 70% elapsed). *State attribute* - falls back to
+  `--hsx-close-progress` when attr() isn't supported.
+- `close-bucket` – chooses color bucket (`overdue`, `soon`, `later`).
 
 All UI here is CSS; you only provide the numbers and bucket labels.
 
@@ -365,7 +366,7 @@ Bottom nav:
 </nav>
 ```
 
-All styling is driven by the `data-*` attributes; behavior (e.g. opening a tray)
+All styling is driven by the attributes; behavior (e.g. opening a tray)
 is up to you.
 
 ### 6.2. Dialog
@@ -397,11 +398,11 @@ care of the animation.
 The attribute contract is intentionally small and backend-friendly:
 
 - For each board render, your backend decides:
-  - Which `data-column`s exist and their `data-column-type`.
-  - Which column (if any) has `data-expanded`.
-  - Which cards have `data-golden`, `data-status`.
-  - Values for `data-auto-close-days`, `data-progress` (or
-    `--hsx-close-progress` fallback), `data-close-bucket`.
+  - Which `column`s exist and their `column-type`.
+  - Which column (if any) has `data-expanded` (state attribute).
+  - Which cards have `golden`, `status`.
+  - Values for `auto-close-days`, `data-progress` (state attribute, or
+    `--hsx-close-progress` fallback), `close-bucket`.
   - Which radios/checkboxes are `checked` based on user preferences.
 
 HTMX is optional but plays nicely:

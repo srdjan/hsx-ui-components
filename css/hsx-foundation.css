@@ -70,6 +70,21 @@
     --text-default: var(--color-ink);
 
     /* ═══════════════════════════════════════════════════════════════════════
+       SURFACE HIERARCHY
+       For raised/inset surfaces like dropdowns, menus, inputs
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    --color-ink-muted: color-mix(in srgb, var(--color-ink) 40%, transparent);
+    --color-canvas-raised: light-dark(
+      color-mix(in srgb, var(--color-canvas) 95%, white),
+      color-mix(in srgb, var(--color-canvas) 90%, white)
+    );
+    --color-canvas-inset: light-dark(
+      color-mix(in srgb, var(--color-canvas) 95%, var(--color-ink)),
+      color-mix(in srgb, var(--color-canvas) 95%, black)
+    );
+
+    /* ═══════════════════════════════════════════════════════════════════════
        BORDER HIERARCHY
        Light theme needs higher opacity for visibility on white
        ═══════════════════════════════════════════════════════════════════════ */

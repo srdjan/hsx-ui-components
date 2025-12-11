@@ -339,14 +339,14 @@
 
     <style>
       /* Chat layout */
-      [data-chat] {
+      [chat] {
         display: flex;
         flex-direction: column;
         height: calc(100vh - 4rem);
         max-height: calc(100dvh - 4rem);
       }
 
-      [data-chat-header] {
+      [chat-header] {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -356,23 +356,23 @@
         flex-shrink: 0;
       }
 
-      [data-chat-header] h1 {
+      [chat-header] h1 {
         font-size: 1.1rem;
         margin: 0;
       }
 
-      [data-chat-header] p {
+      [chat-header] p {
         margin: 0.15rem 0 0;
         font-size: 0.8rem;
       }
 
-      [data-chat-actions] {
+      [chat-actions] {
         display: flex;
         gap: 0.5rem;
       }
 
       /* Messages area */
-      [data-messages] {
+      [messages] {
         flex: 1 1 auto;
         overflow-y: auto;
         padding: var(--hsx-space-md);
@@ -381,7 +381,7 @@
         gap: var(--hsx-space-sm);
       }
 
-      [data-date-separator] {
+      [date-separator] {
         display: flex;
         align-items: center;
         gap: 1rem;
@@ -390,8 +390,8 @@
         font-size: 0.75rem;
       }
 
-      [data-date-separator]::before,
-      [data-date-separator]::after {
+      [date-separator]::before,
+      [date-separator]::after {
         content: "";
         flex: 1;
         height: 1px;
@@ -399,17 +399,17 @@
       }
 
       /* Message bubble */
-      [data-message] {
+      [message] {
         display: flex;
         gap: var(--hsx-space-sm);
         max-width: 85%;
       }
 
-      [data-message-avatar] {
+      [message-avatar] {
         flex-shrink: 0;
       }
 
-      [data-message-avatar] [data-avatar-initials] {
+      [message-avatar] [avatar-initials] {
         width: 2.25rem;
         height: 2.25rem;
         border-radius: 999px;
@@ -426,7 +426,7 @@
         color: white;
       }
 
-      [data-message-content] {
+      [message-content] {
         background: color-mix(
           in srgb,
           var(--hsx-color-canvas) 94%,
@@ -437,39 +437,39 @@
         padding: var(--hsx-space-sm) var(--hsx-space-md);
       }
 
-      [data-message-content] header {
+      [message-content] header {
         display: flex;
         align-items: baseline;
         gap: 0.75ch;
         margin-bottom: 0.25rem;
       }
 
-      [data-message-content] header strong {
+      [message-content] header strong {
         font-size: 0.9rem;
       }
 
-      [data-message-content] header time {
+      [message-content] header time {
         font-size: 0.7rem;
         color: var(--hsx-text-muted);
       }
 
-      [data-message-content] p {
+      [message-content] p {
         margin: 0.35rem 0 0;
         font-size: 0.95rem;
         line-height: 1.5;
       }
 
-      [data-message-content] p:first-of-type {
+      [message-content] p:first-of-type {
         margin-top: 0;
       }
 
       /* Own messages */
-      [data-message-own] {
+      [message-own] {
         align-self: flex-end;
         flex-direction: row-reverse;
       }
 
-      [data-message-own] [data-message-content] {
+      [message-own] [message-content] {
         background: color-mix(
           in srgb,
           var(--hsx-color-link) 15%,
@@ -483,7 +483,7 @@
       }
 
       /* Attachments */
-      [data-message-attachment] {
+      [message-attachment] {
         display: flex;
         align-items: center;
         gap: var(--hsx-space-sm);
@@ -498,31 +498,31 @@
         border-radius: var(--hsx-radius-sm);
       }
 
-      [data-attachment-icon] {
+      [attachment-icon] {
         font-size: 1.5rem;
       }
 
-      [data-message-attachment] > div {
+      [message-attachment] > div {
         flex: 1;
       }
 
-      [data-message-attachment] strong {
+      [message-attachment] strong {
         display: block;
         font-size: 0.85rem;
       }
 
-      [data-message-attachment] text-muted {
+      [message-attachment] text-muted {
         font-size: 0.75rem;
       }
 
       /* Reactions */
-      [data-message-reactions] {
+      [message-reactions] {
         display: flex;
         gap: 0.35rem;
         margin-top: var(--hsx-space-sm);
       }
 
-      [data-reaction] {
+      [reaction] {
         display: inline-flex;
         align-items: center;
         gap: 0.3ch;
@@ -535,11 +535,11 @@
         transition: border-color 100ms ease, background 100ms ease;
       }
 
-      [data-reaction]:hover {
+      [reaction]:hover {
         border-color: var(--hsx-color-link);
       }
 
-      [data-reaction][data-reaction-active] {
+      [reaction][reaction-active] {
         border-color: var(--hsx-color-link);
         background: color-mix(
           in srgb,
@@ -548,7 +548,7 @@
         );
       }
 
-      [data-reaction-add] {
+      [reaction-add] {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -562,13 +562,13 @@
         cursor: pointer;
       }
 
-      [data-reaction-add]:hover {
+      [reaction-add]:hover {
         border-color: var(--hsx-color-link);
         color: var(--hsx-color-link);
       }
 
       /* Typing indicator */
-      [data-typing-indicator] {
+      [typing-indicator] {
         display: flex;
         align-items: center;
         gap: 0.5ch;
@@ -577,12 +577,12 @@
         padding-left: calc(2.25rem + var(--hsx-space-sm));
       }
 
-      [data-typing-dots] {
+      [typing-dots] {
         display: inline-flex;
         gap: 0.2rem;
       }
 
-      [data-typing-dots] span {
+      [typing-dots] span {
         width: 0.4rem;
         height: 0.4rem;
         border-radius: 999px;
@@ -590,13 +590,13 @@
         animation: typing-bounce 1.4s infinite ease-in-out;
       }
 
-      [data-typing-dots] span:nth-child(1) {
+      [typing-dots] span:nth-child(1) {
         animation-delay: 0s;
       }
-      [data-typing-dots] span:nth-child(2) {
+      [typing-dots] span:nth-child(2) {
         animation-delay: 0.2s;
       }
-      [data-typing-dots] span:nth-child(3) {
+      [typing-dots] span:nth-child(3) {
         animation-delay: 0.4s;
       }
 
@@ -610,7 +610,7 @@
       }
 
       /* Message input */
-      [data-message-form] {
+      [message-form] {
         display: flex;
         gap: var(--hsx-space-sm);
         padding: var(--hsx-space-sm) var(--hsx-space-md);
@@ -622,7 +622,7 @@
         );
       }
 
-      [data-message-input-wrapper] {
+      [message-input-wrapper] {
         flex: 1;
         display: flex;
         align-items: center;
@@ -633,17 +633,17 @@
         background: var(--hsx-color-canvas);
       }
 
-      [data-message-input-wrapper]:focus-within {
+      [message-input-wrapper]:focus-within {
         border-color: var(--hsx-color-link);
         outline: 2px solid
           color-mix(in srgb, var(--hsx-color-link) 20%, transparent);
       }
 
-      [data-message-input-wrapper] label {
+      [message-input-wrapper] label {
         flex: 1;
       }
 
-      [data-message-input] {
+      [message-input] {
         width: 100%;
         min-height: 2.75rem;
         padding: 0.5rem;
@@ -653,13 +653,13 @@
         font-size: 1rem;
       }
 
-      [data-message-input]:focus {
+      [message-input]:focus {
         outline: none;
       }
 
       /* Sidebar styles */
-      [data-channel],
-      [data-dm] {
+      [channel],
+      [dm] {
         display: flex;
         align-items: center;
         gap: 0.5ch;
@@ -672,8 +672,8 @@
         transition: background 100ms ease;
       }
 
-      [data-channel]:hover,
-      [data-dm]:hover {
+      [channel]:hover,
+      [dm]:hover {
         background: color-mix(
           in srgb,
           var(--hsx-color-link) 10%,
@@ -681,7 +681,7 @@
         );
       }
 
-      [data-channel-active] {
+      [channel-active] {
         background: color-mix(
           in srgb,
           var(--hsx-color-link) 15%,
@@ -691,7 +691,7 @@
         font-weight: 500;
       }
 
-      [data-unread] {
+      [unread] {
         margin-left: auto;
         padding: 0.1rem 0.4rem;
         border-radius: 999px;
@@ -702,7 +702,7 @@
       }
 
       /* DM avatars with status */
-      [data-dm] [data-avatar-initials] {
+      [dm] [avatar-initials] {
         position: relative;
         width: 1.75rem;
         height: 1.75rem;
@@ -720,7 +720,7 @@
         color: white;
       }
 
-      [data-dm] [data-avatar-initials]::after {
+      [dm] [avatar-initials]::after {
         content: "";
         position: absolute;
         bottom: -1px;
@@ -732,23 +732,23 @@
         background: var(--hsx-text-muted);
       }
 
-      [data-dm] [data-avatar-initials][data-status="online"]::after {
+      [dm] [avatar-initials][status="online"]::after {
         background: var(--hsx-color-positive);
       }
 
-      [data-dm] [data-avatar-initials][data-status="away"]::after {
+      [dm] [avatar-initials][status="away"]::after {
         background: oklch(70% 0.15 80);
       }
 
-      [data-dm] [data-avatar-initials][data-status="offline"]::after {
+      [dm] [avatar-initials][status="offline"]::after {
         background: var(--hsx-text-muted);
       }
 
-      [data-hsx-sidebar] section {
+      [hsx-sidebar] section {
         margin-block-end: var(--hsx-space-md);
       }
 
-      [data-hsx-sidebar] section h3 {
+      [hsx-sidebar] section h3 {
         font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
@@ -756,7 +756,7 @@
         margin: 0 0 0.5rem 0.75rem;
       }
 
-      [data-hsx-sidebar] ul {
+      [hsx-sidebar] ul {
         list-style: none;
         margin: 0;
         padding: 0;
@@ -764,7 +764,7 @@
 
       /* Show sidebar by default on desktop */
       @media (min-width: 800px) {
-        [data-hsx-ui] aside[data-hsx-sidebar] {
+        [hsx-ui] aside[hsx-sidebar] {
           transform: none;
           opacity: 1;
           pointer-events: auto;
@@ -773,7 +773,7 @@
 
       /* Adjust layout for chat */
       @media (min-width: 800px) {
-        [data-hsx-ui] [data-hsx-layout] {
+        [hsx-ui] [hsx-layout] {
           padding-block-end: 0;
         }
       }

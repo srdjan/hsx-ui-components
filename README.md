@@ -1,15 +1,15 @@
 # hsx-ui (semantic edition)
 
 Fizzy-inspired, framework-free UI component library for boards, columns, and
-cards, with a strong bias towards **semantic HTML** and **data-attribute–driven
-CSS**.
+cards, with a strong bias towards **semantic HTML** and **attribute-driven CSS**.
 
 Key ideas:
 
 - Use native elements (`header`, `main`, `nav`, `section`, `article`, `ol/li`,
   `time`, `form`, `fieldset`) everywhere.
-- Use **a small vocabulary of `data-*` attributes** to express UI state and
-  structure.
+- Use **a small vocabulary of attributes** to express component structure and state:
+  - Component attributes (no prefix): `board`, `column`, `card`, `toggle`, `filter`, etc.
+  - State attributes (`data-` prefix): `data-expanded`, `data-collapsed`, `data-progress`, etc.
 - Let **CSS handle state** (`:has()`, container queries, custom properties).
 - Keep classes mostly for skinning (e.g. `btn`, `mark`), not structural layout.
 
@@ -58,7 +58,7 @@ It demonstrates:
 
 hsx-ui is **SSR-first and framework-agnostic**:
 
-- Render HTML with semantic elements and the right `data-*` attributes.
+- Render HTML with semantic elements and the right attributes.
 - Use HTMX or your own JS only to fetch new HTML; **CSS handles UI state** where
   possible.
 - See `docs/user-guide.md` and `docs/state-contracts.md` for the attribute
@@ -85,5 +85,5 @@ hsx-ui-lib-semantic/
     board-semantic.html # main demo
   docs/
     user-guide.md       # narrative docs
-    state-contracts.md  # exact data-* contract reference
+    state-contracts.md  # exact attribute contract reference
 ```

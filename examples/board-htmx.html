@@ -93,7 +93,7 @@
                 <button
                   type="button"
                   hx-get="/boards/fizzy/triage"
-                  hx-target="[data-board]"
+                  hx-target="[board]"
                   hx-swap="outerHTML"
                 >
                   <span>Triage</span>
@@ -104,7 +104,7 @@
                 <button
                   type="button"
                   hx-get="/boards/fizzy/golden"
-                  hx-target="[data-board]"
+                  hx-target="[board]"
                   hx-swap="outerHTML"
                 >
                   <span>Golden cards</span>
@@ -175,7 +175,7 @@
               board-filters
               aria-label="Filter cards"
               hx-get="/boards/fizzy"
-              hx-target="[data-board]"
+              hx-target="[board]"
               hx-swap="outerHTML"
             >
               <fieldset>
@@ -369,7 +369,7 @@
           <form
             role="search"
             hx-get="/boards/fizzy/search"
-            hx-target="[data-board]"
+            hx-target="[board]"
             hx-swap="outerHTML"
           >
             <label>

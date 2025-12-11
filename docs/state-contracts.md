@@ -1,9 +1,9 @@
 # hsx-ui State Contracts (Semantic Edition)
 
-This document defines the **data-attribute contracts** between your application
+This document defines the **attribute contracts** between your application
 and hsx-ui.
 
-You render semantic HTML with specific `data-*` attributes; hsx-ui’s CSS:
+You render semantic HTML with specific attributes; hsx-ui's CSS:
 
 - Styles the board, columns, and cards.
 - Implements local UI behaviors using `:has()`, container queries, and custom
@@ -11,6 +11,22 @@ You render semantic HTML with specific `data-*` attributes; hsx-ui’s CSS:
 
 No JS framework is required. HTMX or your own JS can be used only for fetching
 new HTML.
+
+## Attribute Convention
+
+hsx-ui uses two types of attributes:
+
+**Component/Styling Attributes (no `data-` prefix)** - Set at render time:
+- `board`, `column`, `card` - Component markers
+- `column-type`, `status`, `golden` - Variants and styling
+- `toggle`, `filter`, `filter-value` - Control identifiers
+- `density`, `density-option` - Density settings
+
+**State Attributes (`data-` prefix)** - Changed at runtime by JS:
+- `data-theme` - Theme override
+- `data-expanded` - Column expansion state
+- `data-collapsed` - Column collapsed state
+- `data-progress` - Dynamic progress values
 
 ---
 
@@ -41,7 +57,7 @@ Layout children are targeted by semantic elements:
 
 **Your responsibility**
 
-- Use `data-layout` around your sidebar and main content area.
+- Use `layout` attribute around your sidebar and main content area.
 
 ---
 
@@ -95,7 +111,7 @@ variables, and defines the `hsx-board` container for `@container` queries.
 
 **Your responsibility**
 
-- Use `[board]` on the main board section.
+- Use the `board` attribute on the main board section.
 - Use `aria-label` or similar for accessibility.
 
 ---
@@ -162,7 +178,7 @@ These variables are consumed by `[card]` and `[column]`.
 
 **Your responsibility**
 
-- Decide whether “Done” is visible by default and set `checked` accordingly.
+- Decide whether "Done" is visible by default and set `checked` accordingly.
 - Optionally mirror the value in user settings.
 
 ---
@@ -197,8 +213,8 @@ Columns:
 
 **Your responsibility**
 
-- Ensure at most one column has `data-expanded`.
-- Optional: handle “which column should be data-expanded” via HTMX or your backend.
+- Ensure at most one column has `data-expanded` (this is a **state attribute** changed at runtime).
+- Optional: handle "which column should be expanded" via HTMX or your backend.
 
 ---
 
@@ -238,8 +254,8 @@ Golden cards:
 
 **Your responsibility**
 
-- Use `data-filter-value="golden"` for the Golden filter option.
-- Apply `data-golden` to cards that should be treated as golden.
+- Use `filter-value="golden"` for the Golden filter option.
+- Apply the `golden` attribute to cards that should be treated as golden.
 
 ---
 
@@ -271,12 +287,12 @@ Golden cards:
 
 **Your responsibility**
 
-- Choose a small set of column types and render `data-column-type` accordingly.
+- Choose a small set of column types and render `column-type` accordingly.
 - Extend CSS if you add new types.
 
 ---
 
-### 3.2. Expanded vs. data-collapsed
+### 3.2. Expanded vs. Collapsed
 
 **HTML**
 
@@ -296,7 +312,8 @@ Golden cards:
 **Your responsibility**
 
 - Decide rules for `data-expanded` and `data-collapsed` and render them
-  server-side.
+  server-side or toggle them with JavaScript.
+- These are **state attributes** because they change at runtime.
 
 ---
 
@@ -310,12 +327,12 @@ Golden cards:
 
 **CSS**
 
-- Renders “Auto-close in 3d” using `::before`/`::after`.
-- Changes color based on `data-auto-close-days` threshold ranges.
+- Renders "Auto-close in 3d" using `::before`/`::after`.
+- Changes color based on `auto-close-days` threshold ranges.
 
 **Your responsibility**
 
-- Provide integer `data-auto-close-days` per column.
+- Provide integer `auto-close-days` per column.
 
 ---
 
@@ -389,7 +406,7 @@ Golden cards:
 
 **Your responsibility**
 
-- Map your domain statuses to a small vocabulary of `data-status` values and
+- Map your domain statuses to a small vocabulary of `status` values and
   extend CSS if needed.
 
 ---
@@ -409,7 +426,7 @@ Golden cards:
 
 **Your responsibility**
 
-- Decide when a card is golden and add/remove `data-golden`.
+- Decide when a card is golden and add/remove the `golden` attribute.
 
 ---
 
@@ -426,7 +443,7 @@ Golden cards:
   <div
     close-bar
     close-bucket="soon"
-    progress="0.7"
+    data-progress="0.7"
   >
     <span close-bar-label>70%</span>
   </div>
@@ -437,13 +454,12 @@ Golden cards:
 
 - Uses `data-progress` to set `background-size` of the bar (falls back to
   `--hsx-close-progress` where `attr()` is unavailable).
-- Uses `data-close-bucket` (`overdue`, `soon`, `later`) to adjust bar color.
+- Uses `close-bucket` (`overdue`, `soon`, `later`) to adjust bar color.
 
 **Your responsibility**
 
-- Compute `data-progress` as a scalar in `[0, 1]` (or set `--hsx-close-progress`
-  for non-attr() browsers).
-- Choose a `data-close-bucket` appropriate to your thresholds.
+- Compute `data-progress` as a scalar in `[0, 1]` (this is a **state attribute** for dynamic values).
+- Choose a `close-bucket` appropriate to your thresholds.
 
 ---
 
@@ -465,8 +481,8 @@ Golden cards:
 
 **Your responsibility**
 
-- Use `data-filter` on all filter labels.
-- Use `data-filter-value` to identify the logical filter key.
+- Use the `filter` attribute on all filter labels.
+- Use `filter-value` to identify the logical filter key.
 
 ---
 
@@ -528,6 +544,14 @@ Golden cards:
 
 ---
 
-In summary, hsx-ui exposes a small, stable vocabulary of `data-*` attributes.
+## Summary
+
+hsx-ui uses a two-tier attribute system:
+
+| Type | Prefix | Examples | When to use |
+|------|--------|----------|-------------|
+| Component/Styling | None | `board`, `card`, `column`, `toggle`, `filter`, `status`, `golden` | Set at render time |
+| State | `data-` | `data-theme`, `data-expanded`, `data-collapsed`, `data-progress` | Changed at runtime |
+
 Once you wire your backend to emit these consistently, you get a rich, stateful
 board UI with almost no imperative UI logic.

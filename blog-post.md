@@ -10,38 +10,72 @@ excerpt: An honest look at hsx-ui - a framework-free CSS component library that 
 Look at this CSS selector:
 
 ```css
-[board]:has([toggle="show-done"] input:not(:checked))
-  [column][column-type="done"] {
-  display: none;
-}
+article:has(input[type="checkbox"]:not(:checked)) 
+  aside {
+    display: none;
+  }
 ```
 
-This hides the "Done" column when a checkbox is unchecked. No JavaScript. No event listeners. No state management library. Just CSS reacting to a checkbox.
+This hides an `<aside>` element when a checkbox inside the same `<article>` is unchecked. No JavaScript. No event listeners. No state management library. Just CSS reacting to a checkbox.
 
-To me is interesting that we're in 2025 and this approach actually works in production. The `:has()` selector - sometimes called the "parent selector" - landed in all major browsers, and it changes everything about what CSS can do.
+The `:has()` selector - sometimes called the "parent selector" - landed in all major browsers, and it changes everything about what CSS can do. A parent element can now style itself based on what's happening inside it.
 
-I've been experimenting on a component library that takes this idea seriously. Framework-free. SSR-first. Data-attribute-driven. Here's what I learned about the strengths and limitations of this approach.
-
-## The Core Idea
-
-Instead of JavaScript managing UI state, hsx-ui uses HTML form elements and CSS `:has()` selectors:
+Here's a more practical example - a "Show Details" toggle using nothing but HTML and CSS:
 
 ```html
-<label toggle="show-done">
-  <input type="checkbox" checked />
-  <span>Show Done</span>
-</label>
+<article>
+  <h2>Product Name</h2>
+  <label>
+    <input type="checkbox" hidden />
+    Show details
+  </label>
+  <aside>
+    <p>Extended product description that's hidden by default...</p>
+  </aside>
+</article>
 ```
 
 ```css
-/* When checkbox is unchecked, hide done column */
+article:has(input:not(:checked)) 
+  aside {
+    display: none;
+  }
+```
+
+The checkbox holds state. CSS reads it. When you click the label, the checkbox toggles, and CSS instantly shows or hides the aside. No JavaScript required.
+
+I've been building a component library that takes this idea seriously - applying it to an entire kanban board UI. Framework-free. SSR-first. Here's what I learned about the strengths and limitations of this approach.
+
+## Scaling Up: From Toggle to Kanban Board
+
+The simple article example works, but can this pattern scale to something more complex? In hsx-ui, a kanban board uses the same technique - just with more structure.
+
+Here's a "Show Done" toggle that hides an entire column:
+
+```html
+<section board>
+  <header>
+    <label toggle="show-done">
+      <input type="checkbox" checked />
+      <span>Show Done</span>
+    </label>
+  </header>
+
+  <section column column-type="todo">...</section>
+  <section column column-type="doing">...</section>
+  <section column column-type="done">...</section>
+</section>
+```
+
+```css
+/* When checkbox is unchecked, hide the done column */
 [board]:has([toggle="show-done"] input:not(:checked))
   [column][column-type="done"] {
     display: none;
   }
 ```
 
-The checkbox holds state. CSS reads it. No JavaScript required for the toggle behavior.
+The `board` attribute scopes the selector. The `toggle="show-done"` attribute identifies which checkbox controls this behavior. CSS reads the checkbox state and hides matching columns.
 
 This extends to card selection (radio inputs), filters (radio groups), focus modes, density controls - all driven by native form elements that CSS can query.
 
@@ -133,6 +167,91 @@ The `color-mix()` function creates hierarchies automatically:
 
 Change one primitive, and the whole theme updates consistently.
 
+## The Deeper Philosophy: Why SSR-Only?
+
+The CSS-only approach isn't just a technical curiosity - it enables an architectural decision with real consequences: **your JavaScript never leaves the server**.
+
+### The Security Case
+
+When TypeScript/JavaScript stays server-side, several attack vectors disappear:
+
+**No client-side code to exploit.** XSS attacks become harder when there's no framework runtime to hijack. An attacker who injects `<script>` tags finds... nothing to call. No `window.app`, no global state, no event handlers to manipulate.
+
+**Secrets stay secret.** API keys, database connections, business logic - none of it ships to the browser. There's no bundle to decompile, no source maps to inspect, no network tab revealing your internal API structure.
+
+**Smaller attack surface.** Every npm dependency you ship client-side is a potential vulnerability. A CSS-only UI has zero client-side dependencies. Your `node_modules` folder might be enormous, but none of it reaches the user.
+
+**Content Security Policy becomes trivial.** You can set `script-src 'none'` and mean it. The strictest CSP headers work out of the box because there's genuinely no JavaScript to allow.
+
+### Progressive Enhancement by Default
+
+The board works with JavaScript disabled. Not "gracefully degrades" - actually works. Card selection, filters, toggles, theme switching - all functional. The `<input>` elements hold state, CSS renders it.
+
+This matters more than you might think:
+
+- **Corporate environments** where browser extensions or security policies disable JS
+- **Slow connections** where JS bundles timeout but HTML/CSS load fine
+- **Privacy-conscious users** running NoScript or similar
+- **Search engines** that may not execute JavaScript reliably
+
+You're not building a "lite" version for these users. They get the full UI.
+
+### The Custom Renderer Advantage
+
+Because hsx-ui targets standard HTML output, you control the renderer completely. Whether you're using:
+
+- Go's `html/template`
+- Rust's Askama or Tera
+- Python's Jinja2
+- A custom JSX-to-HTML compiler
+- Plain string concatenation
+
+...the output is the same: semantic HTML with attributes. No hydration step. No client-side framework to match server state. The HTML *is* the application state.
+
+This enables patterns that client-side frameworks make awkward:
+
+```html
+<!-- Server renders the checked state based on user preferences -->
+<input type="checkbox" name="show-done" {{ if .ShowDone }}checked{{ end }} />
+```
+
+The server decides what's checked. CSS reads it. Done.
+
+### What You Give Up
+
+This architecture has real costs:
+
+**No optimistic updates.** Every state change requires a server round-trip. Click a filter? Wait for HTML. In 2025, users expect instant feedback. HTMX with `hx-swap="morph"` helps, but it's not the same as local state.
+
+**Limited interactivity ceiling.** Drag-and-drop, rich text editing, real-time collaboration, complex animations - these need JavaScript. CSS can show/hide and style, but it can't reorder DOM nodes or maintain WebSocket connections.
+
+**Form-based state only.** CSS can query checkbox/radio state via `:has()`, but arbitrary data (like "which card is being dragged") requires JavaScript. The pattern breaks down when state doesn't map to form inputs.
+
+**No offline support.** Service workers and client-side caching require JavaScript. An SSR-only app is an always-online app.
+
+### The Standards Gap
+
+HTML and CSS weren't designed for this. We're exploiting `:has()` for something it wasn't originally intended for. Some things that would make this pattern more viable:
+
+**CSS needs `attr()` for more than strings.** The spec allows `attr(data-progress number)` but browser support is years away. Today, we hack around it with custom properties set inline.
+
+**HTML needs declarative state beyond forms.** The `<details>`/`<summary>` pattern shows what's possible, but we need more primitives. `<dialog>` was a step forward; we need equivalents for tabs, accordions, carousels.
+
+**CSS needs sibling queries.** `:has()` queries descendants. Sometimes you need "style this element if a *sibling* matches X." The workarounds are ugly.
+
+### The Enablers
+
+Despite the gaps, modern CSS makes this viable in ways it wasn't five years ago:
+
+- **`:has()`** - The parent selector that makes everything work
+- **Container queries** - Components respond to their own size, not viewport
+- **`light-dark()`** - Theme switching without duplicating values
+- **`color-mix()` and OKLCH** - Derived colors without preprocessors
+- **CSS custom properties** - Dynamic values without JavaScript
+- **Cascade layers** - Specificity control without `!important` wars
+
+The platform caught up to the idea. Not completely, but enough to build real things.
+
 ## Real Talk: The Tradeoffs
 
 ### Browser Support Is the Elephant in the Room
@@ -170,27 +289,40 @@ This means server-side rendering is trivial (just render the right `checked` att
 
 hsx-ui builds kanban boards and layouts. That's it. If you need a date picker, autocomplete, or drag-and-drop, you're bringing your own JavaScript anyway. This isn't a general-purpose component library - it's a specialized toolkit for a specific UI pattern.
 
-### Theme Code Duplication
+### Theme Code Duplication (Solved)
 
-Look at this pattern repeated in the foundation:
+*Update: This issue has been solved using CSS `light-dark()` function.*
+
+The old approach duplicated values:
 
 ```css
-/* Explicit light theme */
+/* Old approach - values repeated twice */
 :root[data-theme="light"] {
   --lch-canvas: 97% 0.012 85;
-  /* ... all the light tokens ... */
 }
-
-/* System preference: light */
 @media (prefers-color-scheme: light) {
   :root:not([theme]) {
     --lch-canvas: 97% 0.012 85;
-    /* ... identical tokens ... */
   }
 }
 ```
 
-The same values appear twice - once for explicit `data-theme` override, once for system preference fallback. This works but violates DRY. CSS preprocessors could help, but that reintroduces a build step.
+The modern solution uses `light-dark()`:
+
+```css
+/* New approach - single definition */
+:root {
+  color-scheme: light dark;
+  --color-canvas: light-dark(
+    oklch(97% 0.012 85),  /* light value */
+    oklch(18% 0.02 260)   /* dark value */
+  );
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+```
+
+One definition per color, no duplication. The `light-dark()` function picks the right value based on `color-scheme`. Theme overrides just set `color-scheme` to force one mode. Browser support: Chrome 123+, Firefox 120+, Safari 17.5+.
 
 ## Constructive Feedback (As a Reviewer)
 
