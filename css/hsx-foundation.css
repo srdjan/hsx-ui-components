@@ -3,94 +3,119 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    HSX FOUNDATION - Design Tokens & Global Palette
 
-   Theme switching:
-   - Default: follows system preference via prefers-color-scheme
+   Theme switching via light-dark() function:
+   - Default: follows system preference automatically
    - Override: set data-theme="light" or data-theme="dark" on <html>
+
+   Browser support: Chrome 123+, Firefox 120+, Safari 17.5+
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @layer base {
-  /* Default: Dark theme (design system default) */
   :root {
-    /* OKLCH primitives - Dark */
-    --lch-blue: 54% 0.15 255;
-    --lch-red: 51% 0.20 31;
-    --lch-green: 65% 0.23 142;
-    --lch-ink: 96% 0.03 260;
-    --lch-canvas: 18% 0.02 260;
+    /* Enable automatic light/dark switching */
+    color-scheme: light dark;
 
-    /* Shadow intensity (stronger in dark mode) */
-    --shadow-opacity: 0.35;
-  }
+    /* ═══════════════════════════════════════════════════════════════════════
+       SEMANTIC COLORS - Single definitions using light-dark()
+       Format: light-dark(light-value, dark-value)
+       ═══════════════════════════════════════════════════════════════════════ */
 
-  /* Light theme primitives */
-  :root[data-theme="light"] {
-    --lch-blue: 45% 0.18 255;
-    --lch-red: 45% 0.22 31;
-    --lch-green: 50% 0.20 142;
-    --lch-ink: 15% 0.02 260;
-    --lch-canvas: 97% 0.012 85; /* Off-white with warm tint */
-
-    --shadow-opacity: 0.12;
-
-    /* Light theme text hierarchy - use transparent mix for better contrast on white */
-    --text-muted: color-mix(in srgb, var(--color-ink) 55%, transparent);
-    --text-subtle: color-mix(in srgb, var(--color-ink) 70%, transparent);
-    --text-secondary: color-mix(in srgb, var(--color-ink) 85%, transparent);
-
-    /* Light theme border hierarchy - higher opacity for visibility on white */
-    --border-faint: color-mix(in srgb, var(--color-ink) 12%, transparent);
-    --border-subtle: color-mix(in srgb, var(--color-ink) 18%, transparent);
-    --border-default: color-mix(in srgb, var(--color-ink) 25%, transparent);
-    --border-strong: color-mix(in srgb, var(--color-ink) 40%, transparent);
-  }
-
-  /* System preference: light */
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme]) {
-      --lch-blue: 45% 0.18 255;
-      --lch-red: 45% 0.22 31;
-      --lch-green: 50% 0.20 142;
-      --lch-ink: 15% 0.02 260;
-      --lch-canvas: 97% 0.012 85; /* Off-white with warm tint */
-
-      --shadow-opacity: 0.12;
-
-      /* Light theme text hierarchy - use transparent mix for better contrast on white */
-      --text-muted: color-mix(in srgb, var(--color-ink) 55%, transparent);
-      --text-subtle: color-mix(in srgb, var(--color-ink) 70%, transparent);
-      --text-secondary: color-mix(in srgb, var(--color-ink) 85%, transparent);
-
-      /* Light theme border hierarchy - higher opacity for visibility on white */
-      --border-faint: color-mix(in srgb, var(--color-ink) 12%, transparent);
-      --border-subtle: color-mix(in srgb, var(--color-ink) 18%, transparent);
-      --border-default: color-mix(in srgb, var(--color-ink) 25%, transparent);
-      --border-strong: color-mix(in srgb, var(--color-ink) 40%, transparent);
-    }
-  }
-
-  /* Explicit dark override */
-  :root[data-theme="dark"] {
-    --lch-blue: 54% 0.15 255;
-    --lch-red: 51% 0.20 31;
-    --lch-green: 65% 0.23 142;
-    --lch-ink: 96% 0.03 260;
-    --lch-canvas: 18% 0.02 260;
-
-    --shadow-opacity: 0.35;
-  }
-
-  :root {
-    /* Semantic colors (derived from primitives) */
-    --color-link: oklch(var(--lch-blue));
-    --color-negative: oklch(var(--lch-red));
-    --color-positive: oklch(var(--lch-green));
-    --color-ink: oklch(var(--lch-ink));
-    --color-canvas: oklch(var(--lch-canvas));
+    --color-link: light-dark(
+      oklch(45% 0.18 255),
+      oklch(54% 0.15 255)
+    );
+    --color-negative: light-dark(
+      oklch(45% 0.22 31),
+      oklch(51% 0.20 31)
+    );
+    --color-positive: light-dark(
+      oklch(50% 0.20 142),
+      oklch(65% 0.23 142)
+    );
+    --color-ink: light-dark(
+      oklch(15% 0.02 260),
+      oklch(96% 0.03 260)
+    );
+    --color-canvas: light-dark(
+      oklch(97% 0.012 85),  /* Off-white with warm tint */
+      oklch(18% 0.02 260)
+    );
 
     /* Column color seeds */
-    --column-color-default: oklch(var(--lch-blue));
-    --column-color-not-now: oklch(var(--lch-red));
-    --column-color-done: oklch(var(--lch-green));
+    --column-color-default: var(--color-link);
+    --column-color-not-now: var(--color-negative);
+    --column-color-done: var(--color-positive);
+
+    /* Shadow intensity (lighter in light mode) */
+    --shadow-opacity: light-dark(0.12, 0.35);
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       TEXT HIERARCHY
+       Light theme uses transparent mix for better contrast on white
+       Dark theme uses canvas mix
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    --text-muted: light-dark(
+      color-mix(in srgb, var(--color-ink) 55%, transparent),
+      color-mix(in srgb, var(--color-ink) 50%, var(--color-canvas))
+    );
+    --text-subtle: light-dark(
+      color-mix(in srgb, var(--color-ink) 70%, transparent),
+      color-mix(in srgb, var(--color-ink) 65%, var(--color-canvas))
+    );
+    --text-secondary: light-dark(
+      color-mix(in srgb, var(--color-ink) 85%, transparent),
+      color-mix(in srgb, var(--color-ink) 80%, var(--color-canvas))
+    );
+    --text-default: var(--color-ink);
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BORDER HIERARCHY
+       Light theme needs higher opacity for visibility on white
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    --border-faint: light-dark(
+      color-mix(in srgb, var(--color-ink) 12%, transparent),
+      color-mix(in srgb, var(--color-ink) 8%, transparent)
+    );
+    --border-subtle: light-dark(
+      color-mix(in srgb, var(--color-ink) 18%, transparent),
+      color-mix(in srgb, var(--color-ink) 12%, transparent)
+    );
+    --border-default: light-dark(
+      color-mix(in srgb, var(--color-ink) 25%, transparent),
+      color-mix(in srgb, var(--color-ink) 20%, transparent)
+    );
+    --border-strong: light-dark(
+      color-mix(in srgb, var(--color-ink) 40%, transparent),
+      color-mix(in srgb, var(--color-ink) 35%, transparent)
+    );
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       LINK STATES
+       Light theme: darker on hover/active for contrast
+       Dark theme: lighter on hover/active
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    --color-link-hover: light-dark(
+      oklch(from var(--color-link) calc(l - 0.08) c h),
+      oklch(from var(--color-link) calc(l + 0.1) c h)
+    );
+    --color-link-active: light-dark(
+      oklch(from var(--color-link) calc(l - 0.15) c h),
+      oklch(from var(--color-link) calc(l - 0.05) c h)
+    );
+    --color-link-visited: light-dark(
+      oklch(from var(--color-link) calc(l - 0.12) calc(c * 0.6) h),
+      oklch(from var(--color-link) calc(l - 0.08) calc(c * 0.7) h)
+    );
+    --color-link-disabled: oklch(
+      from var(--color-link) l calc(c * 0.3) h / 50%
+    );
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       SPACING & LAYOUT TOKENS
+       ═══════════════════════════════════════════════════════════════════════ */
 
     /* Spacing: inline uses ch, block uses rem */
     --inline-space: 1ch;
@@ -102,7 +127,7 @@
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
 
-    /* Shadows (intensity adapts to theme) */
+    /* Shadows (intensity adapts to theme via --shadow-opacity) */
     --shadow-soft: 0 8px 24px rgba(0, 0, 0, var(--shadow-opacity));
     --shadow-color: rgba(0, 0, 0, calc(var(--shadow-opacity) * 0.7));
 
@@ -114,30 +139,6 @@
     /* Durations */
     --dialog-duration: 150ms;
 
-    /* ═══════════════════════════════════════════════════════════════════════
-       SEMANTIC TOKENS - Derived from primitives
-       ═══════════════════════════════════════════════════════════════════════ */
-
-    /* Text hierarchy */
-    --text-muted: color-mix(in srgb, var(--color-ink) 50%, var(--color-canvas));
-    --text-subtle: color-mix(
-      in srgb,
-      var(--color-ink) 65%,
-      var(--color-canvas)
-    );
-    --text-secondary: color-mix(
-      in srgb,
-      var(--color-ink) 80%,
-      var(--color-canvas)
-    );
-    --text-default: var(--color-ink);
-
-    /* Border hierarchy */
-    --border-faint: color-mix(in srgb, var(--color-ink) 8%, transparent);
-    --border-subtle: color-mix(in srgb, var(--color-ink) 12%, transparent);
-    --border-default: color-mix(in srgb, var(--color-ink) 20%, transparent);
-    --border-strong: color-mix(in srgb, var(--color-ink) 35%, transparent);
-
     /* Spacing hierarchy */
     --space-xs: calc(var(--block-space) / 4);
     --space-sm: calc(var(--block-space) / 2);
@@ -145,35 +146,19 @@
     --space-lg: calc(var(--block-space) * 1.5);
     --space-xl: calc(var(--block-space) * 2);
     --space-2xl: calc(var(--block-space) * 3);
-
-    /* Auto color states via relative color syntax */
-    --color-link-hover: oklch(from var(--color-link) calc(l + 0.1) c h);
-    --color-link-active: oklch(from var(--color-link) calc(l - 0.05) c h);
-    --color-link-visited: oklch(from var(--color-link) calc(l - 0.08) calc(c * 0.7) h);
-    --color-link-disabled: oklch(
-      from
-      var(--color-link)
-      l
-      calc(c * 0.3)
-      h
-      /
-      50%
-    );
   }
 
-  /* Light theme link adjustments - darker hover/active for contrast */
+  /* ═══════════════════════════════════════════════════════════════════════════
+     EXPLICIT THEME OVERRIDES
+     Just set color-scheme - light-dark() handles the rest
+     ═══════════════════════════════════════════════════════════════════════════ */
+
   :root[data-theme="light"] {
-    --color-link-hover: oklch(from var(--color-link) calc(l - 0.08) c h);
-    --color-link-active: oklch(from var(--color-link) calc(l - 0.15) c h);
-    --color-link-visited: oklch(from var(--color-link) calc(l - 0.12) calc(c * 0.6) h);
+    color-scheme: light;
   }
 
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme]) {
-      --color-link-hover: oklch(from var(--color-link) calc(l - 0.08) c h);
-      --color-link-active: oklch(from var(--color-link) calc(l - 0.15) c h);
-      --color-link-visited: oklch(from var(--color-link) calc(l - 0.12) calc(c * 0.6) h);
-    }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
   }
 }
 

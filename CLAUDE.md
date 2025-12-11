@@ -87,7 +87,7 @@ Experimental `@function` definitions in foundation: `--tint()`, `--shade()`, `--
 Cards wrapped in `<label>` with hidden radio inputs. CSS uses `label:has(input[name="selected-card"]:checked)` to highlight selected card and reveal `[data-card-summary]`.
 
 ### Column Visibility
-"Show Done" toggle hides/shows done column: `[data-board]:not(:has([data-toggle="show-done"] input:checked)) [data-column][data-column-type="done"]`
+"Show Done" toggle hides/shows done column: `[data-board]:has([data-toggle="show-done"] input:not(:checked)) [data-column][data-column-type="done"]`
 
 ### Focus Mode
 Dims non-expanded columns when focus toggle is checked and a column has `data-expanded`.

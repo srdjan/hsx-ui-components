@@ -22,6 +22,8 @@
 @import "hsx-checkbox.css";
 @import "hsx-radio.css";
 @import "hsx-toggle.css";
+@import "hsx-segment.css";
+@import "hsx-filter-pill.css";
 
 /* ===== 4. Navigation Components ===== */
 @import "hsx-tabs.css";

@@ -1,0 +1,168 @@
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     FILTER PILL - Standalone radio-based selection pills
+
+     A reusable pattern for filtering or categorizing content.
+     Uses native radio inputs for state - CSS handles the visual feedback.
+
+     Usage:
+     <fieldset data-filter-group>
+       <label data-filter-pill>
+         <input type="radio" name="filter" value="all" checked />
+         <span>All</span>
+       </label>
+       <label data-filter-pill>
+         <input type="radio" name="filter" value="active" />
+         <span>Active</span>
+       </label>
+     </fieldset>
+
+     Variants:
+     - data-filter-pill="outline" - Bordered style (default)
+     - data-filter-pill="solid" - Filled background style
+     - data-filter-pill="minimal" - Text-only with underline
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* Filter group container */
+  [data-filter-group] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Individual filter pill */
+  [data-filter-pill] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5ch;
+    min-height: 2.5rem; /* Touch target */
+    padding-inline: 1.2ch;
+    padding-block: 0.35rem;
+    font-size: 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: transparent;
+    color: var(--text-subtle);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      border-color 120ms ease,
+      background 120ms ease,
+      color 120ms ease;
+  }
+
+  /* Hide the native radio */
+  [data-filter-pill] input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Checked state */
+  [data-filter-pill]:has(input:checked) {
+    border-color: var(--color-link);
+    background: color-mix(in srgb, var(--color-link) 18%, var(--color-canvas));
+    color: var(--color-ink);
+  }
+
+  /* Hover state (unchecked) */
+  [data-filter-pill]:not(:has(input:checked)):hover {
+    border-color: color-mix(in srgb, var(--color-link) 50%, transparent);
+  }
+
+  /* Focus state */
+  [data-filter-pill]:has(input:focus-visible) {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 25%, transparent);
+  }
+
+  /* Desktop: smaller touch targets */
+  @media (min-width: 600px) {
+    [data-filter-pill] {
+      min-height: auto;
+      padding-inline: 1ch;
+      padding-block: 0.2rem;
+      font-size: 0.75rem;
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Solid Variant - Filled background
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-filter-pill="solid"] {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  }
+
+  [data-filter-pill="solid"]:has(input:checked) {
+    background: var(--color-link);
+    color: var(--color-canvas);
+  }
+
+  [data-filter-pill="solid"]:not(:has(input:checked)):hover {
+    background: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Minimal Variant - Text only with underline
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-filter-pill="minimal"] {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    padding-inline: 0.25ch;
+  }
+
+  [data-filter-pill="minimal"]:has(input:checked) {
+    background: transparent;
+    color: var(--color-link);
+    box-shadow: inset 0 -2px 0 var(--color-link);
+  }
+
+  [data-filter-pill="minimal"]:not(:has(input:checked)):hover {
+    color: var(--text-default);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     With Icons
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-filter-pill] [data-icon] {
+    font-size: 1em;
+    line-height: 1;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     With Counts/Badges
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-filter-pill] [data-count] {
+    font-size: 0.85em;
+    padding: 0.1em 0.4em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+    color: var(--text-muted);
+  }
+
+  [data-filter-pill]:has(input:checked) [data-count] {
+    background: color-mix(in srgb, var(--color-link) 30%, transparent);
+    color: var(--color-ink);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Disabled State
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-filter-pill]:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

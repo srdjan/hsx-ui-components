@@ -1,0 +1,189 @@
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     SEGMENTED CONTROL - Radio-based option selector
+
+     A reusable pattern for mutually exclusive options in a compact form.
+     Uses native radio inputs for state - CSS handles the visual feedback.
+     Can drive CSS variables for broader UI effects.
+
+     Usage:
+     <fieldset data-segment>
+       <legend class="sr-only">View mode</legend>
+       <label data-segment-option>
+         <input type="radio" name="view" value="grid" checked />
+         <span>Grid</span>
+       </label>
+       <label data-segment-option>
+         <input type="radio" name="view" value="list" />
+         <span>List</span>
+       </label>
+     </fieldset>
+
+     Variants:
+     - data-segment - Default rounded pill style
+     - data-segment="square" - Square corners
+     - data-segment="separated" - Gap between options
+
+     Driving CSS variables:
+     Use :has() on a parent to respond to selection:
+     .container:has([data-segment-option="compact"] input:checked) {
+       --density: 0.8;
+     }
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* Segment container */
+  [data-segment] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: color-mix(in srgb, var(--color-canvas) 92%, transparent);
+    overflow: hidden;
+    font-size: 0.85rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Individual segment option */
+  [data-segment-option] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem; /* Touch target */
+    min-width: 2.5rem;
+    padding-inline: 1.2ch;
+    padding-block: 0.35rem;
+    background: transparent;
+    color: var(--text-subtle);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background 100ms ease,
+      color 100ms ease;
+  }
+
+  /* Hide the native radio */
+  [data-segment-option] input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Option label */
+  [data-segment-option] span {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Separator between options */
+  [data-segment-option] + [data-segment-option] {
+    border-left: 1px solid var(--border-faint);
+  }
+
+  /* Checked state */
+  [data-segment-option]:has(input:checked) {
+    background: color-mix(in srgb, var(--color-link) 20%, var(--color-canvas));
+    color: var(--color-ink);
+  }
+
+  /* Unchecked state */
+  [data-segment-option]:not(:has(input:checked)) {
+    opacity: 0.9;
+  }
+
+  /* Hover state (unchecked) */
+  [data-segment-option]:hover:not(:has(input:checked)),
+  [data-segment-option]:active:not(:has(input:checked)) {
+    background: color-mix(in srgb, var(--color-canvas) 88%, var(--color-link));
+  }
+
+  /* Focus state */
+  [data-segment-option]:has(input:focus-visible) {
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-link) 40%, transparent);
+  }
+
+  /* Desktop: smaller touch targets */
+  @media (min-width: 600px) {
+    [data-segment] {
+      font-size: 0.78rem;
+    }
+
+    [data-segment-option] {
+      min-height: auto;
+      padding-inline: 1.1ch;
+      padding-block: 0.2rem;
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Square Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-segment="square"] {
+    border-radius: var(--radius-sm);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Separated Variant - Gap between options
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-segment="separated"] {
+    gap: 0.25rem;
+    background: transparent;
+    border: none;
+  }
+
+  [data-segment="separated"] [data-segment-option] {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+  }
+
+  [data-segment="separated"] [data-segment-option] + [data-segment-option] {
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  [data-segment="separated"] [data-segment-option]:has(input:checked) {
+    border-color: var(--color-link);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     With Icons
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-segment-option] [data-icon] {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  /* Icon-only variant (no text) */
+  [data-segment-option]:has([data-icon]):not(:has(span:not([data-icon]))) {
+    padding-inline: 0.75rem;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Disabled State
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-segment]:has(input:disabled) {
+    opacity: 0.5;
+  }
+
+  [data-segment-option]:has(input:disabled) {
+    cursor: not-allowed;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Color Variants
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [data-segment="positive"] [data-segment-option]:has(input:checked) {
+    background: color-mix(in srgb, var(--color-positive) 20%, var(--color-canvas));
+  }
+
+  [data-segment="negative"] [data-segment-option]:has(input:checked) {
+    background: color-mix(in srgb, var(--color-negative) 20%, var(--color-canvas));
+  }
+}

@@ -350,14 +350,14 @@
     background: var(--color-canvas);
   }
 
-  /* Show Done */
+  /* Show Done - hide column when toggle is unchecked */
 
-  [data-board]:not(:has([data-toggle="show-done"] input:checked))
+  [data-board]:has([data-toggle="show-done"] input:not(:checked))
   [data-column][data-column-type="done"] {
     display: none;
   }
 
-  [data-board]:not(:has([data-toggle="show-done"] input:checked))
+  [data-board]:has([data-toggle="show-done"] input:not(:checked))
   [data-toggle="show-done"] span:last-child {
     color: var(--text-muted);
   }

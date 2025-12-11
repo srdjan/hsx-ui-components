@@ -154,7 +154,7 @@ These variables are consumed by `[data-card]` and `[data-column]`.
 **CSS**
 
 ```css
-[data-board]:not(:has([data-toggle="show-done"] input:checked))
+[data-board]:has([data-toggle="show-done"] input:not(:checked))
   [data-column][data-column-type="done"] {
   display: none;
 }

@@ -256,8 +256,8 @@ CSS:
 - Uses board-scoped `:has()` for behavior:
 
   ```css
-  /* Hide Done when Show Done is off */
-  [data-board]:not(:has([data-toggle="show-done"] input:checked))
+  /* Hide Done when Show Done is unchecked */
+  [data-board]:has([data-toggle="show-done"] input:not(:checked))
     [data-column][data-column-type="done"] {
     display: none;
   }
