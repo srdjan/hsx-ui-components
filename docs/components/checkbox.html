@@ -30,40 +30,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -139,77 +139,77 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="checkbox.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Checkbox</span>
               </div>
-              <h1>Checkbox <span data-status-badge="stable">Stable</span></h1>
+              <h1>Checkbox <span status-badge="stable">Stable</span></h1>
               <p>
                 Custom checkbox with accessible touch targets and indeterminate
                 state support.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
+              <div demo-container>
                 <div
-                  data-demo-stage
+                  demo-stage
                   style="display: flex; flex-direction: column; gap: 0.5rem"
                 >
-                  <label data-checkbox>
+                  <label checkbox>
                     <input type="checkbox" />
                     <span>Accept terms and conditions</span>
                   </label>
-                  <label data-checkbox>
+                  <label checkbox>
                     <input type="checkbox" checked />
                     <span>Subscribe to newsletter</span>
                   </label>
-                  <label data-checkbox>
+                  <label checkbox>
                     <input type="checkbox" />
                     <span>Remember my preferences</span>
                   </label>
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;label data-checkbox&gt;
+<code>&lt;label checkbox&gt;
   &lt;input type="checkbox" /&gt;
   &lt;span&gt;Accept terms and conditions&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-checkbox&gt;
+&lt;label checkbox&gt;
   &lt;input type="checkbox" checked /&gt;
   &lt;span&gt;Subscribe to newsletter&lt;/span&gt;
 &lt;/label&gt;</code></pre>
               </details>
             </section>
 
-            <section id="variations" data-docs-section>
+            <section id="variations" docs-section>
               <h2>Variations</h2>
 
-              <article data-variation>
+              <article variation>
                 <h3>Checkbox Group</h3>
                 <p>
                   Use <code>data-checkbox-group</code> to group related
                   checkboxes with a fieldset and legend.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <fieldset data-checkbox-group>
+                <div demo-container>
+                  <div demo-stage>
+                    <fieldset checkbox-group>
                       <legend>Notification preferences</legend>
-                      <label data-checkbox>
+                      <label checkbox>
                         <input
                           type="checkbox"
                           name="notifications"
@@ -218,7 +218,7 @@
                         />
                         <span>Email notifications</span>
                       </label>
-                      <label data-checkbox>
+                      <label checkbox>
                         <input
                           type="checkbox"
                           name="notifications"
@@ -226,7 +226,7 @@
                         />
                         <span>SMS notifications</span>
                       </label>
-                      <label data-checkbox>
+                      <label checkbox>
                         <input
                           type="checkbox"
                           name="notifications"
@@ -239,18 +239,18 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;fieldset data-checkbox-group&gt;
+<code>&lt;fieldset checkbox-group&gt;
   &lt;legend&gt;Notification preferences&lt;/legend&gt;
-  &lt;label data-checkbox&gt;
+  &lt;label checkbox&gt;
     &lt;input type="checkbox" name="notifications" value="email" checked /&gt;
     &lt;span&gt;Email notifications&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-checkbox&gt;
+  &lt;label checkbox&gt;
     &lt;input type="checkbox" name="notifications" value="sms" /&gt;
     &lt;span&gt;SMS notifications&lt;/span&gt;
   &lt;/label&gt;
@@ -258,22 +258,22 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Horizontal Group</h3>
                 <p>
                   Add <code>data-checkbox-group="horizontal"</code> for inline
                   layout.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <fieldset data-checkbox-group="horizontal">
+                <div demo-container>
+                  <div demo-stage>
+                    <fieldset checkbox-group="horizontal">
                       <legend>Select interests</legend>
-                      <label data-checkbox>
+                      <label checkbox>
                         <input type="checkbox" name="interests" value="tech" />
                         <span>Technology</span>
                       </label>
-                      <label data-checkbox>
+                      <label checkbox>
                         <input
                           type="checkbox"
                           name="interests"
@@ -281,7 +281,7 @@
                         />
                         <span>Design</span>
                       </label>
-                      <label data-checkbox>
+                      <label checkbox>
                         <input
                           type="checkbox"
                           name="interests"
@@ -293,14 +293,14 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;fieldset data-checkbox-group="horizontal"&gt;
+<code>&lt;fieldset checkbox-group="horizontal"&gt;
   &lt;legend&gt;Select interests&lt;/legend&gt;
-  &lt;label data-checkbox&gt;
+  &lt;label checkbox&gt;
     &lt;input type="checkbox" name="interests" value="tech" /&gt;
     &lt;span&gt;Technology&lt;/span&gt;
   &lt;/label&gt;
@@ -309,55 +309,55 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Disabled State</h3>
                 <p>
                   Add the native <code>disabled</code> attribute to the input.
                 </p>
 
-                <div data-demo-container>
+                <div demo-container>
                   <div
-                    data-demo-stage
+                    demo-stage
                     style="display: flex; flex-direction: column; gap: 0.5rem"
                   >
-                    <label data-checkbox>
+                    <label checkbox>
                       <input type="checkbox" disabled />
                       <span>Disabled unchecked</span>
                     </label>
-                    <label data-checkbox>
+                    <label checkbox>
                       <input type="checkbox" disabled checked />
                       <span>Disabled checked</span>
                     </label>
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;label data-checkbox&gt;
+<code>&lt;label checkbox&gt;
   &lt;input type="checkbox" disabled /&gt;
   &lt;span&gt;Disabled unchecked&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-checkbox&gt;
+&lt;label checkbox&gt;
   &lt;input type="checkbox" disabled checked /&gt;
   &lt;span&gt;Disabled checked&lt;/span&gt;
 &lt;/label&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Indeterminate State</h3>
                 <p>
                   Set via JavaScript: <code>checkbox.indeterminate =
                     true</code>. Useful for "select all" patterns.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <label data-checkbox>
+                <div demo-container>
+                  <div demo-stage>
+                    <label checkbox>
                       <input type="checkbox" id="indeterminate-demo" />
                       <span>Select all items</span>
                     </label>
@@ -369,12 +369,12 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;label data-checkbox&gt;
+<code>&lt;label checkbox&gt;
   &lt;input type="checkbox" id="select-all" /&gt;
   &lt;span&gt;Select all items&lt;/span&gt;
 &lt;/label&gt;
@@ -386,11 +386,11 @@
               </article>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
               <h3>Data Attributes</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -400,7 +400,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-checkbox</td>
+                    <td required>data-checkbox</td>
                     <td>Label</td>
                     <td>Required. Wraps the checkbox input and label text.</td>
                   </tr>
@@ -415,7 +415,7 @@
               </table>
             </section>
 
-            <section id="accessibility" data-docs-section>
+            <section id="accessibility" docs-section>
               <h2>Accessibility</h2>
               <ul>
                 <li>
@@ -431,12 +431,12 @@
               </ul>
             </section>
 
-            <nav data-docs-nav>
-              <a href="select.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="select.html" nav-prev>
                 <span>Previous</span>
                 <strong>Select</strong>
               </a>
-              <a href="radio.html" data-nav-next>
+              <a href="radio.html" nav-next>
                 <span>Next</span>
                 <strong>Radio</strong>
               </a>

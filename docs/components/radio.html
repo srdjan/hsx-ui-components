@@ -30,40 +30,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -141,29 +141,29 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="radio.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Radio</span>
               </div>
-              <h1>Radio <span data-status-badge="stable">Stable</span></h1>
+              <h1>Radio <span status-badge="stable">Stable</span></h1>
               <p>
                 Custom radio buttons for single-selection from a set of options.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
-                <div data-demo-stage>
-                  <fieldset data-radio-group>
+              <div demo-container>
+                <div demo-stage>
+                  <fieldset radio-group>
                     <legend>Payment method</legend>
-                    <label data-radio>
+                    <label radio>
                       <input
                         type="radio"
                         name="demo-payment"
@@ -172,11 +172,11 @@
                       />
                       <span>Credit Card</span>
                     </label>
-                    <label data-radio>
+                    <label radio>
                       <input type="radio" name="demo-payment" value="paypal" />
                       <span>PayPal</span>
                     </label>
-                    <label data-radio>
+                    <label radio>
                       <input type="radio" name="demo-payment" value="bank" />
                       <span>Bank Transfer</span>
                     </label>
@@ -184,22 +184,22 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;fieldset data-radio-group&gt;
+<code>&lt;fieldset radio-group&gt;
   &lt;legend&gt;Payment method&lt;/legend&gt;
-  &lt;label data-radio&gt;
+  &lt;label radio&gt;
     &lt;input type="radio" name="payment" value="card" checked /&gt;
     &lt;span&gt;Credit Card&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-radio&gt;
+  &lt;label radio&gt;
     &lt;input type="radio" name="payment" value="paypal" /&gt;
     &lt;span&gt;PayPal&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-radio&gt;
+  &lt;label radio&gt;
     &lt;input type="radio" name="payment" value="bank" /&gt;
     &lt;span&gt;Bank Transfer&lt;/span&gt;
   &lt;/label&gt;
@@ -207,29 +207,29 @@
               </details>
             </section>
 
-            <section id="variations" data-docs-section>
+            <section id="variations" docs-section>
               <h2>Variations</h2>
 
-              <article data-variation>
+              <article variation>
                 <h3>Horizontal Layout</h3>
                 <p>
                   Add <code>data-radio-group="horizontal"</code> for inline
                   layout.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <fieldset data-radio-group="horizontal">
+                <div demo-container>
+                  <div demo-stage>
+                    <fieldset radio-group="horizontal">
                       <legend>Size</legend>
-                      <label data-radio>
+                      <label radio>
                         <input type="radio" name="size" value="sm" />
                         <span>Small</span>
                       </label>
-                      <label data-radio>
+                      <label radio>
                         <input type="radio" name="size" value="md" checked />
                         <span>Medium</span>
                       </label>
-                      <label data-radio>
+                      <label radio>
                         <input type="radio" name="size" value="lg" />
                         <span>Large</span>
                       </label>
@@ -237,22 +237,22 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;fieldset data-radio-group="horizontal"&gt;
+<code>&lt;fieldset radio-group="horizontal"&gt;
   &lt;legend&gt;Size&lt;/legend&gt;
-  &lt;label data-radio&gt;
+  &lt;label radio&gt;
     &lt;input type="radio" name="size" value="sm" /&gt;
     &lt;span&gt;Small&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-radio&gt;
+  &lt;label radio&gt;
     &lt;input type="radio" name="size" value="md" checked /&gt;
     &lt;span&gt;Medium&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-radio&gt;
+  &lt;label radio&gt;
     &lt;input type="radio" name="size" value="lg" /&gt;
     &lt;span&gt;Large&lt;/span&gt;
   &lt;/label&gt;
@@ -260,25 +260,25 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Disabled State</h3>
                 <p>
                   Add the native <code>disabled</code> attribute to the input.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <fieldset data-radio-group>
+                <div demo-container>
+                  <div demo-stage>
+                    <fieldset radio-group>
                       <legend>Subscription</legend>
-                      <label data-radio>
+                      <label radio>
                         <input type="radio" name="sub" value="free" checked />
                         <span>Free</span>
                       </label>
-                      <label data-radio>
+                      <label radio>
                         <input type="radio" name="sub" value="pro" disabled />
                         <span>Pro (Coming soon)</span>
                       </label>
-                      <label data-radio>
+                      <label radio>
                         <input
                           type="radio"
                           name="sub"
@@ -291,48 +291,48 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;label data-radio&gt;
+<code>&lt;label radio&gt;
   &lt;input type="radio" name="plan" value="pro" disabled /&gt;
   &lt;span&gt;Pro (Coming soon)&lt;/span&gt;
 &lt;/label&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Standalone Radio</h3>
                 <p>You can use individual radios without a fieldset group.</p>
 
-                <div data-demo-container>
+                <div demo-container>
                   <div
-                    data-demo-stage
+                    demo-stage
                     style="display: flex; flex-direction: column; gap: 0.5rem"
                   >
-                    <label data-radio>
+                    <label radio>
                       <input type="radio" name="standalone" value="yes" />
                       <span>Yes, I agree to the terms</span>
                     </label>
-                    <label data-radio>
+                    <label radio>
                       <input type="radio" name="standalone" value="no" />
                       <span>No, I do not agree</span>
                     </label>
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;label data-radio&gt;
+<code>&lt;label radio&gt;
   &lt;input type="radio" name="agreement" value="yes" /&gt;
   &lt;span&gt;Yes, I agree to the terms&lt;/span&gt;
 &lt;/label&gt;
-&lt;label data-radio&gt;
+&lt;label radio&gt;
   &lt;input type="radio" name="agreement" value="no" /&gt;
   &lt;span&gt;No, I do not agree&lt;/span&gt;
 &lt;/label&gt;</code></pre>
@@ -340,11 +340,11 @@
               </article>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
               <h3>Data Attributes</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -354,7 +354,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-radio</td>
+                    <td required>data-radio</td>
                     <td>Label</td>
                     <td>Required. Wraps the radio input and label text.</td>
                   </tr>
@@ -369,7 +369,7 @@
               </table>
             </section>
 
-            <section id="accessibility" data-docs-section>
+            <section id="accessibility" docs-section>
               <h2>Accessibility</h2>
               <ul>
                 <li>
@@ -385,12 +385,12 @@
               </ul>
             </section>
 
-            <nav data-docs-nav>
-              <a href="checkbox.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="checkbox.html" nav-prev>
                 <span>Previous</span>
                 <strong>Checkbox</strong>
               </a>
-              <a href="toggle.html" data-nav-next>
+              <a href="toggle.html" nav-next>
                 <span>Next</span>
                 <strong>Toggle</strong>
               </a>

@@ -4,19 +4,19 @@
      Multi-line text input fields with labels and validation states.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  [data-textarea] {
+  [textarea] {
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
   }
 
-  [data-textarea] > label {
+  [textarea] > label {
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--text-default);
   }
 
-  [data-textarea] textarea {
+  [textarea] textarea {
     min-height: 6rem;
     padding: 0.625rem 0.875rem;
     border: 1px solid var(--border-default);
@@ -30,11 +30,11 @@
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
 
-  [data-textarea] textarea::placeholder {
+  [textarea] textarea::placeholder {
     color: var(--text-muted);
   }
 
-  [data-textarea] textarea:focus {
+  [textarea] textarea:focus {
     outline: none;
     border-color: var(--color-link);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 20%, transparent);
@@ -42,7 +42,7 @@
 
   /* Smaller textareas on larger screens */
   @media (min-width: 600px) {
-    [data-textarea] textarea {
+    [textarea] textarea {
       padding: 0.5rem 0.75rem;
       font-size: 0.9rem;
     }
@@ -52,15 +52,15 @@
      Resize Variants
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-textarea="none"] textarea {
+  [textarea="none"] textarea {
     resize: none;
   }
 
-  [data-textarea="horizontal"] textarea {
+  [textarea="horizontal"] textarea {
     resize: horizontal;
   }
 
-  [data-textarea="both"] textarea {
+  [textarea="both"] textarea {
     resize: both;
   }
 
@@ -69,15 +69,15 @@
      ───────────────────────────────────────────────────────────────────────────── */
 
   /* Invalid state */
-  [data-textarea]:has(:user-invalid) textarea {
+  [textarea]:has(:user-invalid) textarea {
     border-color: var(--color-negative);
   }
 
-  [data-textarea]:has(:user-invalid) textarea:focus {
+  [textarea]:has(:user-invalid) textarea:focus {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-negative) 20%, transparent);
   }
 
-  [data-textarea-error] {
+  [textarea-error] {
     color: var(--color-negative);
     font-size: 0.8125rem;
     display: flex;
@@ -85,7 +85,7 @@
     gap: 0.25rem;
   }
 
-  [data-textarea-error]::before {
+  [textarea-error]::before {
     content: "!";
     display: inline-flex;
     align-items: center;
@@ -101,11 +101,11 @@
   }
 
   /* Valid state */
-  [data-textarea]:has(:user-valid) textarea {
+  [textarea]:has(:user-valid) textarea {
     border-color: var(--color-positive);
   }
 
-  [data-textarea]:has(:user-valid) textarea:focus {
+  [textarea]:has(:user-valid) textarea:focus {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-positive) 20%, transparent);
   }
 
@@ -113,11 +113,11 @@
      Disabled State
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-textarea]:has(:disabled) {
+  [textarea]:has(:disabled) {
     opacity: 0.5;
   }
 
-  [data-textarea]:has(:disabled) textarea {
+  [textarea]:has(:disabled) textarea {
     cursor: not-allowed;
     resize: none;
     background: color-mix(in srgb, var(--color-canvas) 95%, var(--color-ink));
@@ -127,13 +127,13 @@
      Helper Text
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-textarea-hint] {
+  [textarea-hint] {
     color: var(--text-muted);
     font-size: 0.8125rem;
   }
 
   /* Character count */
-  [data-textarea-count] {
+  [textarea-count] {
     color: var(--text-muted);
     font-size: 0.75rem;
     text-align: right;

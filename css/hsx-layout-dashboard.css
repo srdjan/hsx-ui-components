@@ -6,7 +6,7 @@
 
 @layer components {
   /* ===== Dashboard Grid Container ===== */
-  [data-dashboard] {
+  [dashboard] {
     --dashboard-min-col: 18rem;
     --dashboard-gap: var(--space-md);
     --dashboard-padding: var(--space-md);
@@ -21,7 +21,7 @@
   }
 
   /* ===== Dashboard Item ===== */
-  [data-dashboard-item] {
+  [dashboard-item] {
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -32,7 +32,7 @@
   }
 
   /* ===== Item Header - use <header> element ===== */
-  [data-dashboard-item] > header {
+  [dashboard-item] > header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -44,14 +44,14 @@
   }
 
   /* ===== Item Body - middle content ===== */
-  [data-dashboard-item] > :not(header):not(footer) {
+  [dashboard-item] > :not(header):not(footer) {
     flex: 1 1 auto;
     padding: var(--space-md);
     overflow: auto;
   }
 
   /* ===== Item Footer - use <footer> element ===== */
-  [data-dashboard-item] > footer {
+  [dashboard-item] > footer {
     display: flex;
     align-items: center;
     gap: var(--space-sm);
@@ -62,95 +62,95 @@
   }
 
   /* ===== Span Variants ===== */
-  [data-dashboard-item="span-2"] {
+  [dashboard-item="span-2"] {
     grid-column: span 2;
   }
 
-  [data-dashboard-item="span-3"] {
+  [dashboard-item="span-3"] {
     grid-column: span 3;
   }
 
-  [data-dashboard-item="span-full"] {
+  [dashboard-item="span-full"] {
     grid-column: 1 / -1;
   }
 
   /* Row span variants */
-  [data-dashboard-item="span-row-2"] {
+  [dashboard-item="span-row-2"] {
     grid-row: span 2;
   }
 
-  [data-dashboard-item="span-row-3"] {
+  [dashboard-item="span-row-3"] {
     grid-row: span 3;
   }
 
   /* Combined span (2x2 widget) */
-  [data-dashboard-item="span-2x2"] {
+  [dashboard-item="span-2x2"] {
     grid-column: span 2;
     grid-row: span 2;
   }
 
   /* ===== Fixed Column Variants ===== */
-  [data-dashboard="cols-2"] {
+  [dashboard="cols-2"] {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  [data-dashboard="cols-3"] {
+  [dashboard="cols-3"] {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  [data-dashboard="cols-4"] {
+  [dashboard="cols-4"] {
     grid-template-columns: repeat(4, 1fr);
   }
 
   /* ===== Compact Variant ===== */
-  [data-dashboard="compact"] {
+  [dashboard="compact"] {
     --dashboard-min-col: 14rem;
     --dashboard-gap: var(--space-sm);
     --dashboard-padding: var(--space-sm);
   }
 
-  [data-dashboard="compact"] [data-dashboard-item] > header {
+  [dashboard="compact"] [dashboard-item] > header {
     padding: var(--space-xs) var(--space-sm);
   }
 
-  [data-dashboard="compact"] [data-dashboard-item] > :not(header):not(footer) {
+  [dashboard="compact"] [dashboard-item] > :not(header):not(footer) {
     padding: var(--space-sm);
   }
 
-  [data-dashboard="compact"] [data-dashboard-item] > footer {
+  [dashboard="compact"] [dashboard-item] > footer {
     padding: var(--space-xs) var(--space-sm);
   }
 
   /* ===== Dense Variant (tighter grid) ===== */
-  [data-dashboard="dense"] {
+  [dashboard="dense"] {
     grid-auto-flow: dense;
   }
 
   /* ===== Masonry-like Variant ===== */
-  [data-dashboard="masonry"] {
+  [dashboard="masonry"] {
     grid-template-rows: masonry;
   }
 
   /* Fallback for browsers without masonry support */
   @supports not (grid-template-rows: masonry) {
-    [data-dashboard="masonry"] {
+    [dashboard="masonry"] {
       align-items: start;
     }
   }
 
   /* ===== Flush Variant (no padding) ===== */
-  [data-dashboard="flush"] {
+  [dashboard="flush"] {
     --dashboard-padding: 0;
   }
 
   /* ===== Borderless Item Variant ===== */
-  [data-dashboard-item="borderless"] {
+  [dashboard-item="borderless"] {
     border: none;
     background: transparent;
   }
 
   /* ===== Elevated Item Variant ===== */
-  [data-dashboard-item="elevated"] {
+  [dashboard-item="elevated"] {
     border: none;
     box-shadow:
       0 1px 3px oklch(0% 0 0 / 0.1),
@@ -158,7 +158,7 @@
   }
 
   /* ===== Stat Card Variant ===== */
-  [data-dashboard-stat] {
+  [dashboard-stat] {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
@@ -168,7 +168,7 @@
     border-radius: var(--radius-md);
   }
 
-  [data-dashboard-stat-label] {
+  [dashboard-stat-label] {
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--text-secondary);
@@ -176,14 +176,14 @@
     letter-spacing: 0.025em;
   }
 
-  [data-dashboard-stat-value] {
+  [dashboard-stat-value] {
     font-size: 1.75rem;
     font-weight: 700;
     line-height: 1.2;
     color: var(--color-ink);
   }
 
-  [data-dashboard-stat-trend] {
+  [dashboard-stat-trend] {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
@@ -191,22 +191,22 @@
     font-weight: 500;
   }
 
-  [data-dashboard-stat-trend="up"] {
+  [dashboard-stat-trend="up"] {
     color: var(--color-success, oklch(65% 0.2 145));
   }
 
-  [data-dashboard-stat-trend="down"] {
+  [dashboard-stat-trend="down"] {
     color: var(--color-danger, oklch(65% 0.25 25));
   }
 
   /* ===== Responsive: Single Column on Mobile ===== */
   @container dashboard (max-width: 30rem) {
-    [data-dashboard] {
+    [dashboard] {
       grid-template-columns: 1fr;
     }
 
     /* Reset spans on mobile using attribute substring match */
-    [data-dashboard-item^="span"] {
+    [dashboard-item^="span"] {
       grid-column: span 1;
       grid-row: span 1;
     }
@@ -214,19 +214,19 @@
 
   /* ===== Responsive: Fixed Columns Fallback ===== */
   @container dashboard (max-width: 40rem) {
-    :is([data-dashboard="cols-3"], [data-dashboard="cols-4"]) {
+    :is([dashboard="cols-3"], [dashboard="cols-4"]) {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @container dashboard (max-width: 30rem) {
-    [data-dashboard^="cols"] {
+    [dashboard^="cols"] {
       grid-template-columns: 1fr;
     }
   }
 
   /* ===== Loading State ===== */
-  [data-dashboard-item][data-loading] > :not(header):not(footer) {
+  [dashboard-item][data-loading] > :not(header):not(footer) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -235,7 +235,7 @@
   }
 
   /* ===== Empty State ===== */
-  [data-dashboard-empty] {
+  [dashboard-empty] {
     grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
@@ -248,11 +248,11 @@
   }
 
   /* ===== Sortable Item Indicator ===== */
-  [data-dashboard-item][data-draggable] > header {
+  [dashboard-item][draggable] > header {
     cursor: grab;
   }
 
-  [data-dashboard-item][data-dragging] {
+  [dashboard-item][data-dragging] {
     opacity: 0.5;
     outline: 2px dashed var(--color-link);
   }

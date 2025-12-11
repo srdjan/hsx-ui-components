@@ -30,40 +30,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -141,56 +141,56 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="tabs.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Tabs</span>
               </div>
-              <h1>Tabs <span data-status-badge="stable">Stable</span></h1>
+              <h1>Tabs <span status-badge="stable">Stable</span></h1>
               <p>
                 CSS-only tab navigation using radio buttons and the :has()
                 selector.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
-                <div data-demo-stage>
-                  <div data-tabs>
-                    <div data-tab-list role="tablist">
-                      <label data-tab="1">
+              <div demo-container>
+                <div demo-stage>
+                  <div tabs>
+                    <div tab-list role="tablist">
+                      <label tab="1">
                         <input type="radio" name="demo-tabs" checked />
                         Overview
                       </label>
-                      <label data-tab="2">
+                      <label tab="2">
                         <input type="radio" name="demo-tabs" />
                         Features
                       </label>
-                      <label data-tab="3">
+                      <label tab="3">
                         <input type="radio" name="demo-tabs" />
                         Pricing
                       </label>
                     </div>
-                    <div data-tab-panels>
-                      <div data-tab-panel="1" role="tabpanel">
+                    <div tab-panels>
+                      <div tab-panel="1" role="tabpanel">
                         <p>
                           Welcome to the overview tab. This content is shown
                           when the first tab is selected.
                         </p>
                       </div>
-                      <div data-tab-panel="2" role="tabpanel">
+                      <div tab-panel="2" role="tabpanel">
                         <p>
                           Explore our features. This panel appears when the
                           Features tab is active.
                         </p>
                       </div>
-                      <div data-tab-panel="3" role="tabpanel">
+                      <div tab-panel="3" role="tabpanel">
                         <p>
                           View pricing options. This is the content for the
                           Pricing tab.
@@ -201,34 +201,34 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;div data-tabs&gt;
-  &lt;div data-tab-list role="tablist"&gt;
-    &lt;label data-tab="1"&gt;
+<code>&lt;div tabs&gt;
+  &lt;div tab-list role="tablist"&gt;
+    &lt;label tab="1"&gt;
       &lt;input type="radio" name="tabs" checked /&gt;
       Overview
     &lt;/label&gt;
-    &lt;label data-tab="2"&gt;
+    &lt;label tab="2"&gt;
       &lt;input type="radio" name="tabs" /&gt;
       Features
     &lt;/label&gt;
-    &lt;label data-tab="3"&gt;
+    &lt;label tab="3"&gt;
       &lt;input type="radio" name="tabs" /&gt;
       Pricing
     &lt;/label&gt;
   &lt;/div&gt;
-  &lt;div data-tab-panels&gt;
-    &lt;div data-tab-panel="1" role="tabpanel"&gt;
+  &lt;div tab-panels&gt;
+    &lt;div tab-panel="1" role="tabpanel"&gt;
       &lt;p&gt;Overview content...&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div data-tab-panel="2" role="tabpanel"&gt;
+    &lt;div tab-panel="2" role="tabpanel"&gt;
       &lt;p&gt;Features content...&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div data-tab-panel="3" role="tabpanel"&gt;
+    &lt;div tab-panel="3" role="tabpanel"&gt;
       &lt;p&gt;Pricing content...&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -236,41 +236,41 @@
               </details>
             </section>
 
-            <section id="variations" data-docs-section>
+            <section id="variations" docs-section>
               <h2>Variations</h2>
 
-              <article data-variation>
+              <article variation>
                 <h3>Boxed Tabs</h3>
                 <p>
                   Use <code>data-tabs="boxed"</code> for a segmented control
                   style.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <div data-tabs="boxed">
-                      <div data-tab-list role="tablist">
-                        <label data-tab="1">
+                <div demo-container>
+                  <div demo-stage>
+                    <div tabs="boxed">
+                      <div tab-list role="tablist">
+                        <label tab="1">
                           <input type="radio" name="boxed-tabs" checked />
                           Day
                         </label>
-                        <label data-tab="2">
+                        <label tab="2">
                           <input type="radio" name="boxed-tabs" />
                           Week
                         </label>
-                        <label data-tab="3">
+                        <label tab="3">
                           <input type="radio" name="boxed-tabs" />
                           Month
                         </label>
                       </div>
-                      <div data-tab-panels>
-                        <div data-tab-panel="1" role="tabpanel">
+                      <div tab-panels>
+                        <div tab-panel="1" role="tabpanel">
                           <p>Daily view selected.</p>
                         </div>
-                        <div data-tab-panel="2" role="tabpanel">
+                        <div tab-panel="2" role="tabpanel">
                           <p>Weekly view selected.</p>
                         </div>
-                        <div data-tab-panel="3" role="tabpanel">
+                        <div tab-panel="3" role="tabpanel">
                           <p>Monthly view selected.</p>
                         </div>
                       </div>
@@ -278,22 +278,22 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-tabs="boxed"&gt;
-  &lt;div data-tab-list role="tablist"&gt;
-    &lt;label data-tab="1"&gt;
+<code>&lt;div tabs="boxed"&gt;
+  &lt;div tab-list role="tablist"&gt;
+    &lt;label tab="1"&gt;
       &lt;input type="radio" name="view" checked /&gt;
       Day
     &lt;/label&gt;
-    &lt;label data-tab="2"&gt;
+    &lt;label tab="2"&gt;
       &lt;input type="radio" name="view" /&gt;
       Week
     &lt;/label&gt;
-    &lt;label data-tab="3"&gt;
+    &lt;label tab="3"&gt;
       &lt;input type="radio" name="view" /&gt;
       Month
     &lt;/label&gt;
@@ -303,38 +303,38 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Pill Tabs</h3>
                 <p>
                   Use <code>data-tabs="pills"</code> for rounded pill-style
                   tabs.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <div data-tabs="pills">
-                      <div data-tab-list role="tablist">
-                        <label data-tab="1">
+                <div demo-container>
+                  <div demo-stage>
+                    <div tabs="pills">
+                      <div tab-list role="tablist">
+                        <label tab="1">
                           <input type="radio" name="pills-tabs" checked />
                           All
                         </label>
-                        <label data-tab="2">
+                        <label tab="2">
                           <input type="radio" name="pills-tabs" />
                           Active
                         </label>
-                        <label data-tab="3">
+                        <label tab="3">
                           <input type="radio" name="pills-tabs" />
                           Completed
                         </label>
                       </div>
-                      <div data-tab-panels>
-                        <div data-tab-panel="1" role="tabpanel">
+                      <div tab-panels>
+                        <div tab-panel="1" role="tabpanel">
                           <p>Showing all items.</p>
                         </div>
-                        <div data-tab-panel="2" role="tabpanel">
+                        <div tab-panel="2" role="tabpanel">
                           <p>Showing active items only.</p>
                         </div>
-                        <div data-tab-panel="3" role="tabpanel">
+                        <div tab-panel="3" role="tabpanel">
                           <p>Showing completed items only.</p>
                         </div>
                       </div>
@@ -342,14 +342,14 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-tabs="pills"&gt;
-  &lt;div data-tab-list role="tablist"&gt;
-    &lt;label data-tab="1"&gt;
+<code>&lt;div tabs="pills"&gt;
+  &lt;div tab-list role="tablist"&gt;
+    &lt;label tab="1"&gt;
       &lt;input type="radio" name="filter" checked /&gt;
       All
     &lt;/label&gt;
@@ -360,38 +360,38 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Vertical Tabs</h3>
                 <p>
                   Use <code>data-tabs="vertical"</code> for side navigation
                   style.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <div data-tabs="vertical">
-                      <div data-tab-list role="tablist">
-                        <label data-tab="1">
+                <div demo-container>
+                  <div demo-stage>
+                    <div tabs="vertical">
+                      <div tab-list role="tablist">
+                        <label tab="1">
                           <input type="radio" name="vertical-tabs" checked />
                           Profile
                         </label>
-                        <label data-tab="2">
+                        <label tab="2">
                           <input type="radio" name="vertical-tabs" />
                           Settings
                         </label>
-                        <label data-tab="3">
+                        <label tab="3">
                           <input type="radio" name="vertical-tabs" />
                           Notifications
                         </label>
                       </div>
-                      <div data-tab-panels>
-                        <div data-tab-panel="1" role="tabpanel">
+                      <div tab-panels>
+                        <div tab-panel="1" role="tabpanel">
                           <p>Edit your profile information here.</p>
                         </div>
-                        <div data-tab-panel="2" role="tabpanel">
+                        <div tab-panel="2" role="tabpanel">
                           <p>Configure your application settings.</p>
                         </div>
-                        <div data-tab-panel="3" role="tabpanel">
+                        <div tab-panel="3" role="tabpanel">
                           <p>Manage your notification preferences.</p>
                         </div>
                       </div>
@@ -399,18 +399,18 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-tabs="vertical"&gt;
-  &lt;div data-tab-list role="tablist"&gt;
-    &lt;label data-tab="1"&gt;
+<code>&lt;div tabs="vertical"&gt;
+  &lt;div tab-list role="tablist"&gt;
+    &lt;label tab="1"&gt;
       &lt;input type="radio" name="settings" checked /&gt;
       Profile
     &lt;/label&gt;
-    &lt;label data-tab="2"&gt;
+    &lt;label tab="2"&gt;
       &lt;input type="radio" name="settings" /&gt;
       Settings
     &lt;/label&gt;
@@ -421,38 +421,38 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Full Width Tabs</h3>
                 <p>
                   Use <code>data-tab-list="full"</code> to stretch tabs across
                   the container.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <div data-tabs>
-                      <div data-tab-list="full" role="tablist">
-                        <label data-tab="1">
+                <div demo-container>
+                  <div demo-stage>
+                    <div tabs>
+                      <div tab-list="full" role="tablist">
+                        <label tab="1">
                           <input type="radio" name="full-tabs" checked />
                           Tab One
                         </label>
-                        <label data-tab="2">
+                        <label tab="2">
                           <input type="radio" name="full-tabs" />
                           Tab Two
                         </label>
-                        <label data-tab="3">
+                        <label tab="3">
                           <input type="radio" name="full-tabs" />
                           Tab Three
                         </label>
                       </div>
-                      <div data-tab-panels>
-                        <div data-tab-panel="1" role="tabpanel">
+                      <div tab-panels>
+                        <div tab-panel="1" role="tabpanel">
                           <p>First tab panel content.</p>
                         </div>
-                        <div data-tab-panel="2" role="tabpanel">
+                        <div tab-panel="2" role="tabpanel">
                           <p>Second tab panel content.</p>
                         </div>
-                        <div data-tab-panel="3" role="tabpanel">
+                        <div tab-panel="3" role="tabpanel">
                           <p>Third tab panel content.</p>
                         </div>
                       </div>
@@ -460,13 +460,13 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-tabs&gt;
-  &lt;div data-tab-list="full" role="tablist"&gt;
+<code>&lt;div tabs&gt;
+  &lt;div tab-list="full" role="tablist"&gt;
     ...
   &lt;/div&gt;
   ...
@@ -474,44 +474,44 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>With Icons and Badges</h3>
                 <p>
                   Add icons using <code>data-icon</code> and counts using <code
                   >data-badge</code>.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <div data-tabs>
-                      <div data-tab-list role="tablist">
-                        <label data-tab="1">
+                <div demo-container>
+                  <div demo-stage>
+                    <div tabs>
+                      <div tab-list role="tablist">
+                        <label tab="1">
                           <input type="radio" name="icon-tabs" checked />
-                          <span data-icon aria-hidden="true">&#128172;</span>
+                          <span icon aria-hidden="true">&#128172;</span>
                           Messages
-                          <span data-badge>5</span>
+                          <span badge>5</span>
                         </label>
-                        <label data-tab="2">
+                        <label tab="2">
                           <input type="radio" name="icon-tabs" />
-                          <span data-icon aria-hidden="true">&#128276;</span>
+                          <span icon aria-hidden="true">&#128276;</span>
                           Alerts
-                          <span data-badge>12</span>
+                          <span badge>12</span>
                         </label>
-                        <label data-tab="3">
+                        <label tab="3">
                           <input type="radio" name="icon-tabs" />
-                          <span data-icon aria-hidden="true"
+                          <span icon aria-hidden="true"
                           >&#9881;&#65039;</span>
                           Settings
                         </label>
                       </div>
-                      <div data-tab-panels>
-                        <div data-tab-panel="1" role="tabpanel">
+                      <div tab-panels>
+                        <div tab-panel="1" role="tabpanel">
                           <p>You have 5 unread messages.</p>
                         </div>
-                        <div data-tab-panel="2" role="tabpanel">
+                        <div tab-panel="2" role="tabpanel">
                           <p>12 alerts require your attention.</p>
                         </div>
-                        <div data-tab-panel="3" role="tabpanel">
+                        <div tab-panel="3" role="tabpanel">
                           <p>Configure your settings here.</p>
                         </div>
                       </div>
@@ -519,51 +519,51 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;label data-tab="1"&gt;
+<code>&lt;label tab="1"&gt;
   &lt;input type="radio" name="tabs" checked /&gt;
-  &lt;span data-icon aria-hidden="true"&gt;&amp;#128172;&lt;/span&gt;
+  &lt;span icon aria-hidden="true"&gt;&amp;#128172;&lt;/span&gt;
   Messages
-  &lt;span data-badge&gt;5&lt;/span&gt;
+  &lt;span badge&gt;5&lt;/span&gt;
 &lt;/label&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Disabled Tab</h3>
                 <p>
                   Add <code>disabled</code> to the radio input to disable a tab.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <div data-tabs>
-                      <div data-tab-list role="tablist">
-                        <label data-tab="1">
+                <div demo-container>
+                  <div demo-stage>
+                    <div tabs>
+                      <div tab-list role="tablist">
+                        <label tab="1">
                           <input type="radio" name="disabled-tabs" checked />
                           Available
                         </label>
-                        <label data-tab="2">
+                        <label tab="2">
                           <input type="radio" name="disabled-tabs" disabled />
                           Coming Soon
                         </label>
-                        <label data-tab="3">
+                        <label tab="3">
                           <input type="radio" name="disabled-tabs" />
                           Beta
                         </label>
                       </div>
-                      <div data-tab-panels>
-                        <div data-tab-panel="1" role="tabpanel">
+                      <div tab-panels>
+                        <div tab-panel="1" role="tabpanel">
                           <p>This feature is available now.</p>
                         </div>
-                        <div data-tab-panel="2" role="tabpanel">
+                        <div tab-panel="2" role="tabpanel">
                           <p>This tab is disabled.</p>
                         </div>
-                        <div data-tab-panel="3" role="tabpanel">
+                        <div tab-panel="3" role="tabpanel">
                           <p>Beta features content.</p>
                         </div>
                       </div>
@@ -571,12 +571,12 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;label data-tab="2"&gt;
+<code>&lt;label tab="2"&gt;
   &lt;input type="radio" name="tabs" disabled /&gt;
   Coming Soon
 &lt;/label&gt;</code></pre>
@@ -584,11 +584,11 @@
               </article>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
               <h3>Data Attributes</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -598,14 +598,14 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-tabs</td>
+                    <td required>data-tabs</td>
                     <td>Container</td>
                     <td>
                       Required. Values: (none), "boxed", "pills", "vertical".
                     </td>
                   </tr>
                   <tr>
-                    <td data-required>data-tab-list</td>
+                    <td required>data-tab-list</td>
                     <td>Div</td>
                     <td>
                       Required. Container for tab buttons. Values: (none), "sm",
@@ -613,19 +613,19 @@
                     </td>
                   </tr>
                   <tr>
-                    <td data-required>data-tab</td>
+                    <td required>data-tab</td>
                     <td>Label</td>
                     <td>
                       Required. Value must match corresponding panel (1-6).
                     </td>
                   </tr>
                   <tr>
-                    <td data-required>data-tab-panels</td>
+                    <td required>data-tab-panels</td>
                     <td>Div</td>
                     <td>Required. Container for tab panel content.</td>
                   </tr>
                   <tr>
-                    <td data-required>data-tab-panel</td>
+                    <td required>data-tab-panel</td>
                     <td>Div</td>
                     <td>Required. Value must match corresponding tab (1-6).</td>
                   </tr>
@@ -643,7 +643,7 @@
               </table>
             </section>
 
-            <section id="how-it-works" data-docs-section>
+            <section id="how-it-works" docs-section>
               <h2>How It Works</h2>
               <p>
                 This component uses CSS-only tab switching with radio buttons
@@ -671,7 +671,7 @@
               </p>
             </section>
 
-            <section id="accessibility" data-docs-section>
+            <section id="accessibility" docs-section>
               <h2>Accessibility</h2>
               <ul>
                 <li>Uses native radio inputs for keyboard navigation</li>
@@ -688,12 +688,12 @@
               </ul>
             </section>
 
-            <nav data-docs-nav>
-              <a href="spinner.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="spinner.html" nav-prev>
                 <span>Previous</span>
                 <strong>Spinner</strong>
               </a>
-              <a href="breadcrumb.html" data-nav-next>
+              <a href="breadcrumb.html" nav-next>
                 <span>Next</span>
                 <strong>Breadcrumb</strong>
               </a>

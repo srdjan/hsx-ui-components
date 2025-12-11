@@ -7,8 +7,8 @@
 
   /* Topbar - targets header preceding layout */
 
-  [data-layout] ~ header,
-  header:has(+ [data-layout]),
+  [layout] ~ header,
+  header:has(+ [layout]),
   body > header:first-child {
     display: flex;
     align-items: center;
@@ -53,7 +53,7 @@
 
   /* Layout - Mobile first (stacked) */
 
-  [data-layout] {
+  [layout] {
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
@@ -69,7 +69,7 @@
   }
 
   @media (min-width: 800px) {
-    [data-layout] {
+    [layout] {
       flex-direction: row;
       align-items: flex-start;
       gap: var(--inline-space);
@@ -86,7 +86,7 @@
 
   /* Sidebar - Mobile: overlay panel */
 
-  [data-layout] > aside {
+  [layout] > aside {
     --sidebar-width: min(85vw, 32ch);
     position: fixed;
     left: 0;
@@ -113,7 +113,7 @@
     transition: opacity 200ms ease-out, transform 200ms ease-out;
   }
 
-  :root:has(#sidebar-toggle:checked) [data-layout] > aside {
+  :root:has(#sidebar-toggle:checked) [layout] > aside {
     transform: translateX(0);
     opacity: 1;
     pointer-events: auto;
@@ -135,7 +135,7 @@
   }
 
   @media (min-width: 800px) {
-    [data-layout] > aside {
+    [layout] > aside {
       --sidebar-width: clamp(18ch, 2cqi + 12ch, 30ch);
       position: static;
       border-radius: var(--radius-lg);
@@ -200,24 +200,24 @@
 
   /* Sidebar content */
 
-  [data-layout] > aside h2 {
+  [layout] > aside h2 {
     font-size: 0.9rem;
     margin: 0 0 0.15rem;
   }
 
-  [data-layout] > aside p {
+  [layout] > aside p {
     margin: 0;
     font-size: 0.75rem;
     color: var(--text-muted);
   }
 
-  [data-layout] > aside section {
+  [layout] > aside section {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
   }
 
-  [data-layout] > aside h3 {
+  [layout] > aside h3 {
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -225,19 +225,19 @@
     color: var(--text-muted);
   }
 
-  [data-layout] > aside ul {
+  [layout] > aside ul {
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  [data-layout] > aside li + li {
+  [layout] > aside li + li {
     margin-top: 0.15rem;
   }
 
   /* Sidebar buttons - Touch-friendly */
 
-  [data-layout] > aside button {
+  [layout] > aside button {
     width: 100%;
     display: flex;
     align-items: center;
@@ -256,13 +256,13 @@
     transition: border-color 100ms ease, background 100ms ease;
   }
 
-  [data-layout] > aside button:hover,
-  [data-layout] > aside button:active {
+  [layout] > aside button:hover,
+  [layout] > aside button:active {
     border-color: color-mix(in srgb, var(--color-link) 30%, transparent);
     background: color-mix(in srgb, var(--color-canvas) 90%, var(--color-link));
   }
 
-  [data-layout] > aside .sidebar-bullet {
+  [layout] > aside .sidebar-bullet {
     width: 0.75rem;
     height: 0.75rem;
     border-radius: 999px;
@@ -323,15 +323,15 @@
       min-height: auto;
     }
 
-    body > nav:last-of-type > div[data-align="left"] {
+    body > nav:last-of-type > div[align="left"] {
       justify-content: flex-start;
     }
 
-    body > nav:last-of-type > div[data-align="center"] {
+    body > nav:last-of-type > div[align="center"] {
       justify-content: center;
     }
 
-    body > nav:last-of-type > div[data-align="right"] {
+    body > nav:last-of-type > div[align="right"] {
       justify-content: flex-end;
     }
   }

@@ -4,7 +4,7 @@
      Switch/toggle control for binary options.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  [data-toggle] {
+  [toggle] {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
@@ -14,7 +14,7 @@
   }
 
   /* Hide the native checkbox */
-  [data-toggle] input[type="checkbox"] {
+  [toggle] input[type="checkbox"] {
     position: absolute;
     opacity: 0;
     width: 0;
@@ -22,7 +22,7 @@
   }
 
   /* Toggle track */
-  [data-toggle-track] {
+  [toggle-track] {
     position: relative;
     width: 2.75rem;
     height: 1.5rem;
@@ -33,7 +33,7 @@
   }
 
   /* Toggle knob */
-  [data-toggle-track]::after {
+  [toggle-track]::after {
     content: "";
     position: absolute;
     top: 0.1875rem;
@@ -47,30 +47,30 @@
   }
 
   /* Checked state */
-  [data-toggle] input:checked + [data-toggle-track] {
+  [toggle] input:checked + [toggle-track] {
     background: var(--color-link);
   }
 
-  [data-toggle] input:checked + [data-toggle-track]::after {
+  [toggle] input:checked + [toggle-track]::after {
     transform: translateX(1.25rem);
   }
 
   /* Focus state */
-  [data-toggle] input:focus-visible + [data-toggle-track] {
+  [toggle] input:focus-visible + [toggle-track] {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 30%, transparent);
   }
 
   /* Hover state */
-  [data-toggle]:hover [data-toggle-track] {
+  [toggle]:hover [toggle-track] {
     background: var(--text-muted);
   }
 
-  [data-toggle]:hover input:checked + [data-toggle-track] {
+  [toggle]:hover input:checked + [toggle-track] {
     background: oklch(from var(--color-link) calc(l - 0.05) c h);
   }
 
   /* Label text */
-  [data-toggle] > span:last-child {
+  [toggle] > span:last-child {
     font-size: 0.9375rem;
     line-height: 1.4;
     color: var(--text-default);
@@ -81,46 +81,46 @@
      ───────────────────────────────────────────────────────────────────────────── */
 
   /* Small */
-  [data-toggle="sm"] [data-toggle-track] {
+  [toggle="sm"] [toggle-track] {
     width: 2rem;
     height: 1.125rem;
   }
 
-  [data-toggle="sm"] [data-toggle-track]::after {
+  [toggle="sm"] [toggle-track]::after {
     top: 0.125rem;
     left: 0.125rem;
     width: 0.875rem;
     height: 0.875rem;
   }
 
-  [data-toggle="sm"] input:checked + [data-toggle-track]::after {
+  [toggle="sm"] input:checked + [toggle-track]::after {
     transform: translateX(0.875rem);
   }
 
   /* Large */
-  [data-toggle="lg"] [data-toggle-track] {
+  [toggle="lg"] [toggle-track] {
     width: 3.5rem;
     height: 2rem;
   }
 
-  [data-toggle="lg"] [data-toggle-track]::after {
+  [toggle="lg"] [toggle-track]::after {
     top: 0.25rem;
     left: 0.25rem;
     width: 1.5rem;
     height: 1.5rem;
   }
 
-  [data-toggle="lg"] input:checked + [data-toggle-track]::after {
+  [toggle="lg"] input:checked + [toggle-track]::after {
     transform: translateX(1.5rem);
   }
 
   /* Smaller on desktop */
   @media (min-width: 600px) {
-    [data-toggle] {
+    [toggle] {
       min-height: auto;
     }
 
-    [data-toggle] > span:last-child {
+    [toggle] > span:last-child {
       font-size: 0.875rem;
     }
   }
@@ -129,12 +129,12 @@
      Disabled State
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-toggle]:has(input:disabled) {
+  [toggle]:has(input:disabled) {
     opacity: 0.5;
     cursor: not-allowed;
   }
 
-  [data-toggle]:has(input:disabled) [data-toggle-track] {
+  [toggle]:has(input:disabled) [toggle-track] {
     cursor: not-allowed;
   }
 
@@ -142,25 +142,25 @@
      Toggle with Labels (On/Off)
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-toggle-labels] {
+  [toggle-labels] {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
   }
 
-  [data-toggle-labels] [data-toggle-off],
-  [data-toggle-labels] [data-toggle-on] {
+  [toggle-labels] [toggle-off],
+  [toggle-labels] [toggle-on] {
     font-size: 0.8125rem;
     color: var(--text-muted);
     transition: color 150ms ease;
   }
 
-  [data-toggle-labels]:has(input:not(:checked)) [data-toggle-off] {
+  [toggle-labels]:has(input:not(:checked)) [toggle-off] {
     color: var(--text-default);
     font-weight: 500;
   }
 
-  [data-toggle-labels]:has(input:checked) [data-toggle-on] {
+  [toggle-labels]:has(input:checked) [toggle-on] {
     color: var(--text-default);
     font-weight: 500;
   }

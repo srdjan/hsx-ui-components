@@ -6,7 +6,7 @@
 
 @layer components {
   /* ===== Centered Container ===== */
-  [data-centered] {
+  [centered] {
     --centered-width: 65ch;
     --centered-padding-inline: var(--space-md);
     --centered-padding-block: var(--space-lg);
@@ -22,25 +22,25 @@
   }
 
   /* ===== Width Variants ===== */
-  [data-centered="narrow"] {
+  [centered="narrow"] {
     --centered-width: 45ch;
   }
 
-  [data-centered],
-  [data-centered="default"] {
+  [centered],
+  [centered="default"] {
     --centered-width: 65ch;
   }
 
-  [data-centered="wide"] {
+  [centered="wide"] {
     --centered-width: 90ch;
   }
 
-  [data-centered="full"] {
+  [centered="full"] {
     --centered-width: 100%;
   }
 
   /* ===== Header ===== */
-  [data-centered-header] {
+  [centered-header] {
     width: 100%;
     max-width: var(--centered-width);
     margin-inline: auto;
@@ -49,7 +49,7 @@
   }
 
   /* Sticky header variant */
-  [data-centered-header="sticky"] {
+  [centered-header="sticky"] {
     position: sticky;
     top: 0;
     max-width: 100%;
@@ -60,13 +60,13 @@
     -webkit-backdrop-filter: blur(8px);
   }
 
-  [data-centered-header="sticky"] > * {
+  [centered-header="sticky"] > * {
     max-width: var(--centered-width);
     margin-inline: auto;
   }
 
   /* ===== Content Area ===== */
-  [data-centered-content] {
+  [centered-content] {
     flex: 1 1 auto;
     width: 100%;
     max-width: var(--centered-width);
@@ -76,24 +76,24 @@
   }
 
   /* Prose spacing for content */
-  [data-centered-content] > * + * {
+  [centered-content] > * + * {
     margin-block-start: var(--space-md);
   }
 
-  [data-centered-content] h1,
-  [data-centered-content] h2,
-  [data-centered-content] h3 {
+  [centered-content] h1,
+  [centered-content] h2,
+  [centered-content] h3 {
     margin-block-start: var(--space-xl);
   }
 
-  [data-centered-content] h1:first-child,
-  [data-centered-content] h2:first-child,
-  [data-centered-content] h3:first-child {
+  [centered-content] h1:first-child,
+  [centered-content] h2:first-child,
+  [centered-content] h3:first-child {
     margin-block-start: 0;
   }
 
   /* ===== Footer ===== */
-  [data-centered-footer] {
+  [centered-footer] {
     width: 100%;
     max-width: var(--centered-width);
     margin-inline: auto;
@@ -104,7 +104,7 @@
   }
 
   /* ===== Full-Bleed Sections ===== */
-  [data-centered] [data-full-bleed] {
+  [centered] [full-bleed] {
     width: 100vw;
     max-width: none;
     margin-inline: calc(-50vw + 50%);
@@ -112,32 +112,32 @@
   }
 
   /* Full-bleed with background */
-  [data-centered] [data-full-bleed="filled"] {
+  [centered] [full-bleed="filled"] {
     background: var(--color-canvas-inset);
     padding-block: var(--space-xl);
   }
 
   /* Constrained content within full-bleed */
-  [data-centered] [data-full-bleed] > * {
+  [centered] [full-bleed] > * {
     max-width: var(--centered-width);
     margin-inline: auto;
   }
 
   /* ===== Responsive Padding ===== */
   @container centered (min-width: 40rem) {
-    [data-centered] {
+    [centered] {
       --centered-padding-inline: var(--space-lg);
     }
   }
 
   @container centered (min-width: 60rem) {
-    [data-centered] {
+    [centered] {
       --centered-padding-inline: var(--space-xl);
     }
   }
 
   /* ===== Hero Section ===== */
-  [data-centered-hero] {
+  [centered-hero] {
     width: 100%;
     max-width: var(--centered-width);
     margin-inline: auto;
@@ -146,13 +146,13 @@
     text-align: center;
   }
 
-  [data-centered-hero] h1 {
+  [centered-hero] h1 {
     font-size: clamp(2rem, 5vw + 1rem, 3.5rem);
     line-height: 1.1;
     margin-block-end: var(--space-md);
   }
 
-  [data-centered-hero] p {
+  [centered-hero] p {
     font-size: 1.125rem;
     color: var(--text-secondary);
     max-width: 50ch;
@@ -160,22 +160,22 @@
   }
 
   /* ===== Two-Column Layout Within Centered ===== */
-  [data-centered-columns] {
+  [centered-columns] {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-lg);
   }
 
   @container centered (min-width: 50rem) {
-    [data-centered-columns] {
+    [centered-columns] {
       grid-template-columns: 1fr 1fr;
     }
 
-    [data-centered-columns="sidebar"] {
+    [centered-columns="sidebar"] {
       grid-template-columns: 1fr 18rem;
     }
 
-    [data-centered-columns="sidebar-left"] {
+    [centered-columns="sidebar-left"] {
       grid-template-columns: 18rem 1fr;
     }
   }

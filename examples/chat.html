@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div hsx-ui>
+      <header hsx-topbar>
         <div>
           <span class="logo">Fizzy</span>
           <span class="text-muted hsx-topbar-meta">
@@ -24,41 +24,41 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset hsx-theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">☀️</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">☀️</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">⚙️</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">⚙️</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">🌙</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">🌙</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Channels and direct messages">
+      <div hsx-layout>
+        <aside hsx-sidebar aria-label="Channels and direct messages">
           <header>
             <h2>Fizzy Team</h2>
             <p>12 members online</p>
@@ -69,27 +69,27 @@
               <h3>Channels</h3>
               <ul role="list">
                 <li>
-                  <a href="#" data-channel data-channel-active>
+                  <a href="#" channel channel-active>
                     <span aria-hidden="true">#</span>
                     <span>general</span>
-                    <span data-unread aria-label="3 unread messages">3</span>
+                    <span unread aria-label="3 unread messages">3</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#" data-channel>
+                  <a href="#" channel>
                     <span aria-hidden="true">#</span>
                     <span>engineering</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#" data-channel>
+                  <a href="#" channel>
                     <span aria-hidden="true">#</span>
                     <span>design</span>
-                    <span data-unread aria-label="1 unread message">1</span>
+                    <span unread aria-label="1 unread message">1</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#" data-channel>
+                  <a href="#" channel>
                     <span aria-hidden="true">#</span>
                     <span>random</span>
                   </a>
@@ -101,27 +101,27 @@
               <h3>Direct Messages</h3>
               <ul role="list">
                 <li>
-                  <a href="#" data-dm>
-                    <span data-avatar-initials data-status="online">JD</span>
+                  <a href="#" dm>
+                    <span avatar-initials status="online">JD</span>
                     <span>Jamie Doe</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#" data-dm>
-                    <span data-avatar-initials data-status="online">MK</span>
+                  <a href="#" dm>
+                    <span avatar-initials status="online">MK</span>
                     <span>Maria K.</span>
-                    <span data-unread aria-label="2 unread messages">2</span>
+                    <span unread aria-label="2 unread messages">2</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#" data-dm>
-                    <span data-avatar-initials data-status="away">AL</span>
+                  <a href="#" dm>
+                    <span avatar-initials status="away">AL</span>
                     <span>Alex L.</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#" data-dm>
-                    <span data-avatar-initials data-status="offline">TC</span>
+                  <a href="#" dm>
+                    <span avatar-initials status="offline">TC</span>
                     <span>Tom C.</span>
                   </a>
                 </li>
@@ -131,16 +131,16 @@
         </aside>
 
         <main>
-          <div data-chat>
+          <div chat>
             <!-- Channel header -->
-            <header data-chat-header>
+            <header chat-header>
               <div>
                 <h1>#general</h1>
                 <p class="text-muted">
                   Company-wide announcements and discussions
                 </p>
               </div>
-              <div data-chat-actions>
+              <div chat-actions>
                 <button
                   type="button"
                   class="btn hsx-btn--ghost hsx-btn--icon-only"
@@ -160,21 +160,21 @@
 
             <!-- Messages -->
             <div
-              data-messages
+              messages
               role="log"
               aria-label="Chat messages"
               aria-live="polite"
             >
               <!-- Date separator -->
-              <div data-date-separator role="presentation">
+              <div date-separator role="presentation">
                 <span>Today</span>
               </div>
 
-              <article data-message>
-                <span data-message-avatar>
-                  <span data-avatar-initials>JD</span>
+              <article message>
+                <span message-avatar>
+                  <span avatar-initials>JD</span>
                 </span>
-                <div data-message-content>
+                <div message-content>
                   <header>
                     <strong>Jamie Doe</strong>
                     <time datetime="2025-12-08T09:15">9:15 AM</time>
@@ -191,11 +191,11 @@
                 </div>
               </article>
 
-              <article data-message>
-                <span data-message-avatar>
-                  <span data-avatar-initials>SS</span>
+              <article message>
+                <span message-avatar>
+                  <span avatar-initials>SS</span>
                 </span>
-                <div data-message-content>
+                <div message-content>
                   <header>
                     <strong>Srdjan S.</strong>
                     <time datetime="2025-12-08T09:18">9:18 AM</time>
@@ -208,11 +208,11 @@
                 </div>
               </article>
 
-              <article data-message>
-                <span data-message-avatar>
-                  <span data-avatar-initials>MK</span>
+              <article message>
+                <span message-avatar>
+                  <span avatar-initials>MK</span>
                 </span>
-                <div data-message-content>
+                <div message-content>
                   <header>
                     <strong>Maria K.</strong>
                     <time datetime="2025-12-08T09:22">9:22 AM</time>
@@ -224,11 +224,11 @@
                 </div>
               </article>
 
-              <article data-message data-message-own>
-                <span data-message-avatar>
-                  <span data-avatar-initials>SS</span>
+              <article message message-own>
+                <span message-avatar>
+                  <span avatar-initials>SS</span>
                 </span>
-                <div data-message-content>
+                <div message-content>
                   <header>
                     <strong>You</strong>
                     <time datetime="2025-12-08T09:25">9:25 AM</time>
@@ -241,18 +241,18 @@
                 </div>
               </article>
 
-              <article data-message>
-                <span data-message-avatar>
-                  <span data-avatar-initials>AL</span>
+              <article message>
+                <span message-avatar>
+                  <span avatar-initials>AL</span>
                 </span>
-                <div data-message-content>
+                <div message-content>
                   <header>
                     <strong>Alex L.</strong>
                     <time datetime="2025-12-08T10:00">10:00 AM</time>
                   </header>
                   <p>Just pushed the mobile app beta build! 📱</p>
-                  <div data-message-attachment>
-                    <span data-attachment-icon aria-hidden="true">📦</span>
+                  <div message-attachment>
+                    <span attachment-icon aria-hidden="true">📦</span>
                     <div>
                       <strong>fizzy-mobile-1.2.0-beta.1.apk</strong>
                       <span class="text-muted">42.3 MB</span>
@@ -264,28 +264,28 @@
                 </div>
               </article>
 
-              <article data-message>
-                <span data-message-avatar>
-                  <span data-avatar-initials>JD</span>
+              <article message>
+                <span message-avatar>
+                  <span avatar-initials>JD</span>
                 </span>
-                <div data-message-content>
+                <div message-content>
                   <header>
                     <strong>Jamie Doe</strong>
                     <time datetime="2025-12-08T10:05">10:05 AM</time>
                   </header>
                   <p>Nice! I'll test it on my device during lunch.</p>
-                  <div data-message-reactions>
-                    <button type="button" data-reaction data-reaction-active>
+                  <div message-reactions>
+                    <button type="button" reaction reaction-active>
                       <span aria-hidden="true">👍</span>
                       <span>3</span>
                     </button>
-                    <button type="button" data-reaction>
+                    <button type="button" reaction>
                       <span aria-hidden="true">🚀</span>
                       <span>2</span>
                     </button>
                     <button
                       type="button"
-                      data-reaction-add
+                      reaction-add
                       aria-label="Add reaction"
                     >
                       +
@@ -295,8 +295,8 @@
               </article>
 
               <!-- Typing indicator -->
-              <div data-typing-indicator aria-live="polite">
-                <span data-typing-dots aria-hidden="true">
+              <div typing-indicator aria-live="polite">
+                <span typing-dots aria-hidden="true">
                   <span></span><span></span><span></span>
                 </span>
                 <span>Maria is typing...</span>
@@ -304,8 +304,8 @@
             </div>
 
             <!-- Message input -->
-            <form data-message-form aria-label="Send a message">
-              <div data-message-input-wrapper>
+            <form message-form aria-label="Send a message">
+              <div message-input-wrapper>
                 <button
                   type="button"
                   class="btn hsx-btn--ghost hsx-btn--icon-only"
@@ -318,7 +318,7 @@
                   <input
                     type="text"
                     placeholder="Message #general"
-                    data-message-input
+                    message-input
                     autocomplete="off"
                   />
                 </label>

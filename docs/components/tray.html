@@ -31,40 +31,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -142,39 +142,39 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="button.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Tray</span>
               </div>
-              <h1>Tray <span data-status-badge="stable">Stable</span></h1>
+              <h1>Tray <span status-badge="stable">Stable</span></h1>
               <p>
                 Pinned items and notifications displays for the bottom
                 navigation bar.
               </p>
             </header>
 
-            <section id="pinned" data-docs-section>
+            <section id="pinned" docs-section>
               <h2>Pinned Items</h2>
               <p>
                 Display pinned/bookmarked items with a trigger button and
                 expandable list.
               </p>
 
-              <div data-demo-container>
-                <div data-demo-stage data-demo-centered>
-                  <div data-pinned style="position: relative">
-                    <button type="button" data-pinned-trigger>
+              <div demo-container>
+                <div demo-stage demo-centered>
+                  <div pinned style="position: relative">
+                    <button type="button" pinned-trigger>
                       <span aria-hidden="true">&#128204;</span>
                       <span>Pinned</span>
                       <span class="mono">3</span>
                     </button>
                     <div
-                      data-pinned-list
+                      pinned-list
                       aria-label="Pinned cards"
                       style="position: static; opacity: 1; pointer-events: auto; transform: none"
                     >
@@ -186,18 +186,18 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;div data-pinned&gt;
-  &lt;button type="button" data-pinned-trigger&gt;
+<code>&lt;div pinned&gt;
+  &lt;button type="button" pinned-trigger&gt;
     &lt;span aria-hidden="true"&gt;&amp;#128204;&lt;/span&gt;
     &lt;span&gt;Pinned&lt;/span&gt;
     &lt;span class="mono"&gt;3&lt;/span&gt;
   &lt;/button&gt;
-  &lt;div data-pinned-list aria-label="Pinned cards"&gt;
+  &lt;div pinned-list aria-label="Pinned cards"&gt;
     &lt;span class="mark hsx-mark--negative"&gt;FZ-1024&lt;/span&gt;
     &lt;span class="mark"&gt;FZ-0099&lt;/span&gt;
     &lt;span class="mark"&gt;FZ-2048&lt;/span&gt;
@@ -206,17 +206,17 @@
               </details>
             </section>
 
-            <section id="notifications" data-docs-section>
+            <section id="notifications" docs-section>
               <h2>Notifications</h2>
               <p>Notification trigger with unread indicator dot.</p>
 
-              <div data-demo-container>
-                <div data-demo-stage data-demo-centered>
-                  <div data-notifications style="position: relative">
-                    <span data-notification-dot aria-hidden="true"></span>
+              <div demo-container>
+                <div demo-stage demo-centered>
+                  <div notifications style="position: relative">
+                    <span notification-dot aria-hidden="true"></span>
                     <button
                       type="button"
-                      data-notification-trigger
+                      notification-trigger
                       aria-label="5 notifications"
                     >
                       Notifications · 5
@@ -225,16 +225,16 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;div data-notifications&gt;
-  &lt;span data-notification-dot aria-hidden="true"&gt;&lt;/span&gt;
+<code>&lt;div notifications&gt;
+  &lt;span notification-dot aria-hidden="true"&gt;&lt;/span&gt;
   &lt;button
     type="button"
-    data-notification-trigger
+    notification-trigger
     aria-label="5 notifications"&gt;
     Notifications · 5
   &lt;/button&gt;
@@ -242,39 +242,39 @@
               </details>
             </section>
 
-            <section id="bottom-nav-context" data-docs-section>
+            <section id="bottom-nav-context" docs-section>
               <h2>In Bottom Navigation</h2>
               <p>
                 Trays are typically placed within the bottom navigation bar:
               </p>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;nav  aria-label="Quick actions"&gt;
-  &lt;div data-align="left"&gt;
-    &lt;div data-pinned&gt;
-      &lt;button type="button" data-pinned-trigger&gt;
+  &lt;div align="left"&gt;
+    &lt;div pinned&gt;
+      &lt;button type="button" pinned-trigger&gt;
         &lt;span aria-hidden="true"&gt;&amp;#128204;&lt;/span&gt;
         &lt;span&gt;Pinned&lt;/span&gt;
         &lt;span class="mono"&gt;3&lt;/span&gt;
       &lt;/button&gt;
-      &lt;div data-pinned-list aria-label="Pinned cards"&gt;
+      &lt;div pinned-list aria-label="Pinned cards"&gt;
         &lt;!-- Pinned items --&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
-  &lt;div data-align="center"&gt;
+  &lt;div align="center"&gt;
     &lt;!-- Search --&gt;
   &lt;/div&gt;
 
-  &lt;div data-align="right"&gt;
-    &lt;div data-notifications&gt;
-      &lt;span data-notification-dot aria-hidden="true"&gt;&lt;/span&gt;
-      &lt;button type="button" data-notification-trigger&gt;
+  &lt;div align="right"&gt;
+    &lt;div notifications&gt;
+      &lt;span notification-dot aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;button type="button" notification-trigger&gt;
         Notifications · 5
       &lt;/button&gt;
     &lt;/div&gt;
@@ -283,11 +283,11 @@
               </details>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
               <h3>Pinned Tray</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -315,7 +315,7 @@
               </table>
 
               <h3>Notifications Tray</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -343,12 +343,12 @@
               </table>
             </section>
 
-            <nav data-docs-nav>
-              <a href="close-bar.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="close-bar.html" nav-prev>
                 <span>Previous</span>
                 <strong>Close Bar</strong>
               </a>
-              <a href="spinner.html" data-nav-next>
+              <a href="spinner.html" nav-next>
                 <span>Next</span>
                 <strong>Spinner</strong>
               </a>

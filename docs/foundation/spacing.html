@@ -29,40 +29,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -181,9 +181,9 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="colors.html">Foundation</a>
@@ -197,63 +197,63 @@
               </p>
             </header>
 
-            <section id="scale" data-docs-section>
+            <section id="scale" docs-section>
               <h2>Spacing Scale</h2>
               <p>
                 The spacing scale provides six steps from extra-small to
                 extra-extra-large.
               </p>
 
-              <div data-spacing-scale>
-                <div data-spacing-item>
+              <div spacing-scale>
+                <div spacing-item>
                   <div><code>--hsx-space-xs</code></div>
                   <div
-                    data-spacing-bar
+                    spacing-bar
                     style="width: calc(var(--hsx-space-xs) * 8)"
                   >
                   </div>
                   <div>0.25rem (4px)</div>
                 </div>
-                <div data-spacing-item>
+                <div spacing-item>
                   <div><code>--hsx-space-sm</code></div>
                   <div
-                    data-spacing-bar
+                    spacing-bar
                     style="width: calc(var(--hsx-space-sm) * 8)"
                   >
                   </div>
                   <div>0.5rem (8px)</div>
                 </div>
-                <div data-spacing-item>
+                <div spacing-item>
                   <div><code>--hsx-space-md</code></div>
                   <div
-                    data-spacing-bar
+                    spacing-bar
                     style="width: calc(var(--hsx-space-md) * 8)"
                   >
                   </div>
                   <div>1rem (16px)</div>
                 </div>
-                <div data-spacing-item>
+                <div spacing-item>
                   <div><code>--hsx-space-lg</code></div>
                   <div
-                    data-spacing-bar
+                    spacing-bar
                     style="width: calc(var(--hsx-space-lg) * 8)"
                   >
                   </div>
                   <div>1.5rem (24px)</div>
                 </div>
-                <div data-spacing-item>
+                <div spacing-item>
                   <div><code>--hsx-space-xl</code></div>
                   <div
-                    data-spacing-bar
+                    spacing-bar
                     style="width: calc(var(--hsx-space-xl) * 8)"
                   >
                   </div>
                   <div>2rem (32px)</div>
                 </div>
-                <div data-spacing-item>
+                <div spacing-item>
                   <div><code>--hsx-space-2xl</code></div>
                   <div
-                    data-spacing-bar
+                    spacing-bar
                     style="width: calc(var(--hsx-space-2xl) * 8)"
                   >
                   </div>
@@ -262,11 +262,11 @@
               </div>
             </section>
 
-            <section id="primitives" data-docs-section>
+            <section id="primitives" docs-section>
               <h2>Base Primitives</h2>
               <p>The spacing scale is derived from two base primitives:</p>
 
-              <table data-props-table>
+              <table props-table>
                 <thead>
                   <tr>
                     <th>Property</th>
@@ -298,42 +298,42 @@
               </p>
             </section>
 
-            <section id="radii" data-docs-section>
+            <section id="radii" docs-section>
               <h2>Border Radii</h2>
               <p>Consistent border radius tokens for rounded corners.</p>
 
-              <div data-spacing-scale>
-                <div data-spacing-item>
+              <div spacing-scale>
+                <div spacing-item>
                   <div><code>--hsx-radius-xs</code></div>
                   <div
-                    data-spacing-bar
+                    spacing-bar
                     style="width: 2rem; border-radius: var(--hsx-radius-xs)"
                   >
                   </div>
                   <div>0.25rem (4px)</div>
                 </div>
-                <div data-spacing-item>
+                <div spacing-item>
                   <div><code>--hsx-radius-sm</code></div>
                   <div
-                    data-spacing-bar
+                    spacing-bar
                     style="width: 2rem; border-radius: var(--hsx-radius-sm)"
                   >
                   </div>
                   <div>0.5rem (8px)</div>
                 </div>
-                <div data-spacing-item>
+                <div spacing-item>
                   <div><code>--hsx-radius-md</code></div>
                   <div
-                    data-spacing-bar
+                    spacing-bar
                     style="width: 2rem; border-radius: var(--hsx-radius-md)"
                   >
                   </div>
                   <div>0.75rem (12px)</div>
                 </div>
-                <div data-spacing-item>
+                <div spacing-item>
                   <div><code>--hsx-radius-lg</code></div>
                   <div
-                    data-spacing-bar
+                    spacing-bar
                     style="width: 2rem; border-radius: var(--hsx-radius-lg)"
                   >
                   </div>
@@ -342,14 +342,14 @@
               </div>
             </section>
 
-            <section id="shadows" data-docs-section>
+            <section id="shadows" docs-section>
               <h2>Shadows</h2>
               <p>
                 Shadow tokens that adapt their intensity based on the current
                 theme.
               </p>
 
-              <table data-props-table>
+              <table props-table>
                 <thead>
                   <tr>
                     <th>Property</th>
@@ -376,11 +376,11 @@
               </table>
             </section>
 
-            <section id="z-index" data-docs-section>
+            <section id="z-index" docs-section>
               <h2>Z-Index Layers</h2>
               <p>Predefined z-index values for layered UI elements.</p>
 
-              <table data-props-table>
+              <table props-table>
                 <thead>
                   <tr>
                     <th>Property</th>
@@ -408,12 +408,12 @@
               </table>
             </section>
 
-            <section id="usage" data-docs-section>
+            <section id="usage" docs-section>
               <h2>Usage</h2>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>/* Use spacing tokens in your CSS */
@@ -441,12 +441,12 @@
               </details>
             </section>
 
-            <nav data-docs-nav>
-              <a href="colors.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="colors.html" nav-prev>
                 <span>Previous</span>
                 <strong>Colors</strong>
               </a>
-              <a href="../components/button.html" data-nav-next>
+              <a href="../components/button.html" nav-next>
                 <span>Next</span>
                 <strong>Button</strong>
               </a>

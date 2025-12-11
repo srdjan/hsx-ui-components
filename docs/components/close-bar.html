@@ -30,40 +30,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -139,27 +139,27 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="button.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Close Bar</span>
               </div>
-              <h1>Close Bar <span data-status-badge="stable">Stable</span></h1>
+              <h1>Close Bar <span status-badge="stable">Stable</span></h1>
               <p>
                 Progress indicator for auto-close countdowns with color-coded
                 urgency levels.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
-                <div data-demo-stage>
+              <div demo-container>
+                <div demo-stage>
                   <div
                     style="display: flex; flex-direction: column; gap: 1rem; max-width: 20rem"
                   >
@@ -170,15 +170,15 @@
                         30% complete (safe)
                       </p>
                       <div
-                        data-close-bar
-                        data-close-bucket="safe"
+                        close-bar
+                        close-bucket="safe"
                         data-progress="0.3"
                         role="progressbar"
                         aria-valuenow="30"
                         aria-valuemin="0"
                         aria-valuemax="100"
                       >
-                        <span data-close-bar-label>30%</span>
+                        <span close-bar-label>30%</span>
                       </div>
                     </div>
                     <div>
@@ -188,15 +188,15 @@
                         70% complete (soon)
                       </p>
                       <div
-                        data-close-bar
-                        data-close-bucket="soon"
+                        close-bar
+                        close-bucket="soon"
                         data-progress="0.7"
                         role="progressbar"
                         aria-valuenow="70"
                         aria-valuemin="0"
                         aria-valuemax="100"
                       >
-                        <span data-close-bar-label>70%</span>
+                        <span close-bar-label>70%</span>
                       </div>
                     </div>
                     <div>
@@ -206,47 +206,47 @@
                         90% complete (urgent)
                       </p>
                       <div
-                        data-close-bar
-                        data-close-bucket="urgent"
+                        close-bar
+                        close-bucket="urgent"
                         data-progress="0.9"
                         role="progressbar"
                         aria-valuenow="90"
                         aria-valuemin="0"
                         aria-valuemax="100"
                       >
-                        <span data-close-bar-label>90%</span>
+                        <span close-bar-label>90%</span>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;div
-  data-close-bar
-  data-close-bucket="soon"
+  close-bar
+  close-bucket="soon"
   data-progress="0.7"
   role="progressbar"
   aria-valuenow="70"
   aria-valuemin="0"
   aria-valuemax="100"&gt;
-  &lt;span data-close-bar-label&gt;70%&lt;/span&gt;
+  &lt;span close-bar-label&gt;70%&lt;/span&gt;
 &lt;/div&gt;</code></pre>
               </details>
             </section>
 
-            <section id="buckets" data-docs-section>
+            <section id="buckets" docs-section>
               <h2>Urgency Buckets</h2>
               <p>
                 The <code>data-close-bucket</code> attribute controls the color
                 based on urgency:
               </p>
 
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Bucket</th>
@@ -274,10 +274,10 @@
               </table>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -287,7 +287,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-close-bar</td>
+                    <td required>data-close-bar</td>
                     <td>boolean</td>
                     <td>Required. Marks element as a close bar.</td>
                   </tr>
@@ -310,35 +310,35 @@
               </table>
             </section>
 
-            <section id="accessibility" data-docs-section>
+            <section id="accessibility" docs-section>
               <h2>Accessibility</h2>
               <p>Include proper ARIA attributes for screen readers:</p>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;div
-  data-close-bar
-  data-close-bucket="soon"
+  close-bar
+  close-bucket="soon"
   data-progress="0.7"
   role="progressbar"
   aria-valuenow="70"
   aria-valuemin="0"
   aria-valuemax="100"
   aria-label="Auto-close progress"&gt;
-  &lt;span data-close-bar-label&gt;70%&lt;/span&gt;
+  &lt;span close-bar-label&gt;70%&lt;/span&gt;
 &lt;/div&gt;</code></pre>
               </details>
             </section>
 
-            <nav data-docs-nav>
-              <a href="mark.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="mark.html" nav-prev>
                 <span>Previous</span>
                 <strong>Mark</strong>
               </a>
-              <a href="tray.html" data-nav-next>
+              <a href="tray.html" nav-next>
                 <span>Next</span>
                 <strong>Tray</strong>
               </a>

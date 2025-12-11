@@ -4,14 +4,14 @@
      Touch-friendly pill buttons for bottom nav items.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  [data-pinned] {
+  [pinned] {
     display: inline-flex;
     align-items: center;
     gap: 0.5ch;
     flex-wrap: wrap;
   }
 
-  [data-pinned-trigger] {
+  [pinned-trigger] {
     border-radius: 999px;
     min-height: 2.5rem; /* Touch target */
     padding: 0.5rem 1rem;
@@ -27,21 +27,21 @@
     transition: border-color 100ms ease, background 100ms ease;
   }
 
-  [data-pinned-trigger]:hover,
-  [data-pinned-trigger]:active {
+  [pinned-trigger]:hover,
+  [pinned-trigger]:active {
     border-color: var(--color-link);
     background: color-mix(in srgb, var(--color-link) 8%, transparent);
   }
 
   @media (min-width: 600px) {
-    [data-pinned-trigger] {
+    [pinned-trigger] {
       min-height: auto;
       padding: 0.2rem 0.6rem;
       font-size: 0.78rem;
     }
   }
 
-  [data-pinned-list] {
+  [pinned-list] {
     display: none; /* Hidden on mobile */
     align-items: center;
     gap: 0.2ch;
@@ -50,18 +50,18 @@
   }
 
   @media (min-width: 600px) {
-    [data-pinned-list] {
+    [pinned-list] {
       display: inline-flex;
     }
   }
 
-  [data-notifications] {
+  [notifications] {
     display: inline-flex;
     align-items: center;
     gap: 0.5ch;
   }
 
-  [data-notification-dot] {
+  [notification-dot] {
     width: 0.6rem;
     height: 0.6rem;
     border-radius: 999px;
@@ -74,7 +74,7 @@
     50% { opacity: 0.5; }
   }
 
-  [data-notification-trigger] {
+  [notification-trigger] {
     border-radius: 999px;
     min-height: 2.5rem; /* Touch target */
     padding: 0.5rem 1rem;
@@ -87,14 +87,14 @@
     transition: border-color 100ms ease, background 100ms ease;
   }
 
-  [data-notification-trigger]:hover,
-  [data-notification-trigger]:active {
+  [notification-trigger]:hover,
+  [notification-trigger]:active {
     border-color: var(--color-link);
     background: color-mix(in srgb, var(--color-link) 8%, transparent);
   }
 
   @media (min-width: 600px) {
-    [data-notification-trigger] {
+    [notification-trigger] {
       min-height: auto;
       padding: 0.2rem 0.6rem;
       font-size: 0.78rem;

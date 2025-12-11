@@ -28,7 +28,7 @@ This guide walks through the main pieces and how to drive them from your backend
 
   <header>…</header>
 
-  <div data-layout>
+  <div layout>
     <aside>…</aside>
     <main>…board…</main>
   </div>
@@ -43,7 +43,7 @@ This guide walks through the main pieces and how to drive them from your backend
 - `#sidebar-toggle` controls whether the sidebar is visible; CSS listens to
   `:root:has(#sidebar-toggle:checked)` to animate it.
 - Layout children are targeted by semantic element: `body > header`,
-  `[data-layout] > aside`, `body > nav:last-of-type`.
+  `[layout] > aside`, `body > nav:last-of-type`.
 
 ---
 
@@ -52,17 +52,17 @@ This guide walks through the main pieces and how to drive them from your backend
 ### 2.1. Board container
 
 ```html
-<section data-board="kanban" aria-label="Kanban board">
+<section board="kanban" aria-label="Kanban board">
   <header>…</header>
-  <form data-board-filters>…</form>
-  <div data-board-columns>…</div>
+  <form board-filters>…</form>
+  <div board-columns>…</div>
 </section>
 ```
 
 Key attributes:
 
 - `data-board="kanban"` – marks the board scope.
-- `[data-board-columns]` – grid container for columns.
+- `[board-columns]` – grid container for columns.
 
 CSS:
 
@@ -74,17 +74,17 @@ CSS:
 
 ```html
 <section
-  data-column
-  data-column-type="maybe"
+  column
+  column-type="maybe"
   data-expanded
   aria-label="Maybe column"
 >
   <header>
     <h2>
       Maybe?
-      <span data-column-count>14</span>
+      <span column-count>14</span>
     </h2>
-    <span data-column-chip>Default drop zone</span>
+    <span column-chip>Default drop zone</span>
   </header>
   <ol>…cards…</ol>
 </section>
@@ -101,14 +101,14 @@ CSS:
 
 - Maps `data-column-type` to column color variables.
 - Uses `@container hsx-board` queries to define column grid layouts.
-- When Focus is on and an expanded column exists:
+- When Focus is on and an data-expanded column exists:
 
   ```css
-  [data-board]:has([data-toggle="focus"] input:checked):has([data-column][data-expanded])
-  [data-column] { …dim… }
+  [board]:has([toggle="focus"] input:checked):has([column][data-expanded])
+  [column] { …dim… }
 
-  [data-board]:has([data-toggle="focus"] input:checked):has([data-column][data-expanded])
-  [data-column][data-expanded] { …undim + shadow… }
+  [board]:has([toggle="focus"] input:checked):has([column][data-expanded])
+  [column][data-expanded] { …undim + shadow… }
   ```
 
 ---
@@ -131,25 +131,25 @@ input.
         hidden
       />
 
-      <article data-card data-status="investigating" data-golden>
+      <article card status="investigating" golden>
         <header>
-          <p><span data-card-id>FZ-1024</span></p>
-          <span data-card-status-dot aria-hidden="true"></span>
+          <p><span card-id>FZ-1024</span></p>
+          <span card-status-dot aria-hidden="true"></span>
         </header>
 
         <h3>Keyboard shortcut to move card between columns</h3>
 
         <footer>
-          <ul data-card-tags>
+          <ul card-tags>
             <li>UX</li>
             <li>Shortcut</li>
           </ul>
-          <div data-card-meta>
+          <div card-meta>
             <time datetime="2025-12-04">Today</time>
           </div>
         </footer>
 
-        <div data-card-summary>…</div>
+        <div card-summary>…</div>
       </article>
     </label>
   </li>
@@ -166,13 +166,13 @@ Attributes:
 
 CSS:
 
-- Styles `[data-card]` as the main card block.
+- Styles `[card]` as the main card block.
 - Reacts to `data-status` for status dot colors.
-- Applies a golden glow & badge to `[data-card][data-golden]`.
+- Applies a golden glow & badge to `[card][golden]`.
 - Uses `label:has(input[name="selected-card"]:checked)` to:
 
   - Highlight the selected card.
-  - Show its `[data-card-summary]` section.
+  - Show its `[card-summary]` section.
   - Slightly dim non-selected cards.
 
 You do **not** need JS to keep the visual “selected card” state; it’s purely CSS
@@ -184,19 +184,19 @@ from the radio inputs.
 
 ### 4.1. Filters
 
-Filters live in a form inside `[data-board-filters]`:
+Filters live in a form inside `[board-filters]`:
 
 ```html
-<form data-board-filters aria-label="Filters">
+<form board-filters aria-label="Filters">
   <fieldset>
     <legend class="sr-only">Filter cards</legend>
 
-    <label data-filter data-filter-value="all">
+    <label filter filter-value="all">
       <input type="radio" name="filter" value="all" checked />
       <span>All</span>
     </label>
 
-    <label data-filter data-filter-value="golden">
+    <label filter filter-value="golden">
       <input type="radio" name="filter" value="golden" />
       <span>Golden</span>
     </label>
@@ -212,18 +212,18 @@ Attributes:
 
 CSS:
 
-- Uses `:has(input:checked)` on each `label[data-filter]` for active styling.
+- Uses `:has(input:checked)` on each `label[filter]` for active styling.
 - When the Golden filter is active:
 
   ```css
-  [data-board]:has([data-filter][data-filter-value="golden"] input:checked)
-    [data-card] {
+  [board]:has([filter][filter-value="golden"] input:checked)
+    [card] {
     opacity: 0.55;
     transform: scale(0.98);
   }
 
-  [data-board]:has([data-filter][data-filter-value="golden"] input:checked)
-    [data-card][data-golden] {
+  [board]:has([filter][filter-value="golden"] input:checked)
+    [card][golden] {
     opacity: 1;
     transform: scale(1.02);
     z-index: 1;
@@ -235,16 +235,16 @@ CSS:
 Toggles use `data-toggle` attributes:
 
 ```html
-<div data-board-controls>
-  <label data-toggle="show-done">
+<div board-controls>
+  <label toggle="show-done">
     <input type="checkbox" checked />
-    <span data-toggle-track><span data-toggle-thumb></span></span>
+    <span toggle-track><span toggle-thumb></span></span>
     <span>Show Done</span>
   </label>
 
-  <label data-toggle="focus">
+  <label toggle="focus">
     <input type="checkbox" />
-    <span data-toggle-track><span data-toggle-thumb></span></span>
+    <span toggle-track><span toggle-thumb></span></span>
     <span>Focus expanded</span>
   </label>
 </div>
@@ -257,8 +257,8 @@ CSS:
 
   ```css
   /* Hide Done when Show Done is unchecked */
-  [data-board]:has([data-toggle="show-done"] input:not(:checked))
-    [data-column][data-column-type="done"] {
+  [board]:has([toggle="show-done"] input:not(:checked))
+    [column][column-type="done"] {
     display: none;
   }
 
@@ -270,20 +270,20 @@ CSS:
 Density control uses `data-density` and `data-density-option`:
 
 ```html
-<fieldset data-density>
+<fieldset density>
   <legend class="sr-only">Density</legend>
-  <label data-density-option="cozy">…</label>
-  <label data-density-option="compact">…</label>
+  <label density-option="cozy">…</label>
+  <label density-option="compact">…</label>
 </fieldset>
 ```
 
 CSS:
 
 ```css
-[data-board] {
+[board] {
   --hsx-density: 1; /* cozy baseline */
 }
-[data-board]:has([data-density-option="compact"] input:checked) {
+[board]:has([density-option="compact"] input:checked) {
   --hsx-density: 0.82;
 }
 /* Card + column internals derive padding/font-size/gaps from --hsx-density automatically */
@@ -300,7 +300,7 @@ Cards and columns read these variables to adjust layout, no JS required.
 Each column header can show how soon its cards auto-close:
 
 ```html
-<p data-column-auto-close data-auto-close-days="3"></p>
+<p column-auto-close auto-close-days="3"></p>
 ```
 
 CSS:
@@ -314,17 +314,17 @@ CSS:
 A card can show a time-until-close microbar:
 
 ```html
-<div data-card-summary>
+<div card-summary>
   <p>
     <strong>Auto-close</strong>
     <span>in 5 days</span>
   </p>
   <div
-    data-close-bar
-    data-close-bucket="soon"
-    data-progress="0.7"
+    close-bar
+    close-bucket="soon"
+    progress="0.7"
   >
-    <span data-close-bar-label>70%</span>
+    <span close-bar-label>70%</span>
   </div>
 </div>
 ```
@@ -345,21 +345,21 @@ Bottom nav:
 
 ```html
 <nav aria-label="Pinned, search, notifications">
-  <div data-align="left">
-    <div data-pinned>
-      <button type="button" data-pinned-trigger>…</button>
-      <div data-pinned-list>…</div>
+  <div align="left">
+    <div pinned>
+      <button type="button" pinned-trigger>…</button>
+      <div pinned-list>…</div>
     </div>
   </div>
 
-  <div data-align="center">
+  <div align="center">
     <form>…search…</form>
   </div>
 
-  <div data-align="right">
-    <div data-notifications>
-      <span data-notification-dot></span>
-      <button type="button" data-notification-trigger>Notifications · 5</button>
+  <div align="right">
+    <div notifications>
+      <span notification-dot></span>
+      <button type="button" notification-trigger>Notifications · 5</button>
     </div>
   </div>
 </nav>
@@ -411,7 +411,7 @@ HTMX is optional but plays nicely:
   - Column headers.
   - Sidebar buttons.
   - Card labels (to load full details into the dialog).
-- Use `hx-target="[data-board]"` and `hx-swap="outerHTML"` to re-render the
+- Use `hx-target="[board]"` and `hx-swap="outerHTML"` to re-render the
   board.
 
 CSS continues to interpret and render the state consistently.
@@ -433,7 +433,7 @@ See `examples/board-htmx.html` for a concrete wiring.
 
 ## 9. Swimlanes and assignees
 
-- `examples/board-lanes.html` shows a **swimlane layout** using `[data-lane]`
-  and `[data-lane-columns]`.
-- Card assignee pills use `[data-card-assignee]` and `[data-avatar-initials]`
+- `examples/board-lanes.html` shows a **swimlane layout** using `[lane]`
+  and `[lane-columns]`.
+- Card assignee pills use `[card-assignee]` and `[avatar-initials]`
   and are styled in `hsx-card.css`.

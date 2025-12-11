@@ -30,40 +30,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -139,27 +139,27 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="breadcrumb.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Breadcrumb</span>
               </div>
-              <h1>Breadcrumb <span data-status-badge="stable">Stable</span></h1>
+              <h1>Breadcrumb <span status-badge="stable">Stable</span></h1>
               <p>
                 Navigation component for showing page hierarchy and location.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
-                <div data-demo-stage>
-                  <nav data-breadcrumb aria-label="Breadcrumb">
+              <div demo-container>
+                <div demo-stage>
+                  <nav breadcrumb aria-label="Breadcrumb">
                     <ol>
                       <li><a href="#">Home</a></li>
                       <li><a href="#">Products</a></li>
@@ -170,12 +170,12 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;nav data-breadcrumb aria-label="Breadcrumb"&gt;
+<code>&lt;nav breadcrumb aria-label="Breadcrumb"&gt;
   &lt;ol&gt;
     &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;Products&lt;/a&gt;&lt;/li&gt;
@@ -186,18 +186,18 @@
               </details>
             </section>
 
-            <section id="variations" data-docs-section>
+            <section id="variations" docs-section>
               <h2>Variations</h2>
 
-              <article data-variation>
+              <article variation>
                 <h3>Separator Styles</h3>
                 <p>
                   Choose different separator styles: arrows, chevrons, or dots.
                 </p>
 
-                <div data-demo-container>
+                <div demo-container>
                   <div
-                    data-demo-stage
+                    demo-stage
                     style="display: flex; flex-direction: column; gap: 1.5rem"
                   >
                     <div>
@@ -207,7 +207,7 @@
                       >
                         Default (slash)
                       </p>
-                      <nav data-breadcrumb aria-label="Breadcrumb">
+                      <nav breadcrumb aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Category</a></li>
@@ -222,7 +222,7 @@
                       >
                         Arrows
                       </p>
-                      <nav data-breadcrumb="arrows" aria-label="Breadcrumb">
+                      <nav breadcrumb="arrows" aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Category</a></li>
@@ -237,7 +237,7 @@
                       >
                         Chevrons
                       </p>
-                      <nav data-breadcrumb="chevrons" aria-label="Breadcrumb">
+                      <nav breadcrumb="chevrons" aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Category</a></li>
@@ -252,7 +252,7 @@
                       >
                         Dots
                       </p>
-                      <nav data-breadcrumb="dots" aria-label="Breadcrumb">
+                      <nav breadcrumb="dots" aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Category</a></li>
@@ -263,38 +263,38 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
 <code>&lt;!-- Default (slash) --&gt;
-&lt;nav data-breadcrumb&gt;...&lt;/nav&gt;
+&lt;nav breadcrumb&gt;...&lt;/nav&gt;
 
 &lt;!-- Arrows --&gt;
-&lt;nav data-breadcrumb="arrows"&gt;...&lt;/nav&gt;
+&lt;nav breadcrumb="arrows"&gt;...&lt;/nav&gt;
 
 &lt;!-- Chevrons --&gt;
-&lt;nav data-breadcrumb="chevrons"&gt;...&lt;/nav&gt;
+&lt;nav breadcrumb="chevrons"&gt;...&lt;/nav&gt;
 
 &lt;!-- Dots --&gt;
-&lt;nav data-breadcrumb="dots"&gt;...&lt;/nav&gt;</code></pre>
+&lt;nav breadcrumb="dots"&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>With Icons</h3>
                 <p>
                   Add icons to breadcrumb items using <code>data-icon</code>.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <nav data-breadcrumb aria-label="Breadcrumb">
+                <div demo-container>
+                  <div demo-stage>
+                    <nav breadcrumb aria-label="Breadcrumb">
                       <ol>
                         <li>
                           <a href="#">
-                            <span data-icon aria-hidden="true">&#127968;</span>
+                            <span icon aria-hidden="true">&#127968;</span>
                             Home
                           </a>
                         </li>
@@ -305,16 +305,16 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;nav data-breadcrumb aria-label="Breadcrumb"&gt;
+<code>&lt;nav breadcrumb aria-label="Breadcrumb"&gt;
   &lt;ol&gt;
     &lt;li&gt;
       &lt;a href="#"&gt;
-        &lt;span data-icon aria-hidden="true"&gt;&amp;#127968;&lt;/span&gt;
+        &lt;span icon aria-hidden="true"&gt;&amp;#127968;&lt;/span&gt;
         Home
       &lt;/a&gt;
     &lt;/li&gt;
@@ -325,16 +325,16 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Size Variants</h3>
                 <p>
                   Use <code>data-breadcrumb="sm"</code> or <code
                   >data-breadcrumb="lg"</code> for different sizes.
                 </p>
 
-                <div data-demo-container>
+                <div demo-container>
                   <div
-                    data-demo-stage
+                    demo-stage
                     style="display: flex; flex-direction: column; gap: 1.5rem"
                   >
                     <div>
@@ -344,7 +344,7 @@
                       >
                         Small
                       </p>
-                      <nav data-breadcrumb="sm" aria-label="Breadcrumb">
+                      <nav breadcrumb="sm" aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Products</a></li>
@@ -359,7 +359,7 @@
                       >
                         Large
                       </p>
-                      <nav data-breadcrumb="lg" aria-label="Breadcrumb">
+                      <nav breadcrumb="lg" aria-label="Breadcrumb">
                         <ol>
                           <li><a href="#">Home</a></li>
                           <li><a href="#">Products</a></li>
@@ -370,31 +370,31 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;nav data-breadcrumb="sm"&gt;...&lt;/nav&gt;
+<code>&lt;nav breadcrumb="sm"&gt;...&lt;/nav&gt;
 
-&lt;nav data-breadcrumb="lg"&gt;...&lt;/nav&gt;</code></pre>
+&lt;nav breadcrumb="lg"&gt;...&lt;/nav&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Collapsed Items</h3>
                 <p>
                   For long paths, use <code>data-breadcrumb-collapsed</code> to
                   show an ellipsis.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <nav data-breadcrumb aria-label="Breadcrumb">
+                <div demo-container>
+                  <div demo-stage>
+                    <nav breadcrumb aria-label="Breadcrumb">
                       <ol>
                         <li><a href="#">Home</a></li>
                         <li>
-                          <span data-breadcrumb-collapsed title="Show more"
+                          <span breadcrumb-collapsed title="Show more"
                           >...</span>
                         </li>
                         <li><a href="#">Parent</a></li>
@@ -404,15 +404,15 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;nav data-breadcrumb aria-label="Breadcrumb"&gt;
+<code>&lt;nav breadcrumb aria-label="Breadcrumb"&gt;
   &lt;ol&gt;
     &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;span data-breadcrumb-collapsed title="Show more"&gt;...&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span breadcrumb-collapsed title="Show more"&gt;...&lt;/span&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;Parent&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;span aria-current="page"&gt;Current Page&lt;/span&gt;&lt;/li&gt;
   &lt;/ol&gt;
@@ -420,24 +420,24 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Custom Separator</h3>
                 <p>
                   Use <code>data-breadcrumb="custom"</code> with <code
                   >data-separator</code> elements.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <nav data-breadcrumb="custom" aria-label="Breadcrumb">
+                <div demo-container>
+                  <div demo-stage>
+                    <nav breadcrumb="custom" aria-label="Breadcrumb">
                       <ol>
                         <li><a href="#">Home</a></li>
                         <li>
-                          <span data-separator aria-hidden="true">~</span>
+                          <span separator aria-hidden="true">~</span>
                         </li>
                         <li><a href="#">Category</a></li>
                         <li>
-                          <span data-separator aria-hidden="true">~</span>
+                          <span separator aria-hidden="true">~</span>
                         </li>
                         <li><span aria-current="page">Page</span></li>
                       </ol>
@@ -445,17 +445,17 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;nav data-breadcrumb="custom" aria-label="Breadcrumb"&gt;
+<code>&lt;nav breadcrumb="custom" aria-label="Breadcrumb"&gt;
   &lt;ol&gt;
     &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;span data-separator aria-hidden="true"&gt;~&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span separator aria-hidden="true"&gt;~&lt;/span&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a href="#"&gt;Category&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;span data-separator aria-hidden="true"&gt;~&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span separator aria-hidden="true"&gt;~&lt;/span&gt;&lt;/li&gt;
     &lt;li&gt;&lt;span aria-current="page"&gt;Page&lt;/span&gt;&lt;/li&gt;
   &lt;/ol&gt;
 &lt;/nav&gt;</code></pre>
@@ -463,11 +463,11 @@
               </article>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
               <h3>Data Attributes</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -477,7 +477,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-breadcrumb</td>
+                    <td required>data-breadcrumb</td>
                     <td>Nav</td>
                     <td>
                       Required. Values: (none), "arrows", "chevrons", "dots",
@@ -510,7 +510,7 @@
               </table>
             </section>
 
-            <section id="accessibility" data-docs-section>
+            <section id="accessibility" docs-section>
               <h2>Accessibility</h2>
               <ul>
                 <li>
@@ -528,12 +528,12 @@
               </ul>
             </section>
 
-            <nav data-docs-nav>
-              <a href="tabs.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="tabs.html" nav-prev>
                 <span>Previous</span>
                 <strong>Tabs</strong>
               </a>
-              <a href="pagination.html" data-nav-next>
+              <a href="pagination.html" nav-next>
                 <span>Next</span>
                 <strong>Pagination</strong>
               </a>

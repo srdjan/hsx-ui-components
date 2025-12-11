@@ -31,40 +31,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -142,48 +142,48 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="button.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Board</span>
               </div>
-              <h1>Board <span data-status-badge="stable">Stable</span></h1>
+              <h1>Board <span status-badge="stable">Stable</span></h1>
               <p>
                 Kanban-style board with columns, filters, toggles, and density
                 controls. Mobile-first with container queries.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
-                <div data-demo-stage style="padding: 0">
-                  <section data-board="kanban" aria-label="Demo board">
+              <div demo-container>
+                <div demo-stage style="padding: 0">
+                  <section board="kanban" aria-label="Demo board">
                     <header>
                       <div>
                         <h1>Project Tasks</h1>
-                        <p data-board-meta>
+                        <p board-meta>
                           <span>12 open</span>
                           <span aria-hidden="true">·</span>
                           <span>Auto close in 30d</span>
                         </p>
                       </div>
-                      <div data-board-controls>
-                        <label data-toggle="show-done">
+                      <div board-controls>
+                        <label toggle="show-done">
                           <input type="checkbox" checked />
-                          <span data-toggle-track><span
-                              data-toggle-thumb
+                          <span toggle-track><span
+                              toggle-thumb
                             ></span></span>
                           <span>Show Done</span>
                         </label>
-                        <fieldset data-density>
+                        <fieldset density>
                           <legend class="sr-only">Density</legend>
-                          <label data-density-option="cozy">
+                          <label density-option="cozy">
                             <input
                               type="radio"
                               name="demo-density"
@@ -192,7 +192,7 @@
                             />
                             <span>Cozy</span>
                           </label>
-                          <label data-density-option="compact">
+                          <label density-option="compact">
                             <input
                               type="radio"
                               name="demo-density"
@@ -204,14 +204,14 @@
                       </div>
                     </header>
 
-                    <div data-board-columns>
+                    <div board-columns>
                       <section
-                        data-column
-                        data-column-type="maybe"
+                        column
+                        column-type="maybe"
                         aria-label="Maybe column"
                       >
                         <header>
-                          <h2>Maybe? <span data-column-count>3</span></h2>
+                          <h2>Maybe? <span column-count>3</span></h2>
                         </header>
                         <ol role="list">
                           <li>
@@ -222,11 +222,11 @@
                                 value="1"
                                 hidden
                               />
-                              <article data-card data-golden>
+                              <article card golden>
                                 <header>
-                                  <p><span data-card-id>DEMO-1</span></p>
+                                  <p><span card-id>DEMO-1</span></p>
                                   <span
-                                    data-card-status-dot
+                                    card-status-dot
                                     aria-hidden="true"
                                   ></span>
                                 </header>
@@ -242,9 +242,9 @@
                                 value="2"
                                 hidden
                               />
-                              <article data-card>
+                              <article card>
                                 <header>
-                                  <p><span data-card-id>DEMO-2</span></p>
+                                  <p><span card-id>DEMO-2</span></p>
                                 </header>
                                 <h3>Regular card</h3>
                               </article>
@@ -254,13 +254,13 @@
                       </section>
 
                       <section
-                        data-column
-                        data-column-type="done"
+                        column
+                        column-type="done"
                         aria-label="Done column"
                       >
                         <header>
-                          <h2>Done <span data-column-count>5</span></h2>
-                          <p data-column-auto-close data-auto-close-days="3">
+                          <h2>Done <span column-count>5</span></h2>
+                          <p column-auto-close auto-close-days="3">
                           </p>
                         </header>
                         <ol role="list">
@@ -272,11 +272,11 @@
                                 value="3"
                                 hidden
                               />
-                              <article data-card data-status="confirm">
+                              <article card status="confirm">
                                 <header>
-                                  <p><span data-card-id>DEMO-3</span></p>
+                                  <p><span card-id>DEMO-3</span></p>
                                   <span
-                                    data-card-status-dot
+                                    card-status-dot
                                     aria-hidden="true"
                                   ></span>
                                 </header>
@@ -292,35 +292,35 @@
               </div>
             </section>
 
-            <section id="structure" data-docs-section>
+            <section id="structure" docs-section>
               <h2>Structure</h2>
               <p>
                 A board consists of a container, header with controls, and
                 columns containing cards.
               </p>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;section data-board="kanban" aria-label="Project board"&gt;
+<code>&lt;section board="kanban" aria-label="Project board"&gt;
   &lt;header&gt;
     &lt;div&gt;
       &lt;h1&gt;Board Title&lt;/h1&gt;
-      &lt;p data-board-meta&gt;Metadata here&lt;/p&gt;
+      &lt;p board-meta&gt;Metadata here&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div data-board-controls&gt;
+    &lt;div board-controls&gt;
       &lt;!-- Toggles, density controls --&gt;
     &lt;/div&gt;
   &lt;/header&gt;
 
-  &lt;form data-board-filters&gt;
+  &lt;form board-filters&gt;
     &lt;!-- Filter radio buttons --&gt;
   &lt;/form&gt;
 
-  &lt;div data-board-columns&gt;
-    &lt;section data-column data-column-type="maybe"&gt;
+  &lt;div board-columns&gt;
+    &lt;section column column-type="maybe"&gt;
       &lt;header&gt;&lt;h2&gt;Column Title&lt;/h2&gt;&lt;/header&gt;
       &lt;ol role="list"&gt;
         &lt;!-- Cards go here --&gt;
@@ -331,13 +331,13 @@
               </details>
             </section>
 
-            <section id="columns" data-docs-section>
+            <section id="columns" docs-section>
               <h2>Column Types</h2>
               <p>
                 Columns have semantic types that determine their accent color.
               </p>
 
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Type</th>
@@ -365,7 +365,7 @@
               </table>
 
               <h3>Column States</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -385,21 +385,21 @@
               </table>
             </section>
 
-            <section id="controls" data-docs-section>
+            <section id="controls" docs-section>
               <h2>Controls</h2>
 
               <h3>Toggle Switch</h3>
               <p>CSS-only toggle switches using hidden checkboxes.</p>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;label data-toggle="show-done"&gt;
+<code>&lt;label toggle="show-done"&gt;
   &lt;input type="checkbox" checked /&gt;
-  &lt;span data-toggle-track&gt;
-    &lt;span data-toggle-thumb&gt;&lt;/span&gt;
+  &lt;span toggle-track&gt;
+    &lt;span toggle-thumb&gt;&lt;/span&gt;
   &lt;/span&gt;
   &lt;span&gt;Show Done&lt;/span&gt;
 &lt;/label&gt;</code></pre>
@@ -411,18 +411,18 @@
                 density.
               </p>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;fieldset data-density&gt;
+<code>&lt;fieldset density&gt;
   &lt;legend class="sr-only"&gt;Density&lt;/legend&gt;
-  &lt;label data-density-option="cozy"&gt;
+  &lt;label density-option="cozy"&gt;
     &lt;input type="radio" name="density" value="cozy" checked /&gt;
     &lt;span&gt;Cozy&lt;/span&gt;
   &lt;/label&gt;
-  &lt;label data-density-option="compact"&gt;
+  &lt;label density-option="compact"&gt;
     &lt;input type="radio" name="density" value="compact" /&gt;
     &lt;span&gt;Compact&lt;/span&gt;
   &lt;/label&gt;
@@ -435,19 +435,19 @@
                 (HTMX-friendly).
               </p>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;form data-board-filters hx-get="/boards/filter"&gt;
+<code>&lt;form board-filters hx-get="/boards/filter"&gt;
   &lt;fieldset&gt;
     &lt;legend class="sr-only"&gt;Filter cards&lt;/legend&gt;
-    &lt;label data-filter data-filter-value="all"&gt;
+    &lt;label filter filter-value="all"&gt;
       &lt;input type="radio" name="filter" value="all" checked /&gt;
       &lt;span&gt;All&lt;/span&gt;
     &lt;/label&gt;
-    &lt;label data-filter data-filter-value="golden"&gt;
+    &lt;label filter filter-value="golden"&gt;
       &lt;input type="radio" name="filter" value="golden" /&gt;
       &lt;span&gt;Golden&lt;/span&gt;
     &lt;/label&gt;
@@ -456,11 +456,11 @@
               </details>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
               <h3>Board Attributes</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -470,7 +470,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-board</td>
+                    <td required>data-board</td>
                     <td>kanban | any</td>
                     <td>Required. Marks element as a board container.</td>
                   </tr>
@@ -498,7 +498,7 @@
               </table>
 
               <h3>Column Attributes</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -508,7 +508,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-column</td>
+                    <td required>data-column</td>
                     <td>boolean</td>
                     <td>Required. Marks element as a column.</td>
                   </tr>
@@ -520,12 +520,12 @@
                   <tr>
                     <td>data-expanded</td>
                     <td>boolean</td>
-                    <td>Column is expanded (takes more space).</td>
+                    <td>Column is data-expanded (takes more space).</td>
                   </tr>
                   <tr>
                     <td>data-collapsed</td>
                     <td>boolean</td>
-                    <td>Column is collapsed (reduced height).</td>
+                    <td>Column is data-collapsed (reduced height).</td>
                   </tr>
                   <tr>
                     <td>data-column-count</td>
@@ -551,10 +551,10 @@
               </table>
             </section>
 
-            <section id="css-props" data-docs-section>
+            <section id="css-props" docs-section>
               <h2>CSS Custom Properties</h2>
 
-              <table data-props-table>
+              <table props-table>
                 <thead>
                   <tr>
                     <th>Property</th>
@@ -587,11 +587,11 @@
               </table>
             </section>
 
-            <section id="responsive" data-docs-section>
+            <section id="responsive" docs-section>
               <h2>Responsive Behavior</h2>
               <p>The board uses container queries for responsive layout:</p>
 
-              <table data-props-table>
+              <table props-table>
                 <thead>
                   <tr>
                     <th>Container Width</th>
@@ -617,12 +617,12 @@
               </table>
             </section>
 
-            <nav data-docs-nav>
-              <a href="card.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="card.html" nav-prev>
                 <span>Previous</span>
                 <strong>Card</strong>
               </a>
-              <a href="layout.html" data-nav-next>
+              <a href="layout.html" nav-next>
                 <span>Next</span>
                 <strong>Layout</strong>
               </a>

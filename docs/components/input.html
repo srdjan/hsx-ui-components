@@ -30,40 +30,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -141,31 +141,31 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="input.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Input</span>
               </div>
-              <h1>Input <span data-status-badge="stable">Stable</span></h1>
+              <h1>Input <span status-badge="stable">Stable</span></h1>
               <p>
                 Text input fields with labels, validation states, and helper
                 text.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
+              <div demo-container>
                 <div
-                  data-demo-stage
+                  demo-stage
                   style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px"
                 >
-                  <div data-input>
+                  <div input>
                     <label for="demo-email">Email address</label>
                     <input
                       type="email"
@@ -174,49 +174,49 @@
                     />
                   </div>
 
-                  <div data-input>
+                  <div input>
                     <label for="demo-password">Password</label>
                     <input
                       type="password"
                       id="demo-password"
                       placeholder="Enter password"
                     />
-                    <span data-input-hint>Must be at least 8 characters</span>
+                    <span input-hint>Must be at least 8 characters</span>
                   </div>
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;div data-input&gt;
+<code>&lt;div input&gt;
   &lt;label for="email"&gt;Email address&lt;/label&gt;
   &lt;input type="email" id="email" placeholder="you@example.com" /&gt;
 &lt;/div&gt;
 
-&lt;div data-input&gt;
+&lt;div input&gt;
   &lt;label for="password"&gt;Password&lt;/label&gt;
   &lt;input type="password" id="password" placeholder="Enter password" /&gt;
-  &lt;span data-input-hint&gt;Must be at least 8 characters&lt;/span&gt;
+  &lt;span input-hint&gt;Must be at least 8 characters&lt;/span&gt;
 &lt;/div&gt;</code></pre>
               </details>
             </section>
 
-            <section id="variations" data-docs-section>
+            <section id="variations" docs-section>
               <h2>Variations</h2>
 
-              <article data-variation>
+              <article variation>
                 <h3>Invalid State</h3>
                 <p>
                   Add <code>data-invalid</code> to show validation errors.
                   Include an error message with <code>data-input-error</code>.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage style="max-width: 320px">
-                    <div data-input data-invalid>
+                <div demo-container>
+                  <div demo-stage style="max-width: 320px">
+                    <div input invalid>
                       <label for="invalid-email">Email address</label>
                       <input
                         type="email"
@@ -224,35 +224,35 @@
                         value="invalid-email"
                         aria-describedby="email-error"
                       />
-                      <span data-input-error id="email-error"
+                      <span input-error id="email-error"
                       >Please enter a valid email address</span>
                     </div>
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-input data-invalid&gt;
+<code>&lt;div input invalid&gt;
   &lt;label for="email"&gt;Email address&lt;/label&gt;
   &lt;input type="email" id="email" value="invalid-email" aria-describedby="email-error" /&gt;
-  &lt;span data-input-error id="email-error"&gt;Please enter a valid email address&lt;/span&gt;
+  &lt;span input-error id="email-error"&gt;Please enter a valid email address&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Valid State</h3>
                 <p>
                   Add <code>data-valid</code> to indicate successful validation
                   with a green border.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage style="max-width: 320px">
-                    <div data-input data-valid>
+                <div demo-container>
+                  <div demo-stage style="max-width: 320px">
+                    <div input valid>
                       <label for="valid-email">Email address</label>
                       <input
                         type="email"
@@ -263,28 +263,28 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-input data-valid&gt;
+<code>&lt;div input valid&gt;
   &lt;label for="email"&gt;Email address&lt;/label&gt;
   &lt;input type="email" id="email" value="user@example.com" /&gt;
 &lt;/div&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Disabled State</h3>
                 <p>
                   Add <code>data-disabled</code> along with the native <code
                   >disabled</code> attribute on the input.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage style="max-width: 320px">
-                    <div data-input data-disabled>
+                <div demo-container>
+                  <div demo-stage style="max-width: 320px">
+                    <div input disabled>
                       <label for="disabled-input">Username</label>
                       <input
                         type="text"
@@ -296,31 +296,31 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-input data-disabled&gt;
+<code>&lt;div input disabled&gt;
   &lt;label for="username"&gt;Username&lt;/label&gt;
   &lt;input type="text" id="username" value="johndoe" disabled /&gt;
 &lt;/div&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Different Input Types</h3>
                 <p>
                   Works with any HTML input type: text, email, password, number,
                   tel, url, search, date, etc.
                 </p>
 
-                <div data-demo-container>
+                <div demo-container>
                   <div
-                    data-demo-stage
+                    demo-stage
                     style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px"
                   >
-                    <div data-input>
+                    <div input>
                       <label for="search-input">Search</label>
                       <input
                         type="search"
@@ -328,7 +328,7 @@
                         placeholder="Search..."
                       />
                     </div>
-                    <div data-input>
+                    <div input>
                       <label for="number-input">Quantity</label>
                       <input
                         type="number"
@@ -338,29 +338,29 @@
                         value="1"
                       />
                     </div>
-                    <div data-input>
+                    <div input>
                       <label for="date-input">Date</label>
                       <input type="date" id="date-input" />
                     </div>
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-input&gt;
+<code>&lt;div input&gt;
   &lt;label for="search"&gt;Search&lt;/label&gt;
   &lt;input type="search" id="search" placeholder="Search..." /&gt;
 &lt;/div&gt;
 
-&lt;div data-input&gt;
+&lt;div input&gt;
   &lt;label for="quantity"&gt;Quantity&lt;/label&gt;
   &lt;input type="number" id="quantity" min="1" max="100" value="1" /&gt;
 &lt;/div&gt;
 
-&lt;div data-input&gt;
+&lt;div input&gt;
   &lt;label for="date"&gt;Date&lt;/label&gt;
   &lt;input type="date" id="date" /&gt;
 &lt;/div&gt;</code></pre>
@@ -368,11 +368,11 @@
               </article>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
               <h3>Data Attributes</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -382,7 +382,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-input</td>
+                    <td required>data-input</td>
                     <td>Container</td>
                     <td>
                       Required. Marks the container as an input field group.
@@ -423,7 +423,7 @@
               </table>
             </section>
 
-            <section id="responsive" data-docs-section>
+            <section id="responsive" docs-section>
               <h2>Responsive Behavior</h2>
               <p>
                 Inputs are mobile-first with <strong>44px minimum
@@ -431,7 +431,7 @@
                 inputs become more compact.
               </p>
 
-              <table data-props-table>
+              <table props-table>
                 <thead>
                   <tr>
                     <th>Breakpoint</th>
@@ -457,7 +457,7 @@
               </table>
             </section>
 
-            <section id="accessibility" data-docs-section>
+            <section id="accessibility" docs-section>
               <h2>Accessibility</h2>
               <ul>
                 <li>
@@ -479,38 +479,38 @@
                 </li>
               </ul>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;!-- Good: Label properly associated --&gt;
-&lt;div data-input&gt;
+&lt;div input&gt;
   &lt;label for="email"&gt;Email&lt;/label&gt;
   &lt;input type="email" id="email" /&gt;
 &lt;/div&gt;
 
 &lt;!-- Good: Error linked with aria-describedby --&gt;
-&lt;div data-input data-invalid&gt;
+&lt;div input invalid&gt;
   &lt;label for="email"&gt;Email&lt;/label&gt;
   &lt;input type="email" id="email" aria-describedby="email-error" aria-invalid="true" /&gt;
-  &lt;span data-input-error id="email-error"&gt;Invalid email&lt;/span&gt;
+  &lt;span input-error id="email-error"&gt;Invalid email&lt;/span&gt;
 &lt;/div&gt;
 
 &lt;!-- Bad: Missing label association --&gt;
-&lt;div data-input&gt;
+&lt;div input&gt;
   &lt;label&gt;Email&lt;/label&gt;
   &lt;input type="email" /&gt;
 &lt;/div&gt;</code></pre>
               </details>
             </section>
 
-            <nav data-docs-nav>
-              <a href="button.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="button.html" nav-prev>
                 <span>Previous</span>
                 <strong>Button</strong>
               </a>
-              <a href="textarea.html" data-nav-next>
+              <a href="textarea.html" nav-next>
                 <span>Next</span>
                 <strong>Textarea</strong>
               </a>

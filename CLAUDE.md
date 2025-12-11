@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-hsx-ui is a framework-free, SSR-first CSS component library for building kanban-style board UIs. It uses **semantic HTML** and **data-attribute-driven CSS** exclusively - no JavaScript framework required.
+hsx-ui is a framework-free, SSR-first CSS component library for building kanban-style board UIs. It uses **semantic HTML** and **attribute-driven CSS** - no JavaScript framework required.
 
 ## Development
 
@@ -26,18 +26,18 @@ Data attributes define **component boundaries**, while semantic HTML children ar
 
 ```css
 /* Component root gets data attribute */
-[data-card] { ... }
+[card] { ... }
 
 /* Semantic children styled via descendant selectors */
-[data-card] > header { ... }
-[data-card] h3 { ... }
-[data-card] footer { ... }
+[card] > header { ... }
+[card] h3 { ... }
+[card] footer { ... }
 ```
 
 **Why this pattern:**
-- **Encapsulation**: A `<header>` inside `[data-card]` won't affect `<header>` inside `[data-layout]`
+- **Encapsulation**: A `<header>` inside `[card]` won't affect `<header>` inside `[layout]`
 - **Predictable specificity**: Root selectors are (0,1,0), children are (0,1,1+)
-- **Extensibility**: Add variants via `[data-card][data-variant="x"]` without HTML changes
+- **Extensibility**: Add variants via `[card][variant="x"]` without HTML changes
 - **Framework compatibility**: Server renders state via attributes, CSS handles presentation
 
 **Alternative for accessibility-driven components** (see `hsx-breadcrumb.css`):
@@ -45,15 +45,24 @@ Data attributes define **component boundaries**, while semantic HTML children ar
 nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]) { ... }
 ```
 
-### Data-Attribute State Pattern
-UI state is controlled entirely through data attributes, not JavaScript:
-- `data-board` - Board container scope
-- `data-column`, `data-column-type="maybe|not-now|done"` - Column semantics
-- `data-card`, `data-status`, `data-golden` - Card state
-- `data-toggle="show-done|focus"` - Toggle controls (CSS reads checkbox state via `:has()`)
-- `data-filter`, `data-filter-value` - Filter pills
-- `data-density`, `data-density-option="cozy|compact"` - Density control
-- `data-expanded`, `data-collapsed` - Column visibility states
+### Attribute Convention
+Two types of attributes, distinguished by `data-` prefix:
+
+**Component/Styling Attributes (no prefix)** - Set at render time, don't change:
+- `board`, `column`, `card` - Component markers
+- `column-type="maybe|not-now|done"` - Variants
+- `toggle="show-done|focus"` - Toggle type
+- `filter`, `filter-value` - Filter pills
+- `density`, `density-option="cozy|compact"` - Density control
+- `status`, `golden` - Card styling
+
+**State Attributes (data- prefix)** - Changed at runtime by JS:
+- `data-theme="light|dark"` - Theme state
+- `data-expanded` - Column expansion state
+- `data-collapsed` - Pane collapse state
+- `data-scrolled` - Scroll detection
+- `data-loading` - Loading state
+- `data-progress` - Dynamic progress values
 
 CSS uses `:has()` to react to form input states and apply board-wide styling changes.
 
@@ -84,14 +93,14 @@ Experimental `@function` definitions in foundation: `--tint()`, `--shade()`, `--
 ## Key Patterns
 
 ### Card Selection
-Cards wrapped in `<label>` with hidden radio inputs. CSS uses `label:has(input[name="selected-card"]:checked)` to highlight selected card and reveal `[data-card-summary]`.
+Cards wrapped in `<label>` with hidden radio inputs. CSS uses `label:has(input[name="selected-card"]:checked)` to highlight selected card and reveal `[card-summary]`.
 
 ### Column Visibility
-"Show Done" toggle hides/shows done column: `[data-board]:has([data-toggle="show-done"] input:not(:checked)) [data-column][data-column-type="done"]`
+"Show Done" toggle hides/shows done column: `[board]:has([toggle="show-done"] input:not(:checked)) [column][column-type="done"]`
 
 ### Focus Mode
 Dims non-expanded columns when focus toggle is checked and a column has `data-expanded`.
 
 ## Reference
-- `docs/state-contracts.md` - Complete data-attribute API reference
+- `docs/state-contracts.md` - Complete attribute API reference
 - `docs/user-guide.md` - Usage guide with HTML patterns

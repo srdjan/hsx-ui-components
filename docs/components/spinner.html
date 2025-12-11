@@ -30,40 +30,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -141,46 +141,46 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="button.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Spinner</span>
               </div>
-              <h1>Spinner <span data-status-badge="stable">Stable</span></h1>
-              <p>CSS-only loading spinner for indicating async operations.</p>
+              <h1>Spinner <span status-badge="stable">Stable</span></h1>
+              <p>CSS-only data-loading spinner for indicating async operations.</p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
+              <div demo-container>
                 <div
-                  data-demo-stage
-                  data-demo-centered
+                  demo-stage
+                  demo-centered
                   style="min-height: 6rem"
                 >
                   <span class="spinner" aria-label="Loading"></span>
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre><code>&lt;span class="spinner" aria-label="Loading"&gt;&lt;/span&gt;</code></pre>
               </details>
             </section>
 
-            <section id="sizes" data-docs-section>
+            <section id="sizes" docs-section>
               <h2>Size Variations</h2>
               <p>Control spinner size with inline CSS custom properties:</p>
 
-              <div data-demo-container>
-                <div data-demo-stage data-demo-centered style="gap: 2rem">
+              <div demo-container>
+                <div demo-stage demo-centered style="gap: 2rem">
                   <div style="text-align: center">
                     <span
                       class="spinner"
@@ -216,9 +216,9 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;!-- Small --&gt;
@@ -232,12 +232,12 @@
               </details>
             </section>
 
-            <section id="with-text" data-docs-section>
+            <section id="with-text" docs-section>
               <h2>With Loading Text</h2>
               <p>Combine the spinner with text for more context:</p>
 
-              <div data-demo-container>
-                <div data-demo-stage data-demo-centered>
+              <div demo-container>
+                <div demo-stage demo-centered>
                   <div style="display: flex; align-items: center; gap: 0.75rem">
                     <span class="spinner" aria-hidden="true"></span>
                     <span>Loading cards...</span>
@@ -245,9 +245,9 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;div style="display: flex; align-items: center; gap: 0.75rem;"&gt;
@@ -257,12 +257,12 @@
               </details>
             </section>
 
-            <section id="in-button" data-docs-section>
+            <section id="in-button" docs-section>
               <h2>In Button</h2>
-              <p>Show loading state inside a button:</p>
+              <p>Show data-loading state inside a button:</p>
 
-              <div data-demo-container>
-                <div data-demo-stage data-demo-centered>
+              <div demo-container>
+                <div demo-stage demo-centered>
                   <button class="btn hsx-btn--primary" disabled>
                     <span
                       class="spinner"
@@ -274,9 +274,9 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;button class="btn hsx-btn--primary" disabled&gt;
@@ -286,10 +286,10 @@
               </details>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Class</th>
@@ -301,13 +301,13 @@
                   <tr>
                     <td>spinner</td>
                     <td>span</td>
-                    <td>Animated loading spinner</td>
+                    <td>Animated data-loading spinner</td>
                   </tr>
                 </tbody>
               </table>
 
               <h3>CSS Custom Properties</h3>
-              <table data-props-table>
+              <table props-table>
                 <thead>
                   <tr>
                     <th>Property</th>
@@ -330,7 +330,7 @@
               </table>
             </section>
 
-            <section id="accessibility" data-docs-section>
+            <section id="accessibility" docs-section>
               <h2>Accessibility</h2>
               <ul>
                 <li>
@@ -339,7 +339,7 @@
                 </li>
                 <li>
                   Use <code>aria-hidden="true"</code> when paired with visible
-                  loading text
+                  data-loading text
                 </li>
                 <li>
                   Consider adding <code>role="status"</code> to the container
@@ -347,9 +347,9 @@
                 </li>
               </ul>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;!-- Spinner only --&gt;
@@ -363,12 +363,12 @@
               </details>
             </section>
 
-            <nav data-docs-nav>
-              <a href="tray.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="tray.html" nav-prev>
                 <span>Previous</span>
                 <strong>Tray</strong>
               </a>
-              <a href="tabs.html" data-nav-next>
+              <a href="tabs.html" nav-next>
                 <span>Next</span>
                 <strong>Tabs</strong>
               </a>

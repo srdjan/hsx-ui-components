@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
-    <div data-hsx-ui>
+    <div hsx-ui>
       <input
         type="checkbox"
         id="sidebar-toggle"
@@ -28,7 +28,7 @@
         aria-label="Toggle sidebar"
       />
 
-      <header data-hsx-topbar>
+      <header hsx-topbar>
         <div>
           <span class="logo">Fizzy</span>
           <span class="text-muted hsx-topbar-meta">
@@ -37,34 +37,34 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset hsx-theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">☀️</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">☀️</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">⚙️</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">⚙️</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">🌙</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">🌙</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
 
@@ -75,8 +75,8 @@
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="More columns & views">
+      <div hsx-layout>
+        <aside hsx-sidebar aria-label="More columns & views">
           <header>
             <h2>Columns</h2>
             <p>Hidden or secondary lanes</p>
@@ -128,41 +128,41 @@
         </aside>
 
         <main>
-          <section data-board="kanban" aria-label="Kanban board">
+          <section board="kanban" aria-label="Kanban board">
             <header>
               <div>
                 <h1>Fizzy Issues</h1>
-                <p data-board-meta>
+                <p board-meta>
                   <span>27 open cards</span>
                   <span aria-hidden="true">·</span>
                   <span>Auto close in 30 days</span>
                 </p>
               </div>
 
-              <div data-board-controls>
-                <label data-toggle="show-done">
+              <div board-controls>
+                <label toggle="show-done">
                   <input type="checkbox" checked />
-                  <span data-toggle-track>
-                    <span data-toggle-thumb></span>
+                  <span toggle-track>
+                    <span toggle-thumb></span>
                   </span>
                   <span>Show Done</span>
                 </label>
 
-                <label data-toggle="focus">
+                <label toggle="focus">
                   <input type="checkbox" />
-                  <span data-toggle-track>
-                    <span data-toggle-thumb></span>
+                  <span toggle-track>
+                    <span toggle-thumb></span>
                   </span>
                   <span>Focus expanded</span>
                 </label>
 
-                <fieldset data-density>
+                <fieldset density>
                   <legend class="sr-only">Density</legend>
-                  <label data-density-option="cozy">
+                  <label density-option="cozy">
                     <input type="radio" name="density" value="cozy" checked />
                     <span>Cozy</span>
                   </label>
-                  <label data-density-option="compact">
+                  <label density-option="compact">
                     <input type="radio" name="density" value="compact" />
                     <span>Compact</span>
                   </label>
@@ -170,41 +170,41 @@
               </div>
             </header>
 
-            <form data-board-filters aria-label="Filter cards">
+            <form board-filters aria-label="Filter cards">
               <fieldset>
                 <legend class="sr-only">Filter cards</legend>
 
-                <label data-filter data-filter-value="all">
+                <label filter filter-value="all">
                   <input type="radio" name="filter" value="all" checked />
                   <span>All</span>
                 </label>
 
-                <label data-filter data-filter-value="golden">
+                <label filter filter-value="golden">
                   <input type="radio" name="filter" value="golden" />
                   <span>Golden</span>
                 </label>
 
-                <label data-filter data-filter-value="unassigned">
+                <label filter filter-value="unassigned">
                   <input type="radio" name="filter" value="unassigned" />
                   <span>Unassigned</span>
                 </label>
               </fieldset>
             </form>
 
-            <div data-board-columns>
+            <div board-columns>
               <!-- Not now column -->
               <section
-                data-column
-                data-column-type="not-now"
+                column
+                column-type="not-now"
                 data-collapsed
                 aria-label="Not now column"
               >
                 <header>
                   <h2>
                     Not now
-                    <span data-column-count aria-label="6 cards">6</span>
+                    <span column-count aria-label="6 cards">6</span>
                   </h2>
-                  <p data-column-auto-close data-auto-close-days="10"></p>
+                  <p column-auto-close auto-close-days="10"></p>
                 </header>
                 <ol role="list">
                   <li>
@@ -216,21 +216,21 @@
                         hidden
                       />
 
-                      <article data-card data-status="in-progress">
+                      <article card status="in-progress">
                         <header>
-                          <p><span data-card-id>FZ-019</span></p>
-                          <span data-card-status-dot aria-hidden="true"></span>
+                          <p><span card-id>FZ-019</span></p>
+                          <span card-status-dot aria-hidden="true"></span>
                         </header>
                         <h3>Explore lighter color palette options</h3>
                         <footer>
-                          <ul data-card-tags role="list">
+                          <ul card-tags role="list">
                             <li>Design</li>
                           </ul>
-                          <div data-card-meta>
+                          <div card-meta>
                             <time datetime="2025-12-01">3 days ago</time>
                           </div>
                         </footer>
-                        <div data-card-summary>
+                        <div card-summary>
                           <p>
                             <strong>Stage</strong>
                             <span>On hold</span>
@@ -248,17 +248,17 @@
 
               <!-- Maybe column (expanded) -->
               <section
-                data-column
-                data-column-type="maybe"
+                column
+                column-type="maybe"
                 data-expanded
                 aria-label="Maybe column"
               >
                 <header>
                   <h2>
                     Maybe?
-                    <span data-column-count aria-label="14 cards">14</span>
+                    <span column-count aria-label="14 cards">14</span>
                   </h2>
-                  <span data-column-chip>Default drop zone</span>
+                  <span column-chip>Default drop zone</span>
                 </header>
                 <ol role="list">
                   <li>
@@ -272,25 +272,25 @@
                       />
 
                       <article
-                        data-card
-                        data-status="investigating"
-                        data-golden
+                        card
+                        status="investigating"
+                        golden
                       >
                         <header>
-                          <p><span data-card-id>FZ-1024</span></p>
-                          <span data-card-status-dot aria-hidden="true"></span>
+                          <p><span card-id>FZ-1024</span></p>
+                          <span card-status-dot aria-hidden="true"></span>
                         </header>
                         <h3>Keyboard shortcut to move card between columns</h3>
                         <footer>
-                          <ul data-card-tags role="list">
+                          <ul card-tags role="list">
                             <li>UX</li>
                             <li>Shortcut</li>
                           </ul>
-                          <div data-card-meta>
+                          <div card-meta>
                             <time datetime="2025-12-04">Today</time>
                           </div>
                         </footer>
-                        <div data-card-summary>
+                        <div card-summary>
                           <p>
                             <strong>Stage</strong>
                             <span>Investigating</span>
@@ -304,15 +304,15 @@
                             <span>in 5 days</span>
                           </p>
                           <div
-                            data-close-bar
-                            data-close-bucket="soon"
+                            close-bar
+                            close-bucket="soon"
                             data-progress="0.7"
                             role="progressbar"
                             aria-valuenow="70"
                             aria-valuemin="0"
                             aria-valuemax="100"
                           >
-                            <span data-close-bar-label>70%</span>
+                            <span close-bar-label>70%</span>
                           </div>
                         </div>
                       </article>
@@ -328,24 +328,24 @@
                         hidden
                       />
 
-                      <article data-card data-status="in-progress">
+                      <article card status="in-progress">
                         <header>
-                          <p><span data-card-id>FZ-2048</span></p>
-                          <span data-card-status-dot aria-hidden="true"></span>
+                          <p><span card-id>FZ-2048</span></p>
+                          <span card-status-dot aria-hidden="true"></span>
                         </header>
                         <h3>
                           Make <mark class="mark">pinned cards</mark> visible
                           across all views
                         </h3>
                         <footer>
-                          <ul data-card-tags role="list">
+                          <ul card-tags role="list">
                             <li>Pinned</li>
                           </ul>
-                          <div data-card-meta>
+                          <div card-meta>
                             <time datetime="2025-12-03">Yesterday</time>
                           </div>
                         </footer>
-                        <div data-card-summary>
+                        <div card-summary>
                           <p>
                             <strong>Stage</strong>
                             <span>In progress</span>
@@ -359,17 +359,17 @@
 
               <!-- Done column -->
               <section
-                data-column
-                data-column-type="done"
+                column
+                column-type="done"
                 data-collapsed
                 aria-label="Done column"
               >
                 <header>
                   <h2>
                     Done
-                    <span data-column-count aria-label="73 cards">73</span>
+                    <span column-count aria-label="73 cards">73</span>
                   </h2>
-                  <p data-column-auto-close data-auto-close-days="3"></p>
+                  <p column-auto-close auto-close-days="3"></p>
                 </header>
                 <ol role="list">
                   <li>
@@ -381,10 +381,10 @@
                         hidden
                       />
 
-                      <article data-card data-status="confirm">
+                      <article card status="confirm">
                         <header>
-                          <p><span data-card-id>FZ-0512</span></p>
-                          <span data-card-status-dot aria-hidden="true"></span>
+                          <p><span card-id>FZ-0512</span></p>
+                          <span card-status-dot aria-hidden="true"></span>
                         </header>
                         <h3>
                           Auto-close cards with
@@ -393,14 +393,14 @@
                           after 30 days
                         </h3>
                         <footer>
-                          <ul data-card-tags role="list">
+                          <ul card-tags role="list">
                             <li>Auto-close</li>
                           </ul>
-                          <div data-card-meta>
+                          <div card-meta>
                             <time datetime="2025-11-27">Last week</time>
                           </div>
                         </footer>
-                        <div data-card-summary>
+                        <div card-summary>
                           <p>
                             <strong>Stage</strong>
                             <span>Confirmed</span>
@@ -416,15 +416,15 @@
         </main>
       </div>
 
-      <nav data-hsx-bottom-nav aria-label="Pinned, search, notifications">
-        <div data-align="left">
-          <div data-pinned>
-            <button type="button" data-pinned-trigger>
+      <nav hsx-bottom-nav aria-label="Pinned, search, notifications">
+        <div align="left">
+          <div pinned>
+            <button type="button" pinned-trigger>
               <span aria-hidden="true">📌</span>
               <span>Pinned</span>
               <span class="mono">3</span>
             </button>
-            <div data-pinned-list aria-label="Pinned cards">
+            <div pinned-list aria-label="Pinned cards">
               <span class="mark hsx-mark--negative">FZ-1024</span>
               <span class="mark">FZ-0099</span>
               <span class="mark">FZ-2048</span>
@@ -432,7 +432,7 @@
           </div>
         </div>
 
-        <div data-align="center">
+        <div align="center">
           <form role="search">
             <label>
               <span class="sr-only">Search cards</span>
@@ -445,12 +445,12 @@
           </form>
         </div>
 
-        <div data-align="right">
-          <div data-notifications>
-            <span data-notification-dot aria-hidden="true"></span>
+        <div align="right">
+          <div notifications>
+            <span notification-dot aria-hidden="true"></span>
             <button
               type="button"
-              data-notification-trigger
+              notification-trigger
               aria-label="5 notifications"
             >
               Notifications · 5

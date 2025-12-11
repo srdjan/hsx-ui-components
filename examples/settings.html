@@ -15,49 +15,49 @@
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div hsx-ui>
+      <header hsx-topbar>
         <div>
           <span class="logo">Fizzy</span>
           <span class="text-muted hsx-topbar-meta">Settings</span>
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset hsx-theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">☀️</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">☀️</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">⚙️</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">⚙️</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">🌙</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">🌙</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Settings navigation">
+      <div hsx-layout>
+        <aside hsx-sidebar aria-label="Settings navigation">
           <header>
             <h2>Settings</h2>
             <p>Manage your preferences</p>
@@ -82,11 +82,11 @@
         </aside>
 
         <main>
-          <div data-settings-page>
+          <div settings-page>
             <!-- Profile Section -->
             <section
               id="profile"
-              data-settings-section
+              settings-section
               aria-labelledby="profile-heading"
             >
               <header>
@@ -94,23 +94,23 @@
                 <p>Your public information and account details</p>
               </header>
 
-              <article data-settings-card>
+              <article settings-card>
                 <header>
                   <h2>Account info</h2>
                 </header>
                 <form>
-                  <div data-field>
+                  <div field>
                     <label for="display-name">Display name</label>
                     <input type="text" id="display-name" value="Srdjan S." />
                   </div>
 
-                  <div data-field>
+                  <div field>
                     <label for="email">Email address</label>
                     <input type="email" id="email" value="srdjan@example.com" />
-                    <p data-field-hint>We'll never share your email</p>
+                    <p field-hint>We'll never share your email</p>
                   </div>
 
-                  <div data-field>
+                  <div field>
                     <label for="timezone">Timezone</label>
                     <select id="timezone">
                       <option value="utc">UTC</option>
@@ -131,15 +131,15 @@
                 </form>
               </article>
 
-              <article data-settings-card>
+              <article settings-card>
                 <header>
                   <h2>Avatar</h2>
                 </header>
-                <div data-avatar-upload>
-                  <div data-avatar-preview aria-label="Current avatar">
-                    <span data-avatar-initials>SS</span>
+                <div avatar-upload>
+                  <div avatar-preview aria-label="Current avatar">
+                    <span avatar-initials>SS</span>
                   </div>
-                  <div data-avatar-actions>
+                  <div avatar-actions>
                     <button type="button" class="btn hsx-btn--ghost">
                       Upload photo
                     </button>
@@ -152,7 +152,7 @@
             <!-- Notifications Section -->
             <section
               id="notifications"
-              data-settings-section
+              settings-section
               aria-labelledby="notifications-heading"
             >
               <header>
@@ -160,18 +160,18 @@
                 <p>Choose what you want to be notified about</p>
               </header>
 
-              <article data-settings-card>
+              <article settings-card>
                 <header>
                   <h2>Email notifications</h2>
                 </header>
-                <ul data-toggle-list role="list">
+                <ul toggle-list role="list">
                   <li>
-                    <label data-toggle>
+                    <label toggle>
                       <input type="checkbox" checked />
-                      <span data-toggle-track>
-                        <span data-toggle-thumb></span>
+                      <span toggle-track>
+                        <span toggle-thumb></span>
                       </span>
-                      <span data-toggle-content>
+                      <span toggle-content>
                         <strong>Card assignments</strong>
                         <span class="text-muted"
                         >When someone assigns you to a card</span>
@@ -179,12 +179,12 @@
                     </label>
                   </li>
                   <li>
-                    <label data-toggle>
+                    <label toggle>
                       <input type="checkbox" checked />
-                      <span data-toggle-track>
-                        <span data-toggle-thumb></span>
+                      <span toggle-track>
+                        <span toggle-thumb></span>
                       </span>
-                      <span data-toggle-content>
+                      <span toggle-content>
                         <strong>Comments & mentions</strong>
                         <span class="text-muted"
                         >When someone mentions you in a comment</span>
@@ -192,12 +192,12 @@
                     </label>
                   </li>
                   <li>
-                    <label data-toggle>
+                    <label toggle>
                       <input type="checkbox" />
-                      <span data-toggle-track>
-                        <span data-toggle-thumb></span>
+                      <span toggle-track>
+                        <span toggle-thumb></span>
                       </span>
-                      <span data-toggle-content>
+                      <span toggle-content>
                         <strong>Weekly digest</strong>
                         <span class="text-muted"
                         >Summary of activity every Monday</span>
@@ -205,12 +205,12 @@
                     </label>
                   </li>
                   <li>
-                    <label data-toggle>
+                    <label toggle>
                       <input type="checkbox" />
-                      <span data-toggle-track>
-                        <span data-toggle-thumb></span>
+                      <span toggle-track>
+                        <span toggle-thumb></span>
                       </span>
-                      <span data-toggle-content>
+                      <span toggle-content>
                         <strong>Marketing emails</strong>
                         <span class="text-muted"
                         >Product updates and announcements</span>
@@ -220,18 +220,18 @@
                 </ul>
               </article>
 
-              <article data-settings-card>
+              <article settings-card>
                 <header>
                   <h2>Push notifications</h2>
                 </header>
-                <ul data-toggle-list role="list">
+                <ul toggle-list role="list">
                   <li>
-                    <label data-toggle>
+                    <label toggle>
                       <input type="checkbox" checked />
-                      <span data-toggle-track>
-                        <span data-toggle-thumb></span>
+                      <span toggle-track>
+                        <span toggle-thumb></span>
                       </span>
-                      <span data-toggle-content>
+                      <span toggle-content>
                         <strong>Enable push notifications</strong>
                         <span class="text-muted"
                         >Receive notifications on this device</span>
@@ -245,7 +245,7 @@
             <!-- Privacy Section -->
             <section
               id="privacy"
-              data-settings-section
+              settings-section
               aria-labelledby="privacy-heading"
             >
               <header>
@@ -253,11 +253,11 @@
                 <p>Control who can see your information</p>
               </header>
 
-              <article data-settings-card data-danger>
+              <article settings-card danger>
                 <header>
                   <h2>Danger zone</h2>
                 </header>
-                <div data-danger-actions>
+                <div danger-actions>
                   <div>
                     <strong>Delete account</strong>
                     <p class="text-muted">

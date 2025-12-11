@@ -4,7 +4,7 @@
      Touch-friendly with adequate padding for tap targets.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  [data-card] {
+  [card] {
     --card-color: var(--column-color);
     --card-bg: color-mix(in srgb, var(--card-color) 4%, var(--color-canvas));
     --card-border: color-mix(in srgb, var(--card-color) 33%, transparent);
@@ -32,27 +32,27 @@
   }
 
   /* Density-aware padding (applies when board sets these vars) */
-  [data-board] [data-card] {
+  [board] [card] {
     padding-inline: var(--card-padding-inline, var(--space-sm));
     padding-block: var(--card-padding-block, var(--space-sm));
     gap: var(--card-gap, 0.5ch);
     font-size: var(--card-font-size, 0.9rem);
   }
 
-  [data-card]:hover,
-  [data-card]:active {
+  [card]:hover,
+  [card]:active {
     background: color-mix(in srgb, var(--card-bg) 60%, var(--card-color) 40%);
     border-color: var(--card-color);
   }
 
   /* Only apply transform on devices that support hover (not touch) */
   @media (hover: hover) {
-    [data-card]:hover {
+    [card]:hover {
       transform: translateY(-1px);
     }
   }
 
-  [data-card] > header {
+  [card] > header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -60,35 +60,35 @@
   }
 
   /* Card ID - use <code> element in header */
-  [data-card] > header code {
+  [card] > header code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
     font-size: 0.75rem;
     color: var(--text-subtle);
   }
 
-  [data-card-status-dot] {
+  [card-status-dot] {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 999px;
     background: color-mix(in srgb, var(--card-color) 60%, var(--color-ink));
   }
 
-  [data-card][data-status="on-hold"] [data-card-status-dot] {
+  [card][status="on-hold"] [card-status-dot] {
     background: var(--color-negative);
   }
 
-  [data-card][data-status="confirm"] [data-card-status-dot] {
+  [card][status="confirm"] [card-status-dot] {
     background: var(--color-positive);
   }
 
-  [data-card] h3 {
+  [card] h3 {
     font-size: 0.9rem;
     line-height: 1.25;
     font-weight: 500;
     margin: 0.1rem 0 0.1rem;
   }
 
-  [data-card] footer {
+  [card] footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -98,7 +98,7 @@
   }
 
   /* Card tags - use <ul> in footer */
-  [data-card] > footer > ul {
+  [card] > footer > ul {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -106,7 +106,7 @@
     gap: 0.4ch;
   }
 
-  [data-card] > footer > ul li {
+  [card] > footer > ul li {
     font-size: 0.75rem;
     padding: 0.05rem 0.5ch;
     border-radius: 999px;
@@ -115,19 +115,19 @@
   }
 
   /* Card meta - non-list element in footer */
-  [data-card] > footer > :not(ul) time {
+  [card] > footer > :not(ul) time {
     font-size: 0.72rem;
     color: var(--text-muted);
   }
 
   /* Card selection + summary */
 
-  [data-board] label:has(input[name="selected-card"]) {
+  [board] label:has(input[name="selected-card"]) {
     position: relative;
     display: block;
   }
 
-  [data-card-summary] {
+  [card-summary] {
     display: none;
     margin-top: 0.25rem;
     padding-top: 0.3rem;
@@ -139,40 +139,40 @@
     gap: 0.15rem;
   }
 
-  [data-card-summary] p {
+  [card-summary] p {
     margin: 0;
     display: flex;
     justify-content: space-between;
     gap: 0.5ch;
   }
 
-  [data-card-summary] p strong {
+  [card-summary] p strong {
     font-weight: 500;
     opacity: 0.85;
   }
 
-  [data-board] label:has(input[name="selected-card"]:checked) [data-card] {
+  [board] label:has(input[name="selected-card"]:checked) [card] {
     border-color: var(--color-link);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
     transform: translateY(-1px);
   }
 
-  [data-board]:has(input[name="selected-card"]:checked) [data-card] {
+  [board]:has(input[name="selected-card"]:checked) [card] {
     opacity: 0.85;
   }
 
-  [data-board]:has(input[name="selected-card"]:checked)
-  label:has(input[name="selected-card"]:checked) [data-card] {
+  [board]:has(input[name="selected-card"]:checked)
+  label:has(input[name="selected-card"]:checked) [card] {
     opacity: 1;
   }
 
-  [data-board] label:has(input[name="selected-card"]:checked) [data-card-summary] {
+  [board] label:has(input[name="selected-card"]:checked) [card-summary] {
     display: flex;
   }
 
   /* Golden card */
 
-  [data-card][data-golden] {
+  [card][golden] {
     --golden-color: color-mix(in srgb, var(--color-link) 40%, var(--color-positive));
     --card-color: var(--golden-color);
 
@@ -182,7 +182,7 @@
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
   }
 
-  [data-card][data-golden]::before {
+  [card][golden]::before {
     content: "";
     position: absolute;
     inset: -1px;
@@ -195,7 +195,7 @@
     mix-blend-mode: screen;
   }
 
-  [data-card][data-golden]::after {
+  [card][golden]::after {
     content: "★";
     position: absolute;
     top: 0.15rem;
@@ -206,7 +206,7 @@
     filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
   }
 
-  [data-card][data-golden] h3 {
+  [card][golden] h3 {
     font-weight: 600;
   }
 }
@@ -214,7 +214,7 @@
 
 /* Card assignee pill --------------------------------------------------- */
 @layer components {
-  [data-card-assignee] {
+  [card-assignee] {
     display: inline-flex;
     align-items: center;
     gap: 0.4ch;
@@ -226,7 +226,7 @@
     white-space: nowrap;
   }
 
-  [data-card-assignee] [data-avatar-initials] {
+  [card-assignee] [avatar-initials] {
     width: 1.1rem;
     height: 1.1rem;
     border-radius: 999px;

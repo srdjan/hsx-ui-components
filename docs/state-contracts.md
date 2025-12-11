@@ -23,7 +23,7 @@ new HTML.
 ```html
 <body>
   <header>…</header>
-  <div data-layout>
+  <div layout>
     <aside>…</aside>
     <main>…</main>
   </div>
@@ -36,7 +36,7 @@ new HTML.
 Layout children are targeted by semantic elements:
 
 - `body > header:first-child` - Topbar
-- `[data-layout] > aside` - Sidebar
+- `[layout] > aside` - Sidebar
 - `body > nav:last-of-type` - Bottom navigation
 
 **Your responsibility**
@@ -55,7 +55,7 @@ Layout children are targeted by semantic elements:
   <header>
     <label for="sidebar-toggle">…</label>
   </header>
-  <div data-layout>
+  <div layout>
     <aside>…</aside>
     <main>…</main>
   </div>
@@ -65,7 +65,7 @@ Layout children are targeted by semantic elements:
 **CSS**
 
 ```css
-:root:has(#sidebar-toggle:checked) [data-layout] > aside { …slide in… }
+:root:has(#sidebar-toggle:checked) [layout] > aside { …slide in… }
 :root:has(#sidebar-toggle:checked) main { filter: blur(1px); /* on narrow screens */ }
 ```
 
@@ -83,19 +83,19 @@ Layout children are targeted by semantic elements:
 **HTML**
 
 ```html
-<section data-board="kanban" aria-label="Kanban board">
+<section board="kanban" aria-label="Kanban board">
   …
 </section>
 ```
 
 **CSS**
 
-The board container (`[data-board]`) sets layout, background, card spacing
+The board container (`[board]`) sets layout, background, card spacing
 variables, and defines the `hsx-board` container for `@container` queries.
 
 **Your responsibility**
 
-- Use `[data-board]` on the main board section.
+- Use `[board]` on the main board section.
 - Use `aria-label` or similar for accessibility.
 
 ---
@@ -105,13 +105,13 @@ variables, and defines the `hsx-board` container for `@container` queries.
 **HTML**
 
 ```html
-<fieldset data-density>
+<fieldset density>
   <legend class="sr-only">Density</legend>
-  <label data-density-option="cozy">
+  <label density-option="cozy">
     <input type="radio" name="density" value="cozy" checked />
     <span>Cozy</span>
   </label>
-  <label data-density-option="compact">
+  <label density-option="compact">
     <input type="radio" name="density" value="compact" />
     <span>Compact</span>
   </label>
@@ -121,16 +121,16 @@ variables, and defines the `hsx-board` container for `@container` queries.
 **CSS**
 
 ```css
-[data-board] {
+[board] {
   --hsx-density: 1; /* cozy baseline */
 }
-[data-board]:has([data-density-option="compact"] input:checked) {
+[board]:has([density-option="compact"] input:checked) {
   --hsx-density: 0.82;
 }
 /* Card + column internals derive padding/font-size/gaps from --hsx-density automatically */
 ```
 
-These variables are consumed by `[data-card]` and `[data-column]`.
+These variables are consumed by `[card]` and `[column]`.
 
 **Your responsibility**
 
@@ -144,9 +144,9 @@ These variables are consumed by `[data-card]` and `[data-column]`.
 **HTML**
 
 ```html
-<label data-toggle="show-done">
+<label toggle="show-done">
   <input type="checkbox" checked />
-  <span data-toggle-track><span data-toggle-thumb></span></span>
+  <span toggle-track><span toggle-thumb></span></span>
   <span>Show Done</span>
 </label>
 ```
@@ -154,8 +154,8 @@ These variables are consumed by `[data-card]` and `[data-column]`.
 **CSS**
 
 ```css
-[data-board]:has([data-toggle="show-done"] input:not(:checked))
-  [data-column][data-column-type="done"] {
+[board]:has([toggle="show-done"] input:not(:checked))
+  [column][column-type="done"] {
   display: none;
 }
 ```
@@ -172,9 +172,9 @@ These variables are consumed by `[data-card]` and `[data-column]`.
 **HTML**
 
 ```html
-<label data-toggle="focus">
+<label toggle="focus">
   <input type="checkbox" />
-  <span data-toggle-track><span data-toggle-thumb></span></span>
+  <span toggle-track><span toggle-thumb></span></span>
   <span>Focus expanded</span>
 </label>
 ```
@@ -182,23 +182,23 @@ These variables are consumed by `[data-card]` and `[data-column]`.
 Columns:
 
 ```html
-<section data-column data-column-type="maybe" data-expanded>…</section>
+<section column column-type="maybe" data-expanded>…</section>
 ```
 
 **CSS**
 
 ```css
-[data-board]:has([data-toggle="focus"] input:checked):has([data-column][data-expanded])
-[data-column] { …dim… }
+[board]:has([toggle="focus"] input:checked):has([column][data-expanded])
+[column] { …dim… }
 
-[data-board]:has([data-toggle="focus"] input:checked):has([data-column][data-expanded])
-[data-column][data-expanded] { …undim + shadow… }
+[board]:has([toggle="focus"] input:checked):has([column][data-expanded])
+[column][data-expanded] { …undim + shadow… }
 ```
 
 **Your responsibility**
 
 - Ensure at most one column has `data-expanded`.
-- Optional: handle “which column should be expanded” via HTMX or your backend.
+- Optional: handle “which column should be data-expanded” via HTMX or your backend.
 
 ---
 
@@ -207,7 +207,7 @@ Columns:
 **HTML**
 
 ```html
-<label data-filter data-filter-value="golden">
+<label filter filter-value="golden">
   <input type="radio" name="filter" value="golden" />
   <span>Golden</span>
 </label>
@@ -216,20 +216,20 @@ Columns:
 Golden cards:
 
 ```html
-<article data-card data-status="investigating" data-golden>…</article>
+<article card status="investigating" golden>…</article>
 ```
 
 **CSS**
 
 ```css
-[data-board]:has([data-filter][data-filter-value="golden"] input:checked)
-  [data-card] {
+[board]:has([filter][filter-value="golden"] input:checked)
+  [card] {
   opacity: 0.55;
   transform: scale(0.98);
 }
 
-[data-board]:has([data-filter][data-filter-value="golden"] input:checked)
-  [data-card][data-golden] {
+[board]:has([filter][filter-value="golden"] input:checked)
+  [card][golden] {
   opacity: 1;
   transform: scale(1.02);
   z-index: 1;
@@ -250,21 +250,21 @@ Golden cards:
 **HTML**
 
 ```html
-<section data-column data-column-type="maybe">…</section>
-<section data-column data-column-type="not-now">…</section>
-<section data-column data-column-type="done">…</section>
+<section column column-type="maybe">…</section>
+<section column column-type="not-now">…</section>
+<section column column-type="done">…</section>
 ```
 
 **CSS**
 
 ```css
-[data-column][data-column-type="maybe"] {
+[column][column-type="maybe"] {
   --hsx-column-color: var(--hsx-column-color-default);
 }
-[data-column][data-column-type="not-now"] {
+[column][column-type="not-now"] {
   --hsx-column-color: var(--hsx-column-color-not-now);
 }
-[data-column][data-column-type="done"] {
+[column][column-type="done"] {
   --hsx-column-color: var(--hsx-column-color-done);
 }
 ```
@@ -276,13 +276,13 @@ Golden cards:
 
 ---
 
-### 3.2. Expanded vs. collapsed
+### 3.2. Expanded vs. data-collapsed
 
 **HTML**
 
 ```html
-<section data-column data-column-type="maybe" data-expanded>…</section>
-<section data-column data-column-type="done" data-collapsed>…</section>
+<section column column-type="maybe" data-expanded>…</section>
+<section column column-type="done" data-collapsed>…</section>
 ```
 
 **CSS**
@@ -305,7 +305,7 @@ Golden cards:
 **HTML**
 
 ```html
-<p data-column-auto-close data-auto-close-days="3"></p>
+<p column-auto-close auto-close-days="3"></p>
 ```
 
 **CSS**
@@ -334,28 +334,28 @@ Golden cards:
     checked
     hidden
   />
-  <article data-card data-status="investigating">…</article>
+  <article card status="investigating">…</article>
 </label>
 ```
 
 **CSS**
 
 ```css
-[data-board]:has(input[name="selected-card"]:checked) [data-card] {
+[board]:has(input[name="selected-card"]:checked) [card] {
   opacity: 0.85;
 }
 
-[data-board]:has(input[name="selected-card"]:checked)
+[board]:has(input[name="selected-card"]:checked)
   label:has(input[name="selected-card"]:checked)
-  [data-card] {
+  [card] {
   opacity: 1;
   border-color: var(--hsx-color-link);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
-[data-board]
+[board]
   label:has(input[name="selected-card"]:checked)
-  [data-card-summary] {
+  [card-summary] {
   display: flex;
 }
 ```
@@ -373,16 +373,16 @@ Golden cards:
 **HTML**
 
 ```html
-<article data-card data-status="confirm">…</article>
+<article card status="confirm">…</article>
 ```
 
 **CSS**
 
 ```css
-[data-card][data-status="on-hold"] [data-card-status-dot] {
+[card][status="on-hold"] [card-status-dot] {
   background: var(--hsx-color-negative);
 }
-[data-card][data-status="confirm"] [data-card-status-dot] {
+[card][status="confirm"] [card-status-dot] {
   background: var(--hsx-color-positive);
 }
 ```
@@ -399,7 +399,7 @@ Golden cards:
 **HTML**
 
 ```html
-<article data-card data-status="investigating" data-golden>…</article>
+<article card status="investigating" golden>…</article>
 ```
 
 **CSS**
@@ -418,17 +418,17 @@ Golden cards:
 **HTML**
 
 ```html
-<div data-card-summary>
+<div card-summary>
   <p>
     <strong>Auto-close</strong>
     <span>in 5 days</span>
   </p>
   <div
-    data-close-bar
-    data-close-bucket="soon"
-    data-progress="0.7"
+    close-bar
+    close-bucket="soon"
+    progress="0.7"
   >
-    <span data-close-bar-label>70%</span>
+    <span close-bar-label>70%</span>
   </div>
 </div>
 ```
@@ -452,7 +452,7 @@ Golden cards:
 **HTML**
 
 ```html
-<label data-filter data-filter-value="golden">
+<label filter filter-value="golden">
   <input type="radio" name="filter" value="golden" />
   <span>Golden</span>
 </label>
@@ -460,8 +460,8 @@ Golden cards:
 
 **CSS**
 
-- `label[data-filter]:has(input:checked)` is styled as active.
-- The board-wide Golden behavior uses `[data-filter-value="golden"]`.
+- `label[filter]:has(input:checked)` is styled as active.
+- The board-wide Golden behavior uses `[filter-value="golden"]`.
 
 **Your responsibility**
 
@@ -476,17 +476,17 @@ Golden cards:
 
 ```html
 <nav>
-  <div data-align="left">
-    <div data-pinned>
-      <button type="button" data-pinned-trigger>…</button>
-      <div data-pinned-list>…</div>
+  <div align="left">
+    <div pinned>
+      <button type="button" pinned-trigger>…</button>
+      <div pinned-list>…</div>
     </div>
   </div>
 
-  <div data-align="right">
-    <div data-notifications>
-      <span data-notification-dot></span>
-      <button type="button" data-notification-trigger>Notifications · 5</button>
+  <div align="right">
+    <div notifications>
+      <span notification-dot></span>
+      <button type="button" notification-trigger>Notifications · 5</button>
     </div>
   </div>
 </nav>
@@ -494,9 +494,9 @@ Golden cards:
 
 **CSS**
 
-- Applies layout and simple styling to `[data-pinned]`, `[data-pinned-trigger]`,
-  `[data-pinned-list]`, `[data-notifications]`, `[data-notification-dot]`, and
-  `[data-notification-trigger]`.
+- Applies layout and simple styling to `[pinned]`, `[pinned-trigger]`,
+  `[pinned-list]`, `[notifications]`, `[notification-dot]`, and
+  `[notification-trigger]`.
 
 **Your responsibility**
 

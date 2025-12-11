@@ -1,5 +1,5 @@
 ---
-title: "CSS-Only UI Components: A Kanban Board Without JavaScript"
+title: "UI Components: A look at the Future of CSS"
 date: 2025-12-10
 tags: [CSS, HTML, Web Components, HTMX, No-Framework]
 excerpt: An honest look at hsx-ui - a framework-free CSS component library that uses :has() selectors and data attributes to build interactive UIs without a single line of JavaScript framework code.
@@ -10,8 +10,8 @@ excerpt: An honest look at hsx-ui - a framework-free CSS component library that 
 Look at this CSS selector:
 
 ```css
-[data-board]:has([data-toggle="show-done"] input:not(:checked))
-  [data-column][data-column-type="done"] {
+[board]:has([toggle="show-done"] input:not(:checked))
+  [column][column-type="done"] {
   display: none;
 }
 ```
@@ -20,14 +20,14 @@ This hides the "Done" column when a checkbox is unchecked. No JavaScript. No eve
 
 To me is interesting that we're in 2025 and this approach actually works in production. The `:has()` selector - sometimes called the "parent selector" - landed in all major browsers, and it changes everything about what CSS can do.
 
-I've been working on hsx-ui, a component library that takes this idea seriously. Framework-free. SSR-first. Data-attribute-driven. Here's what I learned about the strengths and limitations of this approach.
+I've been experimenting on a component library that takes this idea seriously. Framework-free. SSR-first. Data-attribute-driven. Here's what I learned about the strengths and limitations of this approach.
 
 ## The Core Idea
 
 Instead of JavaScript managing UI state, hsx-ui uses HTML form elements and CSS `:has()` selectors:
 
 ```html
-<label data-toggle="show-done">
+<label toggle="show-done">
   <input type="checkbox" checked />
   <span>Show Done</span>
 </label>
@@ -35,10 +35,10 @@ Instead of JavaScript managing UI state, hsx-ui uses HTML form elements and CSS 
 
 ```css
 /* When checkbox is unchecked, hide done column */
-[data-board]:has([data-toggle="show-done"] input:not(:checked))
-  [data-column][data-column-type="done"] {
-  display: none;
-}
+[board]:has([toggle="show-done"] input:not(:checked))
+  [column][column-type="done"] {
+    display: none;
+  }
 ```
 
 The checkbox holds state. CSS reads it. No JavaScript required for the toggle behavior.
@@ -52,13 +52,13 @@ This extends to card selection (radio inputs), filters (radio groups), focus mod
 Cards use `<article>`. Columns use `<section>`. Navigation uses `<nav>`. Headers use `<header>`. This isn't just ceremony - it creates a clear DOM structure that screen readers understand without extra ARIA markup:
 
 ```html
-<section data-column data-column-type="maybe" aria-label="Maybe column">
+<section column column-type="maybe" aria-label="Maybe column">
   <header>
-    <h2>Maybe? <span data-column-count>14</span></h2>
+    <h2>Maybe? <span column-count>14</span></h2>
   </header>
   <ol>
     <li><label><input type="radio" name="selected-card" hidden />
-      <article data-card data-status="investigating">
+      <article card status="investigating">
         <h3>Keyboard shortcut to move cards</h3>
       </article>
     </label></li>
@@ -72,15 +72,15 @@ Data attributes define component boundaries. Descendant selectors handle the res
 
 ```css
 /* Card root gets the data attribute */
-[data-card] { ... }
+[card] { ... }
 
 /* Children styled via descendant selectors */
-[data-card] > header { ... }
-[data-card] h3 { ... }
-[data-card] footer { ... }
+[card] > header { ... }
+[card] h3 { ... }
+[card] footer { ... }
 ```
 
-A `<header>` inside `[data-card]` won't affect `<header>` inside `[data-layout]`. You get encapsulation without the complexity of Web Components.
+A `<header>` inside `[card]` won't affect `<header>` inside `[layout]`. You get encapsulation without the complexity of Web Components.
 
 ### Zero Build Step
 
@@ -97,13 +97,13 @@ There's no bundler. No npm scripts. No compilation. You open HTML files in a bro
 The board responds to its own width, not the viewport:
 
 ```css
-[data-board] {
+[board] {
   container-name: hsx-board;
   container-type: inline-size;
 }
 
 @container hsx-board (min-width: 60ch) {
-  [data-board] > header {
+  [board] > header {
     flex-direction: row;
     justify-content: space-between;
   }
@@ -146,14 +146,14 @@ The experimental CSS `@function` used for utilities like `--tint()` and `--shade
 This selector is readable:
 
 ```css
-[data-card][data-golden] { ... }
+[card][golden] { ... }
 ```
 
 This one requires careful thought:
 
 ```css
-[data-board]:has([data-toggle="focus"] input:checked):has([data-column][data-expanded])
-  [data-column]:not([data-expanded]) {
+[board]:has([toggle="focus"] input:checked):has([column][data-expanded])
+  [column]:not([data-expanded]) {
   opacity: 0.5;
 }
 ```
@@ -183,7 +183,7 @@ Look at this pattern repeated in the foundation:
 
 /* System preference: light */
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
+  :root:not([theme]) {
     --lch-canvas: 97% 0.012 85;
     /* ... identical tokens ... */
   }

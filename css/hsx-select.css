@@ -4,19 +4,19 @@
      Custom-styled native select dropdown with validation states.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  [data-select] {
+  [select] {
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
   }
 
-  [data-select] > label {
+  [select] > label {
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--text-default);
   }
 
-  [data-select] select {
+  [select] select {
     appearance: none;
     min-height: 2.75rem; /* 44px touch target */
     padding: 0.625rem 2.5rem 0.625rem 0.875rem;
@@ -35,36 +35,36 @@
   }
 
   /* Dark theme arrow - explicit dark mode */
-  :root[data-theme="dark"] [data-select] select {
+  :root[data-theme="dark"] [select] select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23aaa' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
   }
 
   /* Dark theme arrow - system preference */
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) [data-select] select {
+    :root:not([theme]) [select] select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23aaa' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
     }
   }
 
   /* Light theme arrow - explicit light mode (darker arrow for white background) */
-  :root[data-theme="light"] [data-select] select {
+  :root[data-theme="light"] [select] select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23555' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
   }
 
-  [data-select] select:focus {
+  [select] select:focus {
     outline: none;
     border-color: var(--color-link);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 20%, transparent);
   }
 
   /* Placeholder styling for empty selection */
-  [data-select] select:invalid {
+  [select] select:invalid {
     color: var(--text-muted);
   }
 
   /* Smaller selects on larger screens */
   @media (min-width: 600px) {
-    [data-select] select {
+    [select] select {
       min-height: 2.25rem;
       padding: 0.5rem 2rem 0.5rem 0.75rem;
       font-size: 0.9rem;
@@ -77,15 +77,15 @@
      ───────────────────────────────────────────────────────────────────────────── */
 
   /* Invalid state */
-  [data-select]:has(:user-invalid) select {
+  [select]:has(:user-invalid) select {
     border-color: var(--color-negative);
   }
 
-  [data-select]:has(:user-invalid) select:focus {
+  [select]:has(:user-invalid) select:focus {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-negative) 20%, transparent);
   }
 
-  [data-select-error] {
+  [select-error] {
     color: var(--color-negative);
     font-size: 0.8125rem;
     display: flex;
@@ -93,7 +93,7 @@
     gap: 0.25rem;
   }
 
-  [data-select-error]::before {
+  [select-error]::before {
     content: "!";
     display: inline-flex;
     align-items: center;
@@ -109,11 +109,11 @@
   }
 
   /* Valid state */
-  [data-select]:has(:user-valid) select {
+  [select]:has(:user-valid) select {
     border-color: var(--color-positive);
   }
 
-  [data-select]:has(:user-valid) select:focus {
+  [select]:has(:user-valid) select:focus {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-positive) 20%, transparent);
   }
 
@@ -121,11 +121,11 @@
      Disabled State
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-select]:has(:disabled) {
+  [select]:has(:disabled) {
     opacity: 0.5;
   }
 
-  [data-select]:has(:disabled) select {
+  [select]:has(:disabled) select {
     cursor: not-allowed;
     background-color: color-mix(in srgb, var(--color-canvas) 95%, var(--color-ink));
   }
@@ -134,7 +134,7 @@
      Helper Text
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-select-hint] {
+  [select-hint] {
     color: var(--text-muted);
     font-size: 0.8125rem;
   }

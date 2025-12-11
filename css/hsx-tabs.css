@@ -6,14 +6,14 @@
 
 @layer components {
   /* ===== Tab Container ===== */
-  [data-tabs] {
+  [tabs] {
     display: flex;
     flex-direction: column;
     gap: 0;
   }
 
   /* ===== Tab List ===== */
-  [data-tab-list] {
+  [tab-list] {
     display: flex;
     gap: 0;
     border-bottom: 1px solid var(--border-default);
@@ -22,12 +22,12 @@
     -ms-overflow-style: none;
   }
 
-  [data-tab-list]::-webkit-scrollbar {
+  [tab-list]::-webkit-scrollbar {
     display: none;
   }
 
   /* ===== Individual Tab ===== */
-  [data-tab] {
+  [tab] {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -47,19 +47,19 @@
       background-color 0.15s ease;
   }
 
-  [data-tab]:hover {
+  [tab]:hover {
     color: var(--color-ink);
     background: var(--color-canvas-raised);
   }
 
-  [data-tab]:focus-visible {
+  [tab]:focus-visible {
     outline: 2px solid var(--color-link);
     outline-offset: -2px;
     border-radius: var(--radius-sm);
   }
 
   /* Hide the radio input visually but keep accessible */
-  [data-tab] input[type="radio"] {
+  [tab] input[type="radio"] {
     position: absolute;
     opacity: 0;
     width: 0;
@@ -68,34 +68,34 @@
   }
 
   /* Active tab state via :has() */
-  [data-tab]:has(input:checked) {
+  [tab]:has(input:checked) {
     color: var(--color-link);
     border-bottom-color: var(--color-link);
   }
 
   /* ===== Tab Panels Container ===== */
-  [data-tab-panels] {
+  [tab-panels] {
     position: relative;
   }
 
   /* ===== Individual Tab Panel ===== */
-  [data-tab-panel] {
+  [tab-panel] {
     display: none;
     padding: 1rem 0;
   }
 
   /* Show panel when corresponding tab is checked */
-  [data-tabs]:has([data-tab="1"] input:checked) [data-tab-panel="1"],
-  [data-tabs]:has([data-tab="2"] input:checked) [data-tab-panel="2"],
-  [data-tabs]:has([data-tab="3"] input:checked) [data-tab-panel="3"],
-  [data-tabs]:has([data-tab="4"] input:checked) [data-tab-panel="4"],
-  [data-tabs]:has([data-tab="5"] input:checked) [data-tab-panel="5"],
-  [data-tabs]:has([data-tab="6"] input:checked) [data-tab-panel="6"] {
+  [tabs]:has([tab="1"] input:checked) [tab-panel="1"],
+  [tabs]:has([tab="2"] input:checked) [tab-panel="2"],
+  [tabs]:has([tab="3"] input:checked) [tab-panel="3"],
+  [tabs]:has([tab="4"] input:checked) [tab-panel="4"],
+  [tabs]:has([tab="5"] input:checked) [tab-panel="5"],
+  [tabs]:has([tab="6"] input:checked) [tab-panel="6"] {
     display: block;
   }
 
   /* ===== Variant: Boxed Tabs ===== */
-  [data-tabs="boxed"] [data-tab-list] {
+  [tabs="boxed"] [tab-list] {
     background: var(--color-canvas-inset);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
@@ -103,44 +103,44 @@
     gap: 0.25rem;
   }
 
-  [data-tabs="boxed"] [data-tab] {
+  [tabs="boxed"] [tab] {
     border-bottom: none;
     border-radius: var(--radius-sm);
     margin-bottom: 0;
     padding: 0.5rem 1rem;
   }
 
-  [data-tabs="boxed"] [data-tab]:has(input:checked) {
+  [tabs="boxed"] [tab]:has(input:checked) {
     background: var(--color-canvas);
     color: var(--color-ink);
     box-shadow: 0 1px 2px oklch(0% 0 0 / 0.08);
   }
 
   /* ===== Variant: Pills ===== */
-  [data-tabs="pills"] [data-tab-list] {
+  [tabs="pills"] [tab-list] {
     border-bottom: none;
     gap: 0.5rem;
   }
 
-  [data-tabs="pills"] [data-tab] {
+  [tabs="pills"] [tab] {
     border-bottom: none;
     border-radius: 9999px;
     margin-bottom: 0;
     padding: 0.5rem 1rem;
   }
 
-  [data-tabs="pills"] [data-tab]:has(input:checked) {
+  [tabs="pills"] [tab]:has(input:checked) {
     background: var(--color-link);
     color: var(--color-canvas);
   }
 
   /* ===== Variant: Vertical ===== */
-  [data-tabs="vertical"] {
+  [tabs="vertical"] {
     flex-direction: row;
     gap: 1rem;
   }
 
-  [data-tabs="vertical"] [data-tab-list] {
+  [tabs="vertical"] [tab-list] {
     flex-direction: column;
     border-bottom: none;
     border-right: 1px solid var(--border-default);
@@ -148,7 +148,7 @@
     min-width: 10rem;
   }
 
-  [data-tabs="vertical"] [data-tab] {
+  [tabs="vertical"] [tab] {
     border-bottom: none;
     border-right: 2px solid transparent;
     margin-bottom: 0;
@@ -156,54 +156,54 @@
     justify-content: flex-start;
   }
 
-  [data-tabs="vertical"] [data-tab]:has(input:checked) {
+  [tabs="vertical"] [tab]:has(input:checked) {
     border-right-color: var(--color-link);
   }
 
-  [data-tabs="vertical"] [data-tab-panels] {
+  [tabs="vertical"] [tab-panels] {
     flex: 1;
   }
 
   /* ===== Size Variants ===== */
-  [data-tab-list="sm"] [data-tab],
-  [data-tabs] [data-tab-list="sm"] [data-tab] {
+  [tab-list="sm"] [tab],
+  [tabs] [tab-list="sm"] [tab] {
     padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
   }
 
-  [data-tab-list="lg"] [data-tab],
-  [data-tabs] [data-tab-list="lg"] [data-tab] {
+  [tab-list="lg"] [tab],
+  [tabs] [tab-list="lg"] [tab] {
     padding: 1rem 1.25rem;
     font-size: 1rem;
   }
 
   /* ===== Full Width Tabs ===== */
-  [data-tab-list="full"] {
+  [tab-list="full"] {
     width: 100%;
   }
 
-  [data-tab-list="full"] [data-tab] {
+  [tab-list="full"] [tab] {
     flex: 1;
     justify-content: center;
   }
 
   /* ===== Disabled Tab ===== */
-  [data-tab]:has(:disabled),
-  [data-tab]:has(input:disabled) {
+  [tab]:has(:disabled),
+  [tab]:has(input:disabled) {
     opacity: 0.5;
     pointer-events: none;
     cursor: not-allowed;
   }
 
   /* ===== Tab with Icon ===== */
-  [data-tab] [data-icon] {
+  [tab] [icon] {
     display: flex;
     align-items: center;
     font-size: 1.125em;
   }
 
   /* ===== Tab Badge/Count ===== */
-  [data-tab] [data-badge] {
+  [tab] [badge] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -217,18 +217,18 @@
     color: var(--color-ink-muted);
   }
 
-  [data-tab]:has(input:checked) [data-badge] {
+  [tab]:has(input:checked) [badge] {
     background: var(--color-link-muted, oklch(70% 0.15 250));
     color: var(--color-link);
   }
 
   /* ===== Responsive: Stack on mobile ===== */
   @media (max-width: 640px) {
-    [data-tabs="vertical"] {
+    [tabs="vertical"] {
       flex-direction: column;
     }
 
-    [data-tabs="vertical"] [data-tab-list] {
+    [tabs="vertical"] [tab-list] {
       flex-direction: row;
       border-right: none;
       border-bottom: 1px solid var(--border-default);
@@ -236,14 +236,14 @@
       overflow-x: auto;
     }
 
-    [data-tabs="vertical"] [data-tab] {
+    [tabs="vertical"] [tab] {
       border-right: none;
       border-bottom: 2px solid transparent;
       margin-right: 0;
       margin-bottom: -1px;
     }
 
-    [data-tabs="vertical"] [data-tab]:has(input:checked) {
+    [tabs="vertical"] [tab]:has(input:checked) {
       border-right-color: transparent;
       border-bottom-color: var(--color-link);
     }

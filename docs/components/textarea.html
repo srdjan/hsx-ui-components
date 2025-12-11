@@ -30,40 +30,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -139,95 +139,95 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="textarea.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Textarea</span>
               </div>
-              <h1>Textarea <span data-status-badge="stable">Stable</span></h1>
+              <h1>Textarea <span status-badge="stable">Stable</span></h1>
               <p>
                 Multi-line text input with labels, validation states, and resize
                 options.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
-                <div data-demo-stage style="max-width: 400px">
-                  <div data-textarea>
+              <div demo-container>
+                <div demo-stage style="max-width: 400px">
+                  <div textarea>
                     <label for="demo-description">Description</label>
                     <textarea
                       id="demo-description"
                       rows="4"
                       placeholder="Enter a description..."
                     ></textarea>
-                    <span data-textarea-hint>Markdown is supported</span>
+                    <span textarea-hint>Markdown is supported</span>
                   </div>
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;div data-textarea&gt;
+<code>&lt;div textarea&gt;
   &lt;label for="description"&gt;Description&lt;/label&gt;
   &lt;textarea id="description" rows="4" placeholder="Enter a description..."&gt;&lt;/textarea&gt;
-  &lt;span data-textarea-hint&gt;Markdown is supported&lt;/span&gt;
+  &lt;span textarea-hint&gt;Markdown is supported&lt;/span&gt;
 &lt;/div&gt;</code></pre>
               </details>
             </section>
 
-            <section id="variations" data-docs-section>
+            <section id="variations" docs-section>
               <h2>Variations</h2>
 
-              <article data-variation>
+              <article variation>
                 <h3>Invalid State</h3>
                 <p>Add <code>data-invalid</code> to show validation errors.</p>
 
-                <div data-demo-container>
-                  <div data-demo-stage style="max-width: 400px">
-                    <div data-textarea data-invalid>
+                <div demo-container>
+                  <div demo-stage style="max-width: 400px">
+                    <div textarea invalid>
                       <label for="invalid-textarea">Message</label>
                       <textarea
                         id="invalid-textarea"
                         aria-describedby="textarea-error"
                       ></textarea>
-                      <span data-textarea-error id="textarea-error"
+                      <span textarea-error id="textarea-error"
                       >This field is required</span>
                     </div>
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-textarea data-invalid&gt;
+<code>&lt;div textarea invalid&gt;
   &lt;label for="message"&gt;Message&lt;/label&gt;
   &lt;textarea id="message" aria-describedby="message-error"&gt;&lt;/textarea&gt;
-  &lt;span data-textarea-error id="message-error"&gt;This field is required&lt;/span&gt;
+  &lt;span textarea-error id="message-error"&gt;This field is required&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>No Resize</h3>
                 <p>
                   Set <code>data-textarea="none"</code> to disable resizing.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage style="max-width: 400px">
-                    <div data-textarea="none">
+                <div demo-container>
+                  <div demo-stage style="max-width: 400px">
+                    <div textarea="none">
                       <label for="no-resize">Fixed height textarea</label>
                       <textarea
                         id="no-resize"
@@ -238,28 +238,28 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-textarea="none"&gt;
+<code>&lt;div textarea="none"&gt;
   &lt;label for="fixed"&gt;Fixed height textarea&lt;/label&gt;
   &lt;textarea id="fixed" rows="3"&gt;&lt;/textarea&gt;
 &lt;/div&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Disabled State</h3>
                 <p>
                   Add <code>data-disabled</code> along with the native <code
                   >disabled</code> attribute.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage style="max-width: 400px">
-                    <div data-textarea data-disabled>
+                <div demo-container>
+                  <div demo-stage style="max-width: 400px">
+                    <div textarea disabled>
                       <label for="disabled-textarea">Notes</label>
                       <textarea id="disabled-textarea" disabled
                       >This content cannot be edited.</textarea>
@@ -267,12 +267,12 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-textarea data-disabled&gt;
+<code>&lt;div textarea disabled&gt;
   &lt;label for="notes"&gt;Notes&lt;/label&gt;
   &lt;textarea id="notes" disabled&gt;This content cannot be edited.&lt;/textarea&gt;
 &lt;/div&gt;</code></pre>
@@ -280,11 +280,11 @@
               </article>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
               <h3>Data Attributes</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -294,7 +294,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-textarea</td>
+                    <td required>data-textarea</td>
                     <td>(none), "none", "horizontal", "both"</td>
                     <td>
                       Required. Container marker. Value controls resize
@@ -330,7 +330,7 @@
               </table>
             </section>
 
-            <section id="accessibility" data-docs-section>
+            <section id="accessibility" docs-section>
               <h2>Accessibility</h2>
               <ul>
                 <li>
@@ -348,12 +348,12 @@
               </ul>
             </section>
 
-            <nav data-docs-nav>
-              <a href="input.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="input.html" nav-prev>
                 <span>Previous</span>
                 <strong>Input</strong>
               </a>
-              <a href="select.html" data-nav-next>
+              <a href="select.html" nav-next>
                 <span>Next</span>
                 <strong>Select</strong>
               </a>

@@ -29,40 +29,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -137,9 +137,9 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="button.html">Components</a>
@@ -147,100 +147,100 @@
                 <span aria-current="page">Theme Switch</span>
               </div>
               <h1>
-                Theme Switch <span data-status-badge="stable">Stable</span>
+                Theme Switch <span status-badge="stable">Stable</span>
               </h1>
               <p>
                 Three-way toggle for light, dark, and system theme preference.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
               <p>
                 Try the theme switcher in the topbar above, or use this demo:
               </p>
 
-              <div data-demo-container>
-                <div data-demo-stage data-demo-centered>
-                  <fieldset data-theme-switch aria-label="Theme demo">
+              <div demo-container>
+                <div demo-stage demo-centered>
+                  <fieldset theme-switch aria-label="Theme demo">
                     <legend class="sr-only">Color theme</legend>
                     <button
                       type="button"
-                      data-theme-light
+                      theme-light
                       onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
                       aria-label="Light theme"
                     >
-                      <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-                      <!-- <span data-label>Light</span> -->
+                      <span icon aria-hidden="true">&#9728;&#65039;</span>
+                      <!-- <span label>Light</span> -->
                     </button>
                     <button
                       type="button"
-                      data-theme-auto
+                      theme-auto
                       onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
                       aria-label="System theme"
                     >
-                      <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-                      <!-- <span data-label>Auto</span> -->
+                      <span icon aria-hidden="true">&#9881;&#65039;</span>
+                      <!-- <span label>Auto</span> -->
                     </button>
                     <button
                       type="button"
-                      data-theme-dark
+                      theme-dark
                       onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
                       aria-label="Dark theme"
                     >
-                      <span data-icon aria-hidden="true">&#127769;</span>
-                      <!-- <span data-label>Dark</span> -->
+                      <span icon aria-hidden="true">&#127769;</span>
+                      <!-- <span label>Dark</span> -->
                     </button>
                   </fieldset>
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;fieldset data-theme-switch aria-label="Theme"&gt;
+<code>&lt;fieldset theme-switch aria-label="Theme"&gt;
   &lt;legend class="sr-only"&gt;Color theme&lt;/legend&gt;
 
   &lt;button
     type="button"
-    data-theme-light
+    theme-light
     onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
     aria-label="Light theme"&gt;
-    &lt;span data-icon aria-hidden="true"&gt;&amp;#9728;&amp;#65039;&lt;/span&gt;
-    &lt;span data-label&gt;Light&lt;/span&gt;
+    &lt;span icon aria-hidden="true"&gt;&amp;#9728;&amp;#65039;&lt;/span&gt;
+    &lt;span label&gt;Light&lt;/span&gt;
   &lt;/button&gt;
 
   &lt;button
     type="button"
-    data-theme-auto
+    theme-auto
     onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
     aria-label="System theme"&gt;
-    &lt;span data-icon aria-hidden="true"&gt;&amp;#9881;&amp;#65039;&lt;/span&gt;
-    &lt;span data-label&gt;Auto&lt;/span&gt;
+    &lt;span icon aria-hidden="true"&gt;&amp;#9881;&amp;#65039;&lt;/span&gt;
+    &lt;span label&gt;Auto&lt;/span&gt;
   &lt;/button&gt;
 
   &lt;button
     type="button"
-    data-theme-dark
+    theme-dark
     onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
     aria-label="Dark theme"&gt;
-    &lt;span data-icon aria-hidden="true"&gt;&amp;#127769;&lt;/span&gt;
-    &lt;span data-label&gt;Dark&lt;/span&gt;
+    &lt;span icon aria-hidden="true"&gt;&amp;#127769;&lt;/span&gt;
+    &lt;span label&gt;Dark&lt;/span&gt;
   &lt;/button&gt;
 &lt;/fieldset&gt;</code></pre>
               </details>
             </section>
 
-            <section id="how-it-works" data-docs-section>
+            <section id="how-it-works" docs-section>
               <h2>How It Works</h2>
               <p>
                 Theme switching uses the <code>data-theme</code> attribute on
                 the <code>&lt;html&gt;</code> element:
               </p>
 
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>State</th>
@@ -268,10 +268,10 @@
               </table>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -288,7 +288,7 @@
                   <tr>
                     <td>data-theme-light</td>
                     <td>button</td>
-                    <td>Light theme button (highlighted when theme="light")</td>
+                    <td>Light theme button (highlighted when data-theme="light")</td>
                   </tr>
                   <tr>
                     <td>data-theme-auto</td>
@@ -300,7 +300,7 @@
                   <tr>
                     <td>data-theme-dark</td>
                     <td>button</td>
-                    <td>Dark theme button (highlighted when theme="dark")</td>
+                    <td>Dark theme button (highlighted when data-theme="dark")</td>
                   </tr>
                   <tr>
                     <td>data-icon</td>
@@ -316,16 +316,16 @@
               </table>
             </section>
 
-            <section id="persistence" data-docs-section>
+            <section id="persistence" docs-section>
               <h2>Persistence</h2>
               <p>
                 To persist the user's theme preference, add localStorage
                 handling:
               </p>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>// On page load - restore saved preference
@@ -347,12 +347,12 @@ function setTheme(theme) {
               </details>
             </section>
 
-            <nav data-docs-nav>
-              <a href="dialog.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="dialog.html" nav-prev>
                 <span>Previous</span>
                 <strong>Dialog</strong>
               </a>
-              <a href="mark.html" data-nav-next>
+              <a href="mark.html" nav-next>
                 <span>Next</span>
                 <strong>Mark</strong>
               </a>

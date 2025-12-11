@@ -31,40 +31,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -142,39 +142,39 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="button.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Card</span>
               </div>
-              <h1>Card <span data-status-badge="stable">Stable</span></h1>
+              <h1>Card <span status-badge="stable">Stable</span></h1>
               <p>
                 Cards for displaying content with status indicators, selection
                 state, and golden highlighting.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
-                <div data-demo-stage>
-                  <article data-card style="max-width: 20rem">
+              <div demo-container>
+                <div demo-stage>
+                  <article card style="max-width: 20rem">
                     <header>
-                      <p><span data-card-id>FZ-1024</span></p>
-                      <span data-card-status-dot aria-hidden="true"></span>
+                      <p><span card-id>FZ-1024</span></p>
+                      <span card-status-dot aria-hidden="true"></span>
                     </header>
                     <h3>Implement dark mode toggle</h3>
                     <footer>
-                      <ul data-card-tags role="list">
+                      <ul card-tags role="list">
                         <li>Feature</li>
                         <li>UI</li>
                       </ul>
-                      <div data-card-meta>
+                      <div card-meta>
                         <time datetime="2025-12-08">Today</time>
                       </div>
                     </footer>
@@ -182,23 +182,23 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;article data-card&gt;
+<code>&lt;article card&gt;
   &lt;header&gt;
-    &lt;p&gt;&lt;span data-card-id&gt;FZ-1024&lt;/span&gt;&lt;/p&gt;
-    &lt;span data-card-status-dot aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;p&gt;&lt;span card-id&gt;FZ-1024&lt;/span&gt;&lt;/p&gt;
+    &lt;span card-status-dot aria-hidden="true"&gt;&lt;/span&gt;
   &lt;/header&gt;
   &lt;h3&gt;Implement dark mode toggle&lt;/h3&gt;
   &lt;footer&gt;
-    &lt;ul data-card-tags role="list"&gt;
+    &lt;ul card-tags role="list"&gt;
       &lt;li&gt;Feature&lt;/li&gt;
       &lt;li&gt;UI&lt;/li&gt;
     &lt;/ul&gt;
-    &lt;div data-card-meta&gt;
+    &lt;div card-meta&gt;
       &lt;time datetime="2025-12-08"&gt;Today&lt;/time&gt;
     &lt;/div&gt;
   &lt;/footer&gt;
@@ -206,30 +206,30 @@
               </details>
             </section>
 
-            <section id="variations" data-docs-section>
+            <section id="variations" docs-section>
               <h2>Variations</h2>
 
-              <article data-variation>
+              <article variation>
                 <h3>Golden Card</h3>
                 <p>
                   Use <code>data-golden</code> to highlight high-priority or
                   pinned cards with a special glow effect and star indicator.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <article data-card data-golden style="max-width: 20rem">
+                <div demo-container>
+                  <div demo-stage>
+                    <article card golden style="max-width: 20rem">
                       <header>
-                        <p><span data-card-id>FZ-0001</span></p>
-                        <span data-card-status-dot aria-hidden="true"></span>
+                        <p><span card-id>FZ-0001</span></p>
+                        <span card-status-dot aria-hidden="true"></span>
                       </header>
                       <h3>Critical security update</h3>
                       <footer>
-                        <ul data-card-tags role="list">
+                        <ul card-tags role="list">
                           <li>Security</li>
                           <li>Urgent</li>
                         </ul>
-                        <div data-card-meta>
+                        <div card-meta>
                           <time datetime="2025-12-07">Yesterday</time>
                         </div>
                       </footer>
@@ -237,15 +237,15 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;article data-card data-golden&gt;
+<code>&lt;article card golden&gt;
   &lt;header&gt;
-    &lt;p&gt;&lt;span data-card-id&gt;FZ-0001&lt;/span&gt;&lt;/p&gt;
-    &lt;span data-card-status-dot aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;p&gt;&lt;span card-id&gt;FZ-0001&lt;/span&gt;&lt;/p&gt;
+    &lt;span card-status-dot aria-hidden="true"&gt;&lt;/span&gt;
   &lt;/header&gt;
   &lt;h3&gt;Critical security update&lt;/h3&gt;
   ...
@@ -253,106 +253,106 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Status Indicators</h3>
                 <p>
                   Use <code>data-status</code> to show different workflow states
                   via the status dot color.
                 </p>
 
-                <div data-demo-container>
+                <div demo-container>
                   <div
-                    data-demo-stage
+                    demo-stage
                     style="display: flex; gap: 1rem; flex-wrap: wrap"
                   >
                     <article
-                      data-card
-                      data-status="investigating"
+                      card
+                      status="investigating"
                       style="max-width: 14rem"
                     >
                       <header>
-                        <p><span data-card-id>Investigating</span></p>
-                        <span data-card-status-dot aria-hidden="true"></span>
+                        <p><span card-id>Investigating</span></p>
+                        <span card-status-dot aria-hidden="true"></span>
                       </header>
                       <h3>Default status color</h3>
                     </article>
                     <article
-                      data-card
-                      data-status="on-hold"
+                      card
+                      status="on-hold"
                       style="max-width: 14rem"
                     >
                       <header>
-                        <p><span data-card-id>On Hold</span></p>
-                        <span data-card-status-dot aria-hidden="true"></span>
+                        <p><span card-id>On Hold</span></p>
+                        <span card-status-dot aria-hidden="true"></span>
                       </header>
                       <h3>Red status indicator</h3>
                     </article>
                     <article
-                      data-card
-                      data-status="confirm"
+                      card
+                      status="confirm"
                       style="max-width: 14rem"
                     >
                       <header>
-                        <p><span data-card-id>Confirmed</span></p>
-                        <span data-card-status-dot aria-hidden="true"></span>
+                        <p><span card-id>Confirmed</span></p>
+                        <span card-status-dot aria-hidden="true"></span>
                       </header>
                       <h3>Green status indicator</h3>
                     </article>
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
 <code>&lt;!-- Default status --&gt;
-&lt;article data-card data-status="investigating"&gt;...&lt;/article&gt;
+&lt;article card status="investigating"&gt;...&lt;/article&gt;
 
 &lt;!-- On hold (red) --&gt;
-&lt;article data-card data-status="on-hold"&gt;...&lt;/article&gt;
+&lt;article card status="on-hold"&gt;...&lt;/article&gt;
 
 &lt;!-- Confirmed (green) --&gt;
-&lt;article data-card data-status="confirm"&gt;...&lt;/article&gt;</code></pre>
+&lt;article card status="confirm"&gt;...&lt;/article&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Card with Summary</h3>
                 <p>
                   Include <code>data-card-summary</code> for expandable details
                   shown when the card is selected.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
+                <div demo-container>
+                  <div demo-stage>
                     <article
-                      data-card
-                      data-status="investigating"
+                      card
+                      status="investigating"
                       style="max-width: 20rem"
                     >
                       <header>
-                        <p><span data-card-id>FZ-2048</span></p>
-                        <span data-card-status-dot aria-hidden="true"></span>
+                        <p><span card-id>FZ-2048</span></p>
+                        <span card-status-dot aria-hidden="true"></span>
                       </header>
                       <h3>Add keyboard navigation</h3>
                       <footer>
-                        <ul data-card-tags role="list">
+                        <ul card-tags role="list">
                           <li>Accessibility</li>
                         </ul>
-                        <div data-card-meta>
+                        <div card-meta>
                           <time datetime="2025-12-05">3 days ago</time>
                         </div>
                       </footer>
-                      <div data-card-summary style="display: flex">
+                      <div card-summary style="display: flex">
                         <p>
                           <strong>Stage</strong>
                           <span>Investigating</span>
                         </p>
                         <p>
                           <strong>Assignee</strong>
-                          <span data-card-assignee>
-                            <span data-avatar-initials>JS</span>
+                          <span card-assignee>
+                            <span avatar-initials>JS</span>
                             <span>Jamie</span>
                           </span>
                         </p>
@@ -361,24 +361,24 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;article data-card data-status="investigating"&gt;
+<code>&lt;article card status="investigating"&gt;
   &lt;header&gt;...&lt;/header&gt;
   &lt;h3&gt;Add keyboard navigation&lt;/h3&gt;
   &lt;footer&gt;...&lt;/footer&gt;
-  &lt;div data-card-summary&gt;
+  &lt;div card-summary&gt;
     &lt;p&gt;
       &lt;strong&gt;Stage&lt;/strong&gt;
       &lt;span&gt;Investigating&lt;/span&gt;
     &lt;/p&gt;
     &lt;p&gt;
       &lt;strong&gt;Assignee&lt;/strong&gt;
-      &lt;span data-card-assignee&gt;
-        &lt;span data-avatar-initials&gt;JS&lt;/span&gt;
+      &lt;span card-assignee&gt;
+        &lt;span avatar-initials&gt;JS&lt;/span&gt;
         &lt;span&gt;Jamie&lt;/span&gt;
       &lt;/span&gt;
     &lt;/p&gt;
@@ -387,17 +387,17 @@
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Selectable Cards (Radio Pattern)</h3>
                 <p>
                   Wrap cards in labels with hidden radio inputs for CSS-only
                   single selection.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
+                <div demo-container>
+                  <div demo-stage>
                     <div
-                      data-board
+                      board
                       style="--hsx-column-color: var(--hsx-column-color-default)"
                     >
                       <ol
@@ -413,9 +413,9 @@
                               checked
                               hidden
                             />
-                            <article data-card>
+                            <article card>
                               <header>
-                                <p><span data-card-id>DEMO-1</span></p>
+                                <p><span card-id>DEMO-1</span></p>
                               </header>
                               <h3>Selected card (click to select)</h3>
                             </article>
@@ -429,9 +429,9 @@
                               value="2"
                               hidden
                             />
-                            <article data-card>
+                            <article card>
                               <header>
-                                <p><span data-card-id>DEMO-2</span></p>
+                                <p><span card-id>DEMO-2</span></p>
                               </header>
                               <h3>Another card</h3>
                             </article>
@@ -442,16 +442,16 @@
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
 <code>&lt;ol role="list"&gt;
   &lt;li&gt;
     &lt;label&gt;
       &lt;input type="radio" name="selected-card" value="1" checked hidden /&gt;
-      &lt;article data-card&gt;
+      &lt;article card&gt;
         &lt;h3&gt;First card&lt;/h3&gt;
       &lt;/article&gt;
     &lt;/label&gt;
@@ -459,7 +459,7 @@
   &lt;li&gt;
     &lt;label&gt;
       &lt;input type="radio" name="selected-card" value="2" hidden /&gt;
-      &lt;article data-card&gt;
+      &lt;article card&gt;
         &lt;h3&gt;Second card&lt;/h3&gt;
       &lt;/article&gt;
     &lt;/label&gt;
@@ -469,11 +469,11 @@
               </article>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
               <h3>Data Attributes</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -483,7 +483,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-card</td>
+                    <td required>data-card</td>
                     <td>boolean</td>
                     <td>Required. Marks element as a card component.</td>
                   </tr>
@@ -538,10 +538,10 @@
               </table>
             </section>
 
-            <section id="css-props" data-docs-section>
+            <section id="css-props" docs-section>
               <h2>CSS Custom Properties</h2>
 
-              <table data-props-table>
+              <table props-table>
                 <thead>
                   <tr>
                     <th>Property</th>
@@ -589,12 +589,12 @@
               </table>
             </section>
 
-            <nav data-docs-nav>
-              <a href="toggle.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="toggle.html" nav-prev>
                 <span>Previous</span>
                 <strong>Toggle</strong>
               </a>
-              <a href="board.html" data-nav-next>
+              <a href="board.html" nav-next>
                 <span>Next</span>
                 <strong>Board</strong>
               </a>

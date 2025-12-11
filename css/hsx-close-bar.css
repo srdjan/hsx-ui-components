@@ -1,5 +1,5 @@
 @layer components {
-  [data-close-bar] {
+  [close-bar] {
     /* Base fallback when attr() isn't supported */
     --close-progress: var(--close-progress, 0);
     --close-color: color-mix(in srgb, var(--color-link) 60%, var(--color-ink));
@@ -24,12 +24,12 @@
 
   /* Prefer typed attr() when available so authors can set data-progress instead of an inline custom property */
   @supports (color: attr(data-progress type(<number>))) {
-    [data-close-bar] {
+    [close-bar] {
       --close-progress: attr(data-progress type(<number>), var(--close-progress));
     }
   }
 
-  [data-close-bar-label] {
+  [close-bar-label] {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -41,15 +41,15 @@
     pointer-events: none;
   }
 
-  [data-close-bar][data-close-bucket="overdue"] {
+  [close-bar][close-bucket="overdue"] {
     --close-color: var(--color-negative);
   }
 
-  [data-close-bar][data-close-bucket="soon"] {
+  [close-bar][close-bucket="soon"] {
     --close-color: color-mix(in srgb, var(--color-negative) 70%, var(--color-link));
   }
 
-  [data-close-bar][data-close-bucket="later"] {
+  [close-bar][close-bucket="later"] {
     --close-color: var(--color-link);
   }
 }

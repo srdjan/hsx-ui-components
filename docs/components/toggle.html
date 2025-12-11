@@ -30,40 +30,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -141,237 +141,237 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="toggle.html">Components</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Toggle</span>
               </div>
-              <h1>Toggle <span data-status-badge="stable">Stable</span></h1>
+              <h1>Toggle <span status-badge="stable">Stable</span></h1>
               <p>
                 Switch control for binary on/off options with smooth animations.
               </p>
             </header>
 
-            <section id="demo" data-docs-section>
+            <section id="demo" docs-section>
               <h2>Live Demo</h2>
 
-              <div data-demo-container>
+              <div demo-container>
                 <div
-                  data-demo-stage
+                  demo-stage
                   style="display: flex; flex-direction: column; gap: 1rem"
                 >
-                  <label data-toggle>
+                  <label toggle>
                     <input type="checkbox" />
-                    <span data-toggle-track></span>
+                    <span toggle-track></span>
                     <span>Enable notifications</span>
                   </label>
-                  <label data-toggle>
+                  <label toggle>
                     <input type="checkbox" checked />
-                    <span data-toggle-track></span>
+                    <span toggle-track></span>
                     <span>Dark mode</span>
                   </label>
-                  <label data-toggle>
+                  <label toggle>
                     <input type="checkbox" />
-                    <span data-toggle-track></span>
+                    <span toggle-track></span>
                     <span>Auto-save drafts</span>
                   </label>
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;label data-toggle&gt;
+<code>&lt;label toggle&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-toggle-track&gt;&lt;/span&gt;
+  &lt;span toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Enable notifications&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-toggle&gt;
+&lt;label toggle&gt;
   &lt;input type="checkbox" checked /&gt;
-  &lt;span data-toggle-track&gt;&lt;/span&gt;
+  &lt;span toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Dark mode&lt;/span&gt;
 &lt;/label&gt;</code></pre>
               </details>
             </section>
 
-            <section id="variations" data-docs-section>
+            <section id="variations" docs-section>
               <h2>Variations</h2>
 
-              <article data-variation>
+              <article variation>
                 <h3>Size Variants</h3>
                 <p>
                   Use <code>data-toggle="sm"</code> or <code
                   >data-toggle="lg"</code> for different sizes.
                 </p>
 
-                <div data-demo-container>
+                <div demo-container>
                   <div
-                    data-demo-stage
+                    demo-stage
                     style="display: flex; flex-direction: column; gap: 1rem"
                   >
-                    <label data-toggle="sm">
+                    <label toggle="sm">
                       <input type="checkbox" />
-                      <span data-toggle-track></span>
+                      <span toggle-track></span>
                       <span>Small toggle</span>
                     </label>
-                    <label data-toggle>
+                    <label toggle>
                       <input type="checkbox" checked />
-                      <span data-toggle-track></span>
+                      <span toggle-track></span>
                       <span>Default toggle</span>
                     </label>
-                    <label data-toggle="lg">
+                    <label toggle="lg">
                       <input type="checkbox" />
-                      <span data-toggle-track></span>
+                      <span toggle-track></span>
                       <span>Large toggle</span>
                     </label>
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;label data-toggle="sm"&gt;
+<code>&lt;label toggle="sm"&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-toggle-track&gt;&lt;/span&gt;
+  &lt;span toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Small toggle&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-toggle&gt;
+&lt;label toggle&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-toggle-track&gt;&lt;/span&gt;
+  &lt;span toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Default toggle&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-toggle="lg"&gt;
+&lt;label toggle="lg"&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-toggle-track&gt;&lt;/span&gt;
+  &lt;span toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Large toggle&lt;/span&gt;
 &lt;/label&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>With On/Off Labels</h3>
                 <p>
                   Add explicit on/off labels using <code
                   >data-toggle-labels</code>.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <div data-toggle-labels>
-                      <span data-toggle-off>Off</span>
-                      <label data-toggle>
+                <div demo-container>
+                  <div demo-stage>
+                    <div toggle-labels>
+                      <span toggle-off>Off</span>
+                      <label toggle>
                         <input type="checkbox" />
-                        <span data-toggle-track></span>
+                        <span toggle-track></span>
                       </label>
-                      <span data-toggle-on>On</span>
+                      <span toggle-on>On</span>
                     </div>
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;div data-toggle-labels&gt;
-  &lt;span data-toggle-off&gt;Off&lt;/span&gt;
-  &lt;label data-toggle&gt;
+<code>&lt;div toggle-labels&gt;
+  &lt;span toggle-off&gt;Off&lt;/span&gt;
+  &lt;label toggle&gt;
     &lt;input type="checkbox" /&gt;
-    &lt;span data-toggle-track&gt;&lt;/span&gt;
+    &lt;span toggle-track&gt;&lt;/span&gt;
   &lt;/label&gt;
-  &lt;span data-toggle-on&gt;On&lt;/span&gt;
+  &lt;span toggle-on&gt;On&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Disabled State</h3>
                 <p>
                   Add the native <code>disabled</code> attribute to the input.
                 </p>
 
-                <div data-demo-container>
+                <div demo-container>
                   <div
-                    data-demo-stage
+                    demo-stage
                     style="display: flex; flex-direction: column; gap: 1rem"
                   >
-                    <label data-toggle>
+                    <label toggle>
                       <input type="checkbox" disabled />
-                      <span data-toggle-track></span>
+                      <span toggle-track></span>
                       <span>Disabled off</span>
                     </label>
-                    <label data-toggle>
+                    <label toggle>
                       <input type="checkbox" disabled checked />
-                      <span data-toggle-track></span>
+                      <span toggle-track></span>
                       <span>Disabled on</span>
                     </label>
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;label data-toggle&gt;
+<code>&lt;label toggle&gt;
   &lt;input type="checkbox" disabled /&gt;
-  &lt;span data-toggle-track&gt;&lt;/span&gt;
+  &lt;span toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Disabled off&lt;/span&gt;
 &lt;/label&gt;
 
-&lt;label data-toggle&gt;
+&lt;label toggle&gt;
   &lt;input type="checkbox" disabled checked /&gt;
-  &lt;span data-toggle-track&gt;&lt;/span&gt;
+  &lt;span toggle-track&gt;&lt;/span&gt;
   &lt;span&gt;Disabled on&lt;/span&gt;
 &lt;/label&gt;</code></pre>
                 </details>
               </article>
 
-              <article data-variation>
+              <article variation>
                 <h3>Toggle without Label</h3>
                 <p>
                   For toggles without visible text, ensure you add <code
                   >aria-label</code>.
                 </p>
 
-                <div data-demo-container>
-                  <div data-demo-stage>
-                    <label data-toggle aria-label="Enable feature">
+                <div demo-container>
+                  <div demo-stage>
+                    <label toggle aria-label="Enable feature">
                       <input type="checkbox" />
-                      <span data-toggle-track></span>
+                      <span toggle-track></span>
                     </label>
                   </div>
                 </div>
 
-                <details data-code-panel>
+                <details code-panel>
                   <summary>
-                    <button type="button" data-copy-btn>Copy</button>
+                    <button type="button" copy-btn>Copy</button>
                   </summary>
                   <pre>
-<code>&lt;label data-toggle aria-label="Enable feature"&gt;
+<code>&lt;label toggle aria-label="Enable feature"&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-toggle-track&gt;&lt;/span&gt;
+  &lt;span toggle-track&gt;&lt;/span&gt;
 &lt;/label&gt;</code></pre>
                 </details>
               </article>
             </section>
 
-            <section id="api" data-docs-section>
+            <section id="api" docs-section>
               <h2>API Reference</h2>
 
               <h3>Data Attributes</h3>
-              <table data-api-table>
+              <table api-table>
                 <thead>
                   <tr>
                     <th>Attribute</th>
@@ -381,14 +381,14 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-required>data-toggle</td>
+                    <td required>data-toggle</td>
                     <td>Label</td>
                     <td>
                       Required. Values: (none), "sm", "lg" for size variants.
                     </td>
                   </tr>
                   <tr>
-                    <td data-required>data-toggle-track</td>
+                    <td required>data-toggle-track</td>
                     <td>Span</td>
                     <td>Required. The visual track element.</td>
                   </tr>
@@ -411,7 +411,7 @@
               </table>
             </section>
 
-            <section id="accessibility" data-docs-section>
+            <section id="accessibility" docs-section>
               <h2>Accessibility</h2>
               <ul>
                 <li>
@@ -428,12 +428,12 @@
               </ul>
             </section>
 
-            <nav data-docs-nav>
-              <a href="radio.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="radio.html" nav-prev>
                 <span>Previous</span>
                 <strong>Radio</strong>
               </a>
-              <a href="card.html" data-nav-next>
+              <a href="card.html" nav-next>
                 <span>Next</span>
                 <strong>Card</strong>
               </a>

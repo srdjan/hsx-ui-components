@@ -20,8 +20,8 @@
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div hsx-ui>
+      <header hsx-topbar>
         <div>
           <span class="logo">Fizzy</span>
           <span class="text-muted hsx-topbar-meta">
@@ -30,68 +30,68 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset hsx-theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">☀️</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">☀️</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">⚙️</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">⚙️</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">🌙</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">🌙</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-hsx-layout>
+      <div hsx-layout>
         <main>
-          <section data-board="kanban" aria-label="Kanban board with swimlanes">
+          <section board="kanban" aria-label="Kanban board with swimlanes">
             <header>
               <div>
                 <h1>Fizzy Issues (by lane)</h1>
-                <p data-board-meta>
+                <p board-meta>
                   <span>Engineering &amp; Support</span>
                 </p>
               </div>
             </header>
 
             <!-- Engineering lane -->
-            <section data-lane="engineering">
+            <section lane="engineering">
               <header>
                 <h2>Engineering</h2>
                 <p>Core product work and internal tools</p>
               </header>
-              <div data-lane-columns>
+              <div lane-columns>
                 <section
-                  data-column
-                  data-column-type="maybe"
+                  column
+                  column-type="maybe"
                   data-expanded
                   aria-label="Engineering – Maybe column"
                 >
                   <header>
                     <h2>
                       Maybe?
-                      <span data-column-count aria-label="7 cards">7</span>
+                      <span column-count aria-label="7 cards">7</span>
                     </h2>
                   </header>
                   <ol role="list">
@@ -105,36 +105,36 @@
                           hidden
                         />
                         <article
-                          data-card
-                          data-status="investigating"
-                          data-golden
+                          card
+                          status="investigating"
+                          golden
                         >
                           <header>
-                            <p><span data-card-id>ENG-100</span></p>
+                            <p><span card-id>ENG-100</span></p>
                             <span
-                              data-card-status-dot
+                              card-status-dot
                               aria-hidden="true"
                             ></span>
                           </header>
                           <h3>Board keyboard navigation (↑/↓, ←/→)</h3>
                           <footer>
-                            <ul data-card-tags role="list">
+                            <ul card-tags role="list">
                               <li>Accessibility</li>
                               <li>Keyboard</li>
                             </ul>
-                            <div data-card-meta>
+                            <div card-meta>
                               <time datetime="2025-12-02">2 days ago</time>
                             </div>
                           </footer>
-                          <div data-card-summary>
+                          <div card-summary>
                             <p>
                               <strong>Stage</strong>
                               <span>Investigating</span>
                             </p>
                             <p>
                               <strong>Assignee</strong>
-                              <span data-card-assignee>
-                                <span data-avatar-initials>JS</span>
+                              <span card-assignee>
+                                <span avatar-initials>JS</span>
                                 <span>Jamie</span>
                               </span>
                             </p>
@@ -146,17 +146,17 @@
                 </section>
 
                 <section
-                  data-column
-                  data-column-type="done"
+                  column
+                  column-type="done"
                   data-collapsed
                   aria-label="Engineering – Done column"
                 >
                   <header>
                     <h2>
                       Done
-                      <span data-column-count aria-label="19 cards">19</span>
+                      <span column-count aria-label="19 cards">19</span>
                     </h2>
-                    <p data-column-auto-close data-auto-close-days="7"></p>
+                    <p column-auto-close auto-close-days="7"></p>
                   </header>
                   <ol role="list">
                     <li>
@@ -167,11 +167,11 @@
                           value="ENG-090"
                           hidden
                         />
-                        <article data-card data-status="confirm">
+                        <article card status="confirm">
                           <header>
-                            <p><span data-card-id>ENG-090</span></p>
+                            <p><span card-id>ENG-090</span></p>
                             <span
-                              data-card-status-dot
+                              card-status-dot
                               aria-hidden="true"
                             ></span>
                           </header>
@@ -180,10 +180,10 @@
                             <mark class="mark">board layout</mark>
                           </h3>
                           <footer>
-                            <ul data-card-tags role="list">
+                            <ul card-tags role="list">
                               <li>CSS</li>
                             </ul>
-                            <div data-card-meta>
+                            <div card-meta>
                               <time datetime="2025-11-30">4 days ago</time>
                             </div>
                           </footer>
@@ -196,21 +196,21 @@
             </section>
 
             <!-- Support lane -->
-            <section data-lane="support">
+            <section lane="support">
               <header>
                 <h2>Support</h2>
                 <p>Customer-facing requests and follow-up</p>
               </header>
-              <div data-lane-columns>
+              <div lane-columns>
                 <section
-                  data-column
-                  data-column-type="not-now"
+                  column
+                  column-type="not-now"
                   aria-label="Support – Not now column"
                 >
                   <header>
                     <h2>
                       Not now
-                      <span data-column-count aria-label="3 cards">3</span>
+                      <span column-count aria-label="3 cards">3</span>
                     </h2>
                   </header>
                   <ol role="list">
@@ -222,24 +222,24 @@
                           value="SUP-010"
                           hidden
                         />
-                        <article data-card data-status="on-hold">
+                        <article card status="on-hold">
                           <header>
-                            <p><span data-card-id>SUP-010</span></p>
+                            <p><span card-id>SUP-010</span></p>
                             <span
-                              data-card-status-dot
+                              card-status-dot
                               aria-hidden="true"
                             ></span>
                           </header>
                           <h3>Legacy export format request</h3>
                           <footer>
-                            <ul data-card-tags role="list">
+                            <ul card-tags role="list">
                               <li>Support</li>
                             </ul>
-                            <div data-card-meta>
+                            <div card-meta>
                               <time datetime="2025-11-28">Last week</time>
                             </div>
                           </footer>
-                          <div data-card-summary>
+                          <div card-summary>
                             <p>
                               <strong>Stage</strong>
                               <span>On hold</span>
@@ -252,17 +252,17 @@
                 </section>
 
                 <section
-                  data-column
-                  data-column-type="done"
+                  column
+                  column-type="done"
                   data-collapsed
                   aria-label="Support – Done column"
                 >
                   <header>
                     <h2>
                       Done
-                      <span data-column-count aria-label="11 cards">11</span>
+                      <span column-count aria-label="11 cards">11</span>
                     </h2>
-                    <p data-column-auto-close data-auto-close-days="2"></p>
+                    <p column-auto-close auto-close-days="2"></p>
                   </header>
                   <ol role="list">
                     <li>
@@ -273,11 +273,11 @@
                           value="SUP-001"
                           hidden
                         />
-                        <article data-card data-status="confirm">
+                        <article card status="confirm">
                           <header>
-                            <p><span data-card-id>SUP-001</span></p>
+                            <p><span card-id>SUP-001</span></p>
                             <span
-                              data-card-status-dot
+                              card-status-dot
                               aria-hidden="true"
                             ></span>
                           </header>
@@ -288,10 +288,10 @@
                             in inbox
                           </h3>
                           <footer>
-                            <ul data-card-tags role="list">
+                            <ul card-tags role="list">
                               <li>Support</li>
                             </ul>
-                            <div data-card-meta>
+                            <div card-meta>
                               <time datetime="2025-11-29">5 days ago</time>
                             </div>
                           </footer>

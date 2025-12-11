@@ -4,7 +4,7 @@
      Custom radio buttons with accessible touch targets.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  [data-radio] {
+  [radio] {
     display: inline-flex;
     align-items: flex-start;
     gap: 0.75rem;
@@ -14,7 +14,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  [data-radio] input[type="radio"] {
+  [radio] input[type="radio"] {
     appearance: none;
     width: 1.25rem;
     height: 1.25rem;
@@ -29,7 +29,7 @@
   }
 
   /* Inner dot */
-  [data-radio] input[type="radio"]::after {
+  [radio] input[type="radio"]::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -43,28 +43,28 @@
   }
 
   /* Checked state */
-  [data-radio] input[type="radio"]:checked {
+  [radio] input[type="radio"]:checked {
     background: var(--color-link);
     border-color: var(--color-link);
   }
 
-  [data-radio] input[type="radio"]:checked::after {
+  [radio] input[type="radio"]:checked::after {
     transform: translate(-50%, -50%) scale(1);
   }
 
   /* Focus state */
-  [data-radio] input[type="radio"]:focus-visible {
+  [radio] input[type="radio"]:focus-visible {
     outline: none;
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 30%, transparent);
   }
 
   /* Hover state */
-  [data-radio]:hover input[type="radio"]:not(:checked):not(:disabled) {
+  [radio]:hover input[type="radio"]:not(:checked):not(:disabled) {
     border-color: var(--color-link);
   }
 
   /* Label text */
-  [data-radio] > span {
+  [radio] > span {
     font-size: 0.9375rem;
     line-height: 1.4;
     color: var(--text-default);
@@ -73,17 +73,17 @@
 
   /* Smaller on desktop */
   @media (min-width: 600px) {
-    [data-radio] {
+    [radio] {
       min-height: auto;
       padding: 0.25rem 0;
     }
 
-    [data-radio] input[type="radio"] {
+    [radio] input[type="radio"] {
       width: 1.125rem;
       height: 1.125rem;
     }
 
-    [data-radio] > span {
+    [radio] > span {
       font-size: 0.875rem;
     }
   }
@@ -92,12 +92,12 @@
      Disabled State
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-radio]:has(input:disabled) {
+  [radio]:has(input:disabled) {
     opacity: 0.5;
     cursor: not-allowed;
   }
 
-  [data-radio] input[type="radio"]:disabled {
+  [radio] input[type="radio"]:disabled {
     cursor: not-allowed;
   }
 
@@ -105,7 +105,7 @@
      Radio Group
      ───────────────────────────────────────────────────────────────────────────── */
 
-  [data-radio-group] {
+  [radio-group] {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -114,7 +114,7 @@
     margin: 0;
   }
 
-  [data-radio-group] > legend {
+  [radio-group] > legend {
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--text-default);
@@ -122,7 +122,7 @@
   }
 
   /* Horizontal layout */
-  [data-radio-group="horizontal"] {
+  [radio-group="horizontal"] {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;

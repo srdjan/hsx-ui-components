@@ -29,40 +29,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -181,9 +181,9 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article docs-article>
+            <header docs-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="../index.html">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="colors.html">Foundation</a>
@@ -197,12 +197,12 @@
               </p>
             </header>
 
-            <section id="semantic-colors" data-docs-section>
+            <section id="semantic-colors" docs-section>
               <h2>Semantic Colors</h2>
               <p>Core colors that adapt automatically to the current theme.</p>
 
-              <div data-color-grid>
-                <div data-color-swatch>
+              <div color-grid>
+                <div color-swatch>
                   <div style="background: var(--hsx-color-link)"></div>
                   <div>
                     <code>--hsx-color-link</code>
@@ -210,7 +210,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-color-positive)"></div>
                   <div>
                     <code>--hsx-color-positive</code>
@@ -218,7 +218,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-color-negative)"></div>
                   <div>
                     <code>--hsx-color-negative</code>
@@ -226,7 +226,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-color-ink)"></div>
                   <div>
                     <code>--hsx-color-ink</code>
@@ -234,7 +234,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-color-canvas)"></div>
                   <div>
                     <code>--hsx-color-canvas</code>
@@ -244,14 +244,14 @@
               </div>
             </section>
 
-            <section id="text-hierarchy" data-docs-section>
+            <section id="text-hierarchy" docs-section>
               <h2>Text Hierarchy</h2>
               <p>
                 Text colors derived from ink and canvas for consistent contrast.
               </p>
 
-              <div data-color-grid>
-                <div data-color-swatch>
+              <div color-grid>
+                <div color-swatch>
                   <div style="background: var(--hsx-text-default)"></div>
                   <div>
                     <code>--hsx-text-default</code>
@@ -259,7 +259,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-text-secondary)"></div>
                   <div>
                     <code>--hsx-text-secondary</code>
@@ -267,7 +267,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-text-subtle)"></div>
                   <div>
                     <code>--hsx-text-subtle</code>
@@ -275,7 +275,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-text-muted)"></div>
                   <div>
                     <code>--hsx-text-muted</code>
@@ -284,9 +284,9 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;p style="color: var(--hsx-text-default);"&gt;Primary text&lt;/p&gt;
@@ -299,12 +299,12 @@
               </details>
             </section>
 
-            <section id="borders" data-docs-section>
+            <section id="borders" docs-section>
               <h2>Borders</h2>
               <p>Border colors for varying levels of visual separation.</p>
 
-              <div data-color-grid>
-                <div data-color-swatch>
+              <div color-grid>
+                <div color-swatch>
                   <div style="background: var(--hsx-border-faint)"></div>
                   <div>
                     <code>--hsx-border-faint</code>
@@ -312,7 +312,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-border-subtle)"></div>
                   <div>
                     <code>--hsx-border-subtle</code>
@@ -320,7 +320,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-border-default)"></div>
                   <div>
                     <code>--hsx-border-default</code>
@@ -328,7 +328,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-border-strong)"></div>
                   <div>
                     <code>--hsx-border-strong</code>
@@ -338,12 +338,12 @@
               </div>
             </section>
 
-            <section id="column-colors" data-docs-section>
+            <section id="column-colors" docs-section>
               <h2>Column Colors</h2>
               <p>Semantic colors for board column types.</p>
 
-              <div data-color-grid>
-                <div data-color-swatch>
+              <div color-grid>
+                <div color-swatch>
                   <div style="background: var(--hsx-column-color-default)">
                   </div>
                   <div>
@@ -352,7 +352,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-column-color-not-now)">
                   </div>
                   <div>
@@ -361,7 +361,7 @@
                   </div>
                 </div>
 
-                <div data-color-swatch>
+                <div color-swatch>
                   <div style="background: var(--hsx-column-color-done)"></div>
                   <div>
                     <code>--hsx-column-color-done</code>
@@ -371,7 +371,7 @@
               </div>
             </section>
 
-            <section id="oklch-primitives" data-docs-section>
+            <section id="oklch-primitives" docs-section>
               <h2>OKLCH Primitives</h2>
               <p>
                 The color system is built on OKLCH primitives that define
@@ -379,7 +379,7 @@
                 themes.
               </p>
 
-              <table data-props-table>
+              <table props-table>
                 <thead>
                   <tr>
                     <th>Property</th>
@@ -423,12 +423,12 @@
               </table>
             </section>
 
-            <section id="usage" data-docs-section>
+            <section id="usage" docs-section>
               <h2>Usage</h2>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>/* Use semantic colors in your CSS */
@@ -456,12 +456,12 @@
               </details>
             </section>
 
-            <nav data-docs-nav>
-              <a href="../index.html" data-nav-prev>
+            <nav docs-nav>
+              <a href="../index.html" nav-prev>
                 <span>Previous</span>
                 <strong>Overview</strong>
               </a>
-              <a href="spacing.html" data-nav-next>
+              <a href="spacing.html" nav-next>
                 <span>Next</span>
                 <strong>Spacing</strong>
               </a>

@@ -15,8 +15,8 @@
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
-    <div data-hsx-ui>
-      <header data-hsx-topbar>
+    <div hsx-ui>
+      <header hsx-topbar>
         <div>
           <span class="logo">Fizzy</span>
           <span class="text-muted hsx-topbar-meta">
@@ -25,41 +25,41 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-hsx-theme-switch aria-label="Theme">
+          <fieldset hsx-theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">☀️</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">☀️</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">⚙️</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">⚙️</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">🌙</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">🌙</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-hsx-layout>
-        <aside data-hsx-sidebar aria-label="Documentation navigation">
+      <div hsx-layout>
+        <aside hsx-sidebar aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
             <p>hsx-ui v1.0</p>
@@ -100,9 +100,9 @@
         </aside>
 
         <main>
-          <article data-article>
-            <header data-article-header>
-              <div data-breadcrumb aria-label="Breadcrumb">
+          <article article>
+            <header article-header>
+              <div breadcrumb aria-label="Breadcrumb">
                 <a href="#">Docs</a>
                 <span aria-hidden="true">/</span>
                 <a href="#">Getting Started</a>
@@ -110,14 +110,14 @@
                 <span aria-current="page">Semantic HTML</span>
               </div>
               <h1>Building Semantic HTML Components</h1>
-              <p data-article-meta>
+              <p article-meta>
                 <time datetime="2025-12-08">December 8, 2025</time>
                 <span aria-hidden="true">·</span>
                 <span>8 min read</span>
               </p>
             </header>
 
-            <div data-article-content>
+            <div article-content>
               <p class="lead">
                 Learn how to build accessible, semantic HTML components that
                 work without JavaScript. This guide covers the core principles
@@ -132,7 +132,7 @@
                 works even when CSS or JavaScript fails to load.
               </p>
 
-              <blockquote data-callout>
+              <blockquote callout>
                 <p>
                   "The best UI is one that works for everyone, regardless of how
                   they access it."
@@ -156,7 +156,7 @@
                 element:
               </p>
 
-              <figure data-code-block>
+              <figure code-block>
                 <figcaption>Using native HTML elements</figcaption>
                 <pre>
 <code>&lt;!-- Bad: Generic divs --&gt;
@@ -173,10 +173,10 @@
                 readable and your CSS maintainable:
               </p>
 
-              <figure data-code-block>
+              <figure code-block>
                 <figcaption>Component styling with data attributes</figcaption>
                 <pre>
-<code>&lt;article data-card data-status="investigating"&gt;
+<code>&lt;article card status="investigating"&gt;
   &lt;header&gt;
     &lt;h3&gt;Card title&lt;/h3&gt;
   &lt;/header&gt;
@@ -191,22 +191,22 @@
                 should be accessible without any enhancements.
               </p>
 
-              <div data-feature-grid>
-                <article data-feature>
+              <div feature-grid>
+                <article feature>
                   <h4>Works Without CSS</h4>
                   <p>
                     Content remains readable and structured even if stylesheets
                     fail to load.
                   </p>
                 </article>
-                <article data-feature>
+                <article feature>
                   <h4>Works Without JS</h4>
                   <p>
                     Core interactions use native HTML patterns like checkboxes
                     and radio buttons.
                   </p>
                 </article>
-                <article data-feature>
+                <article feature>
                   <h4>Accessible by Default</h4>
                   <p>
                     Screen readers understand the content structure from
@@ -223,13 +223,13 @@
                 use a styled <code>&lt;input type="checkbox"&gt;</code>:
               </p>
 
-              <figure data-code-block>
+              <figure code-block>
                 <figcaption>CSS-only toggle switch</figcaption>
                 <pre>
-<code>&lt;label data-toggle&gt;
+<code>&lt;label toggle&gt;
   &lt;input type="checkbox" /&gt;
-  &lt;span data-toggle-track&gt;
-    &lt;span data-toggle-thumb&gt;&lt;/span&gt;
+  &lt;span toggle-track&gt;
+    &lt;span toggle-thumb&gt;&lt;/span&gt;
   &lt;/span&gt;
   &lt;span&gt;Enable notifications&lt;/span&gt;
 &lt;/label&gt;</code></pre>
@@ -248,12 +248,12 @@
                 to manage single selection state:
               </p>
 
-              <figure data-code-block>
+              <figure code-block>
                 <figcaption>Card selection with radio buttons</figcaption>
                 <pre>
 <code>&lt;label&gt;
   &lt;input type="radio" name="selected-card" value="FZ-1024" hidden /&gt;
-  &lt;article data-card&gt;
+  &lt;article card&gt;
     &lt;h3&gt;Card Title&lt;/h3&gt;
   &lt;/article&gt;
 &lt;/label&gt;</code></pre>
@@ -261,7 +261,7 @@
 
               <h2 id="accessibility-tips">Accessibility Tips</h2>
 
-              <ul data-checklist role="list">
+              <ul checklist role="list">
                 <li>
                   <strong>Use ARIA labels sparingly</strong>—semantic HTML
                   usually provides enough context. Only add ARIA when native
@@ -292,19 +292,19 @@
                 scale confidently.
               </p>
 
-              <footer data-article-footer>
-                <div data-article-nav>
-                  <a href="#" data-nav-prev>
+              <footer article-footer>
+                <div article-nav>
+                  <a href="#" nav-prev>
                     <span>Previous</span>
                     <strong>Quick Start</strong>
                   </a>
-                  <a href="#" data-nav-next>
+                  <a href="#" nav-next>
                     <span>Next</span>
                     <strong>Cards Component</strong>
                   </a>
                 </div>
 
-                <div data-article-feedback>
+                <div article-feedback>
                   <p>Was this page helpful?</p>
                   <div>
                     <button type="button" class="btn hsx-btn--ghost">

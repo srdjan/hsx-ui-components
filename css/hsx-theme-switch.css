@@ -5,7 +5,7 @@
      Touch-friendly with 44px minimum tap targets.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  [data-theme-switch] {
+  [theme-switch] {
     display: inline-flex;
     align-items: center;
     gap: 0;
@@ -16,7 +16,7 @@
     font-size: 0.85rem;
   }
 
-  [data-theme-switch] button {
+  [theme-switch] button {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -34,36 +34,36 @@
   }
 
   @media (min-width: 600px) {
-    [data-theme-switch] button {
+    [theme-switch] button {
       min-height: auto;
       padding-block: 0.25rem;
       padding-inline: 0.6rem;
     }
   }
 
-  [data-theme-switch] button + button {
+  [theme-switch] button + button {
     border-left: 1px solid var(--border-faint);
   }
 
-  [data-theme-switch] button:hover,
-  [data-theme-switch] button:active {
+  [theme-switch] button:hover,
+  [theme-switch] button:active {
     background: color-mix(in srgb, var(--color-canvas) 88%, var(--color-link));
   }
 
-  /* Icons via pseudo-elements - disabled when using explicit [data-icon] spans
-  [data-theme-switch] [data-theme-light]::before {
+  /* Icons via pseudo-elements - disabled when using explicit [icon] spans
+  [theme-switch] [theme-light]::before {
     content: "☀️";
     font-size: 1rem;
     line-height: 1;
   }
 
-  [data-theme-switch] [data-theme-auto]::before {
+  [theme-switch] [theme-auto]::before {
     content: "⚙️";
     font-size: 1rem;
     line-height: 1;
   }
 
-  [data-theme-switch] [data-theme-dark]::before {
+  [theme-switch] [theme-dark]::before {
     content: "🌙";
     font-size: 1rem;
     line-height: 1;
@@ -71,58 +71,58 @@
   */
 
   /* Legacy icon styling (for backward compat with explicit icons) */
-  [data-theme-switch] [data-icon] {
+  [theme-switch] [icon] {
     font-size: 1rem;
     line-height: 1;
   }
 
   /* Hide label on mobile, show on desktop */
-  [data-theme-switch] button {
+  [theme-switch] button {
     /* Label text after icon, hidden on mobile */
   }
 
   /* Labels hidden - icon only
   @media (min-width: 600px) {
-    [data-theme-switch] [data-theme-light]::after { content: " Light"; }
-    [data-theme-switch] [data-theme-auto]::after { content: " Auto"; }
-    [data-theme-switch] [data-theme-dark]::after { content: " Dark"; }
+    [theme-switch] [theme-light]::after { content: " Light"; }
+    [theme-switch] [theme-auto]::after { content: " Auto"; }
+    [theme-switch] [theme-dark]::after { content: " Dark"; }
   }
   */
 
   /* Legacy label styling */
-  [data-theme-switch] [data-label] {
+  [theme-switch] [label] {
     display: none;
   }
 
   @media (min-width: 600px) {
-    [data-theme-switch] [data-label] {
+    [theme-switch] [label] {
       display: inline;
     }
   }
 
   /* Active state indicators via :root attribute */
-  :root:not([data-theme]) [data-theme-switch] [data-theme-auto],
-  :root[data-theme="light"] [data-theme-switch] [data-theme-light],
-  :root[data-theme="dark"] [data-theme-switch] [data-theme-dark] {
+  :root:not([theme]) [theme-switch] [theme-auto],
+  :root[data-theme="light"] [theme-switch] [theme-light],
+  :root[data-theme="dark"] [theme-switch] [theme-dark] {
     background: color-mix(in srgb, var(--color-link) 20%, var(--color-canvas));
     color: var(--color-ink);
   }
 
   /* Compact variant (icon only) */
-  [data-theme-switch][data-compact] {
+  [theme-switch][compact] {
     border-radius: var(--radius-sm);
   }
 
-  [data-theme-switch][data-compact] button {
+  [theme-switch][compact] button {
     padding-inline: 0.5rem;
   }
 
-  [data-theme-switch][data-compact] [data-label] {
+  [theme-switch][compact] [label] {
     display: none;
   }
 
   /* Two-way toggle variant (no auto option) */
-  [data-theme-switch][data-binary] [data-theme-auto] {
+  [theme-switch][binary] [theme-auto] {
     display: none;
   }
 }

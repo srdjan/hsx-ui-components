@@ -33,40 +33,40 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset data-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
             <button
               type="button"
-              data-theme-light
+              theme-light
               onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
               aria-label="Light theme"
             >
-              <span data-icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span data-label>Light</span> -->
+              <span icon aria-hidden="true">&#9728;&#65039;</span>
+              <!-- <span label>Light</span> -->
             </button>
             <button
               type="button"
-              data-theme-auto
+              theme-auto
               onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
               aria-label="System theme"
             >
-              <span data-icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span data-label>Auto</span> -->
+              <span icon aria-hidden="true">&#9881;&#65039;</span>
+              <!-- <span label>Auto</span> -->
             </button>
             <button
               type="button"
-              data-theme-dark
+              theme-dark
               onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
               aria-label="Dark theme"
             >
-              <span data-icon aria-hidden="true">&#127769;</span>
-              <!-- <span data-label>Dark</span> -->
+              <span icon aria-hidden="true">&#127769;</span>
+              <!-- <span label>Dark</span> -->
             </button>
           </fieldset>
         </nav>
       </header>
 
-      <div data-layout>
+      <div layout>
         <aside aria-label="Documentation navigation">
           <header>
             <h2>Documentation</h2>
@@ -181,8 +181,8 @@
         </aside>
 
         <main id="main-content">
-          <article data-docs-article>
-            <header data-docs-header>
+          <article docs-article>
+            <header docs-header>
               <h1>hsx-ui</h1>
               <p>
                 A semantic HTML component library using data attributes.
@@ -190,7 +190,7 @@
               </p>
             </header>
 
-            <section id="philosophy" data-docs-section>
+            <section id="philosophy" docs-section>
               <h2>Philosophy</h2>
               <p>
                 hsx-ui takes a different approach to component styling. Instead
@@ -198,7 +198,7 @@
                 styles while keeping your HTML semantic and meaningful.
               </p>
 
-              <div data-quick-ref>
+              <div quick-ref>
                 <a href="components/card.html">
                   <strong>Semantic First</strong>
                   <span>Use native HTML elements like article, section,
@@ -220,10 +220,10 @@
               </div>
             </section>
 
-            <section id="installation" data-docs-section>
+            <section id="installation" docs-section>
               <h2>Installation</h2>
 
-              <div data-install-step>
+              <div install-step>
                 <span>1</span>
                 <div>
                   <strong>Copy CSS files</strong>
@@ -234,7 +234,7 @@
                 </div>
               </div>
 
-              <div data-install-step>
+              <div install-step>
                 <span>2</span>
                 <div>
                   <strong>Link the stylesheets</strong>
@@ -244,9 +244,9 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;!-- Required: Foundation tokens --&gt;
@@ -277,7 +277,7 @@
 &lt;link rel="stylesheet" href="css/hsx-menu.css" /&gt;</code></pre>
               </details>
 
-              <div data-install-step>
+              <div install-step>
                 <span>3</span>
                 <div>
                   <strong>Add the layout container</strong>
@@ -288,14 +288,14 @@
                 </div>
               </div>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;body&gt;
   &lt;header&gt;...&lt;/header&gt;
-  &lt;div data-layout&gt;
+  &lt;div layout&gt;
     &lt;aside&gt;...&lt;/aside&gt;
     &lt;main&gt;...&lt;/main&gt;
   &lt;/div&gt;
@@ -303,13 +303,13 @@
               </details>
             </section>
 
-            <section id="quick-start" data-docs-section>
+            <section id="quick-start" docs-section>
               <h2>Quick Start</h2>
               <p>Here's a minimal example showing the core patterns:</p>
 
-              <details data-code-panel open>
+              <details code-panel open>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;!doctype html&gt;
@@ -328,9 +328,9 @@
       &lt;span class="logo"&gt;My App&lt;/span&gt;
     &lt;/header&gt;
 
-    &lt;div data-layout&gt;
+    &lt;div layout&gt;
       &lt;main&gt;
-        &lt;article data-card&gt;
+        &lt;article card&gt;
           &lt;header&gt;
             &lt;h2&gt;Hello, hsx-ui&lt;/h2&gt;
           &lt;/header&gt;
@@ -346,7 +346,7 @@
               </details>
             </section>
 
-            <section id="theming" data-docs-section>
+            <section id="theming" docs-section>
               <h2>Theming</h2>
               <p>
                 hsx-ui automatically adapts to the user's system preference
@@ -355,9 +355,9 @@
                 >&lt;html&gt;</code> element.
               </p>
 
-              <details data-code-panel>
+              <details code-panel>
                 <summary>
-                  <button type="button" data-copy-btn>Copy</button>
+                  <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
 <code>&lt;!-- Follow system preference (default) --&gt;
@@ -376,11 +376,11 @@
               </p>
             </section>
 
-            <section id="components" data-docs-section>
+            <section id="components" docs-section>
               <h2>Components</h2>
               <p>Browse all available components:</p>
 
-              <div data-quick-ref>
+              <div quick-ref>
                 <a href="components/button.html">
                   <strong>Button</strong>
                   <span>Primary, ghost, and icon button variants</span>
@@ -464,9 +464,9 @@
               </div>
             </section>
 
-            <nav data-docs-nav>
+            <nav docs-nav>
               <div></div>
-              <a href="foundation/colors.html" data-nav-next>
+              <a href="foundation/colors.html" nav-next>
                 <span>Next</span>
                 <strong>Colors</strong>
               </a>
