@@ -1,0 +1,271 @@
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     EMPTY STATE - Placeholder content for empty views
+
+     Visual pattern for when there's no content to display.
+     Guides users on what to do next.
+
+     Usage:
+     <div empty-state>
+       <span icon aria-hidden="true">📭</span>
+       <h3>No messages yet</h3>
+       <p>When you receive messages, they'll appear here.</p>
+       <button class="btn btn--primary">Send a message</button>
+     </div>
+
+     Compact variant (inline):
+     <div empty-state="compact">
+       <p>No results found</p>
+     </div>
+
+     Error variant:
+     <div empty-state="error">
+       <span icon aria-hidden="true">⚠️</span>
+       <h3>Something went wrong</h3>
+       <p>We couldn't load this content. Please try again.</p>
+       <button class="btn btn--ghost">Retry</button>
+     </div>
+
+     With illustration:
+     <div empty-state>
+       <img src="empty.svg" alt="" empty-state-illustration />
+       <h3>Your cart is empty</h3>
+       <p>Add items to get started.</p>
+     </div>
+
+     Card variant (with border):
+     <div empty-state empty-state-card>
+       <h3>No items</h3>
+       <p>Create your first item.</p>
+     </div>
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* Empty state container */
+  [empty-state] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-xl) var(--space-md);
+    min-height: 12rem;
+    gap: var(--space-sm);
+  }
+
+  /* Icon */
+  [empty-state] > [icon] {
+    font-size: 2.5rem;
+    color: var(--text-muted);
+    margin-bottom: var(--space-xs);
+    opacity: 0.8;
+  }
+
+  /* Illustration */
+  [empty-state-illustration] {
+    max-width: 10rem;
+    max-height: 8rem;
+    opacity: 0.7;
+    margin-bottom: var(--space-sm);
+  }
+
+  /* Heading */
+  [empty-state] h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-default);
+  }
+
+  /* Description */
+  [empty-state] p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 28rem;
+    line-height: 1.5;
+  }
+
+  [empty-state] p + p {
+    margin-top: var(--space-xs);
+  }
+
+  /* Action button/link */
+  [empty-state] button,
+  [empty-state] a.btn,
+  [empty-state] [empty-state-action] {
+    margin-top: var(--space-sm);
+  }
+
+  /* Multiple actions */
+  [empty-state-actions] {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Compact Variant (inline, smaller)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [empty-state="compact"] {
+    flex-direction: row;
+    min-height: auto;
+    padding: var(--space-md);
+    gap: var(--space-sm);
+    text-align: left;
+  }
+
+  [empty-state="compact"] > [icon] {
+    font-size: 1.25rem;
+    margin-bottom: 0;
+  }
+
+  [empty-state="compact"] h3 {
+    font-size: 0.9rem;
+  }
+
+  [empty-state="compact"] p {
+    font-size: 0.85rem;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Error Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [empty-state="error"] > [icon] {
+    color: var(--color-negative);
+    opacity: 1;
+  }
+
+  [empty-state="error"] h3 {
+    color: color-mix(in srgb, var(--color-negative) 60%, var(--color-ink));
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Success Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [empty-state="success"] > [icon] {
+    color: var(--color-positive);
+    opacity: 1;
+  }
+
+  [empty-state="success"] h3 {
+    color: color-mix(in srgb, var(--color-positive) 60%, var(--color-ink));
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Card Variant (with border/background)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [empty-state][empty-state-card] {
+    background: var(--color-canvas-inset);
+    border: 1px dashed var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  /* Solid border variant */
+  [empty-state][empty-state-bordered] {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Size Variants
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [empty-state][empty-state-size="sm"] {
+    padding: var(--space-md);
+    min-height: 8rem;
+  }
+
+  [empty-state][empty-state-size="sm"] > [icon] {
+    font-size: 1.75rem;
+  }
+
+  [empty-state][empty-state-size="sm"] h3 {
+    font-size: 0.9rem;
+  }
+
+  [empty-state][empty-state-size="sm"] p {
+    font-size: 0.85rem;
+  }
+
+  [empty-state][empty-state-size="lg"] {
+    padding: var(--space-2xl);
+    min-height: 16rem;
+  }
+
+  [empty-state][empty-state-size="lg"] > [icon] {
+    font-size: 3.5rem;
+  }
+
+  [empty-state][empty-state-size="lg"] h3 {
+    font-size: 1.25rem;
+  }
+
+  [empty-state][empty-state-size="lg"] p {
+    font-size: 1rem;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Full Height (fills container)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [empty-state][empty-state-full] {
+    min-height: 100%;
+    flex: 1;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Inline Variant (within content flow)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [empty-state="inline"] {
+    display: inline-flex;
+    min-height: auto;
+    padding: var(--space-sm);
+    gap: 0.5ch;
+  }
+
+  [empty-state="inline"] > [icon] {
+    font-size: 1em;
+    margin-bottom: 0;
+  }
+
+  [empty-state="inline"] p {
+    font-size: inherit;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Search Results Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [empty-state="search"] {
+    padding: var(--space-lg);
+  }
+
+  [empty-state="search"] h3::before {
+    content: "🔍 ";
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Loading Placeholder (skeleton-like)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [empty-state][empty-state-loading] > [icon] {
+    animation: empty-state-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes empty-state-pulse {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+}

@@ -1,0 +1,218 @@
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     BADGE - Status indicators, labels, and notification dots
+
+     Small inline elements for displaying status, counts, or categories.
+     Pure CSS, no JavaScript required.
+
+     Usage:
+     <span badge>Default</span>
+     <span badge="positive">Active</span>
+     <span badge="negative">Error</span>
+     <span badge="warning">Pending</span>
+     <span badge="neutral">Archived</span>
+
+     Size variants:
+     <span badge badge-size="sm">Small</span>
+     <span badge badge-size="lg">Large</span>
+
+     Outline variant:
+     <span badge badge-outline>Outline</span>
+     <span badge="positive" badge-outline>Success</span>
+
+     With icon:
+     <span badge><span icon>★</span> Featured</span>
+
+     Dot indicator:
+     <span badge-dot></span>
+     <span badge-dot="positive"></span>
+     <span badge-dot badge-pulse></span>
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* Base badge */
+  [badge] {
+    --badge-color: var(--color-link);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3ch;
+    padding: 0.15em 0.6em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--badge-color) 15%, var(--color-canvas));
+    color: color-mix(in srgb, var(--badge-color) 80%, var(--color-ink));
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  /* Icon inside badge */
+  [badge] [icon] {
+    font-size: 0.9em;
+    line-height: 1;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Color Variants
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [badge="positive"] {
+    --badge-color: var(--color-positive);
+  }
+
+  [badge="negative"] {
+    --badge-color: var(--color-negative);
+  }
+
+  [badge="warning"] {
+    --badge-color: oklch(70% 0.18 85); /* amber */
+  }
+
+  [badge="neutral"] {
+    --badge-color: var(--text-muted);
+    background: color-mix(in srgb, var(--color-ink) 10%, var(--color-canvas));
+    color: var(--text-secondary);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Size Variants
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [badge][badge-size="sm"] {
+    font-size: 0.65rem;
+    padding: 0.1em 0.5em;
+  }
+
+  [badge][badge-size="lg"] {
+    font-size: 0.85rem;
+    padding: 0.2em 0.75em;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Outline Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [badge][badge-outline] {
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--badge-color) 50%, transparent);
+  }
+
+  [badge="neutral"][badge-outline] {
+    border-color: var(--border-default);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Solid Variant (high contrast)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [badge][badge-solid] {
+    background: var(--badge-color);
+    color: var(--color-canvas);
+  }
+
+  [badge="neutral"][badge-solid] {
+    background: var(--text-muted);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Dot Indicator - Notification/status dot
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [badge-dot] {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-link);
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  [badge-dot="positive"] {
+    background: var(--color-positive);
+  }
+
+  [badge-dot="negative"] {
+    background: var(--color-negative);
+  }
+
+  [badge-dot="warning"] {
+    background: oklch(70% 0.18 85);
+  }
+
+  [badge-dot="neutral"] {
+    background: var(--text-muted);
+  }
+
+  /* Larger dot */
+  [badge-dot][badge-dot-size="lg"] {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  /* Pulsing animation for attention */
+  [badge-dot][badge-pulse],
+  [badge-pulse] {
+    animation: badge-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes badge-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.15);
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Badge with Dot - Combined pattern
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [badge] [badge-dot] {
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.2ch;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Removable Badge (with close button)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [badge] [badge-remove] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    margin-left: 0.2ch;
+    margin-right: -0.2em;
+    border-radius: 999px;
+    font-size: 0.85em;
+    line-height: 1;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+    transition: opacity 100ms ease, background 100ms ease;
+  }
+
+  [badge] [badge-remove]:hover {
+    opacity: 1;
+    background: color-mix(in srgb, var(--badge-color) 20%, transparent);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Badge Group - Multiple badges together
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [badge-group] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+}

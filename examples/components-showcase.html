@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>(function(){var t=localStorage.getItem('hsx-theme');if(t)document.documentElement.dataset.theme=t;}())</script>
+    <meta charset="utf-8" />
+    <title>hsx-ui Components Showcase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="stylesheet" href="../css/hsx-all.css" />
+    <style>
+      .showcase-section {
+        margin-bottom: var(--space-2xl);
+        padding-bottom: var(--space-xl);
+        border-bottom: 1px solid var(--border-faint);
+      }
+      .showcase-section:last-child {
+        border-bottom: none;
+      }
+      .showcase-section > h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: var(--space-md);
+        color: var(--text-default);
+      }
+      .showcase-section > h3 {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin: var(--space-lg) 0 var(--space-sm);
+        color: var(--text-muted);
+      }
+      .showcase-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        align-items: center;
+      }
+      .showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--space-md);
+      }
+      .showcase-stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
+    </style>
+  </head>
+  <body>
+    <div layout>
+      <main style="max-width: 64rem; margin: 0 auto; padding: var(--space-lg);">
+        <header style="margin-bottom: var(--space-xl);">
+          <h1 style="font-size: 1.75rem; font-weight: 700; margin-bottom: var(--space-xs);">
+            HSX-UI Components Showcase
+          </h1>
+          <p style="color: var(--text-muted);">
+            New feedback, content, and interactive components
+          </p>
+        </header>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════════
+             BADGE
+             ═══════════════════════════════════════════════════════════════════════════ -->
+        <section class="showcase-section">
+          <h2>Badge</h2>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+            Status indicators, labels, and notification markers.
+          </p>
+
+          <h3>Color Variants</h3>
+          <div class="showcase-row">
+            <span badge>Default</span>
+            <span badge="positive">Positive</span>
+            <span badge="negative">Negative</span>
+            <span badge="warning">Warning</span>
+            <span badge="neutral">Neutral</span>
+          </div>
+
+          <h3>Outline Variants</h3>
+          <div class="showcase-row">
+            <span badge badge-outline>Default</span>
+            <span badge="positive" badge-outline>Positive</span>
+            <span badge="negative" badge-outline>Negative</span>
+            <span badge="warning" badge-outline>Warning</span>
+          </div>
+
+          <h3>Solid Variants</h3>
+          <div class="showcase-row">
+            <span badge badge-solid>Default</span>
+            <span badge="positive" badge-solid>Positive</span>
+            <span badge="negative" badge-solid>Negative</span>
+            <span badge="warning" badge-solid>Warning</span>
+          </div>
+
+          <h3>Size Variants</h3>
+          <div class="showcase-row">
+            <span badge badge-size="sm">Small</span>
+            <span badge>Default</span>
+            <span badge badge-size="lg">Large</span>
+          </div>
+
+          <h3>With Icons</h3>
+          <div class="showcase-row">
+            <span badge="positive"><span badge-icon>&#x2713;</span> Approved</span>
+            <span badge="negative"><span badge-icon>&#x2717;</span> Rejected</span>
+            <span badge="warning"><span badge-icon>!</span> Pending</span>
+          </div>
+
+          <h3>Pill Variant</h3>
+          <div class="showcase-row">
+            <span badge badge-pill>8</span>
+            <span badge="negative" badge-pill>99+</span>
+            <span badge="positive" badge-pill>3</span>
+          </div>
+
+          <h3>Dot Indicators</h3>
+          <div class="showcase-row" style="gap: var(--space-md);">
+            <span style="display: flex; align-items: center; gap: var(--space-xs);">
+              <span badge-dot></span> Online
+            </span>
+            <span style="display: flex; align-items: center; gap: var(--space-xs);">
+              <span badge-dot="positive"></span> Active
+            </span>
+            <span style="display: flex; align-items: center; gap: var(--space-xs);">
+              <span badge-dot="negative"></span> Error
+            </span>
+            <span style="display: flex; align-items: center; gap: var(--space-xs);">
+              <span badge-dot="warning"></span> Warning
+            </span>
+            <span style="display: flex; align-items: center; gap: var(--space-xs);">
+              <span badge-dot badge-dot-pulse></span> Live
+            </span>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════════
+             ALERT
+             ═══════════════════════════════════════════════════════════════════════════ -->
+        <section class="showcase-section">
+          <h2>Alert</h2>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+            Feedback messages and banners for user actions and system status.
+          </p>
+
+          <h3>Color Variants</h3>
+          <div class="showcase-stack">
+            <div alert>
+              <strong>Info</strong>
+              <p>This is an informational message with helpful details.</p>
+            </div>
+            <div alert="positive">
+              <strong>Success</strong>
+              <p>Your changes have been saved successfully.</p>
+            </div>
+            <div alert="negative">
+              <strong>Error</strong>
+              <p>Something went wrong. Please try again.</p>
+            </div>
+            <div alert="warning">
+              <strong>Warning</strong>
+              <p>Your session will expire in 5 minutes.</p>
+            </div>
+            <div alert="neutral">
+              <strong>Note</strong>
+              <p>This is a neutral message for general information.</p>
+            </div>
+          </div>
+
+          <h3>With Icons</h3>
+          <div class="showcase-stack">
+            <div alert="positive">
+              <span icon aria-hidden="true">&#x2713;</span>
+              <div>
+                <strong>Payment successful</strong>
+                <p>Your order #12345 has been confirmed.</p>
+              </div>
+            </div>
+            <div alert="negative">
+              <span icon aria-hidden="true">!</span>
+              <div>
+                <strong>Connection lost</strong>
+                <p>Check your internet connection and try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3>Dismissible Alert</h3>
+          <div class="showcase-stack">
+            <div alert>
+              <label alert-dismiss>
+                <input type="checkbox" hidden />
+                <span aria-label="Dismiss">&times;</span>
+              </label>
+              <p>This alert can be dismissed by clicking the X button.</p>
+            </div>
+          </div>
+
+          <h3>Compact Variant</h3>
+          <div class="showcase-stack">
+            <div alert="positive" alert-compact>
+              <span icon aria-hidden="true">&#x2713;</span>
+              <p>Saved</p>
+            </div>
+            <div alert="negative" alert-compact>
+              <span icon aria-hidden="true">!</span>
+              <p>Error occurred</p>
+            </div>
+          </div>
+
+          <h3>Solid Variant</h3>
+          <div class="showcase-stack">
+            <div alert="positive" alert-solid>
+              <strong>Success!</strong>
+              <p>Your profile has been updated.</p>
+            </div>
+            <div alert="negative" alert-solid>
+              <strong>Error!</strong>
+              <p>Unable to process your request.</p>
+            </div>
+          </div>
+
+          <h3>Banner Variant</h3>
+          <div alert="warning" alert-banner>
+            <strong>Maintenance scheduled:</strong>
+            <p>The system will be unavailable on Sunday from 2-4 AM.</p>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════════
+             ACCORDION
+             ═══════════════════════════════════════════════════════════════════════════ -->
+        <section class="showcase-section">
+          <h2>Accordion</h2>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+            Collapsible content sections using native details/summary elements.
+          </p>
+
+          <h3>Default Grouped</h3>
+          <div accordion>
+            <details>
+              <summary>What is HSX-UI?</summary>
+              <div>
+                <p>HSX-UI is a framework-free, SSR-first CSS component library for building kanban-style board UIs. It uses semantic HTML and data-attribute-driven CSS exclusively.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Do I need JavaScript?</summary>
+              <div>
+                <p>No JavaScript framework is required. HSX-UI uses pure CSS with :has() selectors for interactivity. Native HTML elements like details/summary provide expand/collapse functionality.</p>
+              </div>
+            </details>
+            <details open>
+              <summary>How do I get started?</summary>
+              <div>
+                <p>Simply include hsx-all.css in your project and start using the data attributes on your HTML elements. Check the examples folder for usage patterns.</p>
+              </div>
+            </details>
+          </div>
+
+          <h3>Bordered Variant</h3>
+          <div accordion="bordered">
+            <details>
+              <summary>First Section</summary>
+              <div><p>Content for the first section goes here.</p></div>
+            </details>
+            <details>
+              <summary>Second Section</summary>
+              <div><p>Content for the second section goes here.</p></div>
+            </details>
+            <details>
+              <summary>Third Section</summary>
+              <div><p>Content for the third section goes here.</p></div>
+            </details>
+          </div>
+
+          <h3>Card Variant</h3>
+          <div accordion="card">
+            <details open>
+              <summary>Elevated Section One</summary>
+              <div><p>This variant has a card-like appearance with shadow.</p></div>
+            </details>
+            <details>
+              <summary>Elevated Section Two</summary>
+              <div><p>Each item appears as a separate card.</p></div>
+            </details>
+          </div>
+
+          <h3>Flush Variant</h3>
+          <div accordion="flush">
+            <details>
+              <summary>Flush Item One</summary>
+              <div><p>No outer borders, just dividers between items.</p></div>
+            </details>
+            <details>
+              <summary>Flush Item Two</summary>
+              <div><p>Useful for embedding in other containers.</p></div>
+            </details>
+            <details>
+              <summary>Flush Item Three</summary>
+              <div><p>Minimal visual footprint.</p></div>
+            </details>
+          </div>
+
+          <h3>Plus/Minus Icon Variant</h3>
+          <div accordion accordion-plus>
+            <details>
+              <summary>Uses plus/minus icons</summary>
+              <div><p>Instead of chevrons, this shows + and - indicators.</p></div>
+            </details>
+            <details>
+              <summary>Another item</summary>
+              <div><p>The icon changes when expanded.</p></div>
+            </details>
+          </div>
+
+          <h3>Standalone Item</h3>
+          <details accordion-item>
+            <summary>Single collapsible item</summary>
+            <div><p>This is a standalone accordion item, not in a group.</p></div>
+          </details>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════════
+             PROGRESS
+             ═══════════════════════════════════════════════════════════════════════════ -->
+        <section class="showcase-section">
+          <h2>Progress</h2>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+            Progress bars and loading indicators with various styles.
+          </p>
+
+          <h3>Basic Progress</h3>
+          <div class="showcase-stack" style="max-width: 400px;">
+            <div progress data-progress="0.25">
+              <div progress-bar></div>
+            </div>
+            <div progress data-progress="0.5">
+              <div progress-bar></div>
+            </div>
+            <div progress data-progress="0.75">
+              <div progress-bar></div>
+            </div>
+            <div progress data-progress="1">
+              <div progress-bar></div>
+            </div>
+          </div>
+
+          <h3>Color Variants</h3>
+          <div class="showcase-stack" style="max-width: 400px;">
+            <div progress data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+            <div progress="positive" data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+            <div progress="negative" data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+            <div progress="warning" data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+            <div progress="neutral" data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+          </div>
+
+          <h3>Size Variants</h3>
+          <div class="showcase-stack" style="max-width: 400px;">
+            <div progress progress-size="xs" data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+            <div progress progress-size="sm" data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+            <div progress data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+            <div progress progress-size="lg" data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+            <div progress progress-size="xl" data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+          </div>
+
+          <h3>Indeterminate (Loading)</h3>
+          <div class="showcase-stack" style="max-width: 400px;">
+            <div progress progress-indeterminate>
+              <div progress-bar></div>
+            </div>
+          </div>
+
+          <h3>Striped Variants</h3>
+          <div class="showcase-stack" style="max-width: 400px;">
+            <div progress progress-striped data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+            <div progress progress-striped progress-animated data-progress="0.6">
+              <div progress-bar></div>
+            </div>
+          </div>
+
+          <h3>Gradient Progress</h3>
+          <div class="showcase-stack" style="max-width: 400px;">
+            <div progress progress-gradient data-progress="0.3">
+              <div progress-bar></div>
+            </div>
+            <div progress progress-gradient data-progress="0.5">
+              <div progress-bar></div>
+            </div>
+            <div progress progress-gradient data-progress="0.9">
+              <div progress-bar></div>
+            </div>
+          </div>
+
+          <h3>Progress with Label</h3>
+          <div class="showcase-stack" style="max-width: 400px;">
+            <div progress-group>
+              <div progress-header>
+                <span progress-title>Upload Progress</span>
+                <span progress-value>75%</span>
+              </div>
+              <div progress="positive" data-progress="0.75">
+                <div progress-bar></div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Stepped Progress</h3>
+          <div class="showcase-stack" style="max-width: 400px;">
+            <div progress-steps>
+              <div progress-step data-complete></div>
+              <div progress-step data-complete></div>
+              <div progress-step data-active></div>
+              <div progress-step></div>
+              <div progress-step></div>
+            </div>
+            <div progress-steps progress-steps-size="lg">
+              <div progress-step data-complete></div>
+              <div progress-step data-complete></div>
+              <div progress-step data-complete></div>
+              <div progress-step data-error></div>
+              <div progress-step></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════════
+             TOOLTIP
+             ═══════════════════════════════════════════════════════════════════════════ -->
+        <section class="showcase-section">
+          <h2>Tooltip</h2>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+            CSS-only hover hints and information popups.
+          </p>
+
+          <h3>Basic Tooltip</h3>
+          <div class="showcase-row" style="gap: var(--space-lg); padding: var(--space-lg) 0;">
+            <span tooltip="This is helpful information">Hover over me</span>
+            <button tooltip="Click to save your changes" style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--color-link); color: white; border: none;">
+              Save
+            </button>
+          </div>
+
+          <h3>Position Variants</h3>
+          <div class="showcase-row" style="gap: var(--space-xl); padding: var(--space-xl) 0; justify-content: center;">
+            <span tooltip="Tooltip on top" tooltip-position="top">Top (default)</span>
+            <span tooltip="Tooltip on bottom" tooltip-position="bottom">Bottom</span>
+            <span tooltip="Tooltip on left" tooltip-position="left">Left</span>
+            <span tooltip="Tooltip on right" tooltip-position="right">Right</span>
+          </div>
+
+          <h3>Multi-line Tooltip</h3>
+          <div class="showcase-row" style="padding: var(--space-lg) 0;">
+            <span tooltip="This is a longer tooltip message that will wrap to multiple lines for better readability" tooltip-wrap>
+              Hover for long text
+            </span>
+          </div>
+
+          <h3>Light Theme Tooltip</h3>
+          <div class="showcase-row" style="padding: var(--space-lg) 0;">
+            <span tooltip="Light themed tooltip" tooltip-light>Light tooltip</span>
+            <span tooltip="Light tooltip below" tooltip-light tooltip-position="bottom">Light bottom</span>
+          </div>
+
+          <h3>Size Variants</h3>
+          <div class="showcase-row" style="gap: var(--space-lg); padding: var(--space-lg) 0;">
+            <span tooltip="Small tooltip" tooltip-size="sm">Small</span>
+            <span tooltip="Default size tooltip">Default</span>
+            <span tooltip="Large tooltip" tooltip-size="lg">Large</span>
+          </div>
+
+          <h3>With Delay</h3>
+          <div class="showcase-row" style="padding: var(--space-lg) 0;">
+            <span tooltip="This appears after a short delay" tooltip-delay>
+              Delayed tooltip
+            </span>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════════
+             EMPTY STATE
+             ═══════════════════════════════════════════════════════════════════════════ -->
+        <section class="showcase-section">
+          <h2>Empty State</h2>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+            Placeholder content for empty views and error states.
+          </p>
+
+          <h3>Default Empty State</h3>
+          <div class="showcase-grid">
+            <div empty-state>
+              <span icon aria-hidden="true">&#x1F4ED;</span>
+              <h3>No messages yet</h3>
+              <p>When you receive messages, they'll appear here.</p>
+              <button style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--color-link); color: white; border: none;">
+                Send a message
+              </button>
+            </div>
+          </div>
+
+          <h3>Compact Variant</h3>
+          <div style="max-width: 400px;">
+            <div empty-state="compact">
+              <span icon aria-hidden="true">&#x1F50D;</span>
+              <p>No results found</p>
+            </div>
+          </div>
+
+          <h3>Error Variant</h3>
+          <div class="showcase-grid">
+            <div empty-state="error">
+              <span icon aria-hidden="true">&#x26A0;</span>
+              <h3>Something went wrong</h3>
+              <p>We couldn't load this content. Please try again.</p>
+              <button style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: transparent; color: var(--text-default); border: 1px solid var(--border-default);">
+                Retry
+              </button>
+            </div>
+          </div>
+
+          <h3>Success Variant</h3>
+          <div class="showcase-grid">
+            <div empty-state="success">
+              <span icon aria-hidden="true">&#x2713;</span>
+              <h3>All caught up!</h3>
+              <p>You've completed all your tasks for today.</p>
+            </div>
+          </div>
+
+          <h3>Card Variant</h3>
+          <div class="showcase-grid">
+            <div empty-state empty-state-card>
+              <span icon aria-hidden="true">&#x1F4C1;</span>
+              <h3>No files uploaded</h3>
+              <p>Drag and drop files here or click to upload.</p>
+            </div>
+          </div>
+
+          <h3>Size Variants</h3>
+          <div class="showcase-grid">
+            <div empty-state empty-state-card empty-state-size="sm">
+              <span icon aria-hidden="true">&#x1F4DD;</span>
+              <h3>No notes</h3>
+              <p>Create your first note.</p>
+            </div>
+            <div empty-state empty-state-card empty-state-size="lg">
+              <span icon aria-hidden="true">&#x1F3A8;</span>
+              <h3>No projects yet</h3>
+              <p>Start by creating a new project to organize your work.</p>
+              <button style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--color-link); color: white; border: none;">
+                Create project
+              </button>
+            </div>
+          </div>
+
+          <h3>Search Results Variant</h3>
+          <div style="max-width: 400px;">
+            <div empty-state="search">
+              <h3>No matches</h3>
+              <p>Try adjusting your search terms or filters.</p>
+            </div>
+          </div>
+
+          <h3>Loading Placeholder</h3>
+          <div class="showcase-grid">
+            <div empty-state empty-state-card empty-state-loading>
+              <span icon aria-hidden="true">&#x23F3;</span>
+              <h3>Loading...</h3>
+              <p>Please wait while we fetch your data.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </body>
+</html>

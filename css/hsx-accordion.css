@@ -1,0 +1,303 @@
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     ACCORDION - Collapsible content sections
+
+     Uses native <details>/<summary> elements for CSS-only expand/collapse.
+     No JavaScript required - browser handles state and accessibility.
+
+     Usage (grouped):
+     <div accordion>
+       <details>
+         <summary>Section One</summary>
+         <div><p>Content for section one...</p></div>
+       </details>
+       <details open>
+         <summary>Section Two (open by default)</summary>
+         <div><p>Content for section two...</p></div>
+       </details>
+     </div>
+
+     Usage (standalone):
+     <details accordion-item>
+       <summary>Standalone collapsible</summary>
+       <div><p>Content...</p></div>
+     </details>
+
+     Variants:
+     - accordion="bordered" - Each item has its own border
+     - accordion="flush" - No outer border, dividers only
+     - accordion="card" - Card-style with shadow
+
+     With icon in summary:
+     <details accordion-item>
+       <summary><span icon>?</span> FAQ Question</summary>
+       <div><p>Answer...</p></div>
+     </details>
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* Container for grouped accordions */
+  [accordion] {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  /* Individual accordion item */
+  [accordion] > details,
+  [accordion-item] {
+    border-bottom: 1px solid var(--border-faint);
+  }
+
+  [accordion] > details:last-child {
+    border-bottom: none;
+  }
+
+  /* Summary (clickable header) */
+  [accordion] > details > summary,
+  [accordion-item] > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    min-height: 2.75rem; /* 44px touch target */
+    padding: var(--space-sm) var(--space-md);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-default);
+    cursor: pointer;
+    list-style: none; /* Remove default marker */
+    background: transparent;
+    transition: background 100ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Hide default marker */
+  [accordion] > details > summary::-webkit-details-marker,
+  [accordion-item] > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  [accordion] > details > summary::marker,
+  [accordion-item] > summary::marker {
+    display: none;
+    content: "";
+  }
+
+  /* Chevron indicator */
+  [accordion] > details > summary::after,
+  [accordion-item] > summary::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+    transform: rotate(-45deg);
+    transition: transform 200ms ease;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  /* Rotate chevron when open */
+  [accordion] > details[open] > summary::after,
+  [accordion-item][open] > summary::after {
+    transform: rotate(45deg);
+  }
+
+  /* Hover state */
+  [accordion] > details > summary:hover,
+  [accordion-item] > summary:hover {
+    background: color-mix(in srgb, var(--color-ink) 4%, var(--color-canvas));
+  }
+
+  /* Focus state */
+  [accordion] > details > summary:focus-visible,
+  [accordion-item] > summary:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: -2px;
+    z-index: 1;
+  }
+
+  /* Content panel */
+  [accordion] > details > div,
+  [accordion-item] > div {
+    padding: var(--space-sm) var(--space-md) var(--space-md);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  [accordion] > details > div > :first-child,
+  [accordion-item] > div > :first-child {
+    margin-top: 0;
+  }
+
+  [accordion] > details > div > :last-child,
+  [accordion-item] > div > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Icon in summary */
+  [accordion] > details > summary > [icon],
+  [accordion-item] > summary > [icon] {
+    font-size: 1.1em;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  /* Desktop refinements */
+  @media (min-width: 600px) {
+    [accordion] > details > summary,
+    [accordion-item] > summary {
+      min-height: auto;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Bordered Variant - Each item has its own border
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [accordion="bordered"] {
+    border: none;
+    gap: var(--space-sm);
+    background: transparent;
+  }
+
+  [accordion="bordered"] > details {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  [accordion="bordered"] > details:last-child {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Flush Variant - No outer border, dividers only
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [accordion="flush"] {
+    border: none;
+    border-radius: 0;
+  }
+
+  [accordion="flush"] > details {
+    border-top: 1px solid var(--border-faint);
+    border-bottom: none;
+  }
+
+  [accordion="flush"] > details:first-child {
+    border-top: none;
+  }
+
+  [accordion="flush"] > details > summary {
+    padding-inline: 0;
+  }
+
+  [accordion="flush"] > details > div {
+    padding-inline: 0;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Card Variant - Elevated with shadow
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [accordion="card"] {
+    border: none;
+    gap: var(--space-sm);
+    background: transparent;
+  }
+
+  [accordion="card"] > details {
+    border: 1px solid var(--border-faint);
+    border-radius: var(--radius-md);
+    background: var(--color-canvas-raised);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  [accordion="card"] > details:last-child {
+    border-bottom: 1px solid var(--border-faint);
+  }
+
+  [accordion="card"] > details[open] {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Compact Variant - Smaller padding
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [accordion][accordion-compact] > details > summary,
+  [accordion-item][accordion-compact] > summary {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 0.85rem;
+  }
+
+  [accordion][accordion-compact] > details > div,
+  [accordion-item][accordion-compact] > div {
+    padding: var(--space-xs) var(--space-sm) var(--space-sm);
+    font-size: 0.85rem;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     No Chevron Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [accordion][accordion-no-icon] > details > summary::after,
+  [accordion-item][accordion-no-icon] > summary::after {
+    display: none;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Plus/Minus Icon Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [accordion][accordion-plus] > details > summary::after,
+  [accordion-item][accordion-plus] > summary::after {
+    content: "+";
+    border: none;
+    font-size: 1.2em;
+    font-weight: 300;
+    transform: none;
+    color: var(--text-muted);
+    width: auto;
+    height: auto;
+  }
+
+  [accordion][accordion-plus] > details[open] > summary::after,
+  [accordion-item][accordion-plus][open] > summary::after {
+    content: "−";
+    transform: none;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Disabled State
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [accordion] > details[disabled],
+  [accordion-item][disabled] {
+    pointer-events: none;
+  }
+
+  [accordion] > details[disabled] > summary,
+  [accordion-item][disabled] > summary {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Standalone Item - Single collapsible outside container
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [accordion-item] {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,347 @@
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     PROGRESS - Progress bars and loading indicators
+
+     Visual indicators for progress, loading states, and completion.
+     Uses data-progress attribute for value (0-1 scale).
+
+     Usage:
+     <div progress data-progress="0.6">
+       <div progress-bar></div>
+     </div>
+
+     With label:
+     <div progress data-progress="0.75" aria-label="Upload progress">
+       <div progress-bar></div>
+       <span progress-label>75%</span>
+     </div>
+
+     Color variants:
+     <div progress="positive" data-progress="1">...</div>
+     <div progress="negative" data-progress="0.3">...</div>
+     <div progress="warning" data-progress="0.5">...</div>
+
+     Size variants:
+     <div progress progress-size="xs" data-progress="0.5">...</div>
+     <div progress progress-size="sm" data-progress="0.5">...</div>
+     <div progress progress-size="lg" data-progress="0.5">...</div>
+
+     Indeterminate (loading):
+     <div progress progress-indeterminate>
+       <div progress-bar></div>
+     </div>
+
+     Striped:
+     <div progress progress-striped data-progress="0.6">...</div>
+     <div progress progress-striped progress-animated data-progress="0.6">...</div>
+
+     Stepped/segmented:
+     <div progress-steps>
+       <div progress-step data-complete></div>
+       <div progress-step data-complete></div>
+       <div progress-step data-active></div>
+       <div progress-step></div>
+     </div>
+
+     Accessibility:
+     Add role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* Progress container */
+  [progress] {
+    --progress-color: var(--color-link);
+    --progress-height: 0.5rem;
+    --progress-value: 0;
+    position: relative;
+    width: 100%;
+    height: var(--progress-height);
+    background: color-mix(in srgb, var(--color-ink) 10%, var(--color-canvas));
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  /* Progress bar fill */
+  [progress] [progress-bar] {
+    position: absolute;
+    inset: 0;
+    background: var(--progress-color);
+    width: calc(var(--progress-value) * 100%);
+    border-radius: inherit;
+    transition: width 300ms ease-out;
+  }
+
+  /* Progress value from data attribute - fallback values */
+  [progress][data-progress="0"] { --progress-value: 0; }
+  [progress][data-progress="0.05"] { --progress-value: 0.05; }
+  [progress][data-progress="0.1"] { --progress-value: 0.1; }
+  [progress][data-progress="0.15"] { --progress-value: 0.15; }
+  [progress][data-progress="0.2"] { --progress-value: 0.2; }
+  [progress][data-progress="0.25"] { --progress-value: 0.25; }
+  [progress][data-progress="0.3"] { --progress-value: 0.3; }
+  [progress][data-progress="0.33"] { --progress-value: 0.33; }
+  [progress][data-progress="0.35"] { --progress-value: 0.35; }
+  [progress][data-progress="0.4"] { --progress-value: 0.4; }
+  [progress][data-progress="0.45"] { --progress-value: 0.45; }
+  [progress][data-progress="0.5"] { --progress-value: 0.5; }
+  [progress][data-progress="0.55"] { --progress-value: 0.55; }
+  [progress][data-progress="0.6"] { --progress-value: 0.6; }
+  [progress][data-progress="0.65"] { --progress-value: 0.65; }
+  [progress][data-progress="0.66"] { --progress-value: 0.66; }
+  [progress][data-progress="0.7"] { --progress-value: 0.7; }
+  [progress][data-progress="0.75"] { --progress-value: 0.75; }
+  [progress][data-progress="0.8"] { --progress-value: 0.8; }
+  [progress][data-progress="0.85"] { --progress-value: 0.85; }
+  [progress][data-progress="0.9"] { --progress-value: 0.9; }
+  [progress][data-progress="0.95"] { --progress-value: 0.95; }
+  [progress][data-progress="1"] { --progress-value: 1; }
+
+  /* Progress label */
+  [progress-label] {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* Label on the left */
+  [progress][progress-label-left] [progress-label] {
+    right: auto;
+    left: 0;
+  }
+
+  /* Label inline (inside bar for thick progress) */
+  [progress][progress-label-inline] [progress-label] {
+    position: absolute;
+    right: var(--space-xs);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--color-canvas);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Color Variants
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [progress="positive"] {
+    --progress-color: var(--color-positive);
+  }
+
+  [progress="negative"] {
+    --progress-color: var(--color-negative);
+  }
+
+  [progress="warning"] {
+    --progress-color: oklch(70% 0.18 85); /* amber */
+  }
+
+  [progress="neutral"] {
+    --progress-color: var(--text-muted);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Size Variants
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [progress][progress-size="xs"] {
+    --progress-height: 0.25rem;
+  }
+
+  [progress][progress-size="sm"] {
+    --progress-height: 0.375rem;
+  }
+
+  [progress][progress-size="lg"] {
+    --progress-height: 0.75rem;
+  }
+
+  [progress][progress-size="xl"] {
+    --progress-height: 1rem;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Indeterminate (Loading) State
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [progress][progress-indeterminate] [progress-bar] {
+    width: 30%;
+    animation: progress-indeterminate 1.5s ease-in-out infinite;
+  }
+
+  @keyframes progress-indeterminate {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(400%);
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Striped Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [progress][progress-striped] [progress-bar] {
+    background-image: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.15) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0.15) 75%,
+      transparent 75%,
+      transparent
+    );
+    background-size: 1rem 1rem;
+  }
+
+  [progress][progress-striped][progress-animated] [progress-bar] {
+    animation: progress-stripes 1s linear infinite;
+  }
+
+  @keyframes progress-stripes {
+    0% {
+      background-position: 1rem 0;
+    }
+    100% {
+      background-position: 0 0;
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Gradient Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [progress][progress-gradient] [progress-bar] {
+    background: linear-gradient(
+      90deg,
+      var(--color-negative) 0%,
+      oklch(70% 0.18 85) 50%,
+      var(--color-positive) 100%
+    );
+    background-size: 200% 100%;
+    background-position: calc((1 - var(--progress-value)) * 100%) 0;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Stepped Progress (discrete steps)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [progress-steps] {
+    display: flex;
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  [progress-step] {
+    flex: 1;
+    height: 0.375rem;
+    background: color-mix(in srgb, var(--color-ink) 10%, var(--color-canvas));
+    border-radius: 999px;
+    transition: background 200ms ease;
+  }
+
+  [progress-step][data-complete] {
+    background: var(--color-positive);
+  }
+
+  [progress-step][data-active] {
+    background: var(--color-link);
+  }
+
+  [progress-step][data-error] {
+    background: var(--color-negative);
+  }
+
+  /* Larger stepped progress */
+  [progress-steps][progress-steps-size="lg"] [progress-step] {
+    height: 0.5rem;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Circular Progress (ring)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [progress-ring] {
+    --progress-size: 3rem;
+    --progress-stroke: 0.25rem;
+    --progress-value: 0;
+    position: relative;
+    width: var(--progress-size);
+    height: var(--progress-size);
+  }
+
+  [progress-ring] svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  [progress-ring] circle {
+    fill: none;
+    stroke-width: var(--progress-stroke);
+    stroke-linecap: round;
+  }
+
+  [progress-ring] [progress-ring-bg] {
+    stroke: color-mix(in srgb, var(--color-ink) 10%, var(--color-canvas));
+  }
+
+  [progress-ring] [progress-ring-fill] {
+    stroke: var(--color-link);
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - (var(--progress-value) * 100));
+    transition: stroke-dashoffset 300ms ease-out;
+  }
+
+  [progress-ring] [progress-ring-label] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-default);
+  }
+
+  /* Ring size variants */
+  [progress-ring][progress-ring-size="sm"] {
+    --progress-size: 2rem;
+    --progress-stroke: 0.2rem;
+  }
+
+  [progress-ring][progress-ring-size="lg"] {
+    --progress-size: 4.5rem;
+    --progress-stroke: 0.35rem;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Progress with Label Group
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [progress-group] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  [progress-group] [progress-header] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.85rem;
+  }
+
+  [progress-group] [progress-title] {
+    font-weight: 500;
+    color: var(--text-default);
+  }
+
+  [progress-group] [progress-value] {
+    color: var(--text-muted);
+  }
+}

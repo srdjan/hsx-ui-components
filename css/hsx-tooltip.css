@@ -1,0 +1,269 @@
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     TOOLTIP - Hover/focus hints and information
+
+     CSS-only tooltips using ::before/::after pseudo-elements.
+     Shows on hover and focus-visible for keyboard accessibility.
+
+     Usage:
+     <span tooltip="Helpful information">Hover me</span>
+     <button tooltip="Save document">Save</button>
+
+     Position variants:
+     <span tooltip="Info" tooltip-position="top">Top (default)</span>
+     <span tooltip="Info" tooltip-position="bottom">Bottom</span>
+     <span tooltip="Info" tooltip-position="left">Left</span>
+     <span tooltip="Info" tooltip-position="right">Right</span>
+
+     Multi-line (wrapping):
+     <span tooltip="This is a longer tooltip that will wrap to multiple lines" tooltip-wrap>
+       Long tooltip
+     </span>
+
+     Light theme tooltip:
+     <span tooltip="Light tooltip" tooltip-light>Light</span>
+
+     Accessibility notes:
+     - CSS tooltips are not announced by screen readers
+     - For important info, use aria-describedby with a visible element
+     - Tooltips are hidden on touch devices (no hover state)
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* Tooltip trigger */
+  [tooltip] {
+    position: relative;
+  }
+
+  /* Tooltip content (pseudo-element) */
+  [tooltip]::before {
+    content: attr(tooltip);
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.4em 0.7em;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: var(--color-canvas);
+    background: color-mix(in srgb, var(--color-ink) 92%, transparent);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 150ms ease, visibility 150ms ease, transform 150ms ease;
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  /* Arrow */
+  [tooltip]::after {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 0.2rem);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 0.3rem solid transparent;
+    border-top-color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 150ms ease, visibility 150ms ease;
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  /* Show on hover */
+  [tooltip]:hover::before,
+  [tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Show on keyboard focus */
+  [tooltip]:focus-visible::before,
+  [tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Slight lift on show */
+  [tooltip]:hover::before,
+  [tooltip]:focus-visible::before {
+    transform: translateX(-50%) translateY(-2px);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Position: Bottom
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [tooltip][tooltip-position="bottom"]::before {
+    bottom: auto;
+    top: calc(100% + 0.5rem);
+  }
+
+  [tooltip][tooltip-position="bottom"]::after {
+    bottom: auto;
+    top: calc(100% + 0.2rem);
+    border-top-color: transparent;
+    border-bottom-color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+  }
+
+  [tooltip][tooltip-position="bottom"]:hover::before,
+  [tooltip][tooltip-position="bottom"]:focus-visible::before {
+    transform: translateX(-50%) translateY(2px);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Position: Left
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [tooltip][tooltip-position="left"]::before {
+    bottom: auto;
+    top: 50%;
+    left: auto;
+    right: calc(100% + 0.5rem);
+    transform: translateY(-50%);
+  }
+
+  [tooltip][tooltip-position="left"]::after {
+    bottom: auto;
+    top: 50%;
+    left: auto;
+    right: calc(100% + 0.2rem);
+    transform: translateY(-50%);
+    border-top-color: transparent;
+    border-left-color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+  }
+
+  [tooltip][tooltip-position="left"]:hover::before,
+  [tooltip][tooltip-position="left"]:focus-visible::before {
+    transform: translateY(-50%) translateX(-2px);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Position: Right
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [tooltip][tooltip-position="right"]::before {
+    bottom: auto;
+    top: 50%;
+    left: calc(100% + 0.5rem);
+    transform: translateY(-50%);
+  }
+
+  [tooltip][tooltip-position="right"]::after {
+    bottom: auto;
+    top: 50%;
+    left: calc(100% + 0.2rem);
+    transform: translateY(-50%);
+    border-top-color: transparent;
+    border-right-color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+  }
+
+  [tooltip][tooltip-position="right"]:hover::before,
+  [tooltip][tooltip-position="right"]:focus-visible::before {
+    transform: translateY(-50%) translateX(2px);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Wrap Variant (multi-line)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [tooltip][tooltip-wrap]::before {
+    white-space: normal;
+    max-width: 16rem;
+    text-align: left;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Light Theme Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [tooltip][tooltip-light]::before {
+    background: var(--color-canvas-raised);
+    color: var(--color-ink);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  [tooltip][tooltip-light]::after {
+    border-top-color: var(--color-canvas-raised);
+  }
+
+  [tooltip][tooltip-light][tooltip-position="bottom"]::after {
+    border-top-color: transparent;
+    border-bottom-color: var(--color-canvas-raised);
+  }
+
+  [tooltip][tooltip-light][tooltip-position="left"]::after {
+    border-top-color: transparent;
+    border-left-color: var(--color-canvas-raised);
+  }
+
+  [tooltip][tooltip-light][tooltip-position="right"]::after {
+    border-top-color: transparent;
+    border-right-color: var(--color-canvas-raised);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Size Variants
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [tooltip][tooltip-size="sm"]::before {
+    font-size: 0.7rem;
+    padding: 0.3em 0.5em;
+  }
+
+  [tooltip][tooltip-size="lg"]::before {
+    font-size: 0.9rem;
+    padding: 0.5em 0.8em;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Delay Variant (show after delay)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [tooltip][tooltip-delay]::before,
+  [tooltip][tooltip-delay]::after {
+    transition-delay: 300ms;
+  }
+
+  [tooltip][tooltip-delay]:hover::before,
+  [tooltip][tooltip-delay]:hover::after {
+    transition-delay: 0ms;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Always Visible (for debugging or emphasis)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [tooltip][tooltip-visible]::before,
+  [tooltip][tooltip-visible]::after {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Hide on Touch Devices
+     Touch devices don't have hover state, so tooltips are unreliable
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  @media (hover: none) {
+    [tooltip]::before,
+    [tooltip]::after {
+      display: none;
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Disabled - Don't show tooltip on disabled elements
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [tooltip][disabled]::before,
+  [tooltip][disabled]::after,
+  [tooltip]:disabled::before,
+  [tooltip]:disabled::after {
+    display: none;
+  }
+}

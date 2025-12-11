@@ -1,0 +1,271 @@
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════════════
+     ALERT - Feedback messages and banners
+
+     Contextual feedback messages for user actions, system status, or warnings.
+     CSS-only dismissible alerts using checkbox hack.
+
+     Usage:
+     <div alert>
+       <strong>Info</strong>
+       <p>This is an informational message.</p>
+     </div>
+
+     Color variants:
+     <div alert="positive">Success message</div>
+     <div alert="negative">Error message</div>
+     <div alert="warning">Warning message</div>
+     <div alert="neutral">Neutral/muted message</div>
+
+     With icon:
+     <div alert="negative">
+       <span icon aria-hidden="true">!</span>
+       <div>
+         <strong>Error</strong>
+         <p>Something went wrong.</p>
+       </div>
+     </div>
+
+     Dismissible (CSS-only):
+     <div alert>
+       <label alert-dismiss>
+         <input type="checkbox" hidden />
+         <span aria-label="Dismiss">×</span>
+       </label>
+       <p>This alert can be dismissed.</p>
+     </div>
+
+     Banner variant (full-width):
+     <div alert alert-banner>
+       <p>Site-wide announcement here.</p>
+     </div>
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  /* Base alert */
+  [alert] {
+    --alert-color: var(--color-link);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--alert-color);
+    background: color-mix(in srgb, var(--alert-color) 8%, var(--color-canvas));
+    color: var(--text-default);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  /* Icon slot */
+  [alert] > [icon] {
+    flex-shrink: 0;
+    font-size: 1.2em;
+    color: var(--alert-color);
+    margin-top: 0.1em;
+  }
+
+  /* Content wrapper when using icon */
+  [alert] > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Alert title */
+  [alert] strong {
+    display: block;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--alert-color) 50%, var(--color-ink));
+    margin-bottom: 0.15rem;
+  }
+
+  /* Alert description */
+  [alert] p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  [alert] p + p {
+    margin-top: 0.5rem;
+  }
+
+  /* Links inside alerts */
+  [alert] a {
+    color: var(--alert-color);
+    font-weight: 500;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Color Variants
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [alert="positive"] {
+    --alert-color: var(--color-positive);
+  }
+
+  [alert="negative"] {
+    --alert-color: var(--color-negative);
+  }
+
+  [alert="warning"] {
+    --alert-color: oklch(70% 0.18 85); /* amber */
+  }
+
+  [alert="neutral"] {
+    --alert-color: var(--text-muted);
+    border-left-color: var(--border-default);
+    background: var(--color-canvas-inset);
+  }
+
+  [alert="neutral"] strong {
+    color: var(--text-default);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Dismissible Alert (CSS-only with checkbox)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [alert-dismiss] {
+    position: absolute;
+    top: var(--space-xs);
+    right: var(--space-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background 100ms ease, color 100ms ease;
+  }
+
+  [alert-dismiss]:hover {
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+    color: var(--text-default);
+  }
+
+  /* Ensure padding for dismiss button */
+  [alert]:has([alert-dismiss]) {
+    padding-right: calc(var(--space-md) + 1.5rem);
+  }
+
+  /* Hide alert when dismiss checkbox is checked */
+  [alert]:has([alert-dismiss] input:checked) {
+    display: none;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Banner Variant (full-width, typically at top of page)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [alert][alert-banner] {
+    border-radius: 0;
+    border-left: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--alert-color) 30%, transparent);
+    justify-content: center;
+    text-align: center;
+  }
+
+  [alert][alert-banner] > div {
+    flex: none;
+  }
+
+  [alert][alert-banner] strong {
+    display: inline;
+    margin-right: 0.5ch;
+  }
+
+  [alert][alert-banner] p {
+    display: inline;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Compact Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [alert][alert-compact] {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 0.85rem;
+    border-left-width: 2px;
+    gap: var(--space-xs);
+  }
+
+  [alert][alert-compact] > [icon] {
+    font-size: 1em;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Solid Variant (filled background, high contrast)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [alert][alert-solid] {
+    border-left: none;
+    background: var(--alert-color);
+    color: var(--color-canvas);
+  }
+
+  [alert][alert-solid] strong {
+    color: var(--color-canvas);
+  }
+
+  [alert][alert-solid] p {
+    color: color-mix(in srgb, var(--color-canvas) 90%, transparent);
+  }
+
+  [alert][alert-solid] > [icon] {
+    color: var(--color-canvas);
+  }
+
+  [alert][alert-solid] a {
+    color: var(--color-canvas);
+    text-decoration: underline;
+  }
+
+  [alert][alert-solid] [alert-dismiss] {
+    color: color-mix(in srgb, var(--color-canvas) 70%, transparent);
+  }
+
+  [alert][alert-solid] [alert-dismiss]:hover {
+    color: var(--color-canvas);
+    background: color-mix(in srgb, var(--color-canvas) 20%, transparent);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Outline Variant
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [alert][alert-outline] {
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--alert-color) 40%, transparent);
+    border-left-width: 3px;
+    border-left-color: var(--alert-color);
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     With Actions (buttons inside alert)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [alert-actions] {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+  }
+
+  [alert-actions] button,
+  [alert-actions] a {
+    font-size: 0.85rem;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     Alert List (stacked alerts)
+     ───────────────────────────────────────────────────────────────────────────── */
+
+  [alert-stack] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+}

@@ -35,15 +35,23 @@
 @import "hsx-card.css";
 @import "hsx-board.css";
 @import "hsx-mark.css";
+@import "hsx-accordion.css";
+@import "hsx-empty-state.css";
 
-/* ===== 6. Interactive Components ===== */
+/* ===== 6. Feedback Components ===== */
+@import "hsx-alert.css";
+@import "hsx-badge.css";
+@import "hsx-progress.css";
+@import "hsx-tooltip.css";
+
+/* ===== 7. Interactive Components ===== */
 @import "hsx-button.css";
 @import "hsx-theme-switch.css";
 
-/* ===== 7. Overlay Components ===== */
+/* ===== 8. Overlay Components ===== */
 @import "hsx-dialog.css";
 @import "hsx-tray.css";
 
-/* ===== 8. Utility Components ===== */
+/* ===== 9. Utility Components ===== */
 @import "hsx-spinner.css";
 @import "hsx-close-bar.css";
