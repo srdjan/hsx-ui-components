@@ -81,8 +81,15 @@ hsx-ui-lib-semantic/
     hsx-spinner.css      # 3-dot loading spinner
     hsx-mark.css         # circled mark highlight
     hsx-close-bar.css    # time-until-close microbar
+    hsx-accordion.css    # collapsible sections (details/summary)
+    hsx-alert.css        # feedback messages, dismissible banners
+    hsx-badge.css        # status indicators, labels, dots
+    hsx-progress.css     # progress bars, stepped progress
+    hsx-tooltip.css      # CSS-only hover tooltips
+    hsx-empty-state.css  # placeholder content for empty views
   examples/
-    board-semantic.html # main demo
+    board-semantic.html       # main board demo
+    components-showcase.html  # feedback & content components demo
   docs/
     user-guide.md       # narrative docs
     state-contracts.md  # exact attribute contract reference

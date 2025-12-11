@@ -7,7 +7,7 @@ excerpt: An honest look at hsx-ui - a framework-free CSS component library that 
 
 # CSS-Only UI Components: A Kanban Board Without JavaScript
 
-Look at this CSS selector:
+So, take a good look at this CSS selector:
 
 ```css
 article:has(input[type="checkbox"]:not(:checked)) 
@@ -16,7 +16,7 @@ article:has(input[type="checkbox"]:not(:checked))
   }
 ```
 
-This hides an `<aside>` element when a checkbox inside the same `<article>` is unchecked. No JavaScript. No event listeners. No state management library. Just CSS reacting to a checkbox.
+This hides an `<aside>` element when a checkbox inside the same `<article>` is unchecked. No JavaScript. No event listeners. No state management library. Just CSS reacting to a checkbox state change.
 
 The `:has()` selector - sometimes called the "parent selector" - landed in all major browsers, and it changes everything about what CSS can do. A parent element can now style itself based on what's happening inside it.
 
@@ -44,11 +44,11 @@ article:has(input:not(:checked))
 
 The checkbox holds state. CSS reads it. When you click the label, the checkbox toggles, and CSS instantly shows or hides the aside. No JavaScript required.
 
-I've been building a component library that takes this idea seriously: Framework-free. SSR-first. No JavaScript. Here's what I learned about the strengths and limitations of this approach.
+I've been working on a component library that takes this idea seriously: Framework-free. SSR-first. No JavaScript. It is early days, but it's already usable, although experimental. Here's what I learned about the strengths and limitations of this approach.
 
 ## Scaling Up: From Toggle to Kanban Board
 
-The simple article example works, but can this pattern scale to something more complex? In hsx-ui, a kanban board uses the same technique - just with more structure.
+The simple article example works, but can this pattern scale to something more complex? In the library, examples use the same technique - just with more structure.
 
 Here's a "Show Done" toggle that hides an entire column:
 
@@ -105,7 +105,7 @@ Cards use `<article>`. Columns use `<section>`. Navigation uses `<nav>`. Headers
 Data attributes define component boundaries. Descendant selectors handle the rest:
 
 ```css
-/* Card root gets the data attribute */
+/* Card root gets the its attributes */
 [card] { ... }
 
 /* Children styled via descendant selectors */
@@ -118,7 +118,7 @@ A `<header>` inside `[card]` won't affect `<header>` inside `[layout]`. You get 
 
 ### Zero Build Step
 
-There's no bundler. No npm scripts. No compilation. You open HTML files in a browser. You edit CSS files and refresh. I explored this for months and the simplicity is surprisingly liberating.
+There's no bundler. No npm scripts. No compilation. You open HTML files in a browser. You edit CSS files and refresh. The simplicity is liberating.
 
 ```html
 <link rel="stylesheet" href="css/hsx-foundation.css" />
@@ -136,7 +136,7 @@ The board responds to its own width, not the viewport:
   container-type: inline-size;
 }
 
-@container hsx-board (min-width: 60ch) {
+@container board (min-width: 60ch) {
   [board] > header {
     flex-direction: row;
     justify-content: space-between;
@@ -235,7 +235,7 @@ HTML and CSS weren't designed for this. We're exploiting `:has()` for something 
 
 **CSS needs `attr()` for more than strings.** The spec allows `attr(data-progress number)` but browser support is years away. Today, we hack around it with custom properties set inline.
 
-**HTML needs declarative state beyond forms.** The `<details>`/`<summary>` pattern shows what's possible, but we need more primitives. `<dialog>` was a step forward; we need equivalents for tabs, accordions, carousels.
+**HTML needs declarative state beyond forms.** The `<details>`/`<summary>` pattern shows what's possible - hsx-ui's accordion component leverages this for CSS-only expand/collapse. `<dialog>` was a step forward; we still need native equivalents for tabs and carousels.
 
 **CSS needs sibling queries.** `:has()` queries descendants. Sometimes you need "style this element if a *sibling* matches X." The workarounds are ugly.
 
@@ -287,7 +287,22 @@ This means server-side rendering is trivial (just render the right `checked` att
 
 ### JavaScript Still Required for Complex Interactions
 
-The current hsx-ui components focus on kanban boards and layouts, but the library is evolving into a more general-purpose toolkit. The underlying patterns - data attributes for scoping, `:has()` for state, semantic HTML for structure - apply to any UI component that can be driven by form inputs.
+The current hsx-ui components have expanded beyond kanban boards into general-purpose UI patterns. The library now includes:
+
+- **Accordion** - Native `<details>`/`<summary>` with variants (bordered, flush, card)
+- **Alert** - Feedback messages with CSS-only dismiss via checkbox hack
+- **Badge** - Status indicators with dot variants and pulse animations
+- **Progress** - Data-attribute driven bars with indeterminate and stepped variants
+- **Tooltip** - CSS-only hover hints using `::before`/`::after`
+- **Empty State** - Placeholder content for empty views
+
+These all follow the same patterns: data attributes for scoping, `:has()` for state, semantic HTML for structure. Here's the CSS-only dismiss pattern for alerts:
+
+```css
+[alert]:has([alert-dismiss] input:checked) {
+  display: none;
+}
+```
 
 That said, some interactions genuinely need JavaScript: drag-and-drop, date pickers, autocomplete, rich text editing. CSS can query state and style accordingly, but it can't reorder DOM nodes or make network requests. The CSS-only approach handles state *display*; complex state *manipulation* still requires code.
 
@@ -340,7 +355,7 @@ If I'm reviewing this library, here's what I'd suggest:
 
 **5. Add accessibility testing.** The semantic HTML is great, but I'd want to see screen reader testing results. Do the `:has()`-based interactions announce properly?
 
-**6. Consider extracting reusable patterns.** The toggle, filter pill, and density control patterns could become their own mini-libraries usable outside the kanban context.
+**6. Consider extracting reusable patterns.** *Update: Done! The library now includes standalone components (accordion, alert, badge, progress, tooltip, empty-state) that work independently of the kanban board context.*
 
 ## When This Approach Shines
 

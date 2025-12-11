@@ -544,6 +544,282 @@ Golden cards:
 
 ---
 
+## 8. Feedback Components
+
+### 8.1. Badge
+
+**HTML**
+
+```html
+<span badge>Default</span>
+<span badge="positive">Success</span>
+<span badge="negative">Error</span>
+<span badge="warning">Warning</span>
+<span badge="neutral">Muted</span>
+
+<!-- Variants -->
+<span badge badge-outline>Outline</span>
+<span badge badge-solid>Solid</span>
+<span badge badge-size="sm">Small</span>
+<span badge badge-size="lg">Large</span>
+
+<!-- Dot indicator -->
+<span badge-dot></span>
+<span badge-dot="positive"></span>
+<span badge-dot badge-dot-pulse></span>
+```
+
+**CSS**
+
+- `[badge]` - Base badge styling with color variants
+- `[badge-outline]` - Transparent background with border
+- `[badge-solid]` - Filled background, high contrast
+- `[badge-size]` - Size variants (sm, lg)
+- `[badge-dot]` - Status dot indicator
+- `[badge-dot-pulse]` - Animated pulse effect
+
+**Your responsibility**
+
+- Choose appropriate color variant for context.
+- Use `badge-dot` for status indicators in lists or avatars.
+
+---
+
+### 8.2. Alert
+
+**HTML**
+
+```html
+<div alert>
+  <strong>Info</strong>
+  <p>Informational message.</p>
+</div>
+
+<div alert="positive">Success message</div>
+<div alert="negative">Error message</div>
+<div alert="warning">Warning message</div>
+
+<!-- Dismissible (CSS-only) -->
+<div alert>
+  <label alert-dismiss>
+    <input type="checkbox" hidden />
+    <span aria-label="Dismiss">×</span>
+  </label>
+  <p>Dismissible alert</p>
+</div>
+
+<!-- Banner variant -->
+<div alert="warning" alert-banner>
+  Site-wide announcement
+</div>
+```
+
+**CSS**
+
+```css
+/* Hide alert when dismiss checkbox is checked */
+[alert]:has([alert-dismiss] input:checked) {
+  display: none;
+}
+```
+
+**Variants**
+
+- Color: `alert`, `alert="positive"`, `alert="negative"`, `alert="warning"`, `alert="neutral"`
+- Style: `alert-banner`, `alert-solid`, `alert-outline`, `alert-compact`
+
+**Your responsibility**
+
+- Use semantic color variants (positive for success, negative for errors).
+- Include dismiss checkbox for user-closable alerts.
+- Use `alert-banner` for page-level announcements.
+
+---
+
+### 8.3. Progress
+
+**HTML**
+
+```html
+<div progress data-progress="0.6">
+  <div progress-bar></div>
+</div>
+
+<!-- Color variants -->
+<div progress="positive" data-progress="1">...</div>
+<div progress="negative" data-progress="0.3">...</div>
+
+<!-- Indeterminate loading -->
+<div progress progress-indeterminate>
+  <div progress-bar></div>
+</div>
+
+<!-- Stepped progress -->
+<div progress-steps>
+  <div progress-step data-complete></div>
+  <div progress-step data-complete></div>
+  <div progress-step data-active></div>
+  <div progress-step></div>
+</div>
+```
+
+**CSS**
+
+- `data-progress` attribute drives bar width (0-1 scale)
+- Fallback selectors for common values (0.25, 0.5, 0.75, etc.)
+- `[progress-indeterminate]` animates the bar continuously
+
+**Your responsibility**
+
+- Compute `data-progress` as a decimal between 0 and 1.
+- Use `progress-steps` for discrete step indicators.
+- Add `role="progressbar"` and ARIA attributes for accessibility.
+
+---
+
+### 8.4. Tooltip
+
+**HTML**
+
+```html
+<span tooltip="Helpful information">Hover me</span>
+<button tooltip="Save document">Save</button>
+
+<!-- Position variants -->
+<span tooltip="Info" tooltip-position="top">Top</span>
+<span tooltip="Info" tooltip-position="bottom">Bottom</span>
+<span tooltip="Info" tooltip-position="left">Left</span>
+<span tooltip="Info" tooltip-position="right">Right</span>
+
+<!-- Multi-line -->
+<span tooltip="Long text here" tooltip-wrap>Info</span>
+
+<!-- Light theme -->
+<span tooltip="Light tooltip" tooltip-light>Light</span>
+```
+
+**CSS**
+
+```css
+[tooltip]::before {
+  content: attr(tooltip);
+  /* positioned absolutely, shown on :hover and :focus-visible */
+}
+
+/* Hidden on touch devices */
+@media (hover: none) {
+  [tooltip]::before,
+  [tooltip]::after {
+    display: none;
+  }
+}
+```
+
+**Your responsibility**
+
+- Keep tooltip text concise.
+- Use `tooltip-wrap` for longer explanations.
+- Note: CSS tooltips are not announced by screen readers; use `aria-describedby` for critical information.
+
+---
+
+## 9. Content Components
+
+### 9.1. Accordion
+
+**HTML**
+
+```html
+<!-- Grouped accordion -->
+<div accordion>
+  <details>
+    <summary>Section One</summary>
+    <div><p>Content...</p></div>
+  </details>
+  <details open>
+    <summary>Section Two (open by default)</summary>
+    <div><p>Content...</p></div>
+  </details>
+</div>
+
+<!-- Standalone item -->
+<details accordion-item>
+  <summary>Single collapsible</summary>
+  <div><p>Content...</p></div>
+</details>
+```
+
+**Variants**
+
+- `accordion` - Default grouped style with shared border
+- `accordion="bordered"` - Each item has its own border
+- `accordion="flush"` - No outer border, dividers only
+- `accordion="card"` - Card-style with shadow
+- `accordion-plus` - Plus/minus icons instead of chevron
+- `accordion-compact` - Smaller padding
+
+**CSS**
+
+- Uses native `<details>`/`<summary>` for CSS-only expand/collapse
+- Chevron rotates via `[open]` state
+- No JavaScript required
+
+**Your responsibility**
+
+- Use native `<details>` and `<summary>` elements.
+- Set `open` attribute on items that should be expanded by default.
+- Content should be wrapped in a `<div>` for proper padding.
+
+---
+
+### 9.2. Empty State
+
+**HTML**
+
+```html
+<div empty-state>
+  <span icon aria-hidden="true">📭</span>
+  <h3>No messages yet</h3>
+  <p>When you receive messages, they'll appear here.</p>
+  <button class="btn btn--primary">Send a message</button>
+</div>
+
+<!-- Compact variant -->
+<div empty-state="compact">
+  <p>No results found</p>
+</div>
+
+<!-- Error variant -->
+<div empty-state="error">
+  <span icon aria-hidden="true">⚠️</span>
+  <h3>Something went wrong</h3>
+  <p>Please try again.</p>
+</div>
+
+<!-- Card variant -->
+<div empty-state empty-state-card>
+  <h3>No items</h3>
+  <p>Create your first item.</p>
+</div>
+```
+
+**Variants**
+
+- `empty-state` - Default centered layout
+- `empty-state="compact"` - Inline, smaller
+- `empty-state="error"` - Error styling
+- `empty-state="success"` - Success styling
+- `empty-state-card` - Dashed border background
+- `empty-state-size="sm|lg"` - Size variants
+
+**Your responsibility**
+
+- Provide clear, actionable guidance in empty states.
+- Include a primary action button when appropriate.
+- Use error variant for failed states, success for completion states.
+
+---
+
 ## Summary
 
 hsx-ui uses a two-tier attribute system:
