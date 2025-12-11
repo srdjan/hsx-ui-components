@@ -20,114 +20,110 @@
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
-    <div hsx-ui>
-      <input
-        type="checkbox"
-        id="sidebar-toggle"
-        hidden
-        aria-label="Toggle sidebar"
-      />
+    <input
+      type="checkbox"
+      id="sidebar-toggle"
+      hidden
+      aria-label="Toggle sidebar"
+    />
 
-      <header hsx-topbar>
-        <div>
-          <span class="logo">Fizzy</span>
-          <span class="text-muted hsx-topbar-meta">
-            Board · <span class="mono">Fizzy Issues</span>
-          </span>
-        </div>
+    <header>
+      <div>
+        <span class="logo">Fizzy</span>
+        <span class="text-muted topbar-meta">
+          Board · <span class="mono">Fizzy Issues</span>
+        </span>
+      </div>
 
-        <nav aria-label="Topbar controls">
-          <fieldset hsx-theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <button
-              type="button"
-              theme-light
-              onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
-              aria-label="Light theme"
-            >
-              <span icon aria-hidden="true">☀️</span>
-              <!-- <span label>Light</span> -->
-            </button>
-            <button
-              type="button"
-              theme-auto
-              onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
-              aria-label="System theme"
-            >
-              <span icon aria-hidden="true">⚙️</span>
-              <!-- <span label>Auto</span> -->
-            </button>
-            <button
-              type="button"
-              theme-dark
-              onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
-              aria-label="Dark theme"
-            >
-              <span icon aria-hidden="true">🌙</span>
-              <!-- <span label>Dark</span> -->
-            </button>
-          </fieldset>
+      <nav aria-label="Topbar controls">
+        <fieldset hsx-theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <button
+            type="button"
+            theme-light
+            onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
+            aria-label="Light theme"
+          >
+            <span icon aria-hidden="true">☀️</span>
+          </button>
+          <button
+            type="button"
+            theme-auto
+            onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
+            aria-label="System theme"
+          >
+            <span icon aria-hidden="true">⚙️</span>
+          </button>
+          <button
+            type="button"
+            theme-dark
+            onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
+            aria-label="Dark theme"
+          >
+            <span icon aria-hidden="true">🌙</span>
+          </button>
+        </fieldset>
 
-          <label for="sidebar-toggle">
-            <span aria-hidden="true">☰</span>
-            <span>More columns</span>
-          </label>
-        </nav>
-      </header>
+        <label for="sidebar-toggle">
+          <span aria-hidden="true">☰</span>
+          <span>More columns</span>
+        </label>
+      </nav>
+    </header>
 
-      <div hsx-layout>
-        <aside hsx-sidebar aria-label="More columns & views">
-          <header>
-            <h2>Columns</h2>
-            <p>Hidden or secondary lanes</p>
-          </header>
+    <div layout>
+      <aside aria-label="More columns & views">
+        <header>
+          <h2>Columns</h2>
+          <p>Hidden or secondary lanes</p>
+        </header>
 
-          <section aria-labelledby="sidebar-columns-heading">
-            <h3 id="sidebar-columns-heading">Available columns</h3>
-            <ul role="list">
-              <li>
-                <button type="button">
-                  <span
-                    class="sidebar-bullet sidebar-bullet--support"
-                    aria-hidden="true"
-                  ></span>
-                  <span>Support</span>
-                  <span class="text-muted">8 cards</span>
-                </button>
-              </li>
-              <li>
-                <button type="button">
-                  <span
-                    class="sidebar-bullet sidebar-bullet--someday"
-                    aria-hidden="true"
-                  ></span>
-                  <span>Someday</span>
-                  <span class="text-muted">3 cards</span>
-                </button>
-              </li>
-            </ul>
-          </section>
+        <section aria-labelledby="sidebar-columns-heading">
+          <h3 id="sidebar-columns-heading">Available columns</h3>
+          <ul role="list">
+            <li>
+              <button type="button">
+                <span
+                  class="sidebar-bullet sidebar-bullet--support"
+                  aria-hidden="true"
+                ></span>
+                <span>Support</span>
+                <span class="text-muted">8 cards</span>
+              </button>
+            </li>
+            <li>
+              <button type="button">
+                <span
+                  class="sidebar-bullet sidebar-bullet--someday"
+                  aria-hidden="true"
+                ></span>
+                <span>Someday</span>
+                <span class="text-muted">3 cards</span>
+              </button>
+            </li>
+          </ul>
+        </section>
 
-          <section aria-labelledby="sidebar-views-heading">
-            <h3 id="sidebar-views-heading">Saved views</h3>
-            <ul role="list">
-              <li>
-                <button type="button">
-                  <span>Triage</span>
-                  <span class="text-muted">Open &amp; unassigned</span>
-                </button>
-              </li>
-              <li>
-                <button type="button">
-                  <span>Golden cards</span>
-                  <span class="text-muted">Pinned, high-impact</span>
-                </button>
-              </li>
-            </ul>
-          </section>
-        </aside>
+        <section aria-labelledby="sidebar-views-heading">
+          <h3 id="sidebar-views-heading">Saved views</h3>
+          <ul role="list">
+            <li>
+              <button type="button">
+                <span>Triage</span>
+                <span class="text-muted">Open &amp; unassigned</span>
+              </button>
+            </li>
+            <li>
+              <button type="button">
+                <span>Golden cards</span>
+                <span class="text-muted">Pinned, high-impact</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+      </aside>
 
-        <main>
+      <main>
           <section board="kanban" aria-label="Kanban board">
             <header>
               <div>
@@ -413,58 +409,57 @@
               </section>
             </div>
           </section>
-        </main>
+      </main>
+    </div>
+
+    <nav aria-label="Pinned, search, notifications">
+      <div align="left">
+        <div pinned>
+          <button type="button" pinned-trigger>
+            <span aria-hidden="true">📌</span>
+            <span>Pinned</span>
+            <span class="mono">3</span>
+          </button>
+          <div pinned-list aria-label="Pinned cards">
+            <span class="mark hsx-mark--negative">FZ-1024</span>
+            <span class="mark">FZ-0099</span>
+            <span class="mark">FZ-2048</span>
+          </div>
+        </div>
       </div>
 
-      <nav hsx-bottom-nav aria-label="Pinned, search, notifications">
-        <div align="left">
-          <div pinned>
-            <button type="button" pinned-trigger>
-              <span aria-hidden="true">📌</span>
-              <span>Pinned</span>
-              <span class="mono">3</span>
-            </button>
-            <div pinned-list aria-label="Pinned cards">
-              <span class="mark hsx-mark--negative">FZ-1024</span>
-              <span class="mark">FZ-0099</span>
-              <span class="mark">FZ-2048</span>
-            </div>
-          </div>
-        </div>
-
-        <div align="center">
-          <form role="search">
-            <label>
-              <span class="sr-only">Search cards</span>
-              <input
-                type="search"
-                name="q"
-                placeholder="Search Fizzy…"
-              />
-            </label>
-          </form>
-        </div>
-
-        <div align="right">
-          <div notifications>
-            <span notification-dot aria-hidden="true"></span>
-            <button
-              type="button"
-              notification-trigger
-              aria-label="5 notifications"
-            >
-              Notifications · 5
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      <dialog class="dialog" id="card-dialog" aria-labelledby="dialog-title">
-        <form method="dialog">
-          <button class="btn hsx-btn--ghost" value="close">Close</button>
+      <div align="center">
+        <form role="search">
+          <label>
+            <span class="sr-only">Search cards</span>
+            <input
+              type="search"
+              name="q"
+              placeholder="Search Fizzy…"
+            />
+          </label>
         </form>
-        <h2 id="dialog-title" class="sr-only">Card details</h2>
-      </dialog>
-    </div>
+      </div>
+
+      <div align="right">
+        <div notifications>
+          <span notification-dot aria-hidden="true"></span>
+          <button
+            type="button"
+            notification-trigger
+            aria-label="5 notifications"
+          >
+            Notifications · 5
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <dialog class="dialog" id="card-dialog" aria-labelledby="dialog-title">
+      <form method="dialog">
+        <button class="btn hsx-btn--ghost" value="close">Close</button>
+      </form>
+      <h2 id="dialog-title" class="sr-only">Card details</h2>
+    </dialog>
   </body>
 </html>
