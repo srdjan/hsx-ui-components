@@ -44,7 +44,7 @@ article:has(input:not(:checked))
 
 The checkbox holds state. CSS reads it. When you click the label, the checkbox toggles, and CSS instantly shows or hides the aside. No JavaScript required.
 
-I've been building a component library that takes this idea seriously - applying it to an entire kanban board UI. Framework-free. SSR-first. Here's what I learned about the strengths and limitations of this approach.
+I've been building a component library that takes this idea seriously: Framework-free. SSR-first. No JavaScript. Here's what I learned about the strengths and limitations of this approach.
 
 ## Scaling Up: From Toggle to Kanban Board
 
@@ -285,9 +285,11 @@ With React or Vue, state lives in one place. With hsx-ui, state is distributed a
 
 This means server-side rendering is trivial (just render the right `checked` attributes), but debugging client-side state requires DOM inspection rather than Redux DevTools.
 
-### Limited Scope by Design
+### JavaScript Still Required for Complex Interactions
 
-hsx-ui builds kanban boards and layouts. That's it. If you need a date picker, autocomplete, or drag-and-drop, you're bringing your own JavaScript anyway. This isn't a general-purpose component library - it's a specialized toolkit for a specific UI pattern.
+The current hsx-ui components focus on kanban boards and layouts, but the library is evolving into a more general-purpose toolkit. The underlying patterns - data attributes for scoping, `:has()` for state, semantic HTML for structure - apply to any UI component that can be driven by form inputs.
+
+That said, some interactions genuinely need JavaScript: drag-and-drop, date pickers, autocomplete, rich text editing. CSS can query state and style accordingly, but it can't reorder DOM nodes or make network requests. The CSS-only approach handles state *display*; complex state *manipulation* still requires code.
 
 ### Theme Code Duplication (Solved)
 
@@ -355,7 +357,7 @@ Skip this approach when:
 - You need complex client-side state management
 - You're targeting older browsers
 - You want drag-and-drop, rich text editing, or complex form validation
-- You need a full design system, not just board components
+- Your UI requires frequent DOM manipulation that CSS can't express
 
 ## The Verdict
 
