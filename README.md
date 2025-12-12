@@ -97,6 +97,20 @@ hsx-ui-lib-semantic/
     state-contracts.md  # exact attribute contract reference
 ```
 
+## Theme switching
+
+Colors are defined once with `light-dark()` in `hsx-foundation.css`. By default hsx-ui follows system preference. To force a mode, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
+
+Optional CSS-only switcher:
+
+```html
+<fieldset theme-switch aria-label="Theme">
+  <label theme-light><input type="radio" name="theme" value="light" /></label>
+  <label theme-auto><input type="radio" name="theme" value="auto" checked /></label>
+  <label theme-dark><input type="radio" name="theme" value="dark" /></label>
+</fieldset>
+```
+
 ## Browser support
 
 hsx-ui relies on modern CSS features:

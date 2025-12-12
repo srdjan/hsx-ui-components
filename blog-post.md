@@ -321,11 +321,11 @@ The old approach duplicated values:
 ```css
 /* Old approach - values repeated twice */
 :root[data-theme="light"] {
-  --lch-canvas: 97% 0.012 85;
+  --lch-canvas: 99% 0.006 85;
 }
 @media (prefers-color-scheme: light) {
   :root:not([theme]) {
-    --lch-canvas: 97% 0.012 85;
+    --lch-canvas: 99% 0.006 85;
   }
 }
 ```
@@ -337,7 +337,7 @@ The modern solution uses `light-dark()`:
 :root {
   color-scheme: light dark;
   --color-canvas: light-dark(
-    oklch(97% 0.012 85),  /* light value */
+    oklch(99% 0.006 85),  /* light value */
     oklch(18% 0.02 260)   /* dark value */
   );
 }
@@ -346,6 +346,18 @@ The modern solution uses `light-dark()`:
 ```
 
 One definition per color, no duplication. The `light-dark()` function picks the right value based on `color-scheme`. Theme overrides just set `color-scheme` to force one mode. Browser support: Chrome 123+, Firefox 120+, Safari 17.5+.
+
+A simple CSS-only theme switcher is just a segmented radio group:
+
+```html
+<fieldset theme-switch aria-label="Theme">
+  <label theme-light><input type="radio" name="theme" value="light" /></label>
+  <label theme-auto><input type="radio" name="theme" value="auto" checked /></label>
+  <label theme-dark><input type="radio" name="theme" value="dark" /></label>
+</fieldset>
+```
+
+On the docs site this flips `color-scheme` directly; for persistence, your app can render `data-theme` on reload.
 
 ## Constructive Feedback (As a Reviewer)
 

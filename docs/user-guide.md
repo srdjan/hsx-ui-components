@@ -36,6 +36,35 @@ For theming and tuning, prefer the public `--hsx-*` custom properties. You can s
 
 Unprefixed variables (like `--density`, `--card-padding-inline`) are implementation details and may change.
 
+## Theme switching
+
+hsx-ui follows the system theme by default using CSS `light-dark()` tokens. To force a mode, set `data-theme="light"` or `data-theme="dark"` on `<html>` (usually from user settings rendered server-side).
+
+For a CSS-only picker, use the theme switcher component:
+
+```html
+<fieldset theme-switch aria-label="Theme">
+  <legend class="sr-only">Color theme</legend>
+  <label theme-light>
+    <input type="radio" name="theme" value="light" />
+    <span icon aria-hidden="true">☀️</span>
+    <span label>Light</span>
+  </label>
+  <label theme-auto>
+    <input type="radio" name="theme" value="auto" checked />
+    <span icon aria-hidden="true">⚙️</span>
+    <span label>Auto</span>
+  </label>
+  <label theme-dark>
+    <input type="radio" name="theme" value="dark" />
+    <span icon aria-hidden="true">🌙</span>
+    <span label>Dark</span>
+  </label>
+</fieldset>
+```
+
+This flips `color-scheme` on the current page. Persistence is up to your app (e.g., render `data-theme` on reload).
+
 ## 1. Shell & layout
 
 ### 1.1. Overall structure

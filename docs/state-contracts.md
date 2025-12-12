@@ -22,11 +22,27 @@ hsx-ui uses two types of attributes:
 - `toggle`, `filter`, `filter-value` - Control identifiers
 - `density`, `density-option` - Density settings
 
-**State Attributes (`data-` prefix)** - Changed at runtime by JS:
-- `data-theme` - Theme override
+**State Attributes (`data-` prefix)** - Changed at runtime by your app (server or optional JS):
+- `data-theme` - Theme override on `<html>` (`"light"` or `"dark"`)
 - `data-expanded` - Column expansion state
 - `data-collapsed` - Column collapsed state
 - `data-progress` - Dynamic progress values
+
+## Theme switching
+
+By default hsx-ui follows system preference. To force a mode, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
+
+Optional CSS-only switcher (used in docs) drives `color-scheme` via radios:
+
+```html
+<fieldset theme-switch aria-label="Theme">
+  <label theme-light><input type="radio" name="theme" value="light" /></label>
+  <label theme-auto><input type="radio" name="theme" value="auto" checked /></label>
+  <label theme-dark><input type="radio" name="theme" value="dark" /></label>
+</fieldset>
+```
+
+This only affects the current page and does not persist.
 
 ## CSS Custom Properties (Public API)
 
