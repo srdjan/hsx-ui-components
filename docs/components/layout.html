@@ -155,33 +155,32 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="button.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Layout</span>
-                  </div>
-                  <h1>Layout <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Application shell with topbar, sidebar, main content area, and
-                    bottom navigation.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="button.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Layout</span>
+            </div>
+            <h1>Layout <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Application shell with topbar, sidebar, main content area, and bottom navigation.
+            </p>
+          </header>
 
-                <section id="structure" >
-                  <h2>Structure</h2>
-                  <p>
-                    The layout system provides a complete application shell with
-                    responsive sidebar behavior.
-                  </p>
+          <section id="structure">
+            <h2>Structure</h2>
+            <p>
+              The layout system provides a complete application shell with responsive sidebar
+              behavior.
+            </p>
 
-                  <details accordion-item open>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item open>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;body&gt;
       &lt;header&gt;
         &lt;div&gt;
@@ -217,20 +216,20 @@
         &lt;!-- Bottom navigation --&gt;
       &lt;/nav&gt;
     &lt;/body&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="topbar" >
-                  <h2>Topbar</h2>
-                  <p>
-                    Fixed header with logo, contextual information, and controls.
-                  </p>
+          <section id="topbar">
+            <h2>Topbar</h2>
+            <p>
+              Fixed header with logo, contextual information, and controls.
+            </p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;header &gt;
       &lt;div&gt;
         &lt;span class="logo"&gt;Brand&lt;/span&gt;
@@ -243,21 +242,21 @@
         &lt;!-- Theme switch, menu button, etc. --&gt;
       &lt;/nav&gt;
     &lt;/header&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="sidebar" >
-                  <h2>Sidebar</h2>
-                  <p>
-                    Collapsible sidebar with header and navigation sections. Hidden
-                    on mobile, visible on desktop (800px+).
-                  </p>
+          <section id="sidebar">
+            <h2>Sidebar</h2>
+            <p>
+              Collapsible sidebar with header and navigation sections. Hidden on mobile, visible on
+              desktop (800px+).
+            </p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;aside  aria-label="Main navigation"&gt;
       &lt;header&gt;
         &lt;h2&gt;Navigation&lt;/h2&gt;
@@ -274,38 +273,38 @@
         &lt;/section&gt;
       &lt;/nav&gt;
     &lt;/aside&gt;</code></pre>
-                  </details>
+            </details>
 
-                  <h3>Mobile Toggle</h3>
-                  <p>
-                    Use a hidden checkbox to toggle sidebar visibility on mobile:
-                  </p>
+            <h3>Mobile Toggle</h3>
+            <p>
+              Use a hidden checkbox to toggle sidebar visibility on mobile:
+            </p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;!-- In the topbar --&gt;
     &lt;label sidebar-toggle&gt;
       &lt;input type="checkbox" aria-label="Toggle sidebar" /&gt;
       &lt;span aria-hidden="true"&gt;&amp;#9776;&lt;/span&gt;
       &lt;span&gt;Menu&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="bottom-nav" >
-                  <h2>Bottom Navigation</h2>
-                  <p>
-                    Fixed bottom bar with left, center, and right aligned sections.
-                  </p>
+          <section id="bottom-nav">
+            <h2>Bottom Navigation</h2>
+            <p>
+              Fixed bottom bar with left, center, and right aligned sections.
+            </p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;nav  aria-label="Quick actions"&gt;
       &lt;div align="left"&gt;
         &lt;!-- Left-aligned content --&gt;
@@ -322,104 +321,104 @@
         &lt;!-- Right-aligned content --&gt;
       &lt;/div&gt;
     &lt;/nav&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-layout</td>
-                        <td>div</td>
-                        <td>Container for sidebar + main content.</td>
-                      </tr>
-                      <tr>
-                        <td></td>
-                        <td>body &gt; header</td>
-                        <td>Fixed top navigation bar (first header in body).</td>
-                      </tr>
-                      <tr>
-                        <td></td>
-                        <td>aside</td>
-                        <td>Collapsible sidebar navigation.</td>
-                      </tr>
-                      <tr>
-                        <td></td>
-                        <td>nav</td>
-                        <td>Fixed bottom navigation bar.</td>
-                      </tr>
-                      <tr>
-                        <td>data-align</td>
-                        <td>div</td>
-                        <td>Alignment within bottom-nav: left | center | right</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-layout</td>
+                  <td>div</td>
+                  <td>Container for sidebar + main content.</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>body &gt; header</td>
+                  <td>Fixed top navigation bar (first header in body).</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>aside</td>
+                  <td>Collapsible sidebar navigation.</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>nav</td>
+                  <td>Fixed bottom navigation bar.</td>
+                </tr>
+                <tr>
+                  <td>data-align</td>
+                  <td>div</td>
+                  <td>Alignment within bottom-nav: left | center | right</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="utilities" >
-                  <h2>Utility Classes</h2>
+          <section id="utilities">
+            <h2>Utility Classes</h2>
 
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Class</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>logo</td>
-                        <td>Brand/logo text styling</td>
-                      </tr>
-                      <tr>
-                        <td>topbar-meta</td>
-                        <td>Contextual metadata in topbar</td>
-                      </tr>
-                      <tr>
-                        <td>sidebar-link</td>
-                        <td>Sidebar navigation link</td>
-                      </tr>
-                      <tr>
-                        <td>sidebar-link--active</td>
-                        <td>Active state for sidebar link</td>
-                      </tr>
-                      <tr>
-                        <td>text-muted</td>
-                        <td>Muted text color</td>
-                      </tr>
-                      <tr>
-                        <td>mono</td>
-                        <td>Monospace font</td>
-                      </tr>
-                      <tr>
-                        <td>sr-only</td>
-                        <td>Screen reader only (visually hidden)</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>logo</td>
+                  <td>Brand/logo text styling</td>
+                </tr>
+                <tr>
+                  <td>topbar-meta</td>
+                  <td>Contextual metadata in topbar</td>
+                </tr>
+                <tr>
+                  <td>sidebar-link</td>
+                  <td>Sidebar navigation link</td>
+                </tr>
+                <tr>
+                  <td>sidebar-link--active</td>
+                  <td>Active state for sidebar link</td>
+                </tr>
+                <tr>
+                  <td>text-muted</td>
+                  <td>Muted text color</td>
+                </tr>
+                <tr>
+                  <td>mono</td>
+                  <td>Monospace font</td>
+                </tr>
+                <tr>
+                  <td>sr-only</td>
+                  <td>Screen reader only (visually hidden)</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <nav pager>
-                  <a href="board.html" >
-                    <span>Previous</span>
-                    <strong>Board</strong>
-                  </a>
-                  <a href="dialog.html" >
-                    <span>Next</span>
-                    <strong>Dialog</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="board.html">
+              <span>Previous</span>
+              <strong>Board</strong>
+            </a>
+            <a href="dialog.html">
+              <span>Next</span>
+              <strong>Dialog</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

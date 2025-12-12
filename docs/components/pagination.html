@@ -155,51 +155,50 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="pagination.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Pagination</span>
-                  </div>
-                  <h1>Pagination <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>Navigation component for moving through pages of content.</p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="pagination.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Pagination</span>
+            </div>
+            <h1>Pagination <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>Navigation component for moving through pages of content.</p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div stage>
-                      <nav pagination aria-label="Pagination">
-                        <ul>
-                          <li>
-                            <a
-                              href="#"
-                              pagination-prev
-                              aria-label="Previous page"
-                            >&larr; Prev</a>
-                          </li>
-                          <li><a href="#">1</a></li>
-                          <li><a href="#">2</a></li>
-                          <li><a href="#" aria-current="page">3</a></li>
-                          <li><a href="#">4</a></li>
-                          <li><a href="#">5</a></li>
-                          <li>
-                            <a href="#" pagination-next aria-label="Next page"
-                            >Next &rarr;</a>
-                          </li>
-                        </ul>
-                      </nav>
-                    </div>
-                  </div>
+            <div panel>
+              <div stage>
+                <nav pagination aria-label="Pagination">
+                  <ul>
+                    <li>
+                      <a
+                        href="#"
+                        pagination-prev
+                        aria-label="Previous page"
+                      >&larr; Prev</a>
+                    </li>
+                    <li><a href="#">1</a></li>
+                    <li><a href="#">2</a></li>
+                    <li><a href="#" aria-current="page">3</a></li>
+                    <li><a href="#">4</a></li>
+                    <li><a href="#">5</a></li>
+                    <li>
+                      <a href="#" pagination-next aria-label="Next page">Next &rarr;</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;nav pagination aria-label="Pagination"&gt;
       &lt;ul&gt;
         &lt;li&gt;&lt;a href="#" pagination-prev&gt;&amp;larr; Prev&lt;/a&gt;&lt;/li&gt;
@@ -211,42 +210,41 @@
         &lt;li&gt;&lt;a href="#" pagination-next&gt;Next &amp;rarr;&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
     &lt;/nav&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="variations" >
-                  <h2>Variations</h2>
+          <section id="variations">
+            <h2>Variations</h2>
 
-                  <article panel>
-                    <h3>With Ellipsis</h3>
-                    <p>
-                      Use <code>data-pagination-ellipsis</code> to show gaps in page
-                      numbers.
-                    </p>
+            <article panel>
+              <h3>With Ellipsis</h3>
+              <p>
+                Use <code>data-pagination-ellipsis</code> to show gaps in page numbers.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <nav pagination aria-label="Pagination">
-                          <ul>
-                            <li><a href="#" pagination-prev>&larr;</a></li>
-                            <li><a href="#">1</a></li>
-                            <li><span pagination-ellipsis>...</span></li>
-                            <li><a href="#">8</a></li>
-                            <li><a href="#" aria-current="page">9</a></li>
-                            <li><a href="#">10</a></li>
-                            <li><span pagination-ellipsis>...</span></li>
-                            <li><a href="#">25</a></li>
-                            <li><a href="#" pagination-next>&rarr;</a></li>
-                          </ul>
-                        </nav>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <nav pagination aria-label="Pagination">
+                    <ul>
+                      <li><a href="#" pagination-prev>&larr;</a></li>
+                      <li><a href="#">1</a></li>
+                      <li><span pagination-ellipsis>...</span></li>
+                      <li><a href="#">8</a></li>
+                      <li><a href="#" aria-current="page">9</a></li>
+                      <li><a href="#">10</a></li>
+                      <li><span pagination-ellipsis>...</span></li>
+                      <li><a href="#">25</a></li>
+                      <li><a href="#" pagination-next>&rarr;</a></li>
+                    </ul>
+                  </nav>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;nav pagination aria-label="Pagination"&gt;
       &lt;ul&gt;
         &lt;li&gt;&lt;a href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
@@ -258,346 +256,341 @@
         &lt;li&gt;&lt;a href="#"&gt;25&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
     &lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Simple (Prev/Next Only)</h3>
-                    <p>
-                      Use <code>data-pagination="simple"</code> for minimal
-                      navigation.
-                    </p>
+            <article panel>
+              <h3>Simple (Prev/Next Only)</h3>
+              <p>
+                Use <code>data-pagination="simple"</code> for minimal navigation.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <nav pagination="simple" aria-label="Pagination">
-                          <a href="#" pagination-prev>&larr; Previous</a>
-                          <a href="#" pagination-next>Next &rarr;</a>
-                        </nav>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <nav pagination="simple" aria-label="Pagination">
+                    <a href="#" pagination-prev>&larr; Previous</a>
+                    <a href="#" pagination-next>Next &rarr;</a>
+                  </nav>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;nav pagination="simple" aria-label="Pagination"&gt;
       &lt;a href="#" pagination-prev&gt;&amp;larr; Previous&lt;/a&gt;
       &lt;a href="#" pagination-next&gt;Next &amp;rarr;&lt;/a&gt;
     &lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Minimal (No Borders)</h3>
-                    <p>
-                      Use <code>data-pagination="minimal"</code> for a cleaner look.
+            <article panel>
+              <h3>Minimal (No Borders)</h3>
+              <p>
+                Use <code>data-pagination="minimal"</code> for a cleaner look.
+              </p>
+
+              <div panel>
+                <div stage>
+                  <nav pagination="minimal" aria-label="Pagination">
+                    <ul>
+                      <li><a href="#" pagination-prev>&larr;</a></li>
+                      <li><a href="#">1</a></li>
+                      <li><a href="#">2</a></li>
+                      <li><a href="#" aria-current="page">3</a></li>
+                      <li><a href="#">4</a></li>
+                      <li><a href="#">5</a></li>
+                      <li><a href="#" pagination-next>&rarr;</a></li>
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre><code>&lt;nav pagination="minimal"&gt;...&lt;/nav&gt;</code></pre>
+              </details>
+            </article>
+
+            <article panel>
+              <h3>Rounded</h3>
+              <p>
+                Use <code>data-pagination="rounded"</code> for pill-shaped buttons.
+              </p>
+
+              <div panel>
+                <div stage>
+                  <nav pagination="rounded" aria-label="Pagination">
+                    <ul>
+                      <li><a href="#" pagination-prev>&larr;</a></li>
+                      <li><a href="#">1</a></li>
+                      <li><a href="#">2</a></li>
+                      <li><a href="#" aria-current="page">3</a></li>
+                      <li><a href="#">4</a></li>
+                      <li><a href="#">5</a></li>
+                      <li><a href="#" pagination-next>&rarr;</a></li>
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre><code>&lt;nav pagination="rounded"&gt;...&lt;/nav&gt;</code></pre>
+              </details>
+            </article>
+
+            <article panel>
+              <h3>Size Variants</h3>
+              <p>
+                Use <code>data-pagination-size</code> for different sizes.
+              </p>
+
+              <div panel>
+                <div
+                  stage
+                  style="display: flex; flex-direction: column; gap: 1.5rem"
+                >
+                  <div>
+                    <p
+                      class="text-muted"
+                      style="font-size: 0.75rem; margin-bottom: 0.5rem"
+                    >
+                      Small
                     </p>
-
-                    <div panel>
-                      <div stage>
-                        <nav pagination="minimal" aria-label="Pagination">
-                          <ul>
-                            <li><a href="#" pagination-prev>&larr;</a></li>
-                            <li><a href="#">1</a></li>
-                            <li><a href="#">2</a></li>
-                            <li><a href="#" aria-current="page">3</a></li>
-                            <li><a href="#">4</a></li>
-                            <li><a href="#">5</a></li>
-                            <li><a href="#" pagination-next>&rarr;</a></li>
-                          </ul>
-                        </nav>
-                      </div>
-                    </div>
-
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre><code>&lt;nav pagination="minimal"&gt;...&lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
-
-                  <article panel>
-                    <h3>Rounded</h3>
-                    <p>
-                      Use <code>data-pagination="rounded"</code> for pill-shaped
-                      buttons.
+                    <nav
+                      pagination
+                      pagination-size="sm"
+                      aria-label="Pagination"
+                    >
+                      <ul>
+                        <li><a href="#">&larr;</a></li>
+                        <li><a href="#">1</a></li>
+                        <li><a href="#" aria-current="page">2</a></li>
+                        <li><a href="#">3</a></li>
+                        <li><a href="#">&rarr;</a></li>
+                      </ul>
+                    </nav>
+                  </div>
+                  <div>
+                    <p
+                      class="text-muted"
+                      style="font-size: 0.75rem; margin-bottom: 0.5rem"
+                    >
+                      Large
                     </p>
+                    <nav
+                      pagination
+                      pagination-size="lg"
+                      aria-label="Pagination"
+                    >
+                      <ul>
+                        <li><a href="#">&larr;</a></li>
+                        <li><a href="#">1</a></li>
+                        <li><a href="#" aria-current="page">2</a></li>
+                        <li><a href="#">3</a></li>
+                        <li><a href="#">&rarr;</a></li>
+                      </ul>
+                    </nav>
+                  </div>
+                </div>
+              </div>
 
-                    <div panel>
-                      <div stage>
-                        <nav pagination="rounded" aria-label="Pagination">
-                          <ul>
-                            <li><a href="#" pagination-prev>&larr;</a></li>
-                            <li><a href="#">1</a></li>
-                            <li><a href="#">2</a></li>
-                            <li><a href="#" aria-current="page">3</a></li>
-                            <li><a href="#">4</a></li>
-                            <li><a href="#">5</a></li>
-                            <li><a href="#" pagination-next>&rarr;</a></li>
-                          </ul>
-                        </nav>
-                      </div>
-                    </div>
-
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre><code>&lt;nav pagination="rounded"&gt;...&lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
-
-                  <article panel>
-                    <h3>Size Variants</h3>
-                    <p>
-                      Use <code>data-pagination-size</code> for different sizes.
-                    </p>
-
-                    <div panel>
-                      <div
-                        stage
-                        style="display: flex; flex-direction: column; gap: 1.5rem"
-                      >
-                        <div>
-                          <p
-                            class="text-muted"
-                            style="font-size: 0.75rem; margin-bottom: 0.5rem"
-                          >
-                            Small
-                          </p>
-                          <nav
-                            pagination
-                            pagination-size="sm"
-                            aria-label="Pagination"
-                          >
-                            <ul>
-                              <li><a href="#">&larr;</a></li>
-                              <li><a href="#">1</a></li>
-                              <li><a href="#" aria-current="page">2</a></li>
-                              <li><a href="#">3</a></li>
-                              <li><a href="#">&rarr;</a></li>
-                            </ul>
-                          </nav>
-                        </div>
-                        <div>
-                          <p
-                            class="text-muted"
-                            style="font-size: 0.75rem; margin-bottom: 0.5rem"
-                          >
-                            Large
-                          </p>
-                          <nav
-                            pagination
-                            pagination-size="lg"
-                            aria-label="Pagination"
-                          >
-                            <ul>
-                              <li><a href="#">&larr;</a></li>
-                              <li><a href="#">1</a></li>
-                              <li><a href="#" aria-current="page">2</a></li>
-                              <li><a href="#">3</a></li>
-                              <li><a href="#">&rarr;</a></li>
-                            </ul>
-                          </nav>
-                        </div>
-                      </div>
-                    </div>
-
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;nav pagination pagination-size="sm"&gt;...&lt;/nav&gt;
 
     &lt;nav pagination pagination-size="lg"&gt;...&lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>With Page Info</h3>
-                    <p>
-                      Add page information text using <code
-                      >data-pagination-info</code>.
-                    </p>
+            <article panel>
+              <h3>With Page Info</h3>
+              <p>
+                Add page information text using <code>data-pagination-info</code>.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <nav pagination spread aria-label="Pagination">
-                          <a href="#" pagination-prev>&larr; Previous</a>
-                          <span pagination-info>Page 3 of 25</span>
-                          <a href="#" pagination-next>Next &rarr;</a>
-                        </nav>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <nav pagination spread aria-label="Pagination">
+                    <a href="#" pagination-prev>&larr; Previous</a>
+                    <span pagination-info>Page 3 of 25</span>
+                    <a href="#" pagination-next>Next &rarr;</a>
+                  </nav>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;nav pagination spread&gt;
       &lt;a href="#" pagination-prev&gt;&amp;larr; Previous&lt;/a&gt;
       &lt;span pagination-info&gt;Page 3 of 25&lt;/span&gt;
       &lt;a href="#" pagination-next&gt;Next &amp;rarr;&lt;/a&gt;
     &lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Disabled Navigation</h3>
-                    <p>
-                      Add <code>disabled</code> or <code>aria-disabled="true"</code>
-                      to disable links.
-                    </p>
+            <article panel>
+              <h3>Disabled Navigation</h3>
+              <p>
+                Add <code>disabled</code> or <code>aria-disabled="true"</code>
+                to disable links.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <nav pagination aria-label="Pagination">
-                          <ul>
-                            <li>
-                              <a href="#" aria-disabled="true" pagination-prev
-                              >&larr;</a>
-                            </li>
-                            <li><a href="#" aria-current="page">1</a></li>
-                            <li><a href="#">2</a></li>
-                            <li><a href="#">3</a></li>
-                            <li><a href="#" pagination-next>&rarr;</a></li>
-                          </ul>
-                        </nav>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <nav pagination aria-label="Pagination">
+                    <ul>
+                      <li>
+                        <a href="#" aria-disabled="true" pagination-prev>&larr;</a>
+                      </li>
+                      <li><a href="#" aria-current="page">1</a></li>
+                      <li><a href="#">2</a></li>
+                      <li><a href="#">3</a></li>
+                      <li><a href="#" pagination-next>&rarr;</a></li>
+                    </ul>
+                  </nav>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;!-- First page: disable previous --&gt;
     &lt;a href="#" aria-disabled="true"&gt;&amp;larr;&lt;/a&gt;
 
     &lt;!-- Last page: disable next --&gt;
     &lt;a href="#" aria-disabled="true"&gt;&amp;rarr;&lt;/a&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Centered</h3>
-                    <p>Add <code>data-centered</code> to center the pagination.</p>
+            <article panel>
+              <h3>Centered</h3>
+              <p>Add <code>data-centered</code> to center the pagination.</p>
 
-                    <div panel>
-                      <div stage>
-                        <nav pagination centered aria-label="Pagination">
-                          <ul>
-                            <li><a href="#">&larr;</a></li>
-                            <li><a href="#">1</a></li>
-                            <li><a href="#" aria-current="page">2</a></li>
-                            <li><a href="#">3</a></li>
-                            <li><a href="#">&rarr;</a></li>
-                          </ul>
-                        </nav>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <nav pagination centered aria-label="Pagination">
+                    <ul>
+                      <li><a href="#">&larr;</a></li>
+                      <li><a href="#">1</a></li>
+                      <li><a href="#" aria-current="page">2</a></li>
+                      <li><a href="#">3</a></li>
+                      <li><a href="#">&rarr;</a></li>
+                    </ul>
+                  </nav>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre><code>&lt;nav pagination centered&gt;...&lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
-                </section>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre><code>&lt;nav pagination centered&gt;...&lt;/nav&gt;</code></pre>
+              </details>
+            </article>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Data Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-pagination</td>
-                        <td>Nav</td>
-                        <td>
-                          Required. Values: (none), "simple", "minimal", "rounded",
-                          "compact".
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>data-pagination-size</td>
-                        <td>Nav</td>
-                        <td>Size variant. Values: "sm", "lg".</td>
-                      </tr>
-                      <tr>
-                        <td>data-pagination-prev</td>
-                        <td>A/Button</td>
-                        <td>Previous page button.</td>
-                      </tr>
-                      <tr>
-                        <td>data-pagination-next</td>
-                        <td>A/Button</td>
-                        <td>Next page button.</td>
-                      </tr>
-                      <tr>
-                        <td>data-pagination-ellipsis</td>
-                        <td>Span</td>
-                        <td>Ellipsis indicator for skipped pages.</td>
-                      </tr>
-                      <tr>
-                        <td>data-pagination-info</td>
-                        <td>Span</td>
-                        <td>Page information text.</td>
-                      </tr>
-                      <tr>
-                        <td>data-centered</td>
-                        <td>Nav</td>
-                        <td>Centers the pagination.</td>
-                      </tr>
-                      <tr>
-                        <td>data-spread</td>
-                        <td>Nav</td>
-                        <td>Spreads items to edges (prev left, next right).</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Data Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-pagination</td>
+                  <td>Nav</td>
+                  <td>
+                    Required. Values: (none), "simple", "minimal", "rounded", "compact".
+                  </td>
+                </tr>
+                <tr>
+                  <td>data-pagination-size</td>
+                  <td>Nav</td>
+                  <td>Size variant. Values: "sm", "lg".</td>
+                </tr>
+                <tr>
+                  <td>data-pagination-prev</td>
+                  <td>A/Button</td>
+                  <td>Previous page button.</td>
+                </tr>
+                <tr>
+                  <td>data-pagination-next</td>
+                  <td>A/Button</td>
+                  <td>Next page button.</td>
+                </tr>
+                <tr>
+                  <td>data-pagination-ellipsis</td>
+                  <td>Span</td>
+                  <td>Ellipsis indicator for skipped pages.</td>
+                </tr>
+                <tr>
+                  <td>data-pagination-info</td>
+                  <td>Span</td>
+                  <td>Page information text.</td>
+                </tr>
+                <tr>
+                  <td>data-centered</td>
+                  <td>Nav</td>
+                  <td>Centers the pagination.</td>
+                </tr>
+                <tr>
+                  <td>data-spread</td>
+                  <td>Nav</td>
+                  <td>Spreads items to edges (prev left, next right).</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>Wrap pagination in a <code>&lt;nav&gt;</code> element</li>
-                    <li>Add <code>aria-label="Pagination"</code> to the nav</li>
-                    <li>
-                      Mark the current page with <code>aria-current="page"</code>
-                    </li>
-                    <li>Add <code>aria-label</code> to prev/next buttons</li>
-                    <li>
-                      Use <code>aria-disabled="true"</code> for disabled links
-                    </li>
-                    <li>Touch targets are minimum 44px on mobile</li>
-                  </ul>
-                </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>Wrap pagination in a <code>&lt;nav&gt;</code> element</li>
+              <li>Add <code>aria-label="Pagination"</code> to the nav</li>
+              <li>
+                Mark the current page with <code>aria-current="page"</code>
+              </li>
+              <li>Add <code>aria-label</code> to prev/next buttons</li>
+              <li>
+                Use <code>aria-disabled="true"</code> for disabled links
+              </li>
+              <li>Touch targets are minimum 44px on mobile</li>
+            </ul>
+          </section>
 
-                <nav pager>
-                  <a href="breadcrumb.html" >
-                    <span>Previous</span>
-                    <strong>Breadcrumb</strong>
-                  </a>
-                  <a href="menu.html" >
-                    <span>Next</span>
-                    <strong>Menu</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="breadcrumb.html">
+              <span>Previous</span>
+              <strong>Breadcrumb</strong>
+            </a>
+            <a href="menu.html">
+              <span>Next</span>
+              <strong>Menu</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

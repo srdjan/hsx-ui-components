@@ -59,9 +59,7 @@
     color: var(--text-subtle);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition:
-      background 100ms ease,
-      color 100ms ease;
+    transition: background 100ms ease, color 100ms ease;
   }
 
   /* Hide the native radio */

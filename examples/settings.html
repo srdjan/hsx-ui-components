@@ -18,251 +18,245 @@
       <div>
         <span class="logo">Fizzy</span>
         <span class="text-muted topbar-meta">Settings</span>
-        </div>
+      </div>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <label theme-light aria-label="Light theme">
-              <input type="radio" name="theme" value="light" />
-              <span icon aria-hidden="true">☀️</span>
-              <!-- <span label>Light</span> -->
-            </label>
-            <label theme-auto aria-label="System theme">
-              <input type="radio" name="theme" value="auto" checked />
-              <span icon aria-hidden="true">⚙️</span>
-              <!-- <span label>Auto</span> -->
-            </label>
-            <label theme-dark aria-label="Dark theme">
-              <input type="radio" name="theme" value="dark" />
-              <span icon aria-hidden="true">🌙</span>
-              <!-- <span label>Dark</span> -->
-            </label>
-          </fieldset>
-
-          <label sidebar-toggle>
-            <input type="checkbox" aria-label="Toggle sidebar" />
-            <span aria-hidden="true">☰</span>
-            <span>Sections</span>
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <label theme-light aria-label="Light theme">
+            <input type="radio" name="theme" value="light" />
+            <span icon aria-hidden="true">☀️</span>
+            <!-- <span label>Light</span> -->
           </label>
-        </nav>
+          <label theme-auto aria-label="System theme">
+            <input type="radio" name="theme" value="auto" checked />
+            <span icon aria-hidden="true">⚙️</span>
+            <!-- <span label>Auto</span> -->
+          </label>
+          <label theme-dark aria-label="Dark theme">
+            <input type="radio" name="theme" value="dark" />
+            <span icon aria-hidden="true">🌙</span>
+            <!-- <span label>Dark</span> -->
+          </label>
+        </fieldset>
+
+        <label sidebar-toggle>
+          <input type="checkbox" aria-label="Toggle sidebar" />
+          <span aria-hidden="true">☰</span>
+          <span>Sections</span>
+        </label>
+      </nav>
     </header>
 
     <div layout>
       <aside aria-label="Settings navigation">
-          <header>
-            <h2>Settings</h2>
-            <p>Manage your preferences</p>
-          </header>
+        <header>
+          <h2>Settings</h2>
+          <p>Manage your preferences</p>
+        </header>
 
-          <nav aria-label="Settings sections">
-            <ul role="list">
-              <li>
-                <a href="#profile" class="sidebar-link sidebar-link--active"
-                >Profile</a>
-              </li>
-              <li>
-                <a href="#notifications" class="sidebar-link">Notifications</a>
-              </li>
-              <li><a href="#privacy" class="sidebar-link">Privacy</a></li>
-              <li>
-                <a href="#integrations" class="sidebar-link">Integrations</a>
-              </li>
-              <li><a href="#billing" class="sidebar-link">Billing</a></li>
-            </ul>
-          </nav>
+        <nav aria-label="Settings sections">
+          <ul role="list">
+            <li>
+              <a href="#profile" class="sidebar-link sidebar-link--active">Profile</a>
+            </li>
+            <li>
+              <a href="#notifications" class="sidebar-link">Notifications</a>
+            </li>
+            <li><a href="#privacy" class="sidebar-link">Privacy</a></li>
+            <li>
+              <a href="#integrations" class="sidebar-link">Integrations</a>
+            </li>
+            <li><a href="#billing" class="sidebar-link">Billing</a></li>
+          </ul>
+        </nav>
       </aside>
 
       <main>
-          <div settings-page>
-            <!-- Profile Section -->
-            <section
-              id="profile"
-              settings-section
-              aria-labelledby="profile-heading"
-            >
+        <div settings-page>
+          <!-- Profile Section -->
+          <section
+            id="profile"
+            settings-section
+            aria-labelledby="profile-heading"
+          >
+            <header>
+              <h1 id="profile-heading">Profile</h1>
+              <p>Your public information and account details</p>
+            </header>
+
+            <article settings-card>
               <header>
-                <h1 id="profile-heading">Profile</h1>
-                <p>Your public information and account details</p>
+                <h2>Account info</h2>
               </header>
-
-              <article settings-card>
-                <header>
-                  <h2>Account info</h2>
-                </header>
-                <form>
-                  <div field>
-                    <label for="display-name">Display name</label>
-                    <input type="text" id="display-name" value="Srdjan S." />
-                  </div>
-
-                  <div field>
-                    <label for="email">Email address</label>
-                    <input type="email" id="email" value="srdjan@example.com" />
-                    <p field-hint>We'll never share your email</p>
-                  </div>
-
-                  <div field>
-                    <label for="timezone">Timezone</label>
-                    <select id="timezone">
-                      <option value="utc">UTC</option>
-                      <option value="est" selected>Eastern Time (ET)</option>
-                      <option value="pst">Pacific Time (PT)</option>
-                      <option value="cet">Central European (CET)</option>
-                    </select>
-                  </div>
-
-                  <footer>
-                    <button type="submit" class="btn btn--primary">
-                      Save changes
-                    </button>
-                    <button type="reset" class="btn btn--ghost">
-                      Cancel
-                    </button>
-                  </footer>
-                </form>
-              </article>
-
-              <article settings-card>
-                <header>
-                  <h2>Avatar</h2>
-                </header>
-                <div avatar-upload>
-                  <div avatar-preview aria-label="Current avatar">
-                    <span avatar-initials>SS</span>
-                  </div>
-                  <div avatar-actions>
-                    <button type="button" class="btn btn--ghost">
-                      Upload photo
-                    </button>
-                    <p class="text-muted">JPG, PNG or GIF. Max 2MB.</p>
-                  </div>
+              <form>
+                <div field>
+                  <label for="display-name">Display name</label>
+                  <input type="text" id="display-name" value="Srdjan S." />
                 </div>
-              </article>
-            </section>
 
-            <!-- Notifications Section -->
-            <section
-              id="notifications"
-              settings-section
-              aria-labelledby="notifications-heading"
-            >
-              <header>
-                <h1 id="notifications-heading">Notifications</h1>
-                <p>Choose what you want to be notified about</p>
-              </header>
+                <div field>
+                  <label for="email">Email address</label>
+                  <input type="email" id="email" value="srdjan@example.com" />
+                  <p field-hint>We'll never share your email</p>
+                </div>
 
-              <article settings-card>
-                <header>
-                  <h2>Email notifications</h2>
-                </header>
-                <ul toggle-list role="list">
-                  <li>
-                    <label toggle>
-                      <input type="checkbox" checked />
-                      <span toggle-track>
-                        <span toggle-thumb></span>
-                      </span>
-                      <span toggle-content>
-                        <strong>Card assignments</strong>
-                        <span class="text-muted"
-                        >When someone assigns you to a card</span>
-                      </span>
-                    </label>
-                  </li>
-                  <li>
-                    <label toggle>
-                      <input type="checkbox" checked />
-                      <span toggle-track>
-                        <span toggle-thumb></span>
-                      </span>
-                      <span toggle-content>
-                        <strong>Comments & mentions</strong>
-                        <span class="text-muted"
-                        >When someone mentions you in a comment</span>
-                      </span>
-                    </label>
-                  </li>
-                  <li>
-                    <label toggle>
-                      <input type="checkbox" />
-                      <span toggle-track>
-                        <span toggle-thumb></span>
-                      </span>
-                      <span toggle-content>
-                        <strong>Weekly digest</strong>
-                        <span class="text-muted"
-                        >Summary of activity every Monday</span>
-                      </span>
-                    </label>
-                  </li>
-                  <li>
-                    <label toggle>
-                      <input type="checkbox" />
-                      <span toggle-track>
-                        <span toggle-thumb></span>
-                      </span>
-                      <span toggle-content>
-                        <strong>Marketing emails</strong>
-                        <span class="text-muted"
-                        >Product updates and announcements</span>
-                      </span>
-                    </label>
-                  </li>
-                </ul>
-              </article>
+                <div field>
+                  <label for="timezone">Timezone</label>
+                  <select id="timezone">
+                    <option value="utc">UTC</option>
+                    <option value="est" selected>Eastern Time (ET)</option>
+                    <option value="pst">Pacific Time (PT)</option>
+                    <option value="cet">Central European (CET)</option>
+                  </select>
+                </div>
 
-              <article settings-card>
-                <header>
-                  <h2>Push notifications</h2>
-                </header>
-                <ul toggle-list role="list">
-                  <li>
-                    <label toggle>
-                      <input type="checkbox" checked />
-                      <span toggle-track>
-                        <span toggle-thumb></span>
-                      </span>
-                      <span toggle-content>
-                        <strong>Enable push notifications</strong>
-                        <span class="text-muted"
-                        >Receive notifications on this device</span>
-                      </span>
-                    </label>
-                  </li>
-                </ul>
-              </article>
-            </section>
-
-            <!-- Privacy Section -->
-            <section
-              id="privacy"
-              settings-section
-              aria-labelledby="privacy-heading"
-            >
-              <header>
-                <h1 id="privacy-heading">Privacy</h1>
-                <p>Control who can see your information</p>
-              </header>
-
-              <article settings-card danger>
-                <header>
-                  <h2>Danger zone</h2>
-                </header>
-                <div danger-actions>
-                  <div>
-                    <strong>Delete account</strong>
-                    <p class="text-muted">
-                      Permanently remove your account and all data
-                    </p>
-                  </div>
-                  <button type="button" class="btn btn--danger">
-                    Delete account
+                <footer>
+                  <button type="submit" class="btn btn--primary">
+                    Save changes
                   </button>
+                  <button type="reset" class="btn btn--ghost">
+                    Cancel
+                  </button>
+                </footer>
+              </form>
+            </article>
+
+            <article settings-card>
+              <header>
+                <h2>Avatar</h2>
+              </header>
+              <div avatar-upload>
+                <div avatar-preview aria-label="Current avatar">
+                  <span avatar-initials>SS</span>
                 </div>
-              </article>
-            </section>
-          </div>
+                <div avatar-actions>
+                  <button type="button" class="btn btn--ghost">
+                    Upload photo
+                  </button>
+                  <p class="text-muted">JPG, PNG or GIF. Max 2MB.</p>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Notifications Section -->
+          <section
+            id="notifications"
+            settings-section
+            aria-labelledby="notifications-heading"
+          >
+            <header>
+              <h1 id="notifications-heading">Notifications</h1>
+              <p>Choose what you want to be notified about</p>
+            </header>
+
+            <article settings-card>
+              <header>
+                <h2>Email notifications</h2>
+              </header>
+              <ul toggle-list role="list">
+                <li>
+                  <label toggle>
+                    <input type="checkbox" checked />
+                    <span toggle-track>
+                      <span toggle-thumb></span>
+                    </span>
+                    <span toggle-content>
+                      <strong>Card assignments</strong>
+                      <span class="text-muted">When someone assigns you to a card</span>
+                    </span>
+                  </label>
+                </li>
+                <li>
+                  <label toggle>
+                    <input type="checkbox" checked />
+                    <span toggle-track>
+                      <span toggle-thumb></span>
+                    </span>
+                    <span toggle-content>
+                      <strong>Comments & mentions</strong>
+                      <span class="text-muted">When someone mentions you in a comment</span>
+                    </span>
+                  </label>
+                </li>
+                <li>
+                  <label toggle>
+                    <input type="checkbox" />
+                    <span toggle-track>
+                      <span toggle-thumb></span>
+                    </span>
+                    <span toggle-content>
+                      <strong>Weekly digest</strong>
+                      <span class="text-muted">Summary of activity every Monday</span>
+                    </span>
+                  </label>
+                </li>
+                <li>
+                  <label toggle>
+                    <input type="checkbox" />
+                    <span toggle-track>
+                      <span toggle-thumb></span>
+                    </span>
+                    <span toggle-content>
+                      <strong>Marketing emails</strong>
+                      <span class="text-muted">Product updates and announcements</span>
+                    </span>
+                  </label>
+                </li>
+              </ul>
+            </article>
+
+            <article settings-card>
+              <header>
+                <h2>Push notifications</h2>
+              </header>
+              <ul toggle-list role="list">
+                <li>
+                  <label toggle>
+                    <input type="checkbox" checked />
+                    <span toggle-track>
+                      <span toggle-thumb></span>
+                    </span>
+                    <span toggle-content>
+                      <strong>Enable push notifications</strong>
+                      <span class="text-muted">Receive notifications on this device</span>
+                    </span>
+                  </label>
+                </li>
+              </ul>
+            </article>
+          </section>
+
+          <!-- Privacy Section -->
+          <section
+            id="privacy"
+            settings-section
+            aria-labelledby="privacy-heading"
+          >
+            <header>
+              <h1 id="privacy-heading">Privacy</h1>
+              <p>Control who can see your information</p>
+            </header>
+
+            <article settings-card danger>
+              <header>
+                <h2>Danger zone</h2>
+              </header>
+              <div danger-actions>
+                <div>
+                  <strong>Delete account</strong>
+                  <p class="text-muted">
+                    Permanently remove your account and all data
+                  </p>
+                </div>
+                <button type="button" class="btn btn--danger">
+                  Delete account
+                </button>
+              </div>
+            </article>
+          </section>
+        </div>
       </main>
     </div>
 
@@ -477,9 +471,7 @@
         transition: transform 120ms ease-out;
       }
 
-      [toggle-list]
-        [toggle]:has(input:checked)
-        [toggle-track] {
+      [toggle-list] [toggle]:has(input:checked) [toggle-track] {
         background: color-mix(
           in srgb,
           var(--color-link) 40%,
@@ -488,12 +480,8 @@
         border-color: var(--color-link);
       }
 
-      [toggle-list]
-        [toggle]:has(input:checked)
-        [toggle-thumb] {
-        transform: translateX(
-          calc(var(--toggle-width) - var(--toggle-height))
-        );
+      [toggle-list] [toggle]:has(input:checked) [toggle-thumb] {
+        transform: translateX(calc(var(--toggle-width) - var(--toggle-height)));
         background: var(--color-canvas);
       }
 

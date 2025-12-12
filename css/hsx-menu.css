@@ -39,9 +39,7 @@
     text-decoration: none;
     cursor: pointer;
     white-space: nowrap;
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   [menu] > li > a:hover,
@@ -90,17 +88,12 @@
     background: var(--color-canvas);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-md);
-    box-shadow:
-      0 4px 6px -1px oklch(0% 0 0 / 0.1),
-      0 2px 4px -2px oklch(0% 0 0 / 0.1);
+    box-shadow: 0 4px 6px -1px oklch(0% 0 0 / 0.1), 0 2px 4px -2px oklch(0% 0 0 / 0.1);
     list-style: none;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-0.5rem);
-    transition:
-      opacity 0.15s ease,
-      transform 0.15s ease,
-      visibility 0.15s ease;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
   }
 
   /* Show dropdown on hover or focus-within */
@@ -135,9 +128,7 @@
     text-decoration: none;
     text-align: left;
     cursor: pointer;
-    transition:
-      background-color 0.1s ease,
-      color 0.1s ease;
+    transition: background-color 0.1s ease, color 0.1s ease;
   }
 
   [dropdown] > li > a:hover,

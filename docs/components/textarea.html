@@ -155,225 +155,220 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="textarea.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Textarea</span>
-                  </div>
-                  <h1>Textarea <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Multi-line text input with labels, validation states, and resize
-                    options.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="textarea.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Textarea</span>
+            </div>
+            <h1>Textarea <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Multi-line text input with labels, validation states, and resize options.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div stage style="max-width: 400px">
-                      <div textarea>
-                        <label for="demo-description">Description</label>
-                        <textarea
-                          id="demo-description"
-                          rows="4"
-                          placeholder="Enter a description..."
-                        ></textarea>
-                        <span textarea-hint>Markdown is supported</span>
-                      </div>
-                    </div>
-                  </div>
+            <div panel>
+              <div stage style="max-width: 400px">
+                <div textarea>
+                  <label for="demo-description">Description</label>
+                  <textarea
+                    id="demo-description"
+                    rows="4"
+                    placeholder="Enter a description..."
+                  ></textarea>
+                  <span textarea-hint>Markdown is supported</span>
+                </div>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;div textarea&gt;
       &lt;label for="description"&gt;Description&lt;/label&gt;
       &lt;textarea id="description" rows="4" placeholder="Enter a description..."&gt;&lt;/textarea&gt;
       &lt;span textarea-hint&gt;Markdown is supported&lt;/span&gt;
     &lt;/div&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="variations" >
-                  <h2>Variations</h2>
+          <section id="variations">
+            <h2>Variations</h2>
 
-                  <article panel>
-                    <h3>Invalid State</h3>
-                    <p>Add <code>data-invalid</code> to show validation errors.</p>
+            <article panel>
+              <h3>Invalid State</h3>
+              <p>Add <code>data-invalid</code> to show validation errors.</p>
 
-                    <div panel>
-                      <div stage style="max-width: 400px">
-                        <div textarea invalid>
-                          <label for="invalid-textarea">Message</label>
-                          <textarea
-                            id="invalid-textarea"
-                            aria-describedby="textarea-error"
-                          ></textarea>
-                          <span textarea-error id="textarea-error"
-                          >This field is required</span>
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage style="max-width: 400px">
+                  <div textarea invalid>
+                    <label for="invalid-textarea">Message</label>
+                    <textarea
+                      id="invalid-textarea"
+                      aria-describedby="textarea-error"
+                    ></textarea>
+                    <span textarea-error id="textarea-error">This field is required</span>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div textarea invalid&gt;
       &lt;label for="message"&gt;Message&lt;/label&gt;
       &lt;textarea id="message" aria-describedby="message-error"&gt;&lt;/textarea&gt;
       &lt;span textarea-error id="message-error"&gt;This field is required&lt;/span&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>No Resize</h3>
-                    <p>
-                      Set <code>data-textarea="none"</code> to disable resizing.
-                    </p>
+            <article panel>
+              <h3>No Resize</h3>
+              <p>
+                Set <code>data-textarea="none"</code> to disable resizing.
+              </p>
 
-                    <div panel>
-                      <div stage style="max-width: 400px">
-                        <div textarea="none">
-                          <label for="no-resize">Fixed height textarea</label>
-                          <textarea
-                            id="no-resize"
-                            rows="3"
-                            placeholder="Cannot be resized"
-                          ></textarea>
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage style="max-width: 400px">
+                  <div textarea="none">
+                    <label for="no-resize">Fixed height textarea</label>
+                    <textarea
+                      id="no-resize"
+                      rows="3"
+                      placeholder="Cannot be resized"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div textarea="none"&gt;
       &lt;label for="fixed"&gt;Fixed height textarea&lt;/label&gt;
       &lt;textarea id="fixed" rows="3"&gt;&lt;/textarea&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Disabled State</h3>
-                    <p>
-                      Add <code>data-disabled</code> along with the native <code
-                      >disabled</code> attribute.
-                    </p>
+            <article panel>
+              <h3>Disabled State</h3>
+              <p>
+                Add <code>data-disabled</code> along with the native <code>disabled</code>
+                attribute.
+              </p>
 
-                    <div panel>
-                      <div stage style="max-width: 400px">
-                        <div textarea disabled>
-                          <label for="disabled-textarea">Notes</label>
-                          <textarea id="disabled-textarea" disabled
-                          >This content cannot be edited.</textarea>
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage style="max-width: 400px">
+                  <div textarea disabled>
+                    <label for="disabled-textarea">Notes</label>
+                    <textarea id="disabled-textarea" disabled
+                    >This content cannot be edited.</textarea>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div textarea disabled&gt;
       &lt;label for="notes"&gt;Notes&lt;/label&gt;
       &lt;textarea id="notes" disabled&gt;This content cannot be edited.&lt;/textarea&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
-                </section>
+              </details>
+            </article>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Data Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Values</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-textarea</td>
-                        <td>(none), "none", "horizontal", "both"</td>
-                        <td>
-                          Required. Container marker. Value controls resize
-                          behavior.
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>data-invalid</td>
-                        <td>boolean</td>
-                        <td>Shows invalid/error state with red border.</td>
-                      </tr>
-                      <tr>
-                        <td>data-valid</td>
-                        <td>boolean</td>
-                        <td>Shows valid/success state with green border.</td>
-                      </tr>
-                      <tr>
-                        <td>data-disabled</td>
-                        <td>boolean</td>
-                        <td>Applies disabled styling.</td>
-                      </tr>
-                      <tr>
-                        <td>data-textarea-error</td>
-                        <td>-</td>
-                        <td>Error message element.</td>
-                      </tr>
-                      <tr>
-                        <td>data-textarea-hint</td>
-                        <td>-</td>
-                        <td>Helper text element.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Data Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Values</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-textarea</td>
+                  <td>(none), "none", "horizontal", "both"</td>
+                  <td>
+                    Required. Container marker. Value controls resize behavior.
+                  </td>
+                </tr>
+                <tr>
+                  <td>data-invalid</td>
+                  <td>boolean</td>
+                  <td>Shows invalid/error state with red border.</td>
+                </tr>
+                <tr>
+                  <td>data-valid</td>
+                  <td>boolean</td>
+                  <td>Shows valid/success state with green border.</td>
+                </tr>
+                <tr>
+                  <td>data-disabled</td>
+                  <td>boolean</td>
+                  <td>Applies disabled styling.</td>
+                </tr>
+                <tr>
+                  <td>data-textarea-error</td>
+                  <td>-</td>
+                  <td>Error message element.</td>
+                </tr>
+                <tr>
+                  <td>data-textarea-hint</td>
+                  <td>-</td>
+                  <td>Helper text element.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>
-                      Always associate <code>&lt;label&gt;</code> with textarea
-                      using <code>for</code> and <code>id</code>
-                    </li>
-                    <li>
-                      Error messages should be linked via <code
-                      >aria-describedby</code>
-                    </li>
-                    <li>
-                      Use <code>rows</code> attribute to set a sensible default
-                      height
-                    </li>
-                  </ul>
-                </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>
+                Always associate <code>&lt;label&gt;</code> with textarea using <code>for</code> and
+                <code>id</code>
+              </li>
+              <li>
+                Error messages should be linked via <code>aria-describedby</code>
+              </li>
+              <li>
+                Use <code>rows</code> attribute to set a sensible default height
+              </li>
+            </ul>
+          </section>
 
-                <nav pager>
-                  <a href="input.html" >
-                    <span>Previous</span>
-                    <strong>Input</strong>
-                  </a>
-                  <a href="select.html" >
-                    <span>Next</span>
-                    <strong>Select</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="input.html">
+              <span>Previous</span>
+              <strong>Input</strong>
+            </a>
+            <a href="select.html">
+              <span>Next</span>
+              <strong>Select</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

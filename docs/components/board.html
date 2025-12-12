@@ -155,167 +155,165 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="button.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Board</span>
-                  </div>
-                  <h1>Board <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Kanban-style board with columns, filters, toggles, and density
-                    controls. Mobile-first with container queries.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="button.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Board</span>
+            </div>
+            <h1>Board <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Kanban-style board with columns, filters, toggles, and density controls. Mobile-first
+              with container queries.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div stage style="padding: 0">
-                      <section board="kanban" aria-label="Demo board">
-                        <header>
-                          <div>
-                            <h1>Project Tasks</h1>
-                            <p board-meta>
-                              <span>12 open</span>
-                              <span aria-hidden="true">·</span>
-                              <span>Auto close in 30d</span>
-                            </p>
-                          </div>
-                          <div board-controls>
-                            <label toggle="show-done">
-                              <input type="checkbox" checked />
-                              <span toggle-track><span
-                                  toggle-thumb
-                                ></span></span>
-                              <span>Show Done</span>
-                            </label>
-                            <fieldset density>
-                              <legend class="sr-only">Density</legend>
-                              <label density-option="cozy">
-                                <input
-                                  type="radio"
-                                  name="demo-density"
-                                  value="cozy"
-                                  checked
-                                />
-                                <span>Cozy</span>
-                              </label>
-                              <label density-option="compact">
-                                <input
-                                  type="radio"
-                                  name="demo-density"
-                                  value="compact"
-                                />
-                                <span>Compact</span>
-                              </label>
-                            </fieldset>
-                          </div>
-                        </header>
-
-                        <div board-columns>
-                          <section
-                            column
-                            column-type="maybe"
-                            aria-label="Maybe column"
-                          >
-                            <header>
-                              <h2>Maybe? <span column-count>3</span></h2>
-                            </header>
-                            <ol role="list">
-                              <li>
-                                <label>
-                                  <input
-                                    type="radio"
-                                    name="demo-card"
-                                    value="1"
-                                    hidden
-                                  />
-                                  <article card golden>
-                                    <header>
-                                      <p><span card-id>DEMO-1</span></p>
-                                      <span
-                                        card-status-dot
-                                        aria-hidden="true"
-                                      ></span>
-                                    </header>
-                                    <h3>Golden card example</h3>
-                                  </article>
-                                </label>
-                              </li>
-                              <li>
-                                <label>
-                                  <input
-                                    type="radio"
-                                    name="demo-card"
-                                    value="2"
-                                    hidden
-                                  />
-                                  <article card>
-                                    <header>
-                                      <p><span card-id>DEMO-2</span></p>
-                                    </header>
-                                    <h3>Regular card</h3>
-                                  </article>
-                                </label>
-                              </li>
-                            </ol>
-                          </section>
-
-                          <section
-                            column
-                            column-type="done"
-                            aria-label="Done column"
-                          >
-                            <header>
-                              <h2>Done <span column-count>5</span></h2>
-                              <p column-auto-close auto-close-days="3">
-                              </p>
-                            </header>
-                            <ol role="list">
-                              <li>
-                                <label>
-                                  <input
-                                    type="radio"
-                                    name="demo-card"
-                                    value="3"
-                                    hidden
-                                  />
-                                  <article card status="confirm">
-                                    <header>
-                                      <p><span card-id>DEMO-3</span></p>
-                                      <span
-                                        card-status-dot
-                                        aria-hidden="true"
-                                      ></span>
-                                    </header>
-                                    <h3>Completed task</h3>
-                                  </article>
-                                </label>
-                              </li>
-                            </ol>
-                          </section>
-                        </div>
-                      </section>
+            <div panel>
+              <div stage style="padding: 0">
+                <section board="kanban" aria-label="Demo board">
+                  <header>
+                    <div>
+                      <h1>Project Tasks</h1>
+                      <p board-meta>
+                        <span>12 open</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Auto close in 30d</span>
+                      </p>
                     </div>
+                    <div board-controls>
+                      <label toggle="show-done">
+                        <input type="checkbox" checked />
+                        <span toggle-track><span
+                            toggle-thumb
+                          ></span></span>
+                        <span>Show Done</span>
+                      </label>
+                      <fieldset density>
+                        <legend class="sr-only">Density</legend>
+                        <label density-option="cozy">
+                          <input
+                            type="radio"
+                            name="demo-density"
+                            value="cozy"
+                            checked
+                          />
+                          <span>Cozy</span>
+                        </label>
+                        <label density-option="compact">
+                          <input
+                            type="radio"
+                            name="demo-density"
+                            value="compact"
+                          />
+                          <span>Compact</span>
+                        </label>
+                      </fieldset>
+                    </div>
+                  </header>
+
+                  <div board-columns>
+                    <section
+                      column
+                      column-type="maybe"
+                      aria-label="Maybe column"
+                    >
+                      <header>
+                        <h2>Maybe? <span column-count>3</span></h2>
+                      </header>
+                      <ol role="list">
+                        <li>
+                          <label>
+                            <input
+                              type="radio"
+                              name="demo-card"
+                              value="1"
+                              hidden
+                            />
+                            <article card golden>
+                              <header>
+                                <p><span card-id>DEMO-1</span></p>
+                                <span
+                                  card-status-dot
+                                  aria-hidden="true"
+                                ></span>
+                              </header>
+                              <h3>Golden card example</h3>
+                            </article>
+                          </label>
+                        </li>
+                        <li>
+                          <label>
+                            <input
+                              type="radio"
+                              name="demo-card"
+                              value="2"
+                              hidden
+                            />
+                            <article card>
+                              <header>
+                                <p><span card-id>DEMO-2</span></p>
+                              </header>
+                              <h3>Regular card</h3>
+                            </article>
+                          </label>
+                        </li>
+                      </ol>
+                    </section>
+
+                    <section
+                      column
+                      column-type="done"
+                      aria-label="Done column"
+                    >
+                      <header>
+                        <h2>Done <span column-count>5</span></h2>
+                        <p column-auto-close auto-close-days="3"></p>
+                      </header>
+                      <ol role="list">
+                        <li>
+                          <label>
+                            <input
+                              type="radio"
+                              name="demo-card"
+                              value="3"
+                              hidden
+                            />
+                            <article card status="confirm">
+                              <header>
+                                <p><span card-id>DEMO-3</span></p>
+                                <span
+                                  card-status-dot
+                                  aria-hidden="true"
+                                ></span>
+                              </header>
+                              <h3>Completed task</h3>
+                            </article>
+                          </label>
+                        </li>
+                      </ol>
+                    </section>
                   </div>
                 </section>
+              </div>
+            </div>
+          </section>
 
-                <section id="structure" >
-                  <h2>Structure</h2>
-                  <p>
-                    A board consists of a container, header with controls, and
-                    columns containing cards.
-                  </p>
+          <section id="structure">
+            <h2>Structure</h2>
+            <p>
+              A board consists of a container, header with controls, and columns containing cards.
+            </p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;section board="kanban" aria-label="Project board"&gt;
       &lt;header&gt;
         &lt;div&gt;
@@ -340,74 +338,74 @@
         &lt;/section&gt;
       &lt;/div&gt;
     &lt;/section&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="columns" >
-                  <h2>Column Types</h2>
-                  <p>
-                    Columns have semantic types that determine their accent color.
-                  </p>
+          <section id="columns">
+            <h2>Column Types</h2>
+            <p>
+              Columns have semantic types that determine their accent color.
+            </p>
 
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Type</th>
-                        <th>Color Variable</th>
-                        <th>Usage</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>data-column-type="maybe"</td>
-                        <td>--hsx-column-color-default</td>
-                        <td>Default/backlog items (blue)</td>
-                      </tr>
-                      <tr>
-                        <td>data-column-type="not-now"</td>
-                        <td>--hsx-column-color-not-now</td>
-                        <td>Deferred/blocked items (red)</td>
-                      </tr>
-                      <tr>
-                        <td>data-column-type="done"</td>
-                        <td>--hsx-column-color-done</td>
-                        <td>Completed items (green)</td>
-                      </tr>
-                    </tbody>
-                  </table>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Color Variable</th>
+                  <th>Usage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>data-column-type="maybe"</td>
+                  <td>--hsx-column-color-default</td>
+                  <td>Default/backlog items (blue)</td>
+                </tr>
+                <tr>
+                  <td>data-column-type="not-now"</td>
+                  <td>--hsx-column-color-not-now</td>
+                  <td>Deferred/blocked items (red)</td>
+                </tr>
+                <tr>
+                  <td>data-column-type="done"</td>
+                  <td>--hsx-column-color-done</td>
+                  <td>Completed items (green)</td>
+                </tr>
+              </tbody>
+            </table>
 
-                  <h3>Column States</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Effect</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>data-expanded</td>
-                        <td>Column takes more grid space, other columns shrink</td>
-                      </tr>
-                      <tr>
-                        <td>data-collapsed</td>
-                        <td>Column has reduced max-height and opacity</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Column States</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>data-expanded</td>
+                  <td>Column takes more grid space, other columns shrink</td>
+                </tr>
+                <tr>
+                  <td>data-collapsed</td>
+                  <td>Column has reduced max-height and opacity</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="controls" >
-                  <h2>Controls</h2>
+          <section id="controls">
+            <h2>Controls</h2>
 
-                  <h3>Toggle Switch</h3>
-                  <p>CSS-only toggle switches using hidden checkboxes.</p>
+            <h3>Toggle Switch</h3>
+            <p>CSS-only toggle switches using hidden checkboxes.</p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;label toggle="show-done"&gt;
       &lt;input type="checkbox" checked /&gt;
       &lt;span toggle-track&gt;
@@ -415,19 +413,18 @@
       &lt;/span&gt;
       &lt;span&gt;Show Done&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                  </details>
+            </details>
 
-                  <h3>Density Selector</h3>
-                  <p>
-                    Radio button group for switching between cozy and compact
-                    density.
-                  </p>
+            <h3>Density Selector</h3>
+            <p>
+              Radio button group for switching between cozy and compact density.
+            </p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;fieldset density&gt;
       &lt;legend class="sr-only"&gt;Density&lt;/legend&gt;
       &lt;label density-option="cozy"&gt;
@@ -439,19 +436,18 @@
         &lt;span&gt;Compact&lt;/span&gt;
       &lt;/label&gt;
     &lt;/fieldset&gt;</code></pre>
-                  </details>
+            </details>
 
-                  <h3>Filters</h3>
-                  <p>
-                    Radio-based filters that can be submitted via forms
-                    (HTMX-friendly).
-                  </p>
+            <h3>Filters</h3>
+            <p>
+              Radio-based filters that can be submitted via forms (HTMX-friendly).
+            </p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;form board-filters hx-get="/boards/filter"&gt;
       &lt;fieldset&gt;
         &lt;legend class="sr-only"&gt;Filter cards&lt;/legend&gt;
@@ -465,181 +461,181 @@
         &lt;/label&gt;
       &lt;/fieldset&gt;
     &lt;/form&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Board Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Values</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-board</td>
-                        <td>kanban | any</td>
-                        <td>Required. Marks element as a board container.</td>
-                      </tr>
-                      <tr>
-                        <td>data-board-meta</td>
-                        <td>-</td>
-                        <td>Container for board metadata text.</td>
-                      </tr>
-                      <tr>
-                        <td>data-board-controls</td>
-                        <td>-</td>
-                        <td>Container for board control elements.</td>
-                      </tr>
-                      <tr>
-                        <td>data-board-filters</td>
-                        <td>-</td>
-                        <td>Container for filter form/fieldset.</td>
-                      </tr>
-                      <tr>
-                        <td>data-board-columns</td>
-                        <td>-</td>
-                        <td>Grid container for columns.</td>
-                      </tr>
-                    </tbody>
-                  </table>
+            <h3>Board Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Values</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-board</td>
+                  <td>kanban | any</td>
+                  <td>Required. Marks element as a board container.</td>
+                </tr>
+                <tr>
+                  <td>data-board-meta</td>
+                  <td>-</td>
+                  <td>Container for board metadata text.</td>
+                </tr>
+                <tr>
+                  <td>data-board-controls</td>
+                  <td>-</td>
+                  <td>Container for board control elements.</td>
+                </tr>
+                <tr>
+                  <td>data-board-filters</td>
+                  <td>-</td>
+                  <td>Container for filter form/fieldset.</td>
+                </tr>
+                <tr>
+                  <td>data-board-columns</td>
+                  <td>-</td>
+                  <td>Grid container for columns.</td>
+                </tr>
+              </tbody>
+            </table>
 
-                  <h3>Column Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Values</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-column</td>
-                        <td>boolean</td>
-                        <td>Required. Marks element as a column.</td>
-                      </tr>
-                      <tr>
-                        <td>data-column-type</td>
-                        <td>maybe | not-now | done</td>
-                        <td>Sets column accent color.</td>
-                      </tr>
-                      <tr>
-                        <td>data-expanded</td>
-                        <td>boolean</td>
-                        <td>Column is data-expanded (takes more space).</td>
-                      </tr>
-                      <tr>
-                        <td>data-collapsed</td>
-                        <td>boolean</td>
-                        <td>Column is data-collapsed (reduced height).</td>
-                      </tr>
-                      <tr>
-                        <td>data-column-count</td>
-                        <td>-</td>
-                        <td>Card count badge in column header.</td>
-                      </tr>
-                      <tr>
-                        <td>data-column-chip</td>
-                        <td>-</td>
-                        <td>Styled chip/badge in column header.</td>
-                      </tr>
-                      <tr>
-                        <td>data-column-auto-close</td>
-                        <td>-</td>
-                        <td>Auto-close indicator element.</td>
-                      </tr>
-                      <tr>
-                        <td>data-auto-close-days</td>
-                        <td>number</td>
-                        <td>Days until auto-close (colors indicator).</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Column Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Values</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-column</td>
+                  <td>boolean</td>
+                  <td>Required. Marks element as a column.</td>
+                </tr>
+                <tr>
+                  <td>data-column-type</td>
+                  <td>maybe | not-now | done</td>
+                  <td>Sets column accent color.</td>
+                </tr>
+                <tr>
+                  <td>data-expanded</td>
+                  <td>boolean</td>
+                  <td>Column is data-expanded (takes more space).</td>
+                </tr>
+                <tr>
+                  <td>data-collapsed</td>
+                  <td>boolean</td>
+                  <td>Column is data-collapsed (reduced height).</td>
+                </tr>
+                <tr>
+                  <td>data-column-count</td>
+                  <td>-</td>
+                  <td>Card count badge in column header.</td>
+                </tr>
+                <tr>
+                  <td>data-column-chip</td>
+                  <td>-</td>
+                  <td>Styled chip/badge in column header.</td>
+                </tr>
+                <tr>
+                  <td>data-column-auto-close</td>
+                  <td>-</td>
+                  <td>Auto-close indicator element.</td>
+                </tr>
+                <tr>
+                  <td>data-auto-close-days</td>
+                  <td>number</td>
+                  <td>Days until auto-close (colors indicator).</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="css-props" >
-                  <h2>CSS Custom Properties</h2>
+          <section id="css-props">
+            <h2>CSS Custom Properties</h2>
 
-                  <table props-table>
-                    <thead>
-                      <tr>
-                        <th>Property</th>
-                        <th>Default</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>--hsx-density</td>
-                        <td>1</td>
-                        <td>Density scalar (1 = cozy, 0.82 = compact)</td>
-                      </tr>
-                      <tr>
-                        <td>--hsx-column-color</td>
-                        <td>--hsx-column-color-default</td>
-                        <td>Current column accent color</td>
-                      </tr>
-                      <tr>
-                        <td>--hsx-toggle-width</td>
-                        <td>2.75rem / 2.2rem</td>
-                        <td>Toggle track width (mobile/desktop)</td>
-                      </tr>
-                      <tr>
-                        <td>--hsx-toggle-height</td>
-                        <td>1.5rem / 1.1rem</td>
-                        <td>Toggle track height (mobile/desktop)</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table props-table>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Default</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>--hsx-density</td>
+                  <td>1</td>
+                  <td>Density scalar (1 = cozy, 0.82 = compact)</td>
+                </tr>
+                <tr>
+                  <td>--hsx-column-color</td>
+                  <td>--hsx-column-color-default</td>
+                  <td>Current column accent color</td>
+                </tr>
+                <tr>
+                  <td>--hsx-toggle-width</td>
+                  <td>2.75rem / 2.2rem</td>
+                  <td>Toggle track width (mobile/desktop)</td>
+                </tr>
+                <tr>
+                  <td>--hsx-toggle-height</td>
+                  <td>1.5rem / 1.1rem</td>
+                  <td>Toggle track height (mobile/desktop)</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="responsive" >
-                  <h2>Responsive Behavior</h2>
-                  <p>The board uses container queries for responsive layout:</p>
+          <section id="responsive">
+            <h2>Responsive Behavior</h2>
+            <p>The board uses container queries for responsive layout:</p>
 
-                  <table props-table>
-                    <thead>
-                      <tr>
-                        <th>Container Width</th>
-                        <th>Layout</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>&lt; 50ch</td>
-                        <td>
-                          Single column, stacked controls, touch-friendly sizing
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>50ch - 80ch</td>
-                        <td>Inline controls, compact toggles</td>
-                      </tr>
-                      <tr>
-                        <td>&gt; 80ch</td>
-                        <td>Three-column grid with dynamic sizing</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table props-table>
+              <thead>
+                <tr>
+                  <th>Container Width</th>
+                  <th>Layout</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&lt; 50ch</td>
+                  <td>
+                    Single column, stacked controls, touch-friendly sizing
+                  </td>
+                </tr>
+                <tr>
+                  <td>50ch - 80ch</td>
+                  <td>Inline controls, compact toggles</td>
+                </tr>
+                <tr>
+                  <td>&gt; 80ch</td>
+                  <td>Three-column grid with dynamic sizing</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <nav pager>
-                  <a href="card.html" >
-                    <span>Previous</span>
-                    <strong>Card</strong>
-                  </a>
-                  <a href="layout.html" >
-                    <span>Next</span>
-                    <strong>Layout</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="card.html">
+              <span>Previous</span>
+              <strong>Card</strong>
+            </a>
+            <a href="layout.html">
+              <span>Next</span>
+              <strong>Layout</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

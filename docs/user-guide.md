@@ -1,27 +1,26 @@
 # hsx-ui User Guide (Semantic Edition)
 
-hsx-ui is a **vanilla HTML/CSS** component library for building a Fizzy-style
-board UI with **semantic HTML** and **attribute-driven CSS**.
+hsx-ui is a **vanilla HTML/CSS** component library for building a Fizzy-style board UI with
+**semantic HTML** and **attribute-driven CSS**.
 
 Core ideas:
 
-- Use native elements for structure: `header`, `main`, `nav`, `section`,
-  `article`, `ol/li`, `time`, `form`, `fieldset`.
+- Use native elements for structure: `header`, `main`, `nav`, `section`, `article`, `ol/li`, `time`,
+  `form`, `fieldset`.
 - Use a small vocabulary of attributes to express component structure and state.
 - Component attributes (no prefix): `board`, `column`, `card`, `toggle`, `filter`, etc.
 - State attributes (`data-` prefix): `data-expanded`, `data-collapsed`, `data-progress`, etc.
-- Let CSS handle behavioral concerns using `:has()`, custom properties, and
-  container queries.
+- Let CSS handle behavioral concerns using `:has()`, custom properties, and container queries.
 - Keep classes only where they are clearly "skins" (e.g. `btn`, `mark`).
 
-This guide walks through the main pieces and how to drive them from your backend
-/ HTMX.
+This guide walks through the main pieces and how to drive them from your backend / HTMX.
 
 ---
 
 ## Customization (CSS Variables)
 
-For theming and tuning, prefer the public `--hsx-*` custom properties. You can set them at `:root` or on a component root.
+For theming and tuning, prefer the public `--hsx-*` custom properties. You can set them at `:root`
+or on a component root.
 
 ```css
 :root {
@@ -34,13 +33,16 @@ For theming and tuning, prefer the public `--hsx-*` custom properties. You can s
 }
 ```
 
-Unprefixed variables (like `--density`, `--card-padding-inline`) are implementation details and may change.
+Unprefixed variables (like `--density`, `--card-padding-inline`) are implementation details and may
+change.
 
 ## Theme switching
 
-hsx-ui follows the system theme by default using CSS `light-dark()` tokens. To force a mode, set `data-theme="light"` or `data-theme="dark"` on `<html>` (usually from user settings rendered server-side).
+hsx-ui follows the system theme by default using CSS `light-dark()` tokens. To force a mode, set
+`data-theme="light"` or `data-theme="dark"` on `<html>` (usually from user settings rendered
+server-side).
 
-For a CSS-only picker, use the theme switcher component:
+For a CSS-only picker (works on `file://` pages), use the theme switcher component:
 
 ```html
 <fieldset theme-switch aria-label="Theme">
@@ -63,7 +65,16 @@ For a CSS-only picker, use the theme switcher component:
 </fieldset>
 ```
 
-This flips `color-scheme` on the current page. Persistence is up to your app (e.g., render `data-theme` on reload).
+This flips `color-scheme` on the current page. Persistence is up to your app (e.g., render
+`data-theme` on reload).
+
+For multi-page apps without client JS, the simplest “persistent” approach is:
+
+- Store the user preference (cookie/session/db).
+- Render `<html data-theme="light|dark">` on every request.
+
+The docs site also supports a link-based theme switch (`/__theme?theme=...`) when served via
+`deno task docs:serve` (see `tools/docs_server.ts`).
 
 ## 1. Shell & layout
 
@@ -94,8 +105,8 @@ This flips `color-scheme` on the current page. Persistence is up to your app (e.
 - `layout` is the main container for sidebar and main content.
 - `[sidebar-toggle] input` controls whether the sidebar is visible; CSS listens to
   `header:has([sidebar-toggle] input:checked) + [layout]` to animate it.
-- Layout children are targeted by semantic element: `body > header`,
-  `[layout] > aside`, `body > nav:last-of-type`.
+- Layout children are targeted by semantic element: `body > header`, `[layout] > aside`,
+  `body > nav:last-of-type`.
 
 ---
 
@@ -118,8 +129,7 @@ Key attributes:
 
 CSS:
 
-- Uses `container-name: hsx-board` so column layout responds to **board width**
-  (not just viewport).
+- Uses `container-name: hsx-board` so column layout responds to **board width** (not just viewport).
 - Applies base padding, border, shadow, and density variables.
 
 ### 2.2. Columns
@@ -146,8 +156,8 @@ Attributes:
 
 - `column` – identifies a column.
 - `column-type="maybe" | "not-now" | "done"` – picks a base color token.
-- `data-expanded` – visually emphasize this column (when Focus mode is on). *State attribute.*
-- `data-collapsed` – optional, to clamp height and reduce contrast. *State attribute.*
+- `data-expanded` – visually emphasize this column (when Focus mode is on). _State attribute._
+- `data-collapsed` – optional, to clamp height and reduce contrast. _State attribute._
 
 CSS:
 
@@ -169,8 +179,7 @@ CSS:
 
 ### 3.1. Structure & selection
 
-Cards are `article` elements wrapped in a `label` with an associated radio
-input.
+Cards are `article` elements wrapped in a `label` with an associated radio input.
 
 ```html
 <ol>
@@ -211,8 +220,7 @@ input.
 Attributes:
 
 - `card` – marks the card container.
-- `status` – optional status (`investigating`, `in-progress`, `on-hold`,
-  `qa`, `confirm`).
+- `status` – optional status (`investigating`, `in-progress`, `on-hold`, `qa`, `confirm`).
 - `golden` – highlights the card as "golden".
 - `card-summary` – inline summary panel.
 
@@ -227,8 +235,8 @@ CSS:
   - Show its `[card-summary]` section.
   - Slightly dim non-selected cards.
 
-You do **not** need JS to keep the visual “selected card” state; it’s purely CSS
-from the radio inputs.
+You do **not** need JS to keep the visual “selected card” state; it’s purely CSS from the radio
+inputs.
 
 ---
 
@@ -259,8 +267,7 @@ Filters live in a form inside `[board-filters]`:
 Attributes:
 
 - `filter` – marks a filter pill.
-- `filter-value` – the logical filter key (`all`, `golden`, `unassigned`,
-  etc.).
+- `filter-value` – the logical filter key (`all`, `golden`, `unassigned`, etc.).
 
 CSS:
 
@@ -268,14 +275,12 @@ CSS:
 - When the Golden filter is active:
 
   ```css
-  [board]:has([filter][filter-value="golden"] input:checked)
-    [card] {
+  [board]:has([filter][filter-value="golden"] input:checked) [card] {
     opacity: 0.55;
     transform: scale(0.98);
   }
 
-  [board]:has([filter][filter-value="golden"] input:checked)
-    [card][golden] {
+  [board]:has([filter][filter-value="golden"] input:checked) [card][golden] {
     opacity: 1;
     transform: scale(1.02);
     z-index: 1;
@@ -309,8 +314,7 @@ CSS:
 
   ```css
   /* Hide Done when Show Done is unchecked */
-  [board]:has([toggle="show-done"] input:not(:checked))
-    [column][column-type="done"] {
+  [board]:has([toggle="show-done"] input:not(:checked)) [column][column-type="done"] {
     display: none;
   }
 
@@ -358,8 +362,7 @@ Each column header can show how soon its cards auto-close:
 CSS:
 
 - Uses `::before` and `::after` to render "Auto-close in 3d".
-- Colors change based on `auto-close-days` ranges (`0`, `1–3`, `4–7`,
-  etc.).
+- Colors change based on `auto-close-days` ranges (`0`, `1–3`, `4–7`, etc.).
 
 ### 5.2. Card-level close bar
 
@@ -381,7 +384,7 @@ A card can show a time-until-close microbar:
 </div>
 ```
 
-- `data-progress` – a 0–1 scalar (e.g., `0.7` for 70% elapsed). *State attribute* - falls back to
+- `data-progress` – a 0–1 scalar (e.g., `0.7` for 70% elapsed). _State attribute_ - falls back to
   `--hsx-close-progress` when attr() isn't supported.
 - `close-bucket` – chooses color bucket (`overdue`, `soon`, `later`).
 
@@ -417,8 +420,7 @@ Bottom nav:
 </nav>
 ```
 
-All styling is driven by the attributes; behavior (e.g. opening a tray)
-is up to you.
+All styling is driven by the attributes; behavior (e.g. opening a tray) is up to you.
 
 ### 6.2. Dialog
 
@@ -432,15 +434,13 @@ Dialog skin:
 </dialog>
 ```
 
-Use minimal JS or HTMX `hx-on` to call `.showModal()` and `.close()`; CSS takes
-care of the animation.
+Use minimal JS or HTMX `hx-on` to call `.showModal()` and `.close()`; CSS takes care of the
+animation.
 
 ### 6.3. Spinner & mark
 
-- `spinner` – 3-dot inline loading indicator, ideal in buttons or near card
-  actions.
-- `mark` – circled-text highlight for keywords like “pinned cards” or “no
-  activity”.
+- `spinner` – 3-dot inline loading indicator, ideal in buttons or near card actions.
+- `mark` – circled-text highlight for keywords like “pinned cards” or “no activity”.
 
 ---
 
@@ -452,8 +452,8 @@ The attribute contract is intentionally small and backend-friendly:
   - Which `column`s exist and their `column-type`.
   - Which column (if any) has `data-expanded` (state attribute).
   - Which cards have `golden`, `status`.
-  - Values for `auto-close-days`, `data-progress` (state attribute, or
-    `--hsx-close-progress` fallback), `close-bucket`.
+  - Values for `auto-close-days`, `data-progress` (state attribute, or `--hsx-close-progress`
+    fallback), `close-bucket`.
   - Which radios/checkboxes are `checked` based on user preferences.
 
 HTMX is optional but plays nicely:
@@ -463,8 +463,7 @@ HTMX is optional but plays nicely:
   - Column headers.
   - Sidebar buttons.
   - Card labels (to load full details into the dialog).
-- Use `hx-target="[board]"` and `hx-swap="outerHTML"` to re-render the
-  board.
+- Use `hx-target="[board]"` and `hx-swap="outerHTML"` to re-render the board.
 
 CSS continues to interpret and render the state consistently.
 
@@ -476,16 +475,12 @@ For a detailed “contract table”, see `state-contracts.md`.
 
 See `examples/board-htmx.html` for a concrete wiring.
 
-- Use `hx-get` / `hx-post` on filters and sidebar buttons to fetch updated board
-  HTML.
-- Keep CSS-owned state (selection, focus, density, show-done) local unless you
-  want to persist.
-- For dialogs, target `#card-dialog` and call `.showModal()` via
-  `hx-on="htmx:afterOnLoad: …"`.
+- Use `hx-get` / `hx-post` on filters and sidebar buttons to fetch updated board HTML.
+- Keep CSS-owned state (selection, focus, density, show-done) local unless you want to persist.
+- For dialogs, target `#card-dialog` and call `.showModal()` via `hx-on="htmx:afterOnLoad: …"`.
 
 ## 9. Swimlanes and assignees
 
-- `examples/board-lanes.html` shows a **swimlane layout** using `[lane]`
-  and `[lane-columns]`.
-- Card assignee pills use `[card-assignee]` and `[avatar-initials]`
-  and are styled in `hsx-card.css`.
+- `examples/board-lanes.html` shows a **swimlane layout** using `[lane]` and `[lane-columns]`.
+- Card assignee pills use `[card-assignee]` and `[avatar-initials]` and are styled in
+  `hsx-card.css`.

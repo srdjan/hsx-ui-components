@@ -155,240 +155,235 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="colors.html">Foundation</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Spacing</span>
-                  </div>
-                  <h1>Spacing</h1>
-                  <p>
-                    A consistent spacing scale based on rem units for vertical
-                    rhythm and ch units for inline spacing.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="colors.html">Foundation</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Spacing</span>
+            </div>
+            <h1>Spacing</h1>
+            <p>
+              A consistent spacing scale based on rem units for vertical rhythm and ch units for
+              inline spacing.
+            </p>
+          </header>
 
-                <section id="scale" >
-                  <h2>Spacing Scale</h2>
-                  <p>
-                    The spacing scale provides six steps from extra-small to
-                    extra-extra-large.
-                  </p>
+          <section id="scale">
+            <h2>Spacing Scale</h2>
+            <p>
+              The spacing scale provides six steps from extra-small to extra-extra-large.
+            </p>
 
-                  <div spacing-scale>
-                    <div spacing-item>
-                      <div><code>--hsx-space-xs</code></div>
-                      <div
-                        spacing-bar
-                        style="width: calc(var(--hsx-space-xs) * 8)"
-                      >
-                      </div>
-                      <div>0.25rem (4px)</div>
-                    </div>
-                    <div spacing-item>
-                      <div><code>--hsx-space-sm</code></div>
-                      <div
-                        spacing-bar
-                        style="width: calc(var(--hsx-space-sm) * 8)"
-                      >
-                      </div>
-                      <div>0.5rem (8px)</div>
-                    </div>
-                    <div spacing-item>
-                      <div><code>--hsx-space-md</code></div>
-                      <div
-                        spacing-bar
-                        style="width: calc(var(--hsx-space-md) * 8)"
-                      >
-                      </div>
-                      <div>1rem (16px)</div>
-                    </div>
-                    <div spacing-item>
-                      <div><code>--hsx-space-lg</code></div>
-                      <div
-                        spacing-bar
-                        style="width: calc(var(--hsx-space-lg) * 8)"
-                      >
-                      </div>
-                      <div>1.5rem (24px)</div>
-                    </div>
-                    <div spacing-item>
-                      <div><code>--hsx-space-xl</code></div>
-                      <div
-                        spacing-bar
-                        style="width: calc(var(--hsx-space-xl) * 8)"
-                      >
-                      </div>
-                      <div>2rem (32px)</div>
-                    </div>
-                    <div spacing-item>
-                      <div><code>--hsx-space-2xl</code></div>
-                      <div
-                        spacing-bar
-                        style="width: calc(var(--hsx-space-2xl) * 8)"
-                      >
-                      </div>
-                      <div>3rem (48px)</div>
-                    </div>
-                  </div>
-                </section>
+            <div spacing-scale>
+              <div spacing-item>
+                <div><code>--hsx-space-xs</code></div>
+                <div
+                  spacing-bar
+                  style="width: calc(var(--hsx-space-xs) * 8)"
+                >
+                </div>
+                <div>0.25rem (4px)</div>
+              </div>
+              <div spacing-item>
+                <div><code>--hsx-space-sm</code></div>
+                <div
+                  spacing-bar
+                  style="width: calc(var(--hsx-space-sm) * 8)"
+                >
+                </div>
+                <div>0.5rem (8px)</div>
+              </div>
+              <div spacing-item>
+                <div><code>--hsx-space-md</code></div>
+                <div
+                  spacing-bar
+                  style="width: calc(var(--hsx-space-md) * 8)"
+                >
+                </div>
+                <div>1rem (16px)</div>
+              </div>
+              <div spacing-item>
+                <div><code>--hsx-space-lg</code></div>
+                <div
+                  spacing-bar
+                  style="width: calc(var(--hsx-space-lg) * 8)"
+                >
+                </div>
+                <div>1.5rem (24px)</div>
+              </div>
+              <div spacing-item>
+                <div><code>--hsx-space-xl</code></div>
+                <div
+                  spacing-bar
+                  style="width: calc(var(--hsx-space-xl) * 8)"
+                >
+                </div>
+                <div>2rem (32px)</div>
+              </div>
+              <div spacing-item>
+                <div><code>--hsx-space-2xl</code></div>
+                <div
+                  spacing-bar
+                  style="width: calc(var(--hsx-space-2xl) * 8)"
+                >
+                </div>
+                <div>3rem (48px)</div>
+              </div>
+            </div>
+          </section>
 
-                <section id="primitives" >
-                  <h2>Base Primitives</h2>
-                  <p>The spacing scale is derived from two base primitives:</p>
+          <section id="primitives">
+            <h2>Base Primitives</h2>
+            <p>The spacing scale is derived from two base primitives:</p>
 
-                  <table props-table>
-                    <thead>
-                      <tr>
-                        <th>Property</th>
-                        <th>Value</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>--hsx-block-space</td>
-                        <td>1rem</td>
-                        <td>Base unit for vertical spacing (margins, padding)</td>
-                      </tr>
-                      <tr>
-                        <td>--hsx-inline-space</td>
-                        <td>1ch</td>
-                        <td>
-                          Base unit for horizontal spacing (gaps between inline
-                          items)
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+            <table props-table>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Value</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>--hsx-block-space</td>
+                  <td>1rem</td>
+                  <td>Base unit for vertical spacing (margins, padding)</td>
+                </tr>
+                <tr>
+                  <td>--hsx-inline-space</td>
+                  <td>1ch</td>
+                  <td>
+                    Base unit for horizontal spacing (gaps between inline items)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
 
-                  <p>
-                    Using <code>rem</code> for block spacing ensures consistent
-                    vertical rhythm, while <code>ch</code> for inline spacing scales
-                    naturally with the font.
-                  </p>
-                </section>
+            <p>
+              Using <code>rem</code> for block spacing ensures consistent vertical rhythm, while
+              <code>ch</code> for inline spacing scales naturally with the font.
+            </p>
+          </section>
 
-                <section id="radii" >
-                  <h2>Border Radii</h2>
-                  <p>Consistent border radius tokens for rounded corners.</p>
+          <section id="radii">
+            <h2>Border Radii</h2>
+            <p>Consistent border radius tokens for rounded corners.</p>
 
-                  <div spacing-scale>
-                    <div spacing-item>
-                      <div><code>--hsx-radius-xs</code></div>
-                      <div
-                        spacing-bar
-                        style="width: 2rem; border-radius: var(--hsx-radius-xs)"
-                      >
-                      </div>
-                      <div>0.25rem (4px)</div>
-                    </div>
-                    <div spacing-item>
-                      <div><code>--hsx-radius-sm</code></div>
-                      <div
-                        spacing-bar
-                        style="width: 2rem; border-radius: var(--hsx-radius-sm)"
-                      >
-                      </div>
-                      <div>0.5rem (8px)</div>
-                    </div>
-                    <div spacing-item>
-                      <div><code>--hsx-radius-md</code></div>
-                      <div
-                        spacing-bar
-                        style="width: 2rem; border-radius: var(--hsx-radius-md)"
-                      >
-                      </div>
-                      <div>0.75rem (12px)</div>
-                    </div>
-                    <div spacing-item>
-                      <div><code>--hsx-radius-lg</code></div>
-                      <div
-                        spacing-bar
-                        style="width: 2rem; border-radius: var(--hsx-radius-lg)"
-                      >
-                      </div>
-                      <div>1rem (16px)</div>
-                    </div>
-                  </div>
-                </section>
+            <div spacing-scale>
+              <div spacing-item>
+                <div><code>--hsx-radius-xs</code></div>
+                <div
+                  spacing-bar
+                  style="width: 2rem; border-radius: var(--hsx-radius-xs)"
+                >
+                </div>
+                <div>0.25rem (4px)</div>
+              </div>
+              <div spacing-item>
+                <div><code>--hsx-radius-sm</code></div>
+                <div
+                  spacing-bar
+                  style="width: 2rem; border-radius: var(--hsx-radius-sm)"
+                >
+                </div>
+                <div>0.5rem (8px)</div>
+              </div>
+              <div spacing-item>
+                <div><code>--hsx-radius-md</code></div>
+                <div
+                  spacing-bar
+                  style="width: 2rem; border-radius: var(--hsx-radius-md)"
+                >
+                </div>
+                <div>0.75rem (12px)</div>
+              </div>
+              <div spacing-item>
+                <div><code>--hsx-radius-lg</code></div>
+                <div
+                  spacing-bar
+                  style="width: 2rem; border-radius: var(--hsx-radius-lg)"
+                >
+                </div>
+                <div>1rem (16px)</div>
+              </div>
+            </div>
+          </section>
 
-                <section id="shadows" >
-                  <h2>Shadows</h2>
-                  <p>
-                    Shadow tokens that adapt their intensity based on the current
-                    theme.
-                  </p>
+          <section id="shadows">
+            <h2>Shadows</h2>
+            <p>
+              Shadow tokens that adapt their intensity based on the current theme.
+            </p>
 
-                  <table props-table>
-                    <thead>
-                      <tr>
-                        <th>Property</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>--hsx-shadow-soft</td>
-                        <td>
-                          Soft, diffuse shadow for elevated elements (dialogs,
-                          cards)
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>--hsx-shadow-color</td>
-                        <td>Base shadow color with theme-appropriate opacity</td>
-                      </tr>
-                      <tr>
-                        <td>--hsx-shadow-opacity</td>
-                        <td>0.35 (dark) / 0.12 (light) - adapts to theme</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table props-table>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>--hsx-shadow-soft</td>
+                  <td>
+                    Soft, diffuse shadow for elevated elements (dialogs, cards)
+                  </td>
+                </tr>
+                <tr>
+                  <td>--hsx-shadow-color</td>
+                  <td>Base shadow color with theme-appropriate opacity</td>
+                </tr>
+                <tr>
+                  <td>--hsx-shadow-opacity</td>
+                  <td>0.35 (dark) / 0.12 (light) - adapts to theme</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="z-index" >
-                  <h2>Z-Index Layers</h2>
-                  <p>Predefined z-index values for layered UI elements.</p>
+          <section id="z-index">
+            <h2>Z-Index Layers</h2>
+            <p>Predefined z-index values for layered UI elements.</p>
 
-                  <table props-table>
-                    <thead>
-                      <tr>
-                        <th>Property</th>
-                        <th>Value</th>
-                        <th>Usage</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>--hsx-z-bottom-nav</td>
-                        <td>20</td>
-                        <td>Bottom navigation bar</td>
-                      </tr>
-                      <tr>
-                        <td>--hsx-z-trays</td>
-                        <td>30</td>
-                        <td>Pinned items, notifications trays</td>
-                      </tr>
-                      <tr>
-                        <td>--hsx-z-modal</td>
-                        <td>40</td>
-                        <td>Modal dialogs</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table props-table>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Value</th>
+                  <th>Usage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>--hsx-z-bottom-nav</td>
+                  <td>20</td>
+                  <td>Bottom navigation bar</td>
+                </tr>
+                <tr>
+                  <td>--hsx-z-trays</td>
+                  <td>30</td>
+                  <td>Pinned items, notifications trays</td>
+                </tr>
+                <tr>
+                  <td>--hsx-z-modal</td>
+                  <td>40</td>
+                  <td>Modal dialogs</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="usage" >
-                  <h2>Usage</h2>
+          <section id="usage">
+            <h2>Usage</h2>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>/* Use spacing tokens in your CSS */
     .my-component {
       padding: var(--hsx-space-md);
@@ -411,20 +406,20 @@
       padding-block: var(--hsx-space-xl);
       padding-inline: var(--hsx-space-md);
     }</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <nav pager>
-                  <a href="colors.html" >
-                    <span>Previous</span>
-                    <strong>Colors</strong>
-                  </a>
-                  <a href="../components/button.html" >
-                    <span>Next</span>
-                    <strong>Button</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="colors.html">
+              <span>Previous</span>
+              <strong>Colors</strong>
+            </a>
+            <a href="../components/button.html">
+              <span>Next</span>
+              <strong>Button</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

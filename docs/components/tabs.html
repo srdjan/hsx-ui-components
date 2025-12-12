@@ -155,70 +155,67 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="tabs.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Tabs</span>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="tabs.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Tabs</span>
+            </div>
+            <h1>Tabs <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              CSS-only tab navigation using radio buttons and the :has() selector.
+            </p>
+          </header>
+
+          <section id="demo">
+            <h2>Live Demo</h2>
+
+            <div panel>
+              <div stage>
+                <div tabs>
+                  <div tab-list role="tablist">
+                    <label tab="1">
+                      <input type="radio" name="demo-tabs" checked />
+                      Overview
+                    </label>
+                    <label tab="2">
+                      <input type="radio" name="demo-tabs" />
+                      Features
+                    </label>
+                    <label tab="3">
+                      <input type="radio" name="demo-tabs" />
+                      Pricing
+                    </label>
                   </div>
-                  <h1>Tabs <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    CSS-only tab navigation using radio buttons and the :has()
-                    selector.
-                  </p>
-                </header>
-
-                <section id="demo" >
-                  <h2>Live Demo</h2>
-
-                  <div panel>
-                    <div stage>
-                      <div tabs>
-                        <div tab-list role="tablist">
-                          <label tab="1">
-                            <input type="radio" name="demo-tabs" checked />
-                            Overview
-                          </label>
-                          <label tab="2">
-                            <input type="radio" name="demo-tabs" />
-                            Features
-                          </label>
-                          <label tab="3">
-                            <input type="radio" name="demo-tabs" />
-                            Pricing
-                          </label>
-                        </div>
-                        <div tab-panels>
-                          <div tab-panel="1" role="tabpanel">
-                            <p>
-                              Welcome to the overview tab. This content is shown
-                              when the first tab is selected.
-                            </p>
-                          </div>
-                          <div tab-panel="2" role="tabpanel">
-                            <p>
-                              Explore our features. This panel appears when the
-                              Features tab is active.
-                            </p>
-                          </div>
-                          <div tab-panel="3" role="tabpanel">
-                            <p>
-                              View pricing options. This is the content for the
-                              Pricing tab.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
+                  <div tab-panels>
+                    <div tab-panel="1" role="tabpanel">
+                      <p>
+                        Welcome to the overview tab. This content is shown when the first tab is
+                        selected.
+                      </p>
+                    </div>
+                    <div tab-panel="2" role="tabpanel">
+                      <p>
+                        Explore our features. This panel appears when the Features tab is active.
+                      </p>
+                    </div>
+                    <div tab-panel="3" role="tabpanel">
+                      <p>
+                        View pricing options. This is the content for the Pricing tab.
+                      </p>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;div tabs&gt;
       &lt;div tab-list role="tablist"&gt;
         &lt;label tab="1"&gt;
@@ -246,56 +243,55 @@
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="variations" >
-                  <h2>Variations</h2>
+          <section id="variations">
+            <h2>Variations</h2>
 
-                  <article panel>
-                    <h3>Boxed Tabs</h3>
-                    <p>
-                      Use <code>data-tabs="boxed"</code> for a segmented control
-                      style.
-                    </p>
+            <article panel>
+              <h3>Boxed Tabs</h3>
+              <p>
+                Use <code>data-tabs="boxed"</code> for a segmented control style.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <div tabs="boxed">
-                          <div tab-list role="tablist">
-                            <label tab="1">
-                              <input type="radio" name="boxed-tabs" checked />
-                              Day
-                            </label>
-                            <label tab="2">
-                              <input type="radio" name="boxed-tabs" />
-                              Week
-                            </label>
-                            <label tab="3">
-                              <input type="radio" name="boxed-tabs" />
-                              Month
-                            </label>
-                          </div>
-                          <div tab-panels>
-                            <div tab-panel="1" role="tabpanel">
-                              <p>Daily view selected.</p>
-                            </div>
-                            <div tab-panel="2" role="tabpanel">
-                              <p>Weekly view selected.</p>
-                            </div>
-                            <div tab-panel="3" role="tabpanel">
-                              <p>Monthly view selected.</p>
-                            </div>
-                          </div>
-                        </div>
+              <div panel>
+                <div stage>
+                  <div tabs="boxed">
+                    <div tab-list role="tablist">
+                      <label tab="1">
+                        <input type="radio" name="boxed-tabs" checked />
+                        Day
+                      </label>
+                      <label tab="2">
+                        <input type="radio" name="boxed-tabs" />
+                        Week
+                      </label>
+                      <label tab="3">
+                        <input type="radio" name="boxed-tabs" />
+                        Month
+                      </label>
+                    </div>
+                    <div tab-panels>
+                      <div tab-panel="1" role="tabpanel">
+                        <p>Daily view selected.</p>
+                      </div>
+                      <div tab-panel="2" role="tabpanel">
+                        <p>Weekly view selected.</p>
+                      </div>
+                      <div tab-panel="3" role="tabpanel">
+                        <p>Monthly view selected.</p>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div tabs="boxed"&gt;
       &lt;div tab-list role="tablist"&gt;
         &lt;label tab="1"&gt;
@@ -313,53 +309,52 @@
       &lt;/div&gt;
       ...
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Pill Tabs</h3>
-                    <p>
-                      Use <code>data-tabs="pills"</code> for rounded pill-style
-                      tabs.
-                    </p>
+            <article panel>
+              <h3>Pill Tabs</h3>
+              <p>
+                Use <code>data-tabs="pills"</code> for rounded pill-style tabs.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <div tabs="pills">
-                          <div tab-list role="tablist">
-                            <label tab="1">
-                              <input type="radio" name="pills-tabs" checked />
-                              All
-                            </label>
-                            <label tab="2">
-                              <input type="radio" name="pills-tabs" />
-                              Active
-                            </label>
-                            <label tab="3">
-                              <input type="radio" name="pills-tabs" />
-                              Completed
-                            </label>
-                          </div>
-                          <div tab-panels>
-                            <div tab-panel="1" role="tabpanel">
-                              <p>Showing all items.</p>
-                            </div>
-                            <div tab-panel="2" role="tabpanel">
-                              <p>Showing active items only.</p>
-                            </div>
-                            <div tab-panel="3" role="tabpanel">
-                              <p>Showing completed items only.</p>
-                            </div>
-                          </div>
-                        </div>
+              <div panel>
+                <div stage>
+                  <div tabs="pills">
+                    <div tab-list role="tablist">
+                      <label tab="1">
+                        <input type="radio" name="pills-tabs" checked />
+                        All
+                      </label>
+                      <label tab="2">
+                        <input type="radio" name="pills-tabs" />
+                        Active
+                      </label>
+                      <label tab="3">
+                        <input type="radio" name="pills-tabs" />
+                        Completed
+                      </label>
+                    </div>
+                    <div tab-panels>
+                      <div tab-panel="1" role="tabpanel">
+                        <p>Showing all items.</p>
+                      </div>
+                      <div tab-panel="2" role="tabpanel">
+                        <p>Showing active items only.</p>
+                      </div>
+                      <div tab-panel="3" role="tabpanel">
+                        <p>Showing completed items only.</p>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div tabs="pills"&gt;
       &lt;div tab-list role="tablist"&gt;
         &lt;label tab="1"&gt;
@@ -370,53 +365,52 @@
       &lt;/div&gt;
       ...
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Vertical Tabs</h3>
-                    <p>
-                      Use <code>data-tabs="vertical"</code> for side navigation
-                      style.
-                    </p>
+            <article panel>
+              <h3>Vertical Tabs</h3>
+              <p>
+                Use <code>data-tabs="vertical"</code> for side navigation style.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <div tabs="vertical">
-                          <div tab-list role="tablist">
-                            <label tab="1">
-                              <input type="radio" name="vertical-tabs" checked />
-                              Profile
-                            </label>
-                            <label tab="2">
-                              <input type="radio" name="vertical-tabs" />
-                              Settings
-                            </label>
-                            <label tab="3">
-                              <input type="radio" name="vertical-tabs" />
-                              Notifications
-                            </label>
-                          </div>
-                          <div tab-panels>
-                            <div tab-panel="1" role="tabpanel">
-                              <p>Edit your profile information here.</p>
-                            </div>
-                            <div tab-panel="2" role="tabpanel">
-                              <p>Configure your application settings.</p>
-                            </div>
-                            <div tab-panel="3" role="tabpanel">
-                              <p>Manage your notification preferences.</p>
-                            </div>
-                          </div>
-                        </div>
+              <div panel>
+                <div stage>
+                  <div tabs="vertical">
+                    <div tab-list role="tablist">
+                      <label tab="1">
+                        <input type="radio" name="vertical-tabs" checked />
+                        Profile
+                      </label>
+                      <label tab="2">
+                        <input type="radio" name="vertical-tabs" />
+                        Settings
+                      </label>
+                      <label tab="3">
+                        <input type="radio" name="vertical-tabs" />
+                        Notifications
+                      </label>
+                    </div>
+                    <div tab-panels>
+                      <div tab-panel="1" role="tabpanel">
+                        <p>Edit your profile information here.</p>
+                      </div>
+                      <div tab-panel="2" role="tabpanel">
+                        <p>Configure your application settings.</p>
+                      </div>
+                      <div tab-panel="3" role="tabpanel">
+                        <p>Manage your notification preferences.</p>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div tabs="vertical"&gt;
       &lt;div tab-list role="tablist"&gt;
         &lt;label tab="1"&gt;
@@ -431,287 +425,280 @@
       &lt;/div&gt;
       ...
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Full Width Tabs</h3>
-                    <p>
-                      Use <code>data-tab-list="full"</code> to stretch tabs across
-                      the container.
-                    </p>
+            <article panel>
+              <h3>Full Width Tabs</h3>
+              <p>
+                Use <code>data-tab-list="full"</code> to stretch tabs across the container.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <div tabs>
-                          <div tab-list="full" role="tablist">
-                            <label tab="1">
-                              <input type="radio" name="full-tabs" checked />
-                              Tab One
-                            </label>
-                            <label tab="2">
-                              <input type="radio" name="full-tabs" />
-                              Tab Two
-                            </label>
-                            <label tab="3">
-                              <input type="radio" name="full-tabs" />
-                              Tab Three
-                            </label>
-                          </div>
-                          <div tab-panels>
-                            <div tab-panel="1" role="tabpanel">
-                              <p>First tab panel content.</p>
-                            </div>
-                            <div tab-panel="2" role="tabpanel">
-                              <p>Second tab panel content.</p>
-                            </div>
-                            <div tab-panel="3" role="tabpanel">
-                              <p>Third tab panel content.</p>
-                            </div>
-                          </div>
-                        </div>
+              <div panel>
+                <div stage>
+                  <div tabs>
+                    <div tab-list="full" role="tablist">
+                      <label tab="1">
+                        <input type="radio" name="full-tabs" checked />
+                        Tab One
+                      </label>
+                      <label tab="2">
+                        <input type="radio" name="full-tabs" />
+                        Tab Two
+                      </label>
+                      <label tab="3">
+                        <input type="radio" name="full-tabs" />
+                        Tab Three
+                      </label>
+                    </div>
+                    <div tab-panels>
+                      <div tab-panel="1" role="tabpanel">
+                        <p>First tab panel content.</p>
+                      </div>
+                      <div tab-panel="2" role="tabpanel">
+                        <p>Second tab panel content.</p>
+                      </div>
+                      <div tab-panel="3" role="tabpanel">
+                        <p>Third tab panel content.</p>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div tabs&gt;
       &lt;div tab-list="full" role="tablist"&gt;
         ...
       &lt;/div&gt;
       ...
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>With Icons and Badges</h3>
-                    <p>
-                      Add icons using <code>data-icon</code> and counts using <code
-                      >data-badge</code>.
-                    </p>
+            <article panel>
+              <h3>With Icons and Badges</h3>
+              <p>
+                Add icons using <code>data-icon</code> and counts using <code>data-badge</code>.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <div tabs>
-                          <div tab-list role="tablist">
-                            <label tab="1">
-                              <input type="radio" name="icon-tabs" checked />
-                              <span icon aria-hidden="true">&#128172;</span>
-                              Messages
-                              <span badge>5</span>
-                            </label>
-                            <label tab="2">
-                              <input type="radio" name="icon-tabs" />
-                              <span icon aria-hidden="true">&#128276;</span>
-                              Alerts
-                              <span badge>12</span>
-                            </label>
-                            <label tab="3">
-                              <input type="radio" name="icon-tabs" />
-                              <span icon aria-hidden="true"
-                              >&#9881;&#65039;</span>
-                              Settings
-                            </label>
-                          </div>
-                          <div tab-panels>
-                            <div tab-panel="1" role="tabpanel">
-                              <p>You have 5 unread messages.</p>
-                            </div>
-                            <div tab-panel="2" role="tabpanel">
-                              <p>12 alerts require your attention.</p>
-                            </div>
-                            <div tab-panel="3" role="tabpanel">
-                              <p>Configure your settings here.</p>
-                            </div>
-                          </div>
-                        </div>
+              <div panel>
+                <div stage>
+                  <div tabs>
+                    <div tab-list role="tablist">
+                      <label tab="1">
+                        <input type="radio" name="icon-tabs" checked />
+                        <span icon aria-hidden="true">&#128172;</span>
+                        Messages
+                        <span badge>5</span>
+                      </label>
+                      <label tab="2">
+                        <input type="radio" name="icon-tabs" />
+                        <span icon aria-hidden="true">&#128276;</span>
+                        Alerts
+                        <span badge>12</span>
+                      </label>
+                      <label tab="3">
+                        <input type="radio" name="icon-tabs" />
+                        <span icon aria-hidden="true">&#9881;&#65039;</span>
+                        Settings
+                      </label>
+                    </div>
+                    <div tab-panels>
+                      <div tab-panel="1" role="tabpanel">
+                        <p>You have 5 unread messages.</p>
+                      </div>
+                      <div tab-panel="2" role="tabpanel">
+                        <p>12 alerts require your attention.</p>
+                      </div>
+                      <div tab-panel="3" role="tabpanel">
+                        <p>Configure your settings here.</p>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;label tab="1"&gt;
       &lt;input type="radio" name="tabs" checked /&gt;
       &lt;span icon aria-hidden="true"&gt;&amp;#128172;&lt;/span&gt;
       Messages
       &lt;span badge&gt;5&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Disabled Tab</h3>
-                    <p>
-                      Add <code>disabled</code> to the radio input to disable a tab.
-                    </p>
+            <article panel>
+              <h3>Disabled Tab</h3>
+              <p>
+                Add <code>disabled</code> to the radio input to disable a tab.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <div tabs>
-                          <div tab-list role="tablist">
-                            <label tab="1">
-                              <input type="radio" name="disabled-tabs" checked />
-                              Available
-                            </label>
-                            <label tab="2">
-                              <input type="radio" name="disabled-tabs" disabled />
-                              Coming Soon
-                            </label>
-                            <label tab="3">
-                              <input type="radio" name="disabled-tabs" />
-                              Beta
-                            </label>
-                          </div>
-                          <div tab-panels>
-                            <div tab-panel="1" role="tabpanel">
-                              <p>This feature is available now.</p>
-                            </div>
-                            <div tab-panel="2" role="tabpanel">
-                              <p>This tab is disabled.</p>
-                            </div>
-                            <div tab-panel="3" role="tabpanel">
-                              <p>Beta features content.</p>
-                            </div>
-                          </div>
-                        </div>
+              <div panel>
+                <div stage>
+                  <div tabs>
+                    <div tab-list role="tablist">
+                      <label tab="1">
+                        <input type="radio" name="disabled-tabs" checked />
+                        Available
+                      </label>
+                      <label tab="2">
+                        <input type="radio" name="disabled-tabs" disabled />
+                        Coming Soon
+                      </label>
+                      <label tab="3">
+                        <input type="radio" name="disabled-tabs" />
+                        Beta
+                      </label>
+                    </div>
+                    <div tab-panels>
+                      <div tab-panel="1" role="tabpanel">
+                        <p>This feature is available now.</p>
+                      </div>
+                      <div tab-panel="2" role="tabpanel">
+                        <p>This tab is disabled.</p>
+                      </div>
+                      <div tab-panel="3" role="tabpanel">
+                        <p>Beta features content.</p>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;label tab="2"&gt;
       &lt;input type="radio" name="tabs" disabled /&gt;
       Coming Soon
     &lt;/label&gt;</code></pre>
-                    </details>
-                  </article>
-                </section>
+              </details>
+            </article>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Data Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-tabs</td>
-                        <td>Container</td>
-                        <td>
-                          Required. Values: (none), "boxed", "pills", "vertical".
-                        </td>
-                      </tr>
-                      <tr>
-                        <td required>data-tab-list</td>
-                        <td>Div</td>
-                        <td>
-                          Required. Container for tab buttons. Values: (none), "sm",
-                          "lg", "full".
-                        </td>
-                      </tr>
-                      <tr>
-                        <td required>data-tab</td>
-                        <td>Label</td>
-                        <td>
-                          Required. Value must match corresponding panel (1-6).
-                        </td>
-                      </tr>
-                      <tr>
-                        <td required>data-tab-panels</td>
-                        <td>Div</td>
-                        <td>Required. Container for tab panel content.</td>
-                      </tr>
-                      <tr>
-                        <td required>data-tab-panel</td>
-                        <td>Div</td>
-                        <td>Required. Value must match corresponding tab (1-6).</td>
-                      </tr>
-                      <tr>
-                        <td>data-icon</td>
-                        <td>Span</td>
-                        <td>Icon element inside a tab.</td>
-                      </tr>
-                      <tr>
-                        <td>data-badge</td>
-                        <td>Span</td>
-                        <td>Badge/count element inside a tab.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Data Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-tabs</td>
+                  <td>Container</td>
+                  <td>
+                    Required. Values: (none), "boxed", "pills", "vertical".
+                  </td>
+                </tr>
+                <tr>
+                  <td required>data-tab-list</td>
+                  <td>Div</td>
+                  <td>
+                    Required. Container for tab buttons. Values: (none), "sm", "lg", "full".
+                  </td>
+                </tr>
+                <tr>
+                  <td required>data-tab</td>
+                  <td>Label</td>
+                  <td>
+                    Required. Value must match corresponding panel (1-6).
+                  </td>
+                </tr>
+                <tr>
+                  <td required>data-tab-panels</td>
+                  <td>Div</td>
+                  <td>Required. Container for tab panel content.</td>
+                </tr>
+                <tr>
+                  <td required>data-tab-panel</td>
+                  <td>Div</td>
+                  <td>Required. Value must match corresponding tab (1-6).</td>
+                </tr>
+                <tr>
+                  <td>data-icon</td>
+                  <td>Span</td>
+                  <td>Icon element inside a tab.</td>
+                </tr>
+                <tr>
+                  <td>data-badge</td>
+                  <td>Span</td>
+                  <td>Badge/count element inside a tab.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="how-it-works" >
-                  <h2>How It Works</h2>
-                  <p>
-                    This component uses CSS-only tab switching with radio buttons
-                    and the
-                    <code>:has()</code> selector. Each tab contains a radio input,
-                    and when checked, the corresponding panel is shown using sibling
-                    selectors.
-                  </p>
-                  <ul>
-                    <li>
-                      Radio inputs with the same <code>name</code> ensure only one
-                      tab is active
-                    </li>
-                    <li>
-                      The <code>:has()</code> selector detects which tab is checked
-                    </li>
-                    <li>
-                      Panels are shown/hidden with <code>display: block/none</code>
-                    </li>
-                    <li>No JavaScript required for basic functionality</li>
-                  </ul>
-                  <p>
-                    <strong>Note:</strong> This component supports up to 6 tabs by
-                    default. For more tabs, add additional CSS selectors.
-                  </p>
-                </section>
+          <section id="how-it-works">
+            <h2>How It Works</h2>
+            <p>
+              This component uses CSS-only tab switching with radio buttons and the
+              <code>:has()</code> selector. Each tab contains a radio input, and when checked, the
+              corresponding panel is shown using sibling selectors.
+            </p>
+            <ul>
+              <li>
+                Radio inputs with the same <code>name</code> ensure only one tab is active
+              </li>
+              <li>
+                The <code>:has()</code> selector detects which tab is checked
+              </li>
+              <li>
+                Panels are shown/hidden with <code>display: block/none</code>
+              </li>
+              <li>No JavaScript required for basic functionality</li>
+            </ul>
+            <p>
+              <strong>Note:</strong> This component supports up to 6 tabs by default. For more tabs,
+              add additional CSS selectors.
+            </p>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>Uses native radio inputs for keyboard navigation</li>
-                    <li>
-                      Add <code>role="tablist"</code> to the tab list container
-                    </li>
-                    <li>Add <code>role="tabpanel"</code> to each panel</li>
-                    <li>Tab/Shift+Tab navigates between tabs</li>
-                    <li>Focus states are clearly visible</li>
-                    <li>
-                      Consider adding <code>aria-selected</code> via JavaScript for
-                      better screen reader support
-                    </li>
-                  </ul>
-                </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>Uses native radio inputs for keyboard navigation</li>
+              <li>
+                Add <code>role="tablist"</code> to the tab list container
+              </li>
+              <li>Add <code>role="tabpanel"</code> to each panel</li>
+              <li>Tab/Shift+Tab navigates between tabs</li>
+              <li>Focus states are clearly visible</li>
+              <li>
+                Consider adding <code>aria-selected</code> via JavaScript for better screen reader
+                support
+              </li>
+            </ul>
+          </section>
 
-                <nav pager>
-                  <a href="spinner.html" >
-                    <span>Previous</span>
-                    <strong>Spinner</strong>
-                  </a>
-                  <a href="breadcrumb.html" >
-                    <span>Next</span>
-                    <strong>Breadcrumb</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="spinner.html">
+              <span>Previous</span>
+              <strong>Spinner</strong>
+            </a>
+            <a href="breadcrumb.html">
+              <span>Next</span>
+              <strong>Breadcrumb</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

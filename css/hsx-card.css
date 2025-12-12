@@ -161,7 +161,8 @@
   }
 
   [board]:has(input[name="selected-card"]:checked)
-  label:has(input[name="selected-card"]:checked) [card] {
+    label:has(input[name="selected-card"]:checked)
+    [card] {
     opacity: 1;
   }
 
@@ -188,8 +189,16 @@
     border-radius: inherit;
     pointer-events: none;
     background:
-      radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--golden-color) 26%, transparent), transparent 60%),
-      radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--golden-color) 20%, transparent), transparent 70%);
+      radial-gradient(
+        circle at 0% 0%,
+        color-mix(in srgb, var(--golden-color) 26%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+      circle at 100% 100%,
+      color-mix(in srgb, var(--golden-color) 20%, transparent),
+      transparent 70%
+    );
     opacity: 0.45;
     mix-blend-mode: screen;
   }
@@ -209,7 +218,6 @@
     font-weight: 600;
   }
 }
-
 
 /* Card assignee pill --------------------------------------------------- */
 @layer components {

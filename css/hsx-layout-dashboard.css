@@ -152,9 +152,7 @@
   /* ===== Elevated Item Variant ===== */
   [dashboard-item="elevated"] {
     border: none;
-    box-shadow:
-      0 1px 3px oklch(0% 0 0 / 0.1),
-      0 1px 2px oklch(0% 0 0 / 0.06);
+    box-shadow: 0 1px 3px oklch(0% 0 0 / 0.1), 0 1px 2px oklch(0% 0 0 / 0.06);
   }
 
   /* ===== Stat Card Variant ===== */

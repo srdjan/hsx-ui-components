@@ -155,55 +155,54 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="input.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Input</span>
-                  </div>
-                  <h1>Input <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Text input fields with labels, validation states, and helper
-                    text.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="input.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Input</span>
+            </div>
+            <h1>Input <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Text input fields with labels, validation states, and helper text.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div
-                      stage
-                      style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px"
-                    >
-                      <div input>
-                        <label for="demo-email">Email address</label>
-                        <input
-                          type="email"
-                          id="demo-email"
-                          placeholder="you@example.com"
-                        />
-                      </div>
+            <div panel>
+              <div
+                stage
+                style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px"
+              >
+                <div input>
+                  <label for="demo-email">Email address</label>
+                  <input
+                    type="email"
+                    id="demo-email"
+                    placeholder="you@example.com"
+                  />
+                </div>
 
-                      <div input>
-                        <label for="demo-password">Password</label>
-                        <input
-                          type="password"
-                          id="demo-password"
-                          placeholder="Enter password"
-                        />
-                        <span input-hint>Must be at least 8 characters</span>
-                      </div>
-                    </div>
-                  </div>
+                <div input>
+                  <label for="demo-password">Password</label>
+                  <input
+                    type="password"
+                    id="demo-password"
+                    placeholder="Enter password"
+                  />
+                  <span input-hint>Must be at least 8 characters</span>
+                </div>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;div input&gt;
       &lt;label for="email"&gt;Email address&lt;/label&gt;
       &lt;input type="email" id="email" placeholder="you@example.com" /&gt;
@@ -214,155 +213,153 @@
       &lt;input type="password" id="password" placeholder="Enter password" /&gt;
       &lt;span input-hint&gt;Must be at least 8 characters&lt;/span&gt;
     &lt;/div&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="variations" >
-                  <h2>Variations</h2>
+          <section id="variations">
+            <h2>Variations</h2>
 
-                  <article panel>
-                    <h3>Invalid State</h3>
-                    <p>
-                      Add <code>data-invalid</code> to show validation errors.
-                      Include an error message with <code>data-input-error</code>.
-                    </p>
+            <article panel>
+              <h3>Invalid State</h3>
+              <p>
+                Add <code>data-invalid</code> to show validation errors. Include an error message
+                with <code>data-input-error</code>.
+              </p>
 
-                    <div panel>
-                      <div stage style="max-width: 320px">
-                        <div input invalid>
-                          <label for="invalid-email">Email address</label>
-                          <input
-                            type="email"
-                            id="invalid-email"
-                            value="invalid-email"
-                            aria-describedby="email-error"
-                          />
-                          <span input-error id="email-error"
-                          >Please enter a valid email address</span>
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage style="max-width: 320px">
+                  <div input invalid>
+                    <label for="invalid-email">Email address</label>
+                    <input
+                      type="email"
+                      id="invalid-email"
+                      value="invalid-email"
+                      aria-describedby="email-error"
+                    />
+                    <span input-error id="email-error">Please enter a valid email address</span>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div input invalid&gt;
       &lt;label for="email"&gt;Email address&lt;/label&gt;
       &lt;input type="email" id="email" value="invalid-email" aria-describedby="email-error" /&gt;
       &lt;span input-error id="email-error"&gt;Please enter a valid email address&lt;/span&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Valid State</h3>
-                    <p>
-                      Add <code>data-valid</code> to indicate successful validation
-                      with a green border.
-                    </p>
+            <article panel>
+              <h3>Valid State</h3>
+              <p>
+                Add <code>data-valid</code> to indicate successful validation with a green border.
+              </p>
 
-                    <div panel>
-                      <div stage style="max-width: 320px">
-                        <div input valid>
-                          <label for="valid-email">Email address</label>
-                          <input
-                            type="email"
-                            id="valid-email"
-                            value="user@example.com"
-                          />
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage style="max-width: 320px">
+                  <div input valid>
+                    <label for="valid-email">Email address</label>
+                    <input
+                      type="email"
+                      id="valid-email"
+                      value="user@example.com"
+                    />
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div input valid&gt;
       &lt;label for="email"&gt;Email address&lt;/label&gt;
       &lt;input type="email" id="email" value="user@example.com" /&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Disabled State</h3>
-                    <p>
-                      Add <code>data-disabled</code> along with the native <code
-                      >disabled</code> attribute on the input.
-                    </p>
+            <article panel>
+              <h3>Disabled State</h3>
+              <p>
+                Add <code>data-disabled</code> along with the native <code>disabled</code> attribute
+                on the input.
+              </p>
 
-                    <div panel>
-                      <div stage style="max-width: 320px">
-                        <div input disabled>
-                          <label for="disabled-input">Username</label>
-                          <input
-                            type="text"
-                            id="disabled-input"
-                            value="johndoe"
-                            disabled
-                          />
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage style="max-width: 320px">
+                  <div input disabled>
+                    <label for="disabled-input">Username</label>
+                    <input
+                      type="text"
+                      id="disabled-input"
+                      value="johndoe"
+                      disabled
+                    />
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div input disabled&gt;
       &lt;label for="username"&gt;Username&lt;/label&gt;
       &lt;input type="text" id="username" value="johndoe" disabled /&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Different Input Types</h3>
-                    <p>
-                      Works with any HTML input type: text, email, password, number,
-                      tel, url, search, date, etc.
-                    </p>
+            <article panel>
+              <h3>Different Input Types</h3>
+              <p>
+                Works with any HTML input type: text, email, password, number, tel, url, search,
+                date, etc.
+              </p>
 
-                    <div panel>
-                      <div
-                        stage
-                        style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px"
-                      >
-                        <div input>
-                          <label for="search-input">Search</label>
-                          <input
-                            type="search"
-                            id="search-input"
-                            placeholder="Search..."
-                          />
-                        </div>
-                        <div input>
-                          <label for="number-input">Quantity</label>
-                          <input
-                            type="number"
-                            id="number-input"
-                            min="1"
-                            max="100"
-                            value="1"
-                          />
-                        </div>
-                        <div input>
-                          <label for="date-input">Date</label>
-                          <input type="date" id="date-input" />
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div
+                  stage
+                  style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px"
+                >
+                  <div input>
+                    <label for="search-input">Search</label>
+                    <input
+                      type="search"
+                      id="search-input"
+                      placeholder="Search..."
+                    />
+                  </div>
+                  <div input>
+                    <label for="number-input">Quantity</label>
+                    <input
+                      type="number"
+                      id="number-input"
+                      min="1"
+                      max="100"
+                      value="1"
+                    />
+                  </div>
+                  <div input>
+                    <label for="date-input">Date</label>
+                    <input type="date" id="date-input" />
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div input&gt;
       &lt;label for="search"&gt;Search&lt;/label&gt;
       &lt;input type="search" id="search" placeholder="Search..." /&gt;
@@ -377,126 +374,122 @@
       &lt;label for="date"&gt;Date&lt;/label&gt;
       &lt;input type="date" id="date" /&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
-                </section>
+              </details>
+            </article>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Data Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-input</td>
-                        <td>Container</td>
-                        <td>
-                          Required. Marks the container as an input field group.
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>data-invalid</td>
-                        <td>Container</td>
-                        <td>Shows invalid/error state with red border.</td>
-                      </tr>
-                      <tr>
-                        <td>data-valid</td>
-                        <td>Container</td>
-                        <td>Shows valid/success state with green border.</td>
-                      </tr>
-                      <tr>
-                        <td>data-disabled</td>
-                        <td>Container</td>
-                        <td>
-                          Applies disabled styling. Also add <code>disabled</code>
-                          to the input.
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>data-input-error</td>
-                        <td>Span</td>
-                        <td>Error message element. Displayed below the input.</td>
-                      </tr>
-                      <tr>
-                        <td>data-input-hint</td>
-                        <td>Span</td>
-                        <td>
-                          Helper text element. Displayed below the input in muted
-                          style.
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Data Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-input</td>
+                  <td>Container</td>
+                  <td>
+                    Required. Marks the container as an input field group.
+                  </td>
+                </tr>
+                <tr>
+                  <td>data-invalid</td>
+                  <td>Container</td>
+                  <td>Shows invalid/error state with red border.</td>
+                </tr>
+                <tr>
+                  <td>data-valid</td>
+                  <td>Container</td>
+                  <td>Shows valid/success state with green border.</td>
+                </tr>
+                <tr>
+                  <td>data-disabled</td>
+                  <td>Container</td>
+                  <td>
+                    Applies disabled styling. Also add <code>disabled</code>
+                    to the input.
+                  </td>
+                </tr>
+                <tr>
+                  <td>data-input-error</td>
+                  <td>Span</td>
+                  <td>Error message element. Displayed below the input.</td>
+                </tr>
+                <tr>
+                  <td>data-input-hint</td>
+                  <td>Span</td>
+                  <td>
+                    Helper text element. Displayed below the input in muted style.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="responsive" >
-                  <h2>Responsive Behavior</h2>
-                  <p>
-                    Inputs are mobile-first with <strong>44px minimum
-                      height</strong> for touch targets. On larger screens (600px+),
-                    inputs become more compact.
-                  </p>
+          <section id="responsive">
+            <h2>Responsive Behavior</h2>
+            <p>
+              Inputs are mobile-first with <strong>44px minimum height</strong> for touch targets.
+              On larger screens (600px+), inputs become more compact.
+            </p>
 
-                  <table props-table>
-                    <thead>
-                      <tr>
-                        <th>Breakpoint</th>
-                        <th>Min Height</th>
-                        <th>Padding</th>
-                        <th>Font Size</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Mobile (default)</td>
-                        <td>2.75rem (44px)</td>
-                        <td>0.625rem 0.875rem</td>
-                        <td>1rem</td>
-                      </tr>
-                      <tr>
-                        <td>Desktop (600px+)</td>
-                        <td>2.25rem (36px)</td>
-                        <td>0.5rem 0.75rem</td>
-                        <td>0.9rem</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table props-table>
+              <thead>
+                <tr>
+                  <th>Breakpoint</th>
+                  <th>Min Height</th>
+                  <th>Padding</th>
+                  <th>Font Size</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Mobile (default)</td>
+                  <td>2.75rem (44px)</td>
+                  <td>0.625rem 0.875rem</td>
+                  <td>1rem</td>
+                </tr>
+                <tr>
+                  <td>Desktop (600px+)</td>
+                  <td>2.25rem (36px)</td>
+                  <td>0.5rem 0.75rem</td>
+                  <td>0.9rem</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>
-                      Always associate <code>&lt;label&gt;</code> with input using
-                      <code>for</code> and <code>id</code> attributes
-                    </li>
-                    <li>
-                      Error messages should be linked via <code
-                      >aria-describedby</code>
-                    </li>
-                    <li>Focus states are clearly visible with a colored ring</li>
-                    <li>
-                      Disabled inputs use the native <code>disabled</code> attribute
-                      for screen reader compatibility
-                    </li>
-                    <li>
-                      Color is not the only indicator - error messages provide text
-                      context
-                    </li>
-                  </ul>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>
+                Always associate <code>&lt;label&gt;</code> with input using
+                <code>for</code> and <code>id</code> attributes
+              </li>
+              <li>
+                Error messages should be linked via <code>aria-describedby</code>
+              </li>
+              <li>Focus states are clearly visible with a colored ring</li>
+              <li>
+                Disabled inputs use the native <code>disabled</code> attribute for screen reader
+                compatibility
+              </li>
+              <li>
+                Color is not the only indicator - error messages provide text context
+              </li>
+            </ul>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;!-- Good: Label properly associated --&gt;
     &lt;div input&gt;
       &lt;label for="email"&gt;Email&lt;/label&gt;
@@ -515,20 +508,20 @@
       &lt;label&gt;Email&lt;/label&gt;
       &lt;input type="email" /&gt;
     &lt;/div&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <nav pager>
-                  <a href="button.html" >
-                    <span>Previous</span>
-                    <strong>Button</strong>
-                  </a>
-                  <a href="textarea.html" >
-                    <span>Next</span>
-                    <strong>Textarea</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="button.html">
+              <span>Previous</span>
+              <strong>Button</strong>
+            </a>
+            <a href="textarea.html">
+              <span>Next</span>
+              <strong>Textarea</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

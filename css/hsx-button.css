@@ -18,10 +18,7 @@
     justify-content: center;
     gap: 0.5ch;
     -webkit-tap-highlight-color: transparent;
-    transition:
-      background 100ms ease,
-      border-color 100ms ease,
-      transform 100ms ease;
+    transition: background 100ms ease, border-color 100ms ease, transform 100ms ease;
   }
 
   .btn:active {

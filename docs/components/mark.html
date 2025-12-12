@@ -155,42 +155,41 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="button.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Mark</span>
-                  </div>
-                  <h1>Mark <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Text highlighting using the semantic <code>&lt;mark&gt;</code>
-                    element with color variants.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="button.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Mark</span>
+            </div>
+            <h1>Mark <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Text highlighting using the semantic <code>&lt;mark&gt;</code>
+              element with color variants.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div stage>
-                      <p style="font-size: 1.1rem; line-height: 1.6">
-                        This is a paragraph with <mark class="mark"
-                        >highlighted text</mark> using the default style. You can
-                        also use <mark class="mark mark--negative"
-                        >negative highlighting</mark> for warnings or <mark
-                          class="mark mark--positive"
-                        >positive highlighting</mark> for success states.
-                      </p>
-                    </div>
-                  </div>
+            <div panel>
+              <div stage>
+                <p style="font-size: 1.1rem; line-height: 1.6">
+                  This is a paragraph with <mark class="mark">highlighted text</mark> using the
+                  default style. You can also use <mark class="mark mark--negative"
+                  >negative highlighting</mark> for warnings or <mark
+                    class="mark mark--positive"
+                  >positive highlighting</mark> for success states.
+                </p>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;!-- Default (primary/link color) --&gt;
     &lt;mark class="mark"&gt;highlighted text&lt;/mark&gt;
 
@@ -199,145 +198,141 @@
 
     &lt;!-- Positive (success) --&gt;
     &lt;mark class="mark mark--positive"&gt;success text&lt;/mark&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="variations" >
-                  <h2>Variations</h2>
+          <section id="variations">
+            <h2>Variations</h2>
 
-                  <article panel>
-                    <h3>Default Mark</h3>
-                    <p>Uses the primary link color for general highlighting.</p>
+            <article panel>
+              <h3>Default Mark</h3>
+              <p>Uses the primary link color for general highlighting.</p>
 
-                    <div panel>
-                      <div stage center>
-                        <span style="font-size: 1.2rem">
-                          <mark class="mark">Important keyword</mark>
-                        </span>
-                      </div>
-                    </div>
-                  </article>
+              <div panel>
+                <div stage center>
+                  <span style="font-size: 1.2rem">
+                    <mark class="mark">Important keyword</mark>
+                  </span>
+                </div>
+              </div>
+            </article>
 
-                  <article panel>
-                    <h3>Negative Mark</h3>
-                    <p>
-                      Uses the negative/error color for warnings, errors, or
-                      destructive content.
-                    </p>
+            <article panel>
+              <h3>Negative Mark</h3>
+              <p>
+                Uses the negative/error color for warnings, errors, or destructive content.
+              </p>
 
-                    <div panel>
-                      <div stage center>
-                        <span style="font-size: 1.2rem">
-                          <mark class="mark mark--negative">Overdue</mark>
-                        </span>
-                      </div>
-                    </div>
-                  </article>
+              <div panel>
+                <div stage center>
+                  <span style="font-size: 1.2rem">
+                    <mark class="mark mark--negative">Overdue</mark>
+                  </span>
+                </div>
+              </div>
+            </article>
 
-                  <article panel>
-                    <h3>Positive Mark</h3>
-                    <p>
-                      Uses the positive/success color for confirmations or positive
-                      outcomes.
-                    </p>
+            <article panel>
+              <h3>Positive Mark</h3>
+              <p>
+                Uses the positive/success color for confirmations or positive outcomes.
+              </p>
 
-                    <div panel>
-                      <div stage center>
-                        <span style="font-size: 1.2rem">
-                          <mark class="mark mark--positive">Completed</mark>
-                        </span>
-                      </div>
-                    </div>
-                  </article>
+              <div panel>
+                <div stage center>
+                  <span style="font-size: 1.2rem">
+                    <mark class="mark mark--positive">Completed</mark>
+                  </span>
+                </div>
+              </div>
+            </article>
 
-                  <article panel>
-                    <h3>In Context</h3>
-                    <p>Marks work well within card titles and other content.</p>
+            <article panel>
+              <h3>In Context</h3>
+              <p>Marks work well within card titles and other content.</p>
 
-                    <div panel>
-                      <div stage>
-                        <h3 style="font-size: 1rem; margin: 0">
-                          Auto-close cards with <mark
-                            class="mark mark--negative"
-                          >no activity</mark> after 30 days
-                        </h3>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <h3 style="font-size: 1rem; margin: 0">
+                    Auto-close cards with <mark
+                      class="mark mark--negative"
+                    >no activity</mark> after 30 days
+                  </h3>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;h3&gt;
       Auto-close cards with
       &lt;mark class="mark mark--negative"&gt;no activity&lt;/mark&gt;
       after 30 days
     &lt;/h3&gt;</code></pre>
-                    </details>
-                  </article>
-                </section>
+              </details>
+            </article>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Class</th>
-                        <th>Color</th>
-                        <th>Usage</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>mark</td>
-                        <td>--hsx-color-link</td>
-                        <td>Default highlighting, general emphasis</td>
-                      </tr>
-                      <tr>
-                        <td>mark--negative</td>
-                        <td>--hsx-color-negative</td>
-                        <td>Warnings, errors, overdue items</td>
-                      </tr>
-                      <tr>
-                        <td>mark--positive</td>
-                        <td>--hsx-color-positive</td>
-                        <td>Success states, completions</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Color</th>
+                  <th>Usage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>mark</td>
+                  <td>--hsx-color-link</td>
+                  <td>Default highlighting, general emphasis</td>
+                </tr>
+                <tr>
+                  <td>mark--negative</td>
+                  <td>--hsx-color-negative</td>
+                  <td>Warnings, errors, overdue items</td>
+                </tr>
+                <tr>
+                  <td>mark--positive</td>
+                  <td>--hsx-color-positive</td>
+                  <td>Success states, completions</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>
-                      Always use the semantic <code>&lt;mark&gt;</code> element, not
-                      <code>&lt;span&gt;</code>
-                    </li>
-                    <li>
-                      Screen readers announce <code>&lt;mark&gt;</code> content as
-                      highlighted
-                    </li>
-                    <li>
-                      Color alone shouldn't convey meaning - the text content should
-                      be clear
-                    </li>
-                  </ul>
-                </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>
+                Always use the semantic <code>&lt;mark&gt;</code> element, not
+                <code>&lt;span&gt;</code>
+              </li>
+              <li>
+                Screen readers announce <code>&lt;mark&gt;</code> content as highlighted
+              </li>
+              <li>
+                Color alone shouldn't convey meaning - the text content should be clear
+              </li>
+            </ul>
+          </section>
 
-                <nav pager>
-                  <a href="theme-switch.html" >
-                    <span>Previous</span>
-                    <strong>Theme Switch</strong>
-                  </a>
-                  <a href="close-bar.html" >
-                    <span>Next</span>
-                    <strong>Close Bar</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="theme-switch.html">
+              <span>Previous</span>
+              <strong>Theme Switch</strong>
+            </a>
+            <a href="close-bar.html">
+              <span>Next</span>
+              <strong>Close Bar</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

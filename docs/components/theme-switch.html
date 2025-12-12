@@ -155,56 +155,56 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="button.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Theme Switch</span>
-                  </div>
-                  <h1>
-                    Theme Switch <span badge="neutral" badge-pill>Stable</span>
-                  </h1>
-                  <p>
-                    Three-way toggle for light, dark, and system theme preference.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="button.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Theme Switch</span>
+            </div>
+            <h1>
+              Theme Switch <span badge="neutral" badge-pill>Stable</span>
+            </h1>
+            <p>
+              Three-way toggle for light, dark, and system theme preference.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
-                  <p>
-                    Try the theme switcher in the topbar above, or use this demo:
-                  </p>
+          <section id="demo">
+            <h2>Live Demo</h2>
+            <p>
+              Try the theme switcher in the topbar above, or use this demo:
+            </p>
 
-                  <div panel>
-                    <div stage center>
-                      <fieldset theme-switch aria-label="Theme demo">
-                        <legend class="sr-only">Color theme</legend>
-                        <label theme-light aria-label="Light theme">
-                          <input type="radio" name="theme" value="light" />
-                          <span icon aria-hidden="true">&#9728;&#65039;</span>
-                          <!-- <span label>Light</span> -->
-                        </label>
-                        <label theme-auto aria-label="System theme">
-                          <input type="radio" name="theme" value="auto" checked />
-                          <span icon aria-hidden="true">&#9881;&#65039;</span>
-                          <!-- <span label>Auto</span> -->
-                        </label>
-                        <label theme-dark aria-label="Dark theme">
-                          <input type="radio" name="theme" value="dark" />
-                          <span icon aria-hidden="true">&#127769;</span>
-                          <!-- <span label>Dark</span> -->
-                        </label>
-                      </fieldset>
-                    </div>
-                  </div>
+            <div panel>
+              <div stage center>
+                <fieldset theme-switch aria-label="Theme demo">
+                  <legend class="sr-only">Color theme</legend>
+                  <label theme-light aria-label="Light theme">
+                    <input type="radio" name="theme" value="light" />
+                    <span icon aria-hidden="true">&#9728;&#65039;</span>
+                    <!-- <span label>Light</span> -->
+                  </label>
+                  <label theme-auto aria-label="System theme">
+                    <input type="radio" name="theme" value="auto" checked />
+                    <span icon aria-hidden="true">&#9881;&#65039;</span>
+                    <!-- <span label>Auto</span> -->
+                  </label>
+                  <label theme-dark aria-label="Dark theme">
+                    <input type="radio" name="theme" value="dark" />
+                    <span icon aria-hidden="true">&#127769;</span>
+                    <!-- <span label>Dark</span> -->
+                  </label>
+                </fieldset>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;fieldset theme-switch aria-label="Theme"&gt;
       &lt;legend class="sr-only"&gt;Color theme&lt;/legend&gt;
 
@@ -226,108 +226,110 @@
         &lt;span label&gt;Dark&lt;/span&gt;
       &lt;/label&gt;
     &lt;/fieldset&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="how-it-works" >
-                  <h2>How It Works</h2>
-                  <p>
-                    You can switch themes either by setting
-                    <code>data-theme</code> on <code>&lt;html&gt;</code>, or by using
-                    the radio pattern above (CSS-only, no persistence).
-                  </p>
-                  <p>
-                    This docs site uses a link-based switcher in the topbar when served via
-                    <code>deno run --allow-net --allow-read tools/docs_server.ts</code> so the theme persists across pages without any client-side JavaScript.
-                  </p>
+          <section id="how-it-works">
+            <h2>How It Works</h2>
+            <p>
+              You can switch themes either by setting
+              <code>data-theme</code> on <code>&lt;html&gt;</code>, or by using the radio pattern
+              above (CSS-only, no persistence).
+            </p>
+            <p>
+              This docs site uses a link-based switcher in the topbar when served via
+              <code>deno run --allow-net --allow-read tools/docs_server.ts</code> so the theme
+              persists across pages without any client-side JavaScript.
+            </p>
 
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>State</th>
-                        <th>HTML Attribute</th>
-                        <th>Behavior</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Light</td>
-                        <td><code>data-theme="light"</code></td>
-                        <td>Forces light theme</td>
-                      </tr>
-                      <tr>
-                        <td>Auto (System)</td>
-                        <td><em>(no attribute)</em></td>
-                        <td>Follows <code>prefers-color-scheme</code></td>
-                      </tr>
-                      <tr>
-                        <td>Dark</td>
-                        <td><code>data-theme="dark"</code></td>
-                        <td>Forces dark theme</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table table>
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>HTML Attribute</th>
+                  <th>Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Light</td>
+                  <td><code>data-theme="light"</code></td>
+                  <td>Forces light theme</td>
+                </tr>
+                <tr>
+                  <td>Auto (System)</td>
+                  <td><em>(no attribute)</em></td>
+                  <td>Follows <code>prefers-color-scheme</code></td>
+                </tr>
+                <tr>
+                  <td>Dark</td>
+                  <td><code>data-theme="dark"</code></td>
+                  <td>Forces dark theme</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>theme-switch</td>
-                        <td>fieldset</td>
-                        <td>Container for theme switch controls</td>
-                      </tr>
-                      <tr>
-                        <td>theme-light</td>
-                        <td>label or button</td>
-                        <td>Light theme control (active when selected or data-theme="light")</td>
-                      </tr>
-                      <tr>
-                        <td>theme-auto</td>
-                        <td>label or button</td>
-                        <td>
-                          Auto/system theme control (active when selected or no theme set)
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>theme-dark</td>
-                        <td>label or button</td>
-                        <td>Dark theme control (active when selected or data-theme="dark")</td>
-                      </tr>
-                      <tr>
-                        <td>icon</td>
-                        <td>span</td>
-                        <td>Icon container (hidden on small screens)</td>
-                      </tr>
-                      <tr>
-                        <td>label</td>
-                        <td>span</td>
-                        <td>Text label (hidden on small screens)</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>theme-switch</td>
+                  <td>fieldset</td>
+                  <td>Container for theme switch controls</td>
+                </tr>
+                <tr>
+                  <td>theme-light</td>
+                  <td>label or button</td>
+                  <td>Light theme control (active when selected or data-theme="light")</td>
+                </tr>
+                <tr>
+                  <td>theme-auto</td>
+                  <td>label or button</td>
+                  <td>
+                    Auto/system theme control (active when selected or no theme set)
+                  </td>
+                </tr>
+                <tr>
+                  <td>theme-dark</td>
+                  <td>label or button</td>
+                  <td>Dark theme control (active when selected or data-theme="dark")</td>
+                </tr>
+                <tr>
+                  <td>icon</td>
+                  <td>span</td>
+                  <td>Icon container (hidden on small screens)</td>
+                </tr>
+                <tr>
+                  <td>label</td>
+                  <td>span</td>
+                  <td>Text label (hidden on small screens)</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="persistence" >
-                  <h2>Persistence</h2>
-                  <p>
-                    Persistence is an app concern. You can store the preference server-side or add optional client-side storage:
-                  </p>
+          <section id="persistence">
+            <h2>Persistence</h2>
+            <p>
+              Persistence is an app concern. You can store the preference server-side or add
+              optional client-side storage:
+            </p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>// On page load - restore saved preference
     const savedTheme = localStorage.getItem('hsx-theme');
     if (savedTheme) {
@@ -344,20 +346,20 @@
         localStorage.setItem('hsx-theme', theme);
       }
     }</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <nav pager>
-                  <a href="dialog.html" >
-                    <span>Previous</span>
-                    <strong>Dialog</strong>
-                  </a>
-                  <a href="mark.html" >
-                    <span>Next</span>
-                    <strong>Mark</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="dialog.html">
+              <span>Previous</span>
+              <strong>Dialog</strong>
+            </a>
+            <a href="mark.html">
+              <span>Next</span>
+              <strong>Mark</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

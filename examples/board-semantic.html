@@ -105,291 +105,289 @@
       </aside>
 
       <main>
-          <section board="kanban" aria-label="Kanban board">
-            <header>
-              <div>
-                <h1>Fizzy Issues</h1>
-                <p board-meta>
-                  <span>27 open cards</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Auto close in 30 days</span>
-                </p>
-              </div>
+        <section board="kanban" aria-label="Kanban board">
+          <header>
+            <div>
+              <h1>Fizzy Issues</h1>
+              <p board-meta>
+                <span>27 open cards</span>
+                <span aria-hidden="true">·</span>
+                <span>Auto close in 30 days</span>
+              </p>
+            </div>
 
-              <div board-controls>
-                <label toggle="show-done">
-                  <input type="checkbox" checked />
-                  <span toggle-track>
-                    <span toggle-thumb></span>
-                  </span>
-                  <span>Show Done</span>
+            <div board-controls>
+              <label toggle="show-done">
+                <input type="checkbox" checked />
+                <span toggle-track>
+                  <span toggle-thumb></span>
+                </span>
+                <span>Show Done</span>
+              </label>
+
+              <label toggle="focus">
+                <input type="checkbox" />
+                <span toggle-track>
+                  <span toggle-thumb></span>
+                </span>
+                <span>Focus expanded</span>
+              </label>
+
+              <fieldset density>
+                <legend class="sr-only">Density</legend>
+                <label density-option="cozy">
+                  <input type="radio" name="density" value="cozy" checked />
+                  <span>Cozy</span>
                 </label>
-
-                <label toggle="focus">
-                  <input type="checkbox" />
-                  <span toggle-track>
-                    <span toggle-thumb></span>
-                  </span>
-                  <span>Focus expanded</span>
-                </label>
-
-                <fieldset density>
-                  <legend class="sr-only">Density</legend>
-                  <label density-option="cozy">
-                    <input type="radio" name="density" value="cozy" checked />
-                    <span>Cozy</span>
-                  </label>
-                  <label density-option="compact">
-                    <input type="radio" name="density" value="compact" />
-                    <span>Compact</span>
-                  </label>
-                </fieldset>
-              </div>
-            </header>
-
-            <form board-filters aria-label="Filter cards">
-              <fieldset>
-                <legend class="sr-only">Filter cards</legend>
-
-                <label filter filter-value="all">
-                  <input type="radio" name="filter" value="all" checked />
-                  <span>All</span>
-                </label>
-
-                <label filter filter-value="golden">
-                  <input type="radio" name="filter" value="golden" />
-                  <span>Golden</span>
-                </label>
-
-                <label filter filter-value="unassigned">
-                  <input type="radio" name="filter" value="unassigned" />
-                  <span>Unassigned</span>
+                <label density-option="compact">
+                  <input type="radio" name="density" value="compact" />
+                  <span>Compact</span>
                 </label>
               </fieldset>
-            </form>
-
-            <div board-columns>
-              <!-- Not now column -->
-              <section
-                column
-                column-type="not-now"
-                data-collapsed
-                aria-label="Not now column"
-              >
-                <header>
-                  <h2>
-                    Not now
-                    <span column-count aria-label="6 cards">6</span>
-                  </h2>
-                  <p column-auto-close auto-close-days="10"></p>
-                </header>
-                <ol role="list">
-                  <li>
-                    <label>
-                      <input
-                        type="radio"
-                        name="selected-card"
-                        value="FZ-019"
-                        hidden
-                      />
-
-                      <article card status="in-progress">
-                        <header>
-                          <p><span card-id>FZ-019</span></p>
-                          <span card-status-dot aria-hidden="true"></span>
-                        </header>
-                        <h3>Explore lighter color palette options</h3>
-                        <footer>
-                          <ul card-tags role="list">
-                            <li>Design</li>
-                          </ul>
-                          <div card-meta>
-                            <time datetime="2025-12-01">3 days ago</time>
-                          </div>
-                        </footer>
-                        <div card-summary>
-                          <p>
-                            <strong>Stage</strong>
-                            <span>On hold</span>
-                          </p>
-                          <p>
-                            <strong>Last activity</strong>
-                            <span>Comment · 1 day ago</span>
-                          </p>
-                        </div>
-                      </article>
-                    </label>
-                  </li>
-                </ol>
-              </section>
-
-              <!-- Maybe column (expanded) -->
-              <section
-                column
-                column-type="maybe"
-                data-expanded
-                aria-label="Maybe column"
-              >
-                <header>
-                  <h2>
-                    Maybe?
-                    <span column-count aria-label="14 cards">14</span>
-                  </h2>
-                  <span column-chip>Default drop zone</span>
-                </header>
-                <ol role="list">
-                  <li>
-                    <label>
-                      <input
-                        type="radio"
-                        name="selected-card"
-                        value="FZ-1024"
-                        checked
-                        hidden
-                      />
-
-                      <article
-                        card
-                        status="investigating"
-                        golden
-                      >
-                        <header>
-                          <p><span card-id>FZ-1024</span></p>
-                          <span card-status-dot aria-hidden="true"></span>
-                        </header>
-                        <h3>Keyboard shortcut to move card between columns</h3>
-                        <footer>
-                          <ul card-tags role="list">
-                            <li>UX</li>
-                            <li>Shortcut</li>
-                          </ul>
-                          <div card-meta>
-                            <time datetime="2025-12-04">Today</time>
-                          </div>
-                        </footer>
-                        <div card-summary>
-                          <p>
-                            <strong>Stage</strong>
-                            <span>Investigating</span>
-                          </p>
-                          <p>
-                            <strong>Reporter</strong>
-                            <span>Basecamp</span>
-                          </p>
-                          <p>
-                            <strong>Auto-close</strong>
-                            <span>in 5 days</span>
-                          </p>
-                          <div
-                            close-bar
-                            close-bucket="soon"
-                            data-progress="0.7"
-                            role="progressbar"
-                            aria-valuenow="70"
-                            aria-valuemin="0"
-                            aria-valuemax="100"
-                          >
-                            <span close-bar-label>70%</span>
-                          </div>
-                        </div>
-                      </article>
-                    </label>
-                  </li>
-
-                  <li>
-                    <label>
-                      <input
-                        type="radio"
-                        name="selected-card"
-                        value="FZ-2048"
-                        hidden
-                      />
-
-                      <article card status="in-progress">
-                        <header>
-                          <p><span card-id>FZ-2048</span></p>
-                          <span card-status-dot aria-hidden="true"></span>
-                        </header>
-                        <h3>
-                          Make <mark class="mark">pinned cards</mark> visible
-                          across all views
-                        </h3>
-                        <footer>
-                          <ul card-tags role="list">
-                            <li>Pinned</li>
-                          </ul>
-                          <div card-meta>
-                            <time datetime="2025-12-03">Yesterday</time>
-                          </div>
-                        </footer>
-                        <div card-summary>
-                          <p>
-                            <strong>Stage</strong>
-                            <span>In progress</span>
-                          </p>
-                        </div>
-                      </article>
-                    </label>
-                  </li>
-                </ol>
-              </section>
-
-              <!-- Done column -->
-              <section
-                column
-                column-type="done"
-                data-collapsed
-                aria-label="Done column"
-              >
-                <header>
-                  <h2>
-                    Done
-                    <span column-count aria-label="73 cards">73</span>
-                  </h2>
-                  <p column-auto-close auto-close-days="3"></p>
-                </header>
-                <ol role="list">
-                  <li>
-                    <label>
-                      <input
-                        type="radio"
-                        name="selected-card"
-                        value="FZ-0512"
-                        hidden
-                      />
-
-                      <article card status="confirm">
-                        <header>
-                          <p><span card-id>FZ-0512</span></p>
-                          <span card-status-dot aria-hidden="true"></span>
-                        </header>
-                        <h3>
-                          Auto-close cards with
-                          <mark class="mark mark--negative"
-                          >no activity</mark>
-                          after 30 days
-                        </h3>
-                        <footer>
-                          <ul card-tags role="list">
-                            <li>Auto-close</li>
-                          </ul>
-                          <div card-meta>
-                            <time datetime="2025-11-27">Last week</time>
-                          </div>
-                        </footer>
-                        <div card-summary>
-                          <p>
-                            <strong>Stage</strong>
-                            <span>Confirmed</span>
-                          </p>
-                        </div>
-                      </article>
-                    </label>
-                  </li>
-                </ol>
-              </section>
             </div>
-          </section>
+          </header>
+
+          <form board-filters aria-label="Filter cards">
+            <fieldset>
+              <legend class="sr-only">Filter cards</legend>
+
+              <label filter filter-value="all">
+                <input type="radio" name="filter" value="all" checked />
+                <span>All</span>
+              </label>
+
+              <label filter filter-value="golden">
+                <input type="radio" name="filter" value="golden" />
+                <span>Golden</span>
+              </label>
+
+              <label filter filter-value="unassigned">
+                <input type="radio" name="filter" value="unassigned" />
+                <span>Unassigned</span>
+              </label>
+            </fieldset>
+          </form>
+
+          <div board-columns>
+            <!-- Not now column -->
+            <section
+              column
+              column-type="not-now"
+              data-collapsed
+              aria-label="Not now column"
+            >
+              <header>
+                <h2>
+                  Not now
+                  <span column-count aria-label="6 cards">6</span>
+                </h2>
+                <p column-auto-close auto-close-days="10"></p>
+              </header>
+              <ol role="list">
+                <li>
+                  <label>
+                    <input
+                      type="radio"
+                      name="selected-card"
+                      value="FZ-019"
+                      hidden
+                    />
+
+                    <article card status="in-progress">
+                      <header>
+                        <p><span card-id>FZ-019</span></p>
+                        <span card-status-dot aria-hidden="true"></span>
+                      </header>
+                      <h3>Explore lighter color palette options</h3>
+                      <footer>
+                        <ul card-tags role="list">
+                          <li>Design</li>
+                        </ul>
+                        <div card-meta>
+                          <time datetime="2025-12-01">3 days ago</time>
+                        </div>
+                      </footer>
+                      <div card-summary>
+                        <p>
+                          <strong>Stage</strong>
+                          <span>On hold</span>
+                        </p>
+                        <p>
+                          <strong>Last activity</strong>
+                          <span>Comment · 1 day ago</span>
+                        </p>
+                      </div>
+                    </article>
+                  </label>
+                </li>
+              </ol>
+            </section>
+
+            <!-- Maybe column (expanded) -->
+            <section
+              column
+              column-type="maybe"
+              data-expanded
+              aria-label="Maybe column"
+            >
+              <header>
+                <h2>
+                  Maybe?
+                  <span column-count aria-label="14 cards">14</span>
+                </h2>
+                <span column-chip>Default drop zone</span>
+              </header>
+              <ol role="list">
+                <li>
+                  <label>
+                    <input
+                      type="radio"
+                      name="selected-card"
+                      value="FZ-1024"
+                      checked
+                      hidden
+                    />
+
+                    <article
+                      card
+                      status="investigating"
+                      golden
+                    >
+                      <header>
+                        <p><span card-id>FZ-1024</span></p>
+                        <span card-status-dot aria-hidden="true"></span>
+                      </header>
+                      <h3>Keyboard shortcut to move card between columns</h3>
+                      <footer>
+                        <ul card-tags role="list">
+                          <li>UX</li>
+                          <li>Shortcut</li>
+                        </ul>
+                        <div card-meta>
+                          <time datetime="2025-12-04">Today</time>
+                        </div>
+                      </footer>
+                      <div card-summary>
+                        <p>
+                          <strong>Stage</strong>
+                          <span>Investigating</span>
+                        </p>
+                        <p>
+                          <strong>Reporter</strong>
+                          <span>Basecamp</span>
+                        </p>
+                        <p>
+                          <strong>Auto-close</strong>
+                          <span>in 5 days</span>
+                        </p>
+                        <div
+                          close-bar
+                          close-bucket="soon"
+                          data-progress="0.7"
+                          role="progressbar"
+                          aria-valuenow="70"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                        >
+                          <span close-bar-label>70%</span>
+                        </div>
+                      </div>
+                    </article>
+                  </label>
+                </li>
+
+                <li>
+                  <label>
+                    <input
+                      type="radio"
+                      name="selected-card"
+                      value="FZ-2048"
+                      hidden
+                    />
+
+                    <article card status="in-progress">
+                      <header>
+                        <p><span card-id>FZ-2048</span></p>
+                        <span card-status-dot aria-hidden="true"></span>
+                      </header>
+                      <h3>
+                        Make <mark class="mark">pinned cards</mark> visible across all views
+                      </h3>
+                      <footer>
+                        <ul card-tags role="list">
+                          <li>Pinned</li>
+                        </ul>
+                        <div card-meta>
+                          <time datetime="2025-12-03">Yesterday</time>
+                        </div>
+                      </footer>
+                      <div card-summary>
+                        <p>
+                          <strong>Stage</strong>
+                          <span>In progress</span>
+                        </p>
+                      </div>
+                    </article>
+                  </label>
+                </li>
+              </ol>
+            </section>
+
+            <!-- Done column -->
+            <section
+              column
+              column-type="done"
+              data-collapsed
+              aria-label="Done column"
+            >
+              <header>
+                <h2>
+                  Done
+                  <span column-count aria-label="73 cards">73</span>
+                </h2>
+                <p column-auto-close auto-close-days="3"></p>
+              </header>
+              <ol role="list">
+                <li>
+                  <label>
+                    <input
+                      type="radio"
+                      name="selected-card"
+                      value="FZ-0512"
+                      hidden
+                    />
+
+                    <article card status="confirm">
+                      <header>
+                        <p><span card-id>FZ-0512</span></p>
+                        <span card-status-dot aria-hidden="true"></span>
+                      </header>
+                      <h3>
+                        Auto-close cards with
+                        <mark class="mark mark--negative">no activity</mark>
+                        after 30 days
+                      </h3>
+                      <footer>
+                        <ul card-tags role="list">
+                          <li>Auto-close</li>
+                        </ul>
+                        <div card-meta>
+                          <time datetime="2025-11-27">Last week</time>
+                        </div>
+                      </footer>
+                      <div card-summary>
+                        <p>
+                          <strong>Stage</strong>
+                          <span>Confirmed</span>
+                        </p>
+                      </div>
+                    </article>
+                  </label>
+                </li>
+              </ol>
+            </section>
+          </div>
+        </section>
       </main>
     </div>
 

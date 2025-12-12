@@ -155,51 +155,51 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="toggle.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Toggle</span>
-                  </div>
-                  <h1>Toggle <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Switch control for binary on/off options with smooth animations.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="toggle.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Toggle</span>
+            </div>
+            <h1>Toggle <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Switch control for binary on/off options with smooth animations.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div
-                      stage
-                      style="display: flex; flex-direction: column; gap: 1rem"
-                    >
-                      <label toggle>
-                        <input type="checkbox" />
-                        <span toggle-track></span>
-                        <span>Enable notifications</span>
-                      </label>
-                      <label toggle>
-                        <input type="checkbox" checked />
-                        <span toggle-track></span>
-                        <span>Dark mode</span>
-                      </label>
-                      <label toggle>
-                        <input type="checkbox" />
-                        <span toggle-track></span>
-                        <span>Auto-save drafts</span>
-                      </label>
-                    </div>
-                  </div>
+            <div panel>
+              <div
+                stage
+                style="display: flex; flex-direction: column; gap: 1rem"
+              >
+                <label toggle>
+                  <input type="checkbox" />
+                  <span toggle-track></span>
+                  <span>Enable notifications</span>
+                </label>
+                <label toggle>
+                  <input type="checkbox" checked />
+                  <span toggle-track></span>
+                  <span>Dark mode</span>
+                </label>
+                <label toggle>
+                  <input type="checkbox" />
+                  <span toggle-track></span>
+                  <span>Auto-save drafts</span>
+                </label>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;label toggle&gt;
       &lt;input type="checkbox" /&gt;
       &lt;span toggle-track&gt;&lt;/span&gt;
@@ -211,47 +211,47 @@
       &lt;span toggle-track&gt;&lt;/span&gt;
       &lt;span&gt;Dark mode&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="variations" >
-                  <h2>Variations</h2>
+          <section id="variations">
+            <h2>Variations</h2>
 
-                  <article panel>
-                    <h3>Size Variants</h3>
-                    <p>
-                      Use <code>data-toggle="sm"</code> or <code
-                      >data-toggle="lg"</code> for different sizes.
-                    </p>
+            <article panel>
+              <h3>Size Variants</h3>
+              <p>
+                Use <code>data-toggle="sm"</code> or <code>data-toggle="lg"</code> for different
+                sizes.
+              </p>
 
-                    <div panel>
-                      <div
-                        stage
-                        style="display: flex; flex-direction: column; gap: 1rem"
-                      >
-                        <label toggle="sm">
-                          <input type="checkbox" />
-                          <span toggle-track></span>
-                          <span>Small toggle</span>
-                        </label>
-                        <label toggle>
-                          <input type="checkbox" checked />
-                          <span toggle-track></span>
-                          <span>Default toggle</span>
-                        </label>
-                        <label toggle="lg">
-                          <input type="checkbox" />
-                          <span toggle-track></span>
-                          <span>Large toggle</span>
-                        </label>
-                      </div>
-                    </div>
+              <div panel>
+                <div
+                  stage
+                  style="display: flex; flex-direction: column; gap: 1rem"
+                >
+                  <label toggle="sm">
+                    <input type="checkbox" />
+                    <span toggle-track></span>
+                    <span>Small toggle</span>
+                  </label>
+                  <label toggle>
+                    <input type="checkbox" checked />
+                    <span toggle-track></span>
+                    <span>Default toggle</span>
+                  </label>
+                  <label toggle="lg">
+                    <input type="checkbox" />
+                    <span toggle-track></span>
+                    <span>Large toggle</span>
+                  </label>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;label toggle="sm"&gt;
       &lt;input type="checkbox" /&gt;
       &lt;span toggle-track&gt;&lt;/span&gt;
@@ -269,34 +269,33 @@
       &lt;span toggle-track&gt;&lt;/span&gt;
       &lt;span&gt;Large toggle&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>With On/Off Labels</h3>
-                    <p>
-                      Add explicit on/off labels using <code
-                      >data-toggle-labels</code>.
-                    </p>
+            <article panel>
+              <h3>With On/Off Labels</h3>
+              <p>
+                Add explicit on/off labels using <code>data-toggle-labels</code>.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <div toggle-labels>
-                          <span toggle-off>Off</span>
-                          <label toggle>
-                            <input type="checkbox" />
-                            <span toggle-track></span>
-                          </label>
-                          <span toggle-on>On</span>
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <div toggle-labels>
+                    <span toggle-off>Off</span>
+                    <label toggle>
+                      <input type="checkbox" />
+                      <span toggle-track></span>
+                    </label>
+                    <span toggle-on>On</span>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div toggle-labels&gt;
       &lt;span toggle-off&gt;Off&lt;/span&gt;
       &lt;label toggle&gt;
@@ -305,38 +304,38 @@
       &lt;/label&gt;
       &lt;span toggle-on&gt;On&lt;/span&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Disabled State</h3>
-                    <p>
-                      Add the native <code>disabled</code> attribute to the input.
-                    </p>
+            <article panel>
+              <h3>Disabled State</h3>
+              <p>
+                Add the native <code>disabled</code> attribute to the input.
+              </p>
 
-                    <div panel>
-                      <div
-                        stage
-                        style="display: flex; flex-direction: column; gap: 1rem"
-                      >
-                        <label toggle>
-                          <input type="checkbox" disabled />
-                          <span toggle-track></span>
-                          <span>Disabled off</span>
-                        </label>
-                        <label toggle>
-                          <input type="checkbox" disabled checked />
-                          <span toggle-track></span>
-                          <span>Disabled on</span>
-                        </label>
-                      </div>
-                    </div>
+              <div panel>
+                <div
+                  stage
+                  style="display: flex; flex-direction: column; gap: 1rem"
+                >
+                  <label toggle>
+                    <input type="checkbox" disabled />
+                    <span toggle-track></span>
+                    <span>Disabled off</span>
+                  </label>
+                  <label toggle>
+                    <input type="checkbox" disabled checked />
+                    <span toggle-track></span>
+                    <span>Disabled on</span>
+                  </label>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;label toggle&gt;
       &lt;input type="checkbox" disabled /&gt;
       &lt;span toggle-track&gt;&lt;/span&gt;
@@ -348,110 +347,108 @@
       &lt;span toggle-track&gt;&lt;/span&gt;
       &lt;span&gt;Disabled on&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Toggle without Label</h3>
-                    <p>
-                      For toggles without visible text, ensure you add <code
-                      >aria-label</code>.
-                    </p>
+            <article panel>
+              <h3>Toggle without Label</h3>
+              <p>
+                For toggles without visible text, ensure you add <code>aria-label</code>.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <label toggle aria-label="Enable feature">
-                          <input type="checkbox" />
-                          <span toggle-track></span>
-                        </label>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <label toggle aria-label="Enable feature">
+                    <input type="checkbox" />
+                    <span toggle-track></span>
+                  </label>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;label toggle aria-label="Enable feature"&gt;
       &lt;input type="checkbox" /&gt;
       &lt;span toggle-track&gt;&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                    </details>
-                  </article>
-                </section>
+              </details>
+            </article>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Data Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-toggle</td>
-                        <td>Label</td>
-                        <td>
-                          Required. Values: (none), "sm", "lg" for size variants.
-                        </td>
-                      </tr>
-                      <tr>
-                        <td required>data-toggle-track</td>
-                        <td>Span</td>
-                        <td>Required. The visual track element.</td>
-                      </tr>
-                      <tr>
-                        <td>data-toggle-labels</td>
-                        <td>Div</td>
-                        <td>Container for toggle with on/off labels.</td>
-                      </tr>
-                      <tr>
-                        <td>data-toggle-on</td>
-                        <td>Span</td>
-                        <td>"On" label text (inside toggle-labels).</td>
-                      </tr>
-                      <tr>
-                        <td>data-toggle-off</td>
-                        <td>Span</td>
-                        <td>"Off" label text (inside toggle-labels).</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Data Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-toggle</td>
+                  <td>Label</td>
+                  <td>
+                    Required. Values: (none), "sm", "lg" for size variants.
+                  </td>
+                </tr>
+                <tr>
+                  <td required>data-toggle-track</td>
+                  <td>Span</td>
+                  <td>Required. The visual track element.</td>
+                </tr>
+                <tr>
+                  <td>data-toggle-labels</td>
+                  <td>Div</td>
+                  <td>Container for toggle with on/off labels.</td>
+                </tr>
+                <tr>
+                  <td>data-toggle-on</td>
+                  <td>Span</td>
+                  <td>"On" label text (inside toggle-labels).</td>
+                </tr>
+                <tr>
+                  <td>data-toggle-off</td>
+                  <td>Span</td>
+                  <td>"Off" label text (inside toggle-labels).</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>
-                      The toggle is built on a native checkbox for keyboard and
-                      screen reader support
-                    </li>
-                    <li>
-                      For toggles without visible text, add <code>aria-label</code>
-                      to the label element
-                    </li>
-                    <li>Space key toggles the state when focused</li>
-                    <li>Focus states are clearly visible with a colored ring</li>
-                    <li>Touch targets are 44px minimum on mobile</li>
-                  </ul>
-                </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>
+                The toggle is built on a native checkbox for keyboard and screen reader support
+              </li>
+              <li>
+                For toggles without visible text, add <code>aria-label</code>
+                to the label element
+              </li>
+              <li>Space key toggles the state when focused</li>
+              <li>Focus states are clearly visible with a colored ring</li>
+              <li>Touch targets are 44px minimum on mobile</li>
+            </ul>
+          </section>
 
-                <nav pager>
-                  <a href="radio.html" >
-                    <span>Previous</span>
-                    <strong>Radio</strong>
-                  </a>
-                  <a href="card.html" >
-                    <span>Next</span>
-                    <strong>Card</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="radio.html">
+              <span>Previous</span>
+              <strong>Radio</strong>
+            </a>
+            <a href="card.html">
+              <span>Next</span>
+              <strong>Card</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

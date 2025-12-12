@@ -135,16 +135,24 @@
   }
 
   /* Auto active state for link-based switchers (no radios) */
-  :root:not([data-theme]):not(:has([theme-switch] input[type="radio"])) [theme-switch] [theme-auto] {
+  :root:not([data-theme]):not(:has([theme-switch] input[type="radio"]))
+    [theme-switch]
+    [theme-auto] {
     background: var(--color-canvas);
     color: var(--color-ink);
     box-shadow: inset 0 0 0 1px var(--border-default);
   }
 
   /* Active state indicator for CSS-only theme switching via radios */
-  :root:not([data-theme]):has([theme-switch] input[type="radio"][value="light"]:checked) [theme-switch] [theme-light],
-  :root:not([data-theme]):has([theme-switch] input[type="radio"][value="dark"]:checked) [theme-switch] [theme-dark],
-  :root:not([data-theme]):has([theme-switch] input[type="radio"][value="auto"]:checked) [theme-switch] [theme-auto] {
+  :root:not([data-theme]):has([theme-switch] input[type="radio"][value="light"]:checked)
+    [theme-switch]
+    [theme-light],
+  :root:not([data-theme]):has([theme-switch] input[type="radio"][value="dark"]:checked)
+    [theme-switch]
+    [theme-dark],
+  :root:not([data-theme]):has([theme-switch] input[type="radio"][value="auto"]:checked)
+    [theme-switch]
+    [theme-auto] {
     background: var(--color-canvas);
     color: var(--color-ink);
     box-shadow: inset 0 0 0 1px var(--border-default);

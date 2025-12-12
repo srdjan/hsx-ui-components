@@ -155,44 +155,44 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="select.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Select</span>
-                  </div>
-                  <h1>Select <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Custom-styled native select dropdown with validation states.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="select.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Select</span>
+            </div>
+            <h1>Select <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Custom-styled native select dropdown with validation states.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div stage style="max-width: 320px">
-                      <div select>
-                        <label for="demo-country">Country</label>
-                        <select id="demo-country">
-                          <option value="">Select a country...</option>
-                          <option value="us">United States</option>
-                          <option value="uk">United Kingdom</option>
-                          <option value="ca">Canada</option>
-                          <option value="au">Australia</option>
-                          <option value="de">Germany</option>
-                        </select>
-                      </div>
-                    </div>
-                  </div>
+            <div panel>
+              <div stage style="max-width: 320px">
+                <div select>
+                  <label for="demo-country">Country</label>
+                  <select id="demo-country">
+                    <option value="">Select a country...</option>
+                    <option value="us">United States</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="ca">Canada</option>
+                    <option value="au">Australia</option>
+                    <option value="de">Germany</option>
+                  </select>
+                </div>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;div select&gt;
       &lt;label for="country"&gt;Country&lt;/label&gt;
       &lt;select id="country"&gt;
@@ -201,37 +201,36 @@
         &lt;option value="uk"&gt;United Kingdom&lt;/option&gt;
       &lt;/select&gt;
     &lt;/div&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="variations" >
-                  <h2>Variations</h2>
+          <section id="variations">
+            <h2>Variations</h2>
 
-                  <article panel>
-                    <h3>Invalid State</h3>
-                    <p>Add <code>data-invalid</code> to show validation errors.</p>
+            <article panel>
+              <h3>Invalid State</h3>
+              <p>Add <code>data-invalid</code> to show validation errors.</p>
 
-                    <div panel>
-                      <div stage style="max-width: 320px">
-                        <div select invalid>
-                          <label for="invalid-select">Category</label>
-                          <select
-                            id="invalid-select"
-                            aria-describedby="select-error"
-                          >
-                            <option value="">Select a category...</option>
-                          </select>
-                          <span select-error id="select-error"
-                          >Please select a category</span>
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage style="max-width: 320px">
+                  <div select invalid>
+                    <label for="invalid-select">Category</label>
+                    <select
+                      id="invalid-select"
+                      aria-describedby="select-error"
+                    >
+                      <option value="">Select a category...</option>
+                    </select>
+                    <span select-error id="select-error">Please select a category</span>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div select invalid&gt;
       &lt;label for="category"&gt;Category&lt;/label&gt;
       &lt;select id="category" aria-describedby="category-error"&gt;
@@ -239,32 +238,32 @@
       &lt;/select&gt;
       &lt;span select-error id="category-error"&gt;Please select a category&lt;/span&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Valid State</h3>
-                    <p>
-                      Add <code>data-valid</code> to indicate successful validation.
-                    </p>
+            <article panel>
+              <h3>Valid State</h3>
+              <p>
+                Add <code>data-valid</code> to indicate successful validation.
+              </p>
 
-                    <div panel>
-                      <div stage style="max-width: 320px">
-                        <div select valid>
-                          <label for="valid-select">Status</label>
-                          <select id="valid-select">
-                            <option value="active" selected>Active</option>
-                            <option value="inactive">Inactive</option>
-                          </select>
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage style="max-width: 320px">
+                  <div select valid>
+                    <label for="valid-select">Status</label>
+                    <select id="valid-select">
+                      <option value="active" selected>Active</option>
+                      <option value="inactive">Inactive</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div select valid&gt;
       &lt;label for="status"&gt;Status&lt;/label&gt;
       &lt;select id="status"&gt;
@@ -272,71 +271,71 @@
         &lt;option value="inactive"&gt;Inactive&lt;/option&gt;
       &lt;/select&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Disabled State</h3>
-                    <p>
-                      Add <code>data-disabled</code> along with the native <code
-                      >disabled</code> attribute.
-                    </p>
+            <article panel>
+              <h3>Disabled State</h3>
+              <p>
+                Add <code>data-disabled</code> along with the native <code>disabled</code>
+                attribute.
+              </p>
 
-                    <div panel>
-                      <div stage style="max-width: 320px">
-                        <div select disabled>
-                          <label for="disabled-select">Region</label>
-                          <select id="disabled-select" disabled>
-                            <option value="na" selected>North America</option>
-                          </select>
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage style="max-width: 320px">
+                  <div select disabled>
+                    <label for="disabled-select">Region</label>
+                    <select id="disabled-select" disabled>
+                      <option value="na" selected>North America</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div select disabled&gt;
       &lt;label for="region"&gt;Region&lt;/label&gt;
       &lt;select id="region" disabled&gt;
         &lt;option value="na" selected&gt;North America&lt;/option&gt;
       &lt;/select&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>With Option Groups</h3>
-                    <p>
-                      Use <code>&lt;optgroup&gt;</code> for categorized options.
-                    </p>
+            <article panel>
+              <h3>With Option Groups</h3>
+              <p>
+                Use <code>&lt;optgroup&gt;</code> for categorized options.
+              </p>
 
-                    <div panel>
-                      <div stage style="max-width: 320px">
-                        <div select>
-                          <label for="grouped-select">Vehicle</label>
-                          <select id="grouped-select">
-                            <option value="">Choose a vehicle...</option>
-                            <optgroup label="Cars">
-                              <option value="sedan">Sedan</option>
-                              <option value="suv">SUV</option>
-                            </optgroup>
-                            <optgroup label="Trucks">
-                              <option value="pickup">Pickup</option>
-                              <option value="semi">Semi</option>
-                            </optgroup>
-                          </select>
-                        </div>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage style="max-width: 320px">
+                  <div select>
+                    <label for="grouped-select">Vehicle</label>
+                    <select id="grouped-select">
+                      <option value="">Choose a vehicle...</option>
+                      <optgroup label="Cars">
+                        <option value="sedan">Sedan</option>
+                        <option value="suv">SUV</option>
+                      </optgroup>
+                      <optgroup label="Trucks">
+                        <option value="pickup">Pickup</option>
+                        <option value="semi">Semi</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;div select&gt;
       &lt;label for="vehicle"&gt;Vehicle&lt;/label&gt;
       &lt;select id="vehicle"&gt;
@@ -350,92 +349,89 @@
         &lt;/optgroup&gt;
       &lt;/select&gt;
     &lt;/div&gt;</code></pre>
-                    </details>
-                  </article>
-                </section>
+              </details>
+            </article>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Data Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-select</td>
-                        <td>Container</td>
-                        <td>
-                          Required. Marks the container as a select field group.
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>data-invalid</td>
-                        <td>Container</td>
-                        <td>Shows invalid/error state with red border.</td>
-                      </tr>
-                      <tr>
-                        <td>data-valid</td>
-                        <td>Container</td>
-                        <td>Shows valid/success state with green border.</td>
-                      </tr>
-                      <tr>
-                        <td>data-disabled</td>
-                        <td>Container</td>
-                        <td>Applies disabled styling.</td>
-                      </tr>
-                      <tr>
-                        <td>data-select-error</td>
-                        <td>Span</td>
-                        <td>Error message element.</td>
-                      </tr>
-                      <tr>
-                        <td>data-select-hint</td>
-                        <td>Span</td>
-                        <td>Helper text element.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Data Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-select</td>
+                  <td>Container</td>
+                  <td>
+                    Required. Marks the container as a select field group.
+                  </td>
+                </tr>
+                <tr>
+                  <td>data-invalid</td>
+                  <td>Container</td>
+                  <td>Shows invalid/error state with red border.</td>
+                </tr>
+                <tr>
+                  <td>data-valid</td>
+                  <td>Container</td>
+                  <td>Shows valid/success state with green border.</td>
+                </tr>
+                <tr>
+                  <td>data-disabled</td>
+                  <td>Container</td>
+                  <td>Applies disabled styling.</td>
+                </tr>
+                <tr>
+                  <td>data-select-error</td>
+                  <td>Span</td>
+                  <td>Error message element.</td>
+                </tr>
+                <tr>
+                  <td>data-select-hint</td>
+                  <td>Span</td>
+                  <td>Helper text element.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>
-                      Always associate <code>&lt;label&gt;</code> with select using
-                      <code>for</code> and <code>id</code>
-                    </li>
-                    <li>
-                      Use a placeholder option with empty value for "Select..."
-                      prompts
-                    </li>
-                    <li>
-                      Use <code>&lt;optgroup&gt;</code> to organize long option
-                      lists
-                    </li>
-                    <li>
-                      Error messages should be linked via <code
-                      >aria-describedby</code>
-                    </li>
-                  </ul>
-                </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>
+                Always associate <code>&lt;label&gt;</code> with select using
+                <code>for</code> and <code>id</code>
+              </li>
+              <li>
+                Use a placeholder option with empty value for "Select..." prompts
+              </li>
+              <li>
+                Use <code>&lt;optgroup&gt;</code> to organize long option lists
+              </li>
+              <li>
+                Error messages should be linked via <code>aria-describedby</code>
+              </li>
+            </ul>
+          </section>
 
-                <nav pager>
-                  <a href="textarea.html" >
-                    <span>Previous</span>
-                    <strong>Textarea</strong>
-                  </a>
-                  <a href="checkbox.html" >
-                    <span>Next</span>
-                    <strong>Checkbox</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="textarea.html">
+              <span>Previous</span>
+              <strong>Textarea</strong>
+            </a>
+            <a href="checkbox.html">
+              <span>Next</span>
+              <strong>Checkbox</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

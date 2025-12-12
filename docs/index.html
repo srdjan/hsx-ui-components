@@ -165,9 +165,8 @@
       <header>
         <h1>hsx-ui Showcase</h1>
         <p>
-          Semantic HTML + attribute-driven CSS. No framework required.
-          Render state on the server; let CSS handle layout and local UI
-          behavior.
+          Semantic HTML + attribute-driven CSS. No framework required. Render state on the
+          server; let CSS handle layout and local UI behavior.
         </p>
         <div quick-ref>
           <a href="#layout">
@@ -200,20 +199,22 @@
       <section id="layout">
         <h2>Layout Showcase</h2>
         <p>
-          This docs site itself is an hsx-ui shell using a topbar,
-          responsive sidebar, and bottom navigation. Below are additional
-          layout primitives you can compose anywhere.
+          This docs site itself is an hsx-ui shell using a topbar, responsive sidebar, and
+          bottom navigation. Below are additional layout primitives you can compose anywhere.
         </p>
 
         <article panel>
           <h3>Centered Page</h3>
           <div panel>
             <div stage>
-              <div centered="narrow" style="min-height: auto; border: 1px solid var(--border-faint); border-radius: var(--radius-md); overflow: hidden;">
+              <div
+                centered="narrow"
+                style="min-height: auto; border: 1px solid var(--border-faint); border-radius: var(--radius-md); overflow: hidden"
+              >
                 <header centered-header>
-                  <h3 style="margin: 0;">Release Notes</h3>
+                  <h3 style="margin: 0">Release Notes</h3>
                 </header>
-                <main centered-content style="padding-block: var(--space-md);">
+                <main centered-content style="padding-block: var(--space-md)">
                   <p>
                     A centered reading layout for articles and settings.
                   </p>
@@ -233,14 +234,14 @@
           <h3>Dashboard Grid</h3>
           <div panel>
             <div stage>
-              <div dashboard="compact" style="padding: 0; background: transparent;">
+              <div dashboard="compact" style="padding: 0; background: transparent">
                 <section dashboard-item>
                   <header>
                     <span>Open Issues</span>
                     <span badge="negative">12</span>
                   </header>
                   <div>
-                    <p style="margin: 0;">Up 3 from last week.</p>
+                    <p style="margin: 0">Up 3 from last week.</p>
                   </div>
                   <footer>
                     Updated 2h ago
@@ -252,7 +253,7 @@
                     <span badge="positive">Green</span>
                   </header>
                   <div>
-                    <div progress style="--hsx-progress: 0.75;">
+                    <div progress style="--hsx-progress: 0.75">
                       <div progress-bar></div>
                     </div>
                   </div>
@@ -266,7 +267,7 @@
                     <span badge="warning">p95</span>
                   </header>
                   <div>
-                    <p style="margin: 0;">182ms average.</p>
+                    <p style="margin: 0">182ms average.</p>
                   </div>
                   <footer>
                     Region: us-east
@@ -281,14 +282,14 @@
           <h3>Split Panes</h3>
           <div panel>
             <div stage>
-              <div split="60-40 bordered" style="min-height: auto; height: 14rem;">
+              <div split="60-40 bordered" style="min-height: auto; height: 14rem">
                 <section split-content>
-                  <h4 style="margin-top: 0;">Primary</h4>
+                  <h4 style="margin-top: 0">Primary</h4>
                   <p>Scrollable content area.</p>
                 </section>
                 <hr />
                 <aside split-content>
-                  <h4 style="margin-top: 0;">Secondary</h4>
+                  <h4 style="margin-top: 0">Secondary</h4>
                   <p>Sidebar pane.</p>
                 </aside>
               </div>
@@ -296,52 +297,64 @@
           </div>
         </article>
 
-         <article panel>
-           <h3>Sticky Header/Footer</h3>
-           <div panel>
-             <div stage>
-               <div sticky-layout style="min-height: auto; height: 14rem; border: 1px solid var(--border-faint); border-radius: var(--radius-md); overflow: hidden;">
-                 <header sticky-header>
-                   <strong>Search</strong>
-                 </header>
-                 <main sticky-main>
-                   <p>Content scrolls independently.</p>
-                   <p>Useful for chat, panes, dashboards.</p>
-                   <p>Works with safe-area insets on mobile.</p>
-                 </main>
-                 <footer sticky-footer="toolbar">
-                   <button class="btn btn--ghost">Cancel</button>
-                   <button class="btn btn--primary">Apply</button>
-                 </footer>
-               </div>
-             </div>
-           </div>
-         </article>
+        <article panel>
+          <h3>Sticky Header/Footer</h3>
+          <div panel>
+            <div stage>
+              <div
+                sticky-layout
+                style="min-height: auto; height: 14rem; border: 1px solid var(--border-faint); border-radius: var(--radius-md); overflow: hidden"
+              >
+                <header sticky-header>
+                  <strong>Search</strong>
+                </header>
+                <main sticky-main>
+                  <p>Content scrolls independently.</p>
+                  <p>Useful for chat, panes, dashboards.</p>
+                  <p>Works with safe-area insets on mobile.</p>
+                </main>
+                <footer sticky-footer="toolbar">
+                  <button class="btn btn--ghost">Cancel</button>
+                  <button class="btn btn--primary">Apply</button>
+                </footer>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <article panel>
           <h3>Prose / Article Layout</h3>
           <p>
-            Use the centered layout for readable, semantic long-form
-            content such as docs, changelogs, or settings pages.
+            Use the centered layout for readable, semantic long-form content such as docs,
+            changelogs, or settings pages.
           </p>
           <div panel>
             <div stage>
-              <article centered="wide" style="min-height: auto; border: 1px solid var(--border-faint); border-radius: var(--radius-md); overflow: hidden;">
+              <article
+                centered="wide"
+                style="min-height: auto; border: 1px solid var(--border-faint); border-radius: var(--radius-md); overflow: hidden"
+              >
                 <header centered-header>
-                  <h3 style="margin: 0;">Board Usage Notes</h3>
-                  <p class="text-muted" style="margin: 0;">A compact prose example.</p>
+                  <h3 style="margin: 0">Board Usage Notes</h3>
+                  <p class="text-muted" style="margin: 0">A compact prose example.</p>
                 </header>
-                <main centered-content style="padding-block: var(--space-md);">
+                <main centered-content style="padding-block: var(--space-md)">
                   <p>
-                    hsx-ui favors semantic elements and a small attribute
-                    vocabulary over structural classes.
+                    hsx-ui favors semantic elements and a small attribute vocabulary over
+                    structural classes.
                   </p>
-                  <ul style="margin: 0; padding-left: 1.25rem;">
-                    <li>Render state using attributes like <code>golden</code> or <code>data-expanded</code>.</li>
-                    <li>Use native controls (<code>input</code>, <code>details</code>) for CSS-only UI state.</li>
+                  <ul style="margin: 0; padding-left: 1.25rem">
+                    <li>
+                      Render state using attributes like <code>golden</code> or <code
+                      >data-expanded</code>.
+                    </li>
+                    <li>
+                      Use native controls (<code>input</code>, <code>details</code>) for
+                      CSS-only UI state.
+                    </li>
                     <li>Override with public <code>--hsx-*</code> variables.</li>
                   </ul>
-                  <p style="margin-top: var(--space-sm);">
+                  <p style="margin-top: var(--space-sm)">
                     Highlight key terms with <mark class="mark">mark</mark>.
                   </p>
                 </main>
@@ -354,8 +367,8 @@
       <section id="board">
         <h2>Board & Card Showcase</h2>
         <p>
-          Kanban boards are SSR-first. You render semantic HTML with
-          attributes; CSS handles selection, focus, density, and filtering.
+          Kanban boards are SSR-first. You render semantic HTML with attributes; CSS handles
+          selection, focus, density, and filtering.
         </p>
 
         <div panel>
@@ -363,7 +376,7 @@
             <section board="kanban" aria-label="Showcase board">
               <header>
                 <div>
-                  <h3 style="margin: 0;">Fizzy Issues</h3>
+                  <h3 style="margin: 0">Fizzy Issues</h3>
                   <p board-meta>
                     <span>8 open cards</span>
                     <span aria-hidden="true">·</span>
@@ -419,7 +432,7 @@
               <div board-columns>
                 <section column column-type="not-now" data-collapsed aria-label="Not now">
                   <header>
-                    <h4 style="margin: 0;">Not now <span column-count>2</span></h4>
+                    <h4 style="margin: 0">Not now <span column-count>2</span></h4>
                     <p column-auto-close auto-close-days="10"></p>
                   </header>
                   <ol role="list">
@@ -460,7 +473,7 @@
 
                 <section column column-type="maybe" data-expanded aria-label="Maybe">
                   <header>
-                    <h4 style="margin: 0;">Maybe? <span column-count>3</span></h4>
+                    <h4 style="margin: 0">Maybe? <span column-count>3</span></h4>
                     <span column-chip>Default drop zone</span>
                   </header>
                   <ol role="list">
@@ -474,7 +487,10 @@
                           </header>
                           <h3>Keyboard shortcut to move cards</h3>
                           <footer>
-                            <ul card-tags><li>UX</li><li>Shortcut</li></ul>
+                            <ul card-tags>
+                              <li>UX</li>
+                              <li>Shortcut</li>
+                            </ul>
                             <div card-meta><time datetime="2025-12-12">Today</time></div>
                           </footer>
                           <div card-summary>
@@ -523,7 +539,7 @@
 
                 <section column column-type="done" aria-label="Done">
                   <header>
-                    <h4 style="margin: 0;">Done <span column-count>3</span></h4>
+                    <h4 style="margin: 0">Done <span column-count>3</span></h4>
                     <p column-auto-close auto-close-days="2"></p>
                   </header>
                   <ol role="list">
@@ -616,9 +632,15 @@
           <h3>Menu Variants (Vertical / Pills)</h3>
           <div panel>
             <div stage>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md); align-items: start;">
+              <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md); align-items: start"
+              >
                 <nav aria-label="Vertical menu">
-                  <ul menu="vertical compact" role="list" style="border: 1px solid var(--border-faint); border-radius: var(--radius-md); padding: 0.25rem;">
+                  <ul
+                    menu="vertical compact"
+                    role="list"
+                    style="border: 1px solid var(--border-faint); border-radius: var(--radius-md); padding: 0.25rem"
+                  >
                     <li><a href="#" aria-current="page">Overview</a></li>
                     <li><a href="#">Boards</a></li>
                     <li><a href="#">Search</a></li>
@@ -627,7 +649,7 @@
                 </nav>
 
                 <nav aria-label="Pills menu">
-                  <ul menu="pills compact" role="list" style="flex-wrap: wrap;">
+                  <ul menu="pills compact" role="list" style="flex-wrap: wrap">
                     <li><a href="#" aria-current="page">Boards</a></li>
                     <li><a href="#">Dashboard</a></li>
                     <li><a href="#">Activity</a></li>
@@ -662,7 +684,9 @@
           <h3>Pagination Variants</h3>
           <div panel>
             <div stage>
-              <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
+              <div
+                style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center"
+              >
                 <nav pagination="minimal" aria-label="Minimal pagination">
                   <ul role="list">
                     <li><a href="#" pagination-prev aria-disabled="true">Prev</a></li>
@@ -702,7 +726,7 @@
         <h2>Form Controls</h2>
         <div panel>
           <div stage>
-            <form style="display: grid; gap: var(--space-md); max-width: 32rem;">
+            <form style="display: grid; gap: var(--space-md); max-width: 32rem">
               <div input>
                 <label for="showcase-title">Title</label>
                 <input id="showcase-title" type="text" placeholder="Card title" />
@@ -722,7 +746,7 @@
               <div textarea>
                 <label for="showcase-notes">Notes</label>
                 <textarea id="showcase-notes" placeholder="Write details…"></textarea>
-                <div style="display: flex; justify-content: space-between; gap: 1ch;">
+                <div style="display: flex; justify-content: space-between; gap: 1ch">
                   <p textarea-hint>Optional description.</p>
                   <p textarea-count>0/280</p>
                 </div>
@@ -778,7 +802,7 @@
         <h2>Feedback & Status</h2>
         <div panel>
           <div stage>
-            <div style="display: grid; gap: var(--space-md);">
+            <div style="display: grid; gap: var(--space-md)">
               <div alert>
                 <strong>Info</strong>
                 <p>CSS-only components with semantic markup.</p>
@@ -792,14 +816,16 @@
                 <p>Modern CSS features required: <code>:has()</code>, container queries.</p>
               </div>
 
-              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+              <div
+                style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center"
+              >
                 <span badge>Default</span>
                 <span badge="positive">Positive</span>
                 <span badge="negative">Negative</span>
                 <span badge="warning">Warning</span>
               </div>
 
-              <div progress style="--hsx-progress: 0.6;" aria-label="Upload progress">
+              <div progress style="--hsx-progress: 0.6" aria-label="Upload progress">
                 <div progress-bar></div>
                 <span progress-label>60%</span>
               </div>
@@ -816,9 +842,8 @@
       <section id="overlays">
         <h2>Overlays & Trays</h2>
         <p>
-          Overlays like trays and dialogs are skinned by CSS. Opening/closing
-          is driven by your app (HTMX or minimal JS if desired), but the UI
-          state visuals are handled here.
+          Overlays like trays and dialogs are skinned by CSS. Opening/closing is driven by your
+          app (HTMX or minimal JS if desired), but the UI state visuals are handled here.
         </p>
 
         <article panel>
@@ -844,12 +869,17 @@
           <h3>Dialog Skin</h3>
           <div panel>
             <div stage>
-              <dialog open style="position: static; inset: auto; margin: 0; width: 100%; max-width: 32rem;">
+              <dialog
+                open
+                style="position: static; inset: auto; margin: 0; width: 100%; max-width: 32rem"
+              >
                 <form method="dialog">
                   <button class="btn btn--ghost" value="close">Close</button>
                 </form>
-                <h3 style="margin-top: 0;">Card details</h3>
-                <p>Use native <code>&lt;dialog&gt;</code> + hsx-ui CSS for consistent modals.</p>
+                <h3 style="margin-top: 0">Card details</h3>
+                <p>
+                  Use native <code>&lt;dialog&gt;</code> + hsx-ui CSS for consistent modals.
+                </p>
               </dialog>
             </div>
           </div>
@@ -859,17 +889,17 @@
       <section id="content">
         <h2>Content & Disclosure</h2>
 
-         <article panel>
-           <h3>Accordion (native details/summary)</h3>
-           <div panel>
-             <div stage>
-               <div accordion="card">
+        <article panel>
+          <h3>Accordion (native details/summary)</h3>
+          <div panel>
+            <div stage>
+              <div accordion="card">
                 <details open>
                   <summary>Semantic HTML first</summary>
                   <div>
                     <p>
-                      Use native elements and hsx-ui attributes to style
-                      them with low specificity.
+                      Use native elements and hsx-ui attributes to style them with low
+                      specificity.
                     </p>
                   </div>
                 </details>
@@ -877,8 +907,8 @@
                   <summary><span icon aria-hidden="true">?</span> How does state work?</summary>
                   <div>
                     <p>
-                      Checked inputs and <code>:has()</code> drive local UI
-                      state without JavaScript.
+                      Checked inputs and <code>:has()</code> drive local UI state without
+                      JavaScript.
                     </p>
                   </div>
                 </details>
@@ -886,21 +916,23 @@
                   <summary>What about JS?</summary>
                   <div>
                     <p>
-                      Optional, for fetching HTML or complex manipulation
-                      only. CSS handles display.
+                      Optional, for fetching HTML or complex manipulation only. CSS handles
+                      display.
                     </p>
                   </div>
                 </details>
-               </div>
-             </div>
-           </div>
-         </article>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <article panel>
           <h3>Accordion Variants</h3>
           <div panel>
             <div stage>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md);">
+              <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md)"
+              >
                 <div accordion="bordered">
                   <details open>
                     <summary>Bordered item</summary>
@@ -930,14 +962,16 @@
           <h3>Accordion (Default vs Card)</h3>
           <div panel>
             <div stage>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md);">
+              <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md)"
+              >
                 <div accordion>
                   <details open>
                     <summary>Default accordion</summary>
                     <div>
                       <p>
-                        Grouped sections with a single outer border and
-                        light dividers. Great for inline disclosure.
+                        Grouped sections with a single outer border and light dividers. Great
+                        for inline disclosure.
                       </p>
                     </div>
                   </details>
@@ -945,9 +979,8 @@
                     <summary>Longer content</summary>
                     <div>
                       <p>
-                        This panel can contain multiple paragraphs, lists,
-                        and controls. The native details element keeps
-                        focus and accessibility correct.
+                        This panel can contain multiple paragraphs, lists, and controls. The
+                        native details element keeps focus and accessibility correct.
                       </p>
                       <p>
                         Use it for FAQs, settings, and dense sidebars.
@@ -961,8 +994,7 @@
                     <summary>Card accordion</summary>
                     <div>
                       <p>
-                        Elevated items with spacing between sections for
-                        higher-contrast pages.
+                        Elevated items with spacing between sections for higher-contrast pages.
                       </p>
                     </div>
                   </details>
@@ -970,12 +1002,12 @@
                     <summary>Longer content</summary>
                     <div>
                       <p>
-                        Same semantic structure, different skin. Pair with
-                        dashboards or dialogs.
+                        Same semantic structure, different skin. Pair with dashboards or
+                        dialogs.
                       </p>
                       <p>
-                        Variants are additive: keep HTML stable, switch
-                        presentation via attributes.
+                        Variants are additive: keep HTML stable, switch presentation via
+                        attributes.
                       </p>
                     </div>
                   </details>
@@ -989,7 +1021,9 @@
           <h3>Empty States</h3>
           <div panel>
             <div stage>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md);">
+              <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md)"
+              >
                 <div empty-state empty-state-card>
                   <span icon aria-hidden="true">📭</span>
                   <h3>No messages yet</h3>
@@ -1003,24 +1037,26 @@
                   <button class="btn btn--ghost">Retry</button>
                 </div>
               </div>
-             </div>
-           </div>
-         </article>
+            </div>
+          </div>
+        </article>
 
         <article panel>
           <h3>Empty State Variants</h3>
           <div panel>
             <div stage>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md); align-items: start;">
+              <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md); align-items: start"
+              >
                 <div empty-state="compact" empty-state-bordered>
                   <span icon aria-hidden="true">🔍</span>
                   <div>
-                    <h3 style="margin: 0;">No results</h3>
-                    <p style="margin: 0;">Try widening your filters.</p>
+                    <h3 style="margin: 0">No results</h3>
+                    <p style="margin: 0">Try widening your filters.</p>
                   </div>
                 </div>
                 <div>
-                  <p style="margin-top: 0; font-weight: 600;">Inline usage</p>
+                  <p style="margin-top: 0; font-weight: 600">Inline usage</p>
                   <div empty-state="inline">
                     <span icon aria-hidden="true">ℹ️</span>
                     <p>No activity in the last 7 days.</p>
@@ -1062,29 +1098,81 @@
           </div>
         </article>
 
-         <article panel>
-           <h3>Tooltips</h3>
-           <div panel>
-             <div stage center>
-               <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
-                 <button class="btn btn--ghost" type="button" tooltip="Top tooltip">Top</button>
-                 <button class="btn btn--ghost" type="button" tooltip="Bottom tooltip" tooltip-position="bottom">Bottom</button>
-                 <button class="btn btn--ghost" type="button" tooltip="Left tooltip" tooltip-position="left">Left</button>
-                 <button class="btn btn--ghost" type="button" tooltip="Right tooltip" tooltip-position="right">Right</button>
-                 <button class="btn btn--ghost" type="button" tooltip="Longer tooltip that wraps to multiple lines" tooltip-wrap tooltip-size="lg">Wrap</button>
-               </div>
-             </div>
-           </div>
-         </article>
+        <article panel>
+          <h3>Tooltips</h3>
+          <div panel>
+            <div stage center>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm)">
+                <button class="btn btn--ghost" type="button" tooltip="Top tooltip">Top</button>
+                <button
+                  class="btn btn--ghost"
+                  type="button"
+                  tooltip="Bottom tooltip"
+                  tooltip-position="bottom"
+                >
+                  Bottom
+                </button>
+                <button
+                  class="btn btn--ghost"
+                  type="button"
+                  tooltip="Left tooltip"
+                  tooltip-position="left"
+                >
+                  Left
+                </button>
+                <button
+                  class="btn btn--ghost"
+                  type="button"
+                  tooltip="Right tooltip"
+                  tooltip-position="right"
+                >
+                  Right
+                </button>
+                <button
+                  class="btn btn--ghost"
+                  type="button"
+                  tooltip="Longer tooltip that wraps to multiple lines"
+                  tooltip-wrap
+                  tooltip-size="lg"
+                >
+                  Wrap
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <article panel>
           <h3>Tooltip Variants (Light + Small)</h3>
           <div panel>
             <div stage center>
-              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
-                <button class="btn btn--ghost" type="button" tooltip="Light tooltip" tooltip-light>Light</button>
-                <button class="btn btn--ghost" type="button" tooltip="Small light tooltip" tooltip-light tooltip-size="sm">Small</button>
-                <button class="btn btn--ghost" type="button" tooltip="Light bottom tooltip" tooltip-light tooltip-position="bottom">Bottom</button>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm)">
+                <button
+                  class="btn btn--ghost"
+                  type="button"
+                  tooltip="Light tooltip"
+                  tooltip-light
+                >
+                  Light
+                </button>
+                <button
+                  class="btn btn--ghost"
+                  type="button"
+                  tooltip="Small light tooltip"
+                  tooltip-light
+                  tooltip-size="sm"
+                >
+                  Small
+                </button>
+                <button
+                  class="btn btn--ghost"
+                  type="button"
+                  tooltip="Light bottom tooltip"
+                  tooltip-light
+                  tooltip-position="bottom"
+                >
+                  Bottom
+                </button>
               </div>
             </div>
           </div>
@@ -1112,9 +1200,10 @@
           <h3>Mark / Emphasis</h3>
           <div panel>
             <div stage>
-              <p style="margin: 0;">
-                Use <mark class="mark">mark</mark> for semantic highlights,
-                and <mark class="mark mark--negative">negative mark</mark>
+              <p style="margin: 0">
+                Use <mark class="mark">mark</mark> for semantic highlights, and <mark
+                  class="mark mark--negative"
+                >negative mark</mark>
                 for warnings.
               </p>
             </div>
@@ -1143,9 +1232,9 @@
                   <span label>Dark</span>
                 </label>
               </fieldset>
-              <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
-                Use the topbar Theme control for persistent docs switching (when served via <code>tools/docs_server.ts</code>).
-                This demo shows the CSS-only radio pattern.
+              <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted)">
+                Use the topbar Theme control for persistent docs switching (when served via
+                <code>tools/docs_server.ts</code>). This demo shows the CSS-only radio pattern.
               </p>
             </div>
           </div>

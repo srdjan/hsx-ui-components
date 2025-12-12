@@ -1,16 +1,18 @@
 # hsx-ui (semantic edition)
 
-Fizzy-inspired, framework-free UI component library for boards, columns, and
-cards, with a strong bias towards **semantic HTML** and **attribute-driven CSS**.
+Fizzy-inspired, framework-free UI component library for boards, columns, and cards, with a strong
+bias towards **semantic HTML** and **attribute-driven CSS**.
 
 Key ideas:
 
-- Use native elements (`header`, `main`, `nav`, `section`, `article`, `ol/li`,
-  `time`, `form`, `fieldset`) everywhere.
+- Use native elements (`header`, `main`, `nav`, `section`, `article`, `ol/li`, `time`, `form`,
+  `fieldset`) everywhere.
 - Use **a small vocabulary of attributes** to express component structure and state:
   - Component attributes (no prefix): `board`, `column`, `card`, `toggle`, `filter`, etc.
-  - State attributes (`data-` prefix): `data-expanded`, `data-collapsed`, `data-progress` (e.g., `close-bar`), etc.
-  - Numeric component values use CSS custom properties when needed (e.g., `progress` uses `--hsx-progress: 0..1`).
+  - State attributes (`data-` prefix): `data-expanded`, `data-collapsed`, `data-progress` (e.g.,
+    `close-bar`), etc.
+  - Numeric component values use CSS custom properties when needed (e.g., `progress` uses
+    `--hsx-progress: 0..1`).
 - Let **CSS handle state** (`:has()`, container queries, custom properties).
 - Keep classes mostly for skinning (e.g. `btn`, `mark`), not structural layout.
 
@@ -62,10 +64,8 @@ See `docs/index.html` for the full component and attribute reference.
 hsx-ui is **SSR-first and framework-agnostic**:
 
 - Render HTML with semantic elements and the right attributes.
-- Use HTMX or your own JS only to fetch new HTML; **CSS handles UI state** where
-  possible.
-- See `docs/user-guide.md` and `docs/state-contracts.md` for the attribute
-  “contract”.
+- Use HTMX or your own JS only to fetch new HTML; **CSS handles UI state** where possible.
+- See `docs/user-guide.md` and `docs/state-contracts.md` for the attribute “contract”.
 
 ---
 
@@ -100,9 +100,10 @@ hsx-ui-lib-semantic/
 
 ## Theme switching
 
-Colors are defined once with `light-dark()` in `hsx-foundation.css`. By default hsx-ui follows system preference. To force a mode, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
+Colors are defined once with `light-dark()` in `hsx-foundation.css`. By default hsx-ui follows
+system preference. To force a mode, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
 
-Optional CSS-only switcher:
+Optional CSS-only switcher (works on `file://` pages):
 
 ```html
 <fieldset theme-switch aria-label="Theme">
@@ -112,7 +113,10 @@ Optional CSS-only switcher:
 </fieldset>
 ```
 
-For the multi-page docs site with persistent theme switching, run:
+This affects the current page only. For persistence, render `data-theme` on `<html>` from your
+backend.
+
+For the multi-page docs site with persistent theme switching via links (`/__theme?...`), run:
 
 `deno task docs:serve`
 
@@ -124,4 +128,5 @@ hsx-ui relies on modern CSS features:
 - Container queries and `cqi` units for responsive layouts.
 - OKLCH colors and `light-dark()` for automatic theming.
 
-Use current stable Chrome/Edge, Safari, or Firefox. Typed `attr()` and `@function` utilities are optional enhancements with fallbacks.
+Use current stable Chrome/Edge, Safari, or Firefox. Typed `attr()` and `@function` utilities are
+optional enhancements with fallbacks.

@@ -15,317 +15,308 @@
   </head>
   <body>
     <header>
-        <div>
-          <span class="logo">Fizzy</span>
-          <span class="text-muted topbar-meta">Dashboard</span>
-        </div>
+      <div>
+        <span class="logo">Fizzy</span>
+        <span class="text-muted topbar-meta">Dashboard</span>
+      </div>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <label theme-light aria-label="Light theme">
-              <input type="radio" name="theme" value="light" />
-              <span icon aria-hidden="true">☀️</span>
-              <!-- <span label>Light</span> -->
-            </label>
-            <label theme-auto aria-label="System theme">
-              <input type="radio" name="theme" value="auto" checked />
-              <span icon aria-hidden="true">⚙️</span>
-              <!-- <span label>Auto</span> -->
-            </label>
-            <label theme-dark aria-label="Dark theme">
-              <input type="radio" name="theme" value="dark" />
-              <span icon aria-hidden="true">🌙</span>
-              <!-- <span label>Dark</span> -->
-            </label>
-          </fieldset>
-        </nav>
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <label theme-light aria-label="Light theme">
+            <input type="radio" name="theme" value="light" />
+            <span icon aria-hidden="true">☀️</span>
+            <!-- <span label>Light</span> -->
+          </label>
+          <label theme-auto aria-label="System theme">
+            <input type="radio" name="theme" value="auto" checked />
+            <span icon aria-hidden="true">⚙️</span>
+            <!-- <span label>Auto</span> -->
+          </label>
+          <label theme-dark aria-label="Dark theme">
+            <input type="radio" name="theme" value="dark" />
+            <span icon aria-hidden="true">🌙</span>
+            <!-- <span label>Dark</span> -->
+          </label>
+        </fieldset>
+      </nav>
     </header>
 
     <div layout>
       <main>
-          <div dashboard>
-            <!-- Page header -->
-            <header dashboard-header>
-              <div>
-                <h1>Good morning, Srdjan</h1>
-                <p class="text-muted">
-                  Here's what's happening with your projects
-                </p>
-              </div>
-              <div header-actions>
-                <button type="button" class="btn btn--ghost">Export</button>
-                <button type="button" class="btn btn--primary">
-                  New project
-                </button>
-              </div>
-            </header>
+        <div dashboard>
+          <!-- Page header -->
+          <header dashboard-header>
+            <div>
+              <h1>Good morning, Srdjan</h1>
+              <p class="text-muted">
+                Here's what's happening with your projects
+              </p>
+            </div>
+            <div header-actions>
+              <button type="button" class="btn btn--ghost">Export</button>
+              <button type="button" class="btn btn--primary">
+                New project
+              </button>
+            </div>
+          </header>
 
-            <!-- Stats grid -->
-            <section aria-labelledby="stats-heading">
-              <h2 id="stats-heading" class="sr-only">Key metrics</h2>
-              <div stats-grid>
-                <article stat-card>
-                  <header>
-                    <span stat-icon aria-hidden="true">📊</span>
-                    <span class="text-muted">Total cards</span>
-                  </header>
-                  <p stat-value>1,284</p>
-                  <footer>
-                    <span stat-trend trend="up">+12%</span>
-                    <span class="text-muted">from last month</span>
-                  </footer>
-                </article>
+          <!-- Stats grid -->
+          <section aria-labelledby="stats-heading">
+            <h2 id="stats-heading" class="sr-only">Key metrics</h2>
+            <div stats-grid>
+              <article stat-card>
+                <header>
+                  <span stat-icon aria-hidden="true">📊</span>
+                  <span class="text-muted">Total cards</span>
+                </header>
+                <p stat-value>1,284</p>
+                <footer>
+                  <span stat-trend trend="up">+12%</span>
+                  <span class="text-muted">from last month</span>
+                </footer>
+              </article>
 
-                <article stat-card>
-                  <header>
-                    <span stat-icon aria-hidden="true">✅</span>
-                    <span class="text-muted">Completed</span>
-                  </header>
-                  <p stat-value>847</p>
-                  <footer>
-                    <span stat-trend trend="up">+8%</span>
-                    <span class="text-muted">from last month</span>
-                  </footer>
-                </article>
+              <article stat-card>
+                <header>
+                  <span stat-icon aria-hidden="true">✅</span>
+                  <span class="text-muted">Completed</span>
+                </header>
+                <p stat-value>847</p>
+                <footer>
+                  <span stat-trend trend="up">+8%</span>
+                  <span class="text-muted">from last month</span>
+                </footer>
+              </article>
 
-                <article stat-card>
-                  <header>
-                    <span stat-icon aria-hidden="true">⏳</span>
-                    <span class="text-muted">In progress</span>
-                  </header>
-                  <p stat-value>156</p>
-                  <footer>
-                    <span stat-trend trend="down">-3%</span>
-                    <span class="text-muted">from last month</span>
-                  </footer>
-                </article>
+              <article stat-card>
+                <header>
+                  <span stat-icon aria-hidden="true">⏳</span>
+                  <span class="text-muted">In progress</span>
+                </header>
+                <p stat-value>156</p>
+                <footer>
+                  <span stat-trend trend="down">-3%</span>
+                  <span class="text-muted">from last month</span>
+                </footer>
+              </article>
 
-                <article stat-card>
-                  <header>
-                    <span stat-icon aria-hidden="true">👥</span>
-                    <span class="text-muted">Team members</span>
-                  </header>
-                  <p stat-value>12</p>
-                  <footer>
-                    <span stat-trend trend="neutral">+0</span>
-                    <span class="text-muted">from last month</span>
-                  </footer>
-                </article>
-              </div>
+              <article stat-card>
+                <header>
+                  <span stat-icon aria-hidden="true">👥</span>
+                  <span class="text-muted">Team members</span>
+                </header>
+                <p stat-value>12</p>
+                <footer>
+                  <span stat-trend trend="neutral">+0</span>
+                  <span class="text-muted">from last month</span>
+                </footer>
+              </article>
+            </div>
+          </section>
+
+          <!-- Two-column layout -->
+          <div dashboard-columns>
+            <!-- Recent activity -->
+            <section aria-labelledby="activity-heading">
+              <header section-header>
+                <h2 id="activity-heading">Recent activity</h2>
+                <a href="#" class="text-link">View all</a>
+              </header>
+              <ul activity-list role="list">
+                <li activity-item>
+                  <span activity-avatar>
+                    <span avatar-initials>JD</span>
+                  </span>
+                  <div activity-content>
+                    <p>
+                      <strong>Jamie Doe</strong> completed <mark class="mark">FZ-1024</mark>
+                    </p>
+                    <time datetime="2025-12-08T10:30" class="text-muted">2 hours ago</time>
+                  </div>
+                </li>
+                <li activity-item>
+                  <span activity-avatar>
+                    <span avatar-initials>SS</span>
+                  </span>
+                  <div activity-content>
+                    <p>
+                      <strong>Srdjan S.</strong> created <mark class="mark">FZ-2048</mark>
+                    </p>
+                    <time datetime="2025-12-08T09:15" class="text-muted">3 hours ago</time>
+                  </div>
+                </li>
+                <li activity-item>
+                  <span activity-avatar>
+                    <span avatar-initials>MK</span>
+                  </span>
+                  <div activity-content>
+                    <p>
+                      <strong>Maria K.</strong> commented on <mark
+                        class="mark mark--negative"
+                      >FZ-0512</mark>
+                    </p>
+                    <time datetime="2025-12-08T08:00" class="text-muted">5 hours ago</time>
+                  </div>
+                </li>
+                <li activity-item>
+                  <span activity-avatar>
+                    <span avatar-initials>AL</span>
+                  </span>
+                  <div activity-content>
+                    <p>
+                      <strong>Alex L.</strong> moved <mark class="mark">FZ-0099</mark> to Done
+                    </p>
+                    <time datetime="2025-12-07T16:45" class="text-muted">Yesterday</time>
+                  </div>
+                </li>
+                <li activity-item>
+                  <span activity-avatar>
+                    <span avatar-initials>TC</span>
+                  </span>
+                  <div activity-content>
+                    <p>
+                      <strong>Tom C.</strong> assigned <mark class="mark">FZ-3001</mark> to Jamie
+                    </p>
+                    <time datetime="2025-12-07T14:20" class="text-muted">Yesterday</time>
+                  </div>
+                </li>
+              </ul>
             </section>
 
-            <!-- Two-column layout -->
-            <div dashboard-columns>
-              <!-- Recent activity -->
-              <section aria-labelledby="activity-heading">
-                <header section-header>
-                  <h2 id="activity-heading">Recent activity</h2>
-                  <a href="#" class="text-link">View all</a>
-                </header>
-                <ul activity-list role="list">
-                  <li activity-item>
-                    <span activity-avatar>
-                      <span avatar-initials>JD</span>
-                    </span>
-                    <div activity-content>
-                      <p>
-                        <strong>Jamie Doe</strong> completed <mark class="mark"
-                        >FZ-1024</mark>
-                      </p>
-                      <time datetime="2025-12-08T10:30" class="text-muted"
-                      >2 hours ago</time>
-                    </div>
-                  </li>
-                  <li activity-item>
-                    <span activity-avatar>
-                      <span avatar-initials>SS</span>
-                    </span>
-                    <div activity-content>
-                      <p>
-                        <strong>Srdjan S.</strong> created <mark class="mark"
-                        >FZ-2048</mark>
-                      </p>
-                      <time datetime="2025-12-08T09:15" class="text-muted"
-                      >3 hours ago</time>
-                    </div>
-                  </li>
-                  <li activity-item>
-                    <span activity-avatar>
-                      <span avatar-initials>MK</span>
-                    </span>
-                    <div activity-content>
-                      <p>
-                        <strong>Maria K.</strong> commented on <mark
-                          class="mark mark--negative"
-                        >FZ-0512</mark>
-                      </p>
-                      <time datetime="2025-12-08T08:00" class="text-muted"
-                      >5 hours ago</time>
-                    </div>
-                  </li>
-                  <li activity-item>
-                    <span activity-avatar>
-                      <span avatar-initials>AL</span>
-                    </span>
-                    <div activity-content>
-                      <p>
-                        <strong>Alex L.</strong> moved <mark class="mark"
-                        >FZ-0099</mark> to Done
-                      </p>
-                      <time datetime="2025-12-07T16:45" class="text-muted"
-                      >Yesterday</time>
-                    </div>
-                  </li>
-                  <li activity-item>
-                    <span activity-avatar>
-                      <span avatar-initials>TC</span>
-                    </span>
-                    <div activity-content>
-                      <p>
-                        <strong>Tom C.</strong> assigned <mark class="mark"
-                        >FZ-3001</mark> to Jamie
-                      </p>
-                      <time datetime="2025-12-07T14:20" class="text-muted"
-                      >Yesterday</time>
-                    </div>
-                  </li>
-                </ul>
-              </section>
-
-              <!-- Upcoming deadlines -->
-              <section aria-labelledby="deadlines-heading">
-                <header section-header>
-                  <h2 id="deadlines-heading">Upcoming deadlines</h2>
-                  <a href="#" class="text-link">View calendar</a>
-                </header>
-                <ul deadline-list role="list">
-                  <li deadline-item urgency="critical">
-                    <div deadline-date>
-                      <span day>08</span>
-                      <span month>Dec</span>
-                    </div>
-                    <div deadline-content>
-                      <strong>API v2 release</strong>
-                      <p class="text-muted">3 cards remaining</p>
-                    </div>
-                    <span deadline-badge>Today</span>
-                  </li>
-                  <li deadline-item urgency="warning">
-                    <div deadline-date>
-                      <span day>10</span>
-                      <span month>Dec</span>
-                    </div>
-                    <div deadline-content>
-                      <strong>Mobile app beta</strong>
-                      <p class="text-muted">7 cards remaining</p>
-                    </div>
-                    <span deadline-badge>2 days</span>
-                  </li>
-                  <li deadline-item>
-                    <div deadline-date>
-                      <span day>15</span>
-                      <span month>Dec</span>
-                    </div>
-                    <div deadline-content>
-                      <strong>Q4 retrospective</strong>
-                      <p class="text-muted">Documentation</p>
-                    </div>
-                    <span deadline-badge>1 week</span>
-                  </li>
-                  <li deadline-item>
-                    <div deadline-date>
-                      <span day>20</span>
-                      <span month>Dec</span>
-                    </div>
-                    <div deadline-content>
-                      <strong>Holiday feature freeze</strong>
-                      <p class="text-muted">All projects</p>
-                    </div>
-                    <span deadline-badge>12 days</span>
-                  </li>
-                </ul>
-              </section>
-            </div>
-
-            <!-- Projects overview -->
-            <section aria-labelledby="projects-heading">
+            <!-- Upcoming deadlines -->
+            <section aria-labelledby="deadlines-heading">
               <header section-header>
-                <h2 id="projects-heading">Active projects</h2>
-                <a href="#" class="text-link">View all projects</a>
+                <h2 id="deadlines-heading">Upcoming deadlines</h2>
+                <a href="#" class="text-link">View calendar</a>
               </header>
-              <div projects-grid>
-                <article project-card>
-                  <header>
-                    <span
-                      project-icon
-                      style="--project-color: var(--color-link)"
-                    >🚀</span>
-                    <h3>Fizzy Core</h3>
-                  </header>
-                  <p class="text-muted">
-                    Main product development and infrastructure
-                  </p>
-                  <div project-progress>
-                    <div progress-bar style="--progress: 0.72"></div>
-                    <span>72% complete</span>
+              <ul deadline-list role="list">
+                <li deadline-item urgency="critical">
+                  <div deadline-date>
+                    <span day>08</span>
+                    <span month>Dec</span>
                   </div>
-                  <footer>
-                    <div avatar-stack aria-label="Team members">
-                      <span avatar-initials>SS</span>
-                      <span avatar-initials>JD</span>
-                      <span avatar-initials>MK</span>
-                      <span avatar-more>+4</span>
-                    </div>
-                    <span class="text-muted">24 cards</span>
-                  </footer>
-                </article>
-
-                <article project-card>
-                  <header>
-                    <span
-                      project-icon
-                      style="--project-color: var(--color-positive)"
-                    >📱</span>
-                    <h3>Mobile App</h3>
-                  </header>
-                  <p class="text-muted">iOS and Android native applications</p>
-                  <div project-progress>
-                    <div progress-bar style="--progress: 0.45"></div>
-                    <span>45% complete</span>
+                  <div deadline-content>
+                    <strong>API v2 release</strong>
+                    <p class="text-muted">3 cards remaining</p>
                   </div>
-                  <footer>
-                    <div avatar-stack aria-label="Team members">
-                      <span avatar-initials>AL</span>
-                      <span avatar-initials>TC</span>
-                    </div>
-                    <span class="text-muted">18 cards</span>
-                  </footer>
-                </article>
-
-                <article project-card>
-                  <header>
-                    <span
-                      project-icon
-                      style="--project-color: var(--color-negative)"
-                    >📚</span>
-                    <h3>Documentation</h3>
-                  </header>
-                  <p class="text-muted">API docs, guides, and tutorials</p>
-                  <div project-progress>
-                    <div progress-bar style="--progress: 0.88"></div>
-                    <span>88% complete</span>
+                  <span deadline-badge>Today</span>
+                </li>
+                <li deadline-item urgency="warning">
+                  <div deadline-date>
+                    <span day>10</span>
+                    <span month>Dec</span>
                   </div>
-                  <footer>
-                    <div avatar-stack aria-label="Team members">
-                      <span avatar-initials>MK</span>
-                    </div>
-                    <span class="text-muted">8 cards</span>
-                  </footer>
-                </article>
-              </div>
+                  <div deadline-content>
+                    <strong>Mobile app beta</strong>
+                    <p class="text-muted">7 cards remaining</p>
+                  </div>
+                  <span deadline-badge>2 days</span>
+                </li>
+                <li deadline-item>
+                  <div deadline-date>
+                    <span day>15</span>
+                    <span month>Dec</span>
+                  </div>
+                  <div deadline-content>
+                    <strong>Q4 retrospective</strong>
+                    <p class="text-muted">Documentation</p>
+                  </div>
+                  <span deadline-badge>1 week</span>
+                </li>
+                <li deadline-item>
+                  <div deadline-date>
+                    <span day>20</span>
+                    <span month>Dec</span>
+                  </div>
+                  <div deadline-content>
+                    <strong>Holiday feature freeze</strong>
+                    <p class="text-muted">All projects</p>
+                  </div>
+                  <span deadline-badge>12 days</span>
+                </li>
+              </ul>
             </section>
           </div>
+
+          <!-- Projects overview -->
+          <section aria-labelledby="projects-heading">
+            <header section-header>
+              <h2 id="projects-heading">Active projects</h2>
+              <a href="#" class="text-link">View all projects</a>
+            </header>
+            <div projects-grid>
+              <article project-card>
+                <header>
+                  <span
+                    project-icon
+                    style="--project-color: var(--color-link)"
+                  >🚀</span>
+                  <h3>Fizzy Core</h3>
+                </header>
+                <p class="text-muted">
+                  Main product development and infrastructure
+                </p>
+                <div project-progress>
+                  <div progress-bar style="--progress: 0.72"></div>
+                  <span>72% complete</span>
+                </div>
+                <footer>
+                  <div avatar-stack aria-label="Team members">
+                    <span avatar-initials>SS</span>
+                    <span avatar-initials>JD</span>
+                    <span avatar-initials>MK</span>
+                    <span avatar-more>+4</span>
+                  </div>
+                  <span class="text-muted">24 cards</span>
+                </footer>
+              </article>
+
+              <article project-card>
+                <header>
+                  <span
+                    project-icon
+                    style="--project-color: var(--color-positive)"
+                  >📱</span>
+                  <h3>Mobile App</h3>
+                </header>
+                <p class="text-muted">iOS and Android native applications</p>
+                <div project-progress>
+                  <div progress-bar style="--progress: 0.45"></div>
+                  <span>45% complete</span>
+                </div>
+                <footer>
+                  <div avatar-stack aria-label="Team members">
+                    <span avatar-initials>AL</span>
+                    <span avatar-initials>TC</span>
+                  </div>
+                  <span class="text-muted">18 cards</span>
+                </footer>
+              </article>
+
+              <article project-card>
+                <header>
+                  <span
+                    project-icon
+                    style="--project-color: var(--color-negative)"
+                  >📚</span>
+                  <h3>Documentation</h3>
+                </header>
+                <p class="text-muted">API docs, guides, and tutorials</p>
+                <div project-progress>
+                  <div progress-bar style="--progress: 0.88"></div>
+                  <span>88% complete</span>
+                </div>
+                <footer>
+                  <div avatar-stack aria-label="Team members">
+                    <span avatar-initials>MK</span>
+                  </div>
+                  <span class="text-muted">8 cards</span>
+                </footer>
+              </article>
+            </div>
+          </section>
+        </div>
       </main>
     </div>
 
@@ -372,8 +363,7 @@
       /* Stats grid */
       [stats-grid] {
         display: grid;
-        grid-template-columns:
-          repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
         gap: var(--space-md);
       }
 
@@ -620,8 +610,7 @@
       /* Projects grid */
       [projects-grid] {
         display: grid;
-        grid-template-columns:
-          repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
         gap: var(--space-md);
       }
 

@@ -155,41 +155,41 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="breadcrumb.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Breadcrumb</span>
-                  </div>
-                  <h1>Breadcrumb <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Navigation component for showing page hierarchy and location.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="breadcrumb.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Breadcrumb</span>
+            </div>
+            <h1>Breadcrumb <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Navigation component for showing page hierarchy and location.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div stage>
-                      <nav breadcrumb aria-label="Breadcrumb">
-                        <ol>
-                          <li><a href="#">Home</a></li>
-                          <li><a href="#">Products</a></li>
-                          <li><a href="#">Electronics</a></li>
-                          <li><span aria-current="page">Laptops</span></li>
-                        </ol>
-                      </nav>
-                    </div>
-                  </div>
+            <div panel>
+              <div stage>
+                <nav breadcrumb aria-label="Breadcrumb">
+                  <ol>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Electronics</a></li>
+                    <li><span aria-current="page">Laptops</span></li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;nav breadcrumb aria-label="Breadcrumb"&gt;
       &lt;ol&gt;
         &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
@@ -198,91 +198,91 @@
         &lt;li&gt;&lt;span aria-current="page"&gt;Laptops&lt;/span&gt;&lt;/li&gt;
       &lt;/ol&gt;
     &lt;/nav&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="variations" >
-                  <h2>Variations</h2>
+          <section id="variations">
+            <h2>Variations</h2>
 
-                  <article panel>
-                    <h3>Separator Styles</h3>
-                    <p>
-                      Choose different separator styles: arrows, chevrons, or dots.
+            <article panel>
+              <h3>Separator Styles</h3>
+              <p>
+                Choose different separator styles: arrows, chevrons, or dots.
+              </p>
+
+              <div panel>
+                <div
+                  stage
+                  style="display: flex; flex-direction: column; gap: 1.5rem"
+                >
+                  <div>
+                    <p
+                      class="text-muted"
+                      style="font-size: 0.75rem; margin-bottom: 0.5rem"
+                    >
+                      Default (slash)
                     </p>
+                    <nav breadcrumb aria-label="Breadcrumb">
+                      <ol>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Category</a></li>
+                        <li><span aria-current="page">Page</span></li>
+                      </ol>
+                    </nav>
+                  </div>
+                  <div>
+                    <p
+                      class="text-muted"
+                      style="font-size: 0.75rem; margin-bottom: 0.5rem"
+                    >
+                      Arrows
+                    </p>
+                    <nav breadcrumb="arrows" aria-label="Breadcrumb">
+                      <ol>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Category</a></li>
+                        <li><span aria-current="page">Page</span></li>
+                      </ol>
+                    </nav>
+                  </div>
+                  <div>
+                    <p
+                      class="text-muted"
+                      style="font-size: 0.75rem; margin-bottom: 0.5rem"
+                    >
+                      Chevrons
+                    </p>
+                    <nav breadcrumb="chevrons" aria-label="Breadcrumb">
+                      <ol>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Category</a></li>
+                        <li><span aria-current="page">Page</span></li>
+                      </ol>
+                    </nav>
+                  </div>
+                  <div>
+                    <p
+                      class="text-muted"
+                      style="font-size: 0.75rem; margin-bottom: 0.5rem"
+                    >
+                      Dots
+                    </p>
+                    <nav breadcrumb="dots" aria-label="Breadcrumb">
+                      <ol>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Category</a></li>
+                        <li><span aria-current="page">Page</span></li>
+                      </ol>
+                    </nav>
+                  </div>
+                </div>
+              </div>
 
-                    <div panel>
-                      <div
-                        stage
-                        style="display: flex; flex-direction: column; gap: 1.5rem"
-                      >
-                        <div>
-                          <p
-                            class="text-muted"
-                            style="font-size: 0.75rem; margin-bottom: 0.5rem"
-                          >
-                            Default (slash)
-                          </p>
-                          <nav breadcrumb aria-label="Breadcrumb">
-                            <ol>
-                              <li><a href="#">Home</a></li>
-                              <li><a href="#">Category</a></li>
-                              <li><span aria-current="page">Page</span></li>
-                            </ol>
-                          </nav>
-                        </div>
-                        <div>
-                          <p
-                            class="text-muted"
-                            style="font-size: 0.75rem; margin-bottom: 0.5rem"
-                          >
-                            Arrows
-                          </p>
-                          <nav breadcrumb="arrows" aria-label="Breadcrumb">
-                            <ol>
-                              <li><a href="#">Home</a></li>
-                              <li><a href="#">Category</a></li>
-                              <li><span aria-current="page">Page</span></li>
-                            </ol>
-                          </nav>
-                        </div>
-                        <div>
-                          <p
-                            class="text-muted"
-                            style="font-size: 0.75rem; margin-bottom: 0.5rem"
-                          >
-                            Chevrons
-                          </p>
-                          <nav breadcrumb="chevrons" aria-label="Breadcrumb">
-                            <ol>
-                              <li><a href="#">Home</a></li>
-                              <li><a href="#">Category</a></li>
-                              <li><span aria-current="page">Page</span></li>
-                            </ol>
-                          </nav>
-                        </div>
-                        <div>
-                          <p
-                            class="text-muted"
-                            style="font-size: 0.75rem; margin-bottom: 0.5rem"
-                          >
-                            Dots
-                          </p>
-                          <nav breadcrumb="dots" aria-label="Breadcrumb">
-                            <ol>
-                              <li><a href="#">Home</a></li>
-                              <li><a href="#">Category</a></li>
-                              <li><span aria-current="page">Page</span></li>
-                            </ol>
-                          </nav>
-                        </div>
-                      </div>
-                    </div>
-
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;!-- Default (slash) --&gt;
     &lt;nav breadcrumb&gt;...&lt;/nav&gt;
 
@@ -294,37 +294,37 @@
 
     &lt;!-- Dots --&gt;
     &lt;nav breadcrumb="dots"&gt;...&lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>With Icons</h3>
-                    <p>
-                      Add icons to breadcrumb items using <code>data-icon</code>.
-                    </p>
+            <article panel>
+              <h3>With Icons</h3>
+              <p>
+                Add icons to breadcrumb items using <code>data-icon</code>.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <nav breadcrumb aria-label="Breadcrumb">
-                          <ol>
-                            <li>
-                              <a href="#">
-                                <span icon aria-hidden="true">&#127968;</span>
-                                Home
-                              </a>
-                            </li>
-                            <li><a href="#">Settings</a></li>
-                            <li><span aria-current="page">Profile</span></li>
-                          </ol>
-                        </nav>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <nav breadcrumb aria-label="Breadcrumb">
+                    <ol>
+                      <li>
+                        <a href="#">
+                          <span icon aria-hidden="true">&#127968;</span>
+                          Home
+                        </a>
+                      </li>
+                      <li><a href="#">Settings</a></li>
+                      <li><span aria-current="page">Profile</span></li>
+                    </ol>
+                  </nav>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;nav breadcrumb aria-label="Breadcrumb"&gt;
       &lt;ol&gt;
         &lt;li&gt;
@@ -337,93 +337,91 @@
         &lt;li&gt;&lt;span aria-current="page"&gt;Profile&lt;/span&gt;&lt;/li&gt;
       &lt;/ol&gt;
     &lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Size Variants</h3>
-                    <p>
-                      Use <code>data-breadcrumb="sm"</code> or <code
-                      >data-breadcrumb="lg"</code> for different sizes.
+            <article panel>
+              <h3>Size Variants</h3>
+              <p>
+                Use <code>data-breadcrumb="sm"</code> or <code>data-breadcrumb="lg"</code> for
+                different sizes.
+              </p>
+
+              <div panel>
+                <div
+                  stage
+                  style="display: flex; flex-direction: column; gap: 1.5rem"
+                >
+                  <div>
+                    <p
+                      class="text-muted"
+                      style="font-size: 0.75rem; margin-bottom: 0.5rem"
+                    >
+                      Small
                     </p>
+                    <nav breadcrumb="sm" aria-label="Breadcrumb">
+                      <ol>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><span aria-current="page">Details</span></li>
+                      </ol>
+                    </nav>
+                  </div>
+                  <div>
+                    <p
+                      class="text-muted"
+                      style="font-size: 0.75rem; margin-bottom: 0.5rem"
+                    >
+                      Large
+                    </p>
+                    <nav breadcrumb="lg" aria-label="Breadcrumb">
+                      <ol>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><span aria-current="page">Details</span></li>
+                      </ol>
+                    </nav>
+                  </div>
+                </div>
+              </div>
 
-                    <div panel>
-                      <div
-                        stage
-                        style="display: flex; flex-direction: column; gap: 1.5rem"
-                      >
-                        <div>
-                          <p
-                            class="text-muted"
-                            style="font-size: 0.75rem; margin-bottom: 0.5rem"
-                          >
-                            Small
-                          </p>
-                          <nav breadcrumb="sm" aria-label="Breadcrumb">
-                            <ol>
-                              <li><a href="#">Home</a></li>
-                              <li><a href="#">Products</a></li>
-                              <li><span aria-current="page">Details</span></li>
-                            </ol>
-                          </nav>
-                        </div>
-                        <div>
-                          <p
-                            class="text-muted"
-                            style="font-size: 0.75rem; margin-bottom: 0.5rem"
-                          >
-                            Large
-                          </p>
-                          <nav breadcrumb="lg" aria-label="Breadcrumb">
-                            <ol>
-                              <li><a href="#">Home</a></li>
-                              <li><a href="#">Products</a></li>
-                              <li><span aria-current="page">Details</span></li>
-                            </ol>
-                          </nav>
-                        </div>
-                      </div>
-                    </div>
-
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;nav breadcrumb="sm"&gt;...&lt;/nav&gt;
 
     &lt;nav breadcrumb="lg"&gt;...&lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Collapsed Items</h3>
-                    <p>
-                      For long paths, use <code>data-breadcrumb-collapsed</code> to
-                      show an ellipsis.
-                    </p>
+            <article panel>
+              <h3>Collapsed Items</h3>
+              <p>
+                For long paths, use <code>data-breadcrumb-collapsed</code> to show an ellipsis.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <nav breadcrumb aria-label="Breadcrumb">
-                          <ol>
-                            <li><a href="#">Home</a></li>
-                            <li>
-                              <span breadcrumb-collapsed title="Show more"
-                              >...</span>
-                            </li>
-                            <li><a href="#">Parent</a></li>
-                            <li><span aria-current="page">Current Page</span></li>
-                          </ol>
-                        </nav>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <nav breadcrumb aria-label="Breadcrumb">
+                    <ol>
+                      <li><a href="#">Home</a></li>
+                      <li>
+                        <span breadcrumb-collapsed title="Show more">...</span>
+                      </li>
+                      <li><a href="#">Parent</a></li>
+                      <li><span aria-current="page">Current Page</span></li>
+                    </ol>
+                  </nav>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;nav breadcrumb aria-label="Breadcrumb"&gt;
       &lt;ol&gt;
         &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
@@ -432,39 +430,38 @@
         &lt;li&gt;&lt;span aria-current="page"&gt;Current Page&lt;/span&gt;&lt;/li&gt;
       &lt;/ol&gt;
     &lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Custom Separator</h3>
-                    <p>
-                      Use <code>data-breadcrumb="custom"</code> with <code
-                      >data-separator</code> elements.
-                    </p>
+            <article panel>
+              <h3>Custom Separator</h3>
+              <p>
+                Use <code>data-breadcrumb="custom"</code> with <code>data-separator</code> elements.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <nav breadcrumb="custom" aria-label="Breadcrumb">
-                          <ol>
-                            <li><a href="#">Home</a></li>
-                            <li>
-                              <span separator aria-hidden="true">~</span>
-                            </li>
-                            <li><a href="#">Category</a></li>
-                            <li>
-                              <span separator aria-hidden="true">~</span>
-                            </li>
-                            <li><span aria-current="page">Page</span></li>
-                          </ol>
-                        </nav>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <nav breadcrumb="custom" aria-label="Breadcrumb">
+                    <ol>
+                      <li><a href="#">Home</a></li>
+                      <li>
+                        <span separator aria-hidden="true">~</span>
+                      </li>
+                      <li><a href="#">Category</a></li>
+                      <li>
+                        <span separator aria-hidden="true">~</span>
+                      </li>
+                      <li><span aria-current="page">Page</span></li>
+                    </ol>
+                  </nav>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;nav breadcrumb="custom" aria-label="Breadcrumb"&gt;
       &lt;ol&gt;
         &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
@@ -474,86 +471,85 @@
         &lt;li&gt;&lt;span aria-current="page"&gt;Page&lt;/span&gt;&lt;/li&gt;
       &lt;/ol&gt;
     &lt;/nav&gt;</code></pre>
-                    </details>
-                  </article>
-                </section>
+              </details>
+            </article>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Data Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-breadcrumb</td>
-                        <td>Nav</td>
-                        <td>
-                          Required. Values: (none), "arrows", "chevrons", "dots",
-                          "custom", "sm", "lg".
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>data-breadcrumb-collapsed</td>
-                        <td>Span</td>
-                        <td>Collapsed items indicator (typically "...").</td>
-                      </tr>
-                      <tr>
-                        <td>data-separator</td>
-                        <td>Span</td>
-                        <td>
-                          Custom separator element (use with "custom" variant).
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>data-icon</td>
-                        <td>Span</td>
-                        <td>Icon element inside a breadcrumb item.</td>
-                      </tr>
-                      <tr>
-                        <td>data-truncate</td>
-                        <td>Nav</td>
-                        <td>Truncates middle items on small screens.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Data Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-breadcrumb</td>
+                  <td>Nav</td>
+                  <td>
+                    Required. Values: (none), "arrows", "chevrons", "dots", "custom", "sm", "lg".
+                  </td>
+                </tr>
+                <tr>
+                  <td>data-breadcrumb-collapsed</td>
+                  <td>Span</td>
+                  <td>Collapsed items indicator (typically "...").</td>
+                </tr>
+                <tr>
+                  <td>data-separator</td>
+                  <td>Span</td>
+                  <td>
+                    Custom separator element (use with "custom" variant).
+                  </td>
+                </tr>
+                <tr>
+                  <td>data-icon</td>
+                  <td>Span</td>
+                  <td>Icon element inside a breadcrumb item.</td>
+                </tr>
+                <tr>
+                  <td>data-truncate</td>
+                  <td>Nav</td>
+                  <td>Truncates middle items on small screens.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>
-                      Always wrap breadcrumbs in a <code>&lt;nav&gt;</code> element
-                    </li>
-                    <li>
-                      Add <code>aria-label="Breadcrumb"</code> to the nav element
-                    </li>
-                    <li>Use <code>&lt;ol&gt;</code> for ordered list semantics</li>
-                    <li>
-                      Mark the current page with <code>aria-current="page"</code>
-                    </li>
-                    <li>Separators should have <code>aria-hidden="true"</code></li>
-                    <li>Links should be descriptive and not just "click here"</li>
-                  </ul>
-                </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>
+                Always wrap breadcrumbs in a <code>&lt;nav&gt;</code> element
+              </li>
+              <li>
+                Add <code>aria-label="Breadcrumb"</code> to the nav element
+              </li>
+              <li>Use <code>&lt;ol&gt;</code> for ordered list semantics</li>
+              <li>
+                Mark the current page with <code>aria-current="page"</code>
+              </li>
+              <li>Separators should have <code>aria-hidden="true"</code></li>
+              <li>Links should be descriptive and not just "click here"</li>
+            </ul>
+          </section>
 
-                <nav pager>
-                  <a href="tabs.html" >
-                    <span>Previous</span>
-                    <strong>Tabs</strong>
-                  </a>
-                  <a href="pagination.html" >
-                    <span>Next</span>
-                    <strong>Pagination</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="tabs.html">
+              <span>Previous</span>
+              <strong>Tabs</strong>
+            </a>
+            <a href="pagination.html">
+              <span>Next</span>
+              <strong>Pagination</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

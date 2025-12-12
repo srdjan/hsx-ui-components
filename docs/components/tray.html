@@ -155,54 +155,52 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="button.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Tray</span>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="button.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Tray</span>
+            </div>
+            <h1>Tray <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Pinned items and notifications displays for the bottom navigation bar.
+            </p>
+          </header>
+
+          <section id="pinned">
+            <h2>Pinned Items</h2>
+            <p>
+              Display pinned/bookmarked items with a trigger button and expandable list.
+            </p>
+
+            <div panel>
+              <div stage center>
+                <div pinned style="position: relative">
+                  <button type="button" pinned-trigger>
+                    <span aria-hidden="true">&#128204;</span>
+                    <span>Pinned</span>
+                    <span class="mono">3</span>
+                  </button>
+                  <div
+                    pinned-list
+                    aria-label="Pinned cards"
+                    style="position: static; opacity: 1; pointer-events: auto; transform: none"
+                  >
+                    <span class="mark mark--negative">FZ-1024</span>
+                    <span class="mark">FZ-0099</span>
+                    <span class="mark">FZ-2048</span>
                   </div>
-                  <h1>Tray <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Pinned items and notifications displays for the bottom
-                    navigation bar.
-                  </p>
-                </header>
+                </div>
+              </div>
+            </div>
 
-                <section id="pinned" >
-                  <h2>Pinned Items</h2>
-                  <p>
-                    Display pinned/bookmarked items with a trigger button and
-                    expandable list.
-                  </p>
-
-                  <div panel>
-                    <div stage center>
-                      <div pinned style="position: relative">
-                        <button type="button" pinned-trigger>
-                          <span aria-hidden="true">&#128204;</span>
-                          <span>Pinned</span>
-                          <span class="mono">3</span>
-                        </button>
-                        <div
-                          pinned-list
-                          aria-label="Pinned cards"
-                          style="position: static; opacity: 1; pointer-events: auto; transform: none"
-                        >
-                          <span class="mark mark--negative">FZ-1024</span>
-                          <span class="mark">FZ-0099</span>
-                          <span class="mark">FZ-2048</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;div pinned&gt;
       &lt;button type="button" pinned-trigger&gt;
         &lt;span aria-hidden="true"&gt;&amp;#128204;&lt;/span&gt;
@@ -215,33 +213,33 @@
         &lt;span class="mark"&gt;FZ-2048&lt;/span&gt;
       &lt;/div&gt;
     &lt;/div&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="notifications" >
-                  <h2>Notifications</h2>
-                  <p>Notification trigger with unread indicator dot.</p>
+          <section id="notifications">
+            <h2>Notifications</h2>
+            <p>Notification trigger with unread indicator dot.</p>
 
-                  <div panel>
-                    <div stage center>
-                      <div notifications style="position: relative">
-                        <span notification-dot aria-hidden="true"></span>
-                        <button
-                          type="button"
-                          notification-trigger
-                          aria-label="5 notifications"
-                        >
-                          Notifications · 5
-                        </button>
-                      </div>
-                    </div>
-                  </div>
+            <div panel>
+              <div stage center>
+                <div notifications style="position: relative">
+                  <span notification-dot aria-hidden="true"></span>
+                  <button
+                    type="button"
+                    notification-trigger
+                    aria-label="5 notifications"
+                  >
+                    Notifications · 5
+                  </button>
+                </div>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;div notifications&gt;
       &lt;span notification-dot aria-hidden="true"&gt;&lt;/span&gt;
       &lt;button
@@ -251,20 +249,20 @@
         Notifications · 5
       &lt;/button&gt;
     &lt;/div&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="bottom-nav-context" >
-                  <h2>In Bottom Navigation</h2>
-                  <p>
-                    Trays are typically placed within the bottom navigation bar:
-                  </p>
+          <section id="bottom-nav-context">
+            <h2>In Bottom Navigation</h2>
+            <p>
+              Trays are typically placed within the bottom navigation bar:
+            </p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;nav  aria-label="Quick actions"&gt;
       &lt;div align="left"&gt;
         &lt;div pinned&gt;
@@ -292,80 +290,80 @@
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/nav&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Pinned Tray</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>data-pinned</td>
-                        <td>div</td>
-                        <td>Container for pinned items tray</td>
-                      </tr>
-                      <tr>
-                        <td>data-pinned-trigger</td>
-                        <td>button</td>
-                        <td>Button that toggles the pinned list</td>
-                      </tr>
-                      <tr>
-                        <td>data-pinned-list</td>
-                        <td>div</td>
-                        <td>Container for pinned item badges</td>
-                      </tr>
-                    </tbody>
-                  </table>
+            <h3>Pinned Tray</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>data-pinned</td>
+                  <td>div</td>
+                  <td>Container for pinned items tray</td>
+                </tr>
+                <tr>
+                  <td>data-pinned-trigger</td>
+                  <td>button</td>
+                  <td>Button that toggles the pinned list</td>
+                </tr>
+                <tr>
+                  <td>data-pinned-list</td>
+                  <td>div</td>
+                  <td>Container for pinned item badges</td>
+                </tr>
+              </tbody>
+            </table>
 
-                  <h3>Notifications Tray</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>data-notifications</td>
-                        <td>div</td>
-                        <td>Container for notifications tray</td>
-                      </tr>
-                      <tr>
-                        <td>data-notification-trigger</td>
-                        <td>button</td>
-                        <td>Button that opens notifications</td>
-                      </tr>
-                      <tr>
-                        <td>data-notification-dot</td>
-                        <td>span</td>
-                        <td>Unread indicator dot</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Notifications Tray</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>data-notifications</td>
+                  <td>div</td>
+                  <td>Container for notifications tray</td>
+                </tr>
+                <tr>
+                  <td>data-notification-trigger</td>
+                  <td>button</td>
+                  <td>Button that opens notifications</td>
+                </tr>
+                <tr>
+                  <td>data-notification-dot</td>
+                  <td>span</td>
+                  <td>Unread indicator dot</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <nav pager>
-                  <a href="close-bar.html" >
-                    <span>Previous</span>
-                    <strong>Close Bar</strong>
-                  </a>
-                  <a href="spinner.html" >
-                    <span>Next</span>
-                    <strong>Spinner</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="close-bar.html">
+              <span>Previous</span>
+              <strong>Close Bar</strong>
+            </a>
+            <a href="spinner.html">
+              <span>Next</span>
+              <strong>Spinner</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

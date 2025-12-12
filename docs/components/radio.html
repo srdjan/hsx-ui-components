@@ -155,53 +155,53 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="radio.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Radio</span>
-                  </div>
-                  <h1>Radio <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Custom radio buttons for single-selection from a set of options.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="radio.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Radio</span>
+            </div>
+            <h1>Radio <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Custom radio buttons for single-selection from a set of options.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div stage>
-                      <fieldset radio-group>
-                        <legend>Payment method</legend>
-                        <label radio>
-                          <input
-                            type="radio"
-                            name="demo-payment"
-                            value="card"
-                            checked
-                          />
-                          <span>Credit Card</span>
-                        </label>
-                        <label radio>
-                          <input type="radio" name="demo-payment" value="paypal" />
-                          <span>PayPal</span>
-                        </label>
-                        <label radio>
-                          <input type="radio" name="demo-payment" value="bank" />
-                          <span>Bank Transfer</span>
-                        </label>
-                      </fieldset>
-                    </div>
-                  </div>
+            <div panel>
+              <div stage>
+                <fieldset radio-group>
+                  <legend>Payment method</legend>
+                  <label radio>
+                    <input
+                      type="radio"
+                      name="demo-payment"
+                      value="card"
+                      checked
+                    />
+                    <span>Credit Card</span>
+                  </label>
+                  <label radio>
+                    <input type="radio" name="demo-payment" value="paypal" />
+                    <span>PayPal</span>
+                  </label>
+                  <label radio>
+                    <input type="radio" name="demo-payment" value="bank" />
+                    <span>Bank Transfer</span>
+                  </label>
+                </fieldset>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;fieldset radio-group&gt;
       &lt;legend&gt;Payment method&lt;/legend&gt;
       &lt;label radio&gt;
@@ -217,44 +217,43 @@
         &lt;span&gt;Bank Transfer&lt;/span&gt;
       &lt;/label&gt;
     &lt;/fieldset&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="variations" >
-                  <h2>Variations</h2>
+          <section id="variations">
+            <h2>Variations</h2>
 
-                  <article panel>
-                    <h3>Horizontal Layout</h3>
-                    <p>
-                      Add <code>data-radio-group="horizontal"</code> for inline
-                      layout.
-                    </p>
+            <article panel>
+              <h3>Horizontal Layout</h3>
+              <p>
+                Add <code>data-radio-group="horizontal"</code> for inline layout.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <fieldset radio-group="horizontal">
-                          <legend>Size</legend>
-                          <label radio>
-                            <input type="radio" name="size" value="sm" />
-                            <span>Small</span>
-                          </label>
-                          <label radio>
-                            <input type="radio" name="size" value="md" checked />
-                            <span>Medium</span>
-                          </label>
-                          <label radio>
-                            <input type="radio" name="size" value="lg" />
-                            <span>Large</span>
-                          </label>
-                        </fieldset>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <fieldset radio-group="horizontal">
+                    <legend>Size</legend>
+                    <label radio>
+                      <input type="radio" name="size" value="sm" />
+                      <span>Small</span>
+                    </label>
+                    <label radio>
+                      <input type="radio" name="size" value="md" checked />
+                      <span>Medium</span>
+                    </label>
+                    <label radio>
+                      <input type="radio" name="size" value="lg" />
+                      <span>Large</span>
+                    </label>
+                  </fieldset>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;fieldset radio-group="horizontal"&gt;
       &lt;legend&gt;Size&lt;/legend&gt;
       &lt;label radio&gt;
@@ -270,77 +269,77 @@
         &lt;span&gt;Large&lt;/span&gt;
       &lt;/label&gt;
     &lt;/fieldset&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Disabled State</h3>
-                    <p>
-                      Add the native <code>disabled</code> attribute to the input.
-                    </p>
+            <article panel>
+              <h3>Disabled State</h3>
+              <p>
+                Add the native <code>disabled</code> attribute to the input.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <fieldset radio-group>
-                          <legend>Subscription</legend>
-                          <label radio>
-                            <input type="radio" name="sub" value="free" checked />
-                            <span>Free</span>
-                          </label>
-                          <label radio>
-                            <input type="radio" name="sub" value="pro" disabled />
-                            <span>Pro (Coming soon)</span>
-                          </label>
-                          <label radio>
-                            <input
-                              type="radio"
-                              name="sub"
-                              value="enterprise"
-                              disabled
-                            />
-                            <span>Enterprise (Coming soon)</span>
-                          </label>
-                        </fieldset>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <fieldset radio-group>
+                    <legend>Subscription</legend>
+                    <label radio>
+                      <input type="radio" name="sub" value="free" checked />
+                      <span>Free</span>
+                    </label>
+                    <label radio>
+                      <input type="radio" name="sub" value="pro" disabled />
+                      <span>Pro (Coming soon)</span>
+                    </label>
+                    <label radio>
+                      <input
+                        type="radio"
+                        name="sub"
+                        value="enterprise"
+                        disabled
+                      />
+                      <span>Enterprise (Coming soon)</span>
+                    </label>
+                  </fieldset>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;label radio&gt;
       &lt;input type="radio" name="plan" value="pro" disabled /&gt;
       &lt;span&gt;Pro (Coming soon)&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Standalone Radio</h3>
-                    <p>You can use individual radios without a fieldset group.</p>
+            <article panel>
+              <h3>Standalone Radio</h3>
+              <p>You can use individual radios without a fieldset group.</p>
 
-                    <div panel>
-                      <div
-                        stage
-                        style="display: flex; flex-direction: column; gap: 0.5rem"
-                      >
-                        <label radio>
-                          <input type="radio" name="standalone" value="yes" />
-                          <span>Yes, I agree to the terms</span>
-                        </label>
-                        <label radio>
-                          <input type="radio" name="standalone" value="no" />
-                          <span>No, I do not agree</span>
-                        </label>
-                      </div>
-                    </div>
+              <div panel>
+                <div
+                  stage
+                  style="display: flex; flex-direction: column; gap: 0.5rem"
+                >
+                  <label radio>
+                    <input type="radio" name="standalone" value="yes" />
+                    <span>Yes, I agree to the terms</span>
+                  </label>
+                  <label radio>
+                    <input type="radio" name="standalone" value="no" />
+                    <span>No, I do not agree</span>
+                  </label>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;label radio&gt;
       &lt;input type="radio" name="agreement" value="yes" /&gt;
       &lt;span&gt;Yes, I agree to the terms&lt;/span&gt;
@@ -349,66 +348,66 @@
       &lt;input type="radio" name="agreement" value="no" /&gt;
       &lt;span&gt;No, I do not agree&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                    </details>
-                  </article>
-                </section>
+              </details>
+            </article>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Data Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-radio</td>
-                        <td>Label</td>
-                        <td>Required. Wraps the radio input and label text.</td>
-                      </tr>
-                      <tr>
-                        <td>data-radio-group</td>
-                        <td>Fieldset</td>
-                        <td>
-                          Groups related radios. Values: (none), "horizontal".
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Data Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-radio</td>
+                  <td>Label</td>
+                  <td>Required. Wraps the radio input and label text.</td>
+                </tr>
+                <tr>
+                  <td>data-radio-group</td>
+                  <td>Fieldset</td>
+                  <td>
+                    Groups related radios. Values: (none), "horizontal".
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>
-                      Radio buttons with the same <code>name</code> form a group
-                    </li>
-                    <li>
-                      Use <code>&lt;fieldset&gt;</code> and <code
-                      >&lt;legend&gt;</code> to describe the group
-                    </li>
-                    <li>Arrow keys navigate between options in a group</li>
-                    <li>Focus states are clearly visible with a colored ring</li>
-                    <li>Touch targets are 44px minimum on mobile</li>
-                  </ul>
-                </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>
+                Radio buttons with the same <code>name</code> form a group
+              </li>
+              <li>
+                Use <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> to describe the
+                group
+              </li>
+              <li>Arrow keys navigate between options in a group</li>
+              <li>Focus states are clearly visible with a colored ring</li>
+              <li>Touch targets are 44px minimum on mobile</li>
+            </ul>
+          </section>
 
-                <nav pager>
-                  <a href="checkbox.html" >
-                    <span>Previous</span>
-                    <strong>Checkbox</strong>
-                  </a>
-                  <a href="toggle.html" >
-                    <span>Next</span>
-                    <strong>Toggle</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="checkbox.html">
+              <span>Previous</span>
+              <strong>Checkbox</strong>
+            </a>
+            <a href="toggle.html">
+              <span>Next</span>
+              <strong>Toggle</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

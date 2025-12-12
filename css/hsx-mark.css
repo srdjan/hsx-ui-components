@@ -16,8 +16,7 @@
     inset-inline: -0.2ch;
     inset-block: -0.1em;
     border-radius: 999px;
-    border: 0.09em solid
-      color-mix(in srgb, var(--color-link) 70%, var(--color-ink));
+    border: 0.09em solid color-mix(in srgb, var(--color-link) 70%, var(--color-ink));
     opacity: 0.85;
     pointer-events: none;
   }

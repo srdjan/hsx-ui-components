@@ -270,7 +270,7 @@
   [progress-ring] [progress-ring-fill] {
     stroke: var(--color-link);
     stroke-dasharray: 100;
-    stroke-dashoffset: calc(100 - (var(--progress-value) * 100));
+    stroke-dashoffset: calc(100 - var(--progress-value) * 100);
     transition: stroke-dashoffset 300ms ease-out;
   }
 

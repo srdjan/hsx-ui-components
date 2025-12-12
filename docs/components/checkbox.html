@@ -155,49 +155,48 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="checkbox.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Checkbox</span>
-                  </div>
-                  <h1>Checkbox <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Custom checkbox with accessible touch targets and indeterminate
-                    state support.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="checkbox.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Checkbox</span>
+            </div>
+            <h1>Checkbox <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Custom checkbox with accessible touch targets and indeterminate state support.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div
-                      stage
-                      style="display: flex; flex-direction: column; gap: 0.5rem"
-                    >
-                      <label checkbox>
-                        <input type="checkbox" />
-                        <span>Accept terms and conditions</span>
-                      </label>
-                      <label checkbox>
-                        <input type="checkbox" checked />
-                        <span>Subscribe to newsletter</span>
-                      </label>
-                      <label checkbox>
-                        <input type="checkbox" />
-                        <span>Remember my preferences</span>
-                      </label>
-                    </div>
-                  </div>
+            <div panel>
+              <div
+                stage
+                style="display: flex; flex-direction: column; gap: 0.5rem"
+              >
+                <label checkbox>
+                  <input type="checkbox" />
+                  <span>Accept terms and conditions</span>
+                </label>
+                <label checkbox>
+                  <input type="checkbox" checked />
+                  <span>Subscribe to newsletter</span>
+                </label>
+                <label checkbox>
+                  <input type="checkbox" />
+                  <span>Remember my preferences</span>
+                </label>
+              </div>
+            </div>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;label checkbox&gt;
       &lt;input type="checkbox" /&gt;
       &lt;span&gt;Accept terms and conditions&lt;/span&gt;
@@ -207,58 +206,58 @@
       &lt;input type="checkbox" checked /&gt;
       &lt;span&gt;Subscribe to newsletter&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="variations" >
-                  <h2>Variations</h2>
+          <section id="variations">
+            <h2>Variations</h2>
 
-                  <article panel>
-                    <h3>Checkbox Group</h3>
-                    <p>
-                      Use <code>data-checkbox-group</code> to group related
-                      checkboxes with a fieldset and legend.
-                    </p>
+            <article panel>
+              <h3>Checkbox Group</h3>
+              <p>
+                Use <code>data-checkbox-group</code> to group related checkboxes with a fieldset and
+                legend.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <fieldset checkbox-group>
-                          <legend>Notification preferences</legend>
-                          <label checkbox>
-                            <input
-                              type="checkbox"
-                              name="notifications"
-                              value="email"
-                              checked
-                            />
-                            <span>Email notifications</span>
-                          </label>
-                          <label checkbox>
-                            <input
-                              type="checkbox"
-                              name="notifications"
-                              value="sms"
-                            />
-                            <span>SMS notifications</span>
-                          </label>
-                          <label checkbox>
-                            <input
-                              type="checkbox"
-                              name="notifications"
-                              value="push"
-                              checked
-                            />
-                            <span>Push notifications</span>
-                          </label>
-                        </fieldset>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <fieldset checkbox-group>
+                    <legend>Notification preferences</legend>
+                    <label checkbox>
+                      <input
+                        type="checkbox"
+                        name="notifications"
+                        value="email"
+                        checked
+                      />
+                      <span>Email notifications</span>
+                    </label>
+                    <label checkbox>
+                      <input
+                        type="checkbox"
+                        name="notifications"
+                        value="sms"
+                      />
+                      <span>SMS notifications</span>
+                    </label>
+                    <label checkbox>
+                      <input
+                        type="checkbox"
+                        name="notifications"
+                        value="push"
+                        checked
+                      />
+                      <span>Push notifications</span>
+                    </label>
+                  </fieldset>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;fieldset checkbox-group&gt;
       &lt;legend&gt;Notification preferences&lt;/legend&gt;
       &lt;label checkbox&gt;
@@ -270,49 +269,48 @@
         &lt;span&gt;SMS notifications&lt;/span&gt;
       &lt;/label&gt;
     &lt;/fieldset&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Horizontal Group</h3>
-                    <p>
-                      Add <code>data-checkbox-group="horizontal"</code> for inline
-                      layout.
-                    </p>
+            <article panel>
+              <h3>Horizontal Group</h3>
+              <p>
+                Add <code>data-checkbox-group="horizontal"</code> for inline layout.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <fieldset checkbox-group="horizontal">
-                          <legend>Select interests</legend>
-                          <label checkbox>
-                            <input type="checkbox" name="interests" value="tech" />
-                            <span>Technology</span>
-                          </label>
-                          <label checkbox>
-                            <input
-                              type="checkbox"
-                              name="interests"
-                              value="design"
-                            />
-                            <span>Design</span>
-                          </label>
-                          <label checkbox>
-                            <input
-                              type="checkbox"
-                              name="interests"
-                              value="business"
-                            />
-                            <span>Business</span>
-                          </label>
-                        </fieldset>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <fieldset checkbox-group="horizontal">
+                    <legend>Select interests</legend>
+                    <label checkbox>
+                      <input type="checkbox" name="interests" value="tech" />
+                      <span>Technology</span>
+                    </label>
+                    <label checkbox>
+                      <input
+                        type="checkbox"
+                        name="interests"
+                        value="design"
+                      />
+                      <span>Design</span>
+                    </label>
+                    <label checkbox>
+                      <input
+                        type="checkbox"
+                        name="interests"
+                        value="business"
+                      />
+                      <span>Business</span>
+                    </label>
+                  </fieldset>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;fieldset checkbox-group="horizontal"&gt;
       &lt;legend&gt;Select interests&lt;/legend&gt;
       &lt;label checkbox&gt;
@@ -321,36 +319,36 @@
       &lt;/label&gt;
       ...
     &lt;/fieldset&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Disabled State</h3>
-                    <p>
-                      Add the native <code>disabled</code> attribute to the input.
-                    </p>
+            <article panel>
+              <h3>Disabled State</h3>
+              <p>
+                Add the native <code>disabled</code> attribute to the input.
+              </p>
 
-                    <div panel>
-                      <div
-                        stage
-                        style="display: flex; flex-direction: column; gap: 0.5rem"
-                      >
-                        <label checkbox>
-                          <input type="checkbox" disabled />
-                          <span>Disabled unchecked</span>
-                        </label>
-                        <label checkbox>
-                          <input type="checkbox" disabled checked />
-                          <span>Disabled checked</span>
-                        </label>
-                      </div>
-                    </div>
+              <div panel>
+                <div
+                  stage
+                  style="display: flex; flex-direction: column; gap: 0.5rem"
+                >
+                  <label checkbox>
+                    <input type="checkbox" disabled />
+                    <span>Disabled unchecked</span>
+                  </label>
+                  <label checkbox>
+                    <input type="checkbox" disabled checked />
+                    <span>Disabled checked</span>
+                  </label>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;label checkbox&gt;
       &lt;input type="checkbox" disabled /&gt;
       &lt;span&gt;Disabled unchecked&lt;/span&gt;
@@ -360,33 +358,33 @@
       &lt;input type="checkbox" disabled checked /&gt;
       &lt;span&gt;Disabled checked&lt;/span&gt;
     &lt;/label&gt;</code></pre>
-                    </details>
-                  </article>
+              </details>
+            </article>
 
-                  <article panel>
-                    <h3>Indeterminate State</h3>
-                    <p>
-                      Set via JavaScript: <code>checkbox.indeterminate =
-                        true</code>. Useful for "select all" patterns.
-                    </p>
+            <article panel>
+              <h3>Indeterminate State</h3>
+              <p>
+                Set via JavaScript: <code>checkbox.indeterminate = true</code>. Useful for "select
+                all" patterns.
+              </p>
 
-                    <div panel>
-                      <div stage>
-                        <label checkbox>
-                          <input type="checkbox" id="indeterminate-demo" />
-                          <span>Select all items</span>
-                        </label>
-                        <p style="margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--text-muted);">
-                          Indeterminate state requires app code; demo is static here.
-                        </p>
-                      </div>
-                    </div>
+              <div panel>
+                <div stage>
+                  <label checkbox>
+                    <input type="checkbox" id="indeterminate-demo" />
+                    <span>Select all items</span>
+                  </label>
+                  <p style="margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--text-muted)">
+                    Indeterminate state requires app code; demo is static here.
+                  </p>
+                </div>
+              </div>
 
-                    <details accordion-item>
-                      <summary>
-                        <button type="button" class="btn btn--ghost">Copy</button>
-                      </summary>
-                      <pre>
+              <details accordion-item>
+                <summary>
+                  <button type="button" class="btn btn--ghost">Copy</button>
+                </summary>
+                <pre>
     <code>&lt;label checkbox&gt;
       &lt;input type="checkbox" id="select-all" /&gt;
       &lt;span&gt;Select all items&lt;/span&gt;
@@ -395,66 +393,64 @@
     &lt;script&gt;
       document.getElementById('select-all').indeterminate = true;
     &lt;/script&gt;</code></pre>
-                    </details>
-                  </article>
-                </section>
+              </details>
+            </article>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <h3>Data Attributes</h3>
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Attribute</th>
-                        <th>Element</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td required>data-checkbox</td>
-                        <td>Label</td>
-                        <td>Required. Wraps the checkbox input and label text.</td>
-                      </tr>
-                      <tr>
-                        <td>data-checkbox-group</td>
-                        <td>Fieldset</td>
-                        <td>
-                          Groups related checkboxes. Values: (none), "horizontal".
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <h3>Data Attributes</h3>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Element</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td required>data-checkbox</td>
+                  <td>Label</td>
+                  <td>Required. Wraps the checkbox input and label text.</td>
+                </tr>
+                <tr>
+                  <td>data-checkbox-group</td>
+                  <td>Fieldset</td>
+                  <td>
+                    Groups related checkboxes. Values: (none), "horizontal".
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>
-                      The <code>&lt;label&gt;</code> wrapper ensures the entire area
-                      is clickable
-                    </li>
-                    <li>Focus states are clearly visible with a colored ring</li>
-                    <li>
-                      Use <code>&lt;fieldset&gt;</code> and <code
-                      >&lt;legend&gt;</code> for groups
-                    </li>
-                    <li>Touch targets are 44px minimum on mobile</li>
-                  </ul>
-                </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>
+                The <code>&lt;label&gt;</code> wrapper ensures the entire area is clickable
+              </li>
+              <li>Focus states are clearly visible with a colored ring</li>
+              <li>
+                Use <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> for groups
+              </li>
+              <li>Touch targets are 44px minimum on mobile</li>
+            </ul>
+          </section>
 
-                <nav pager>
-                  <a href="select.html" >
-                    <span>Previous</span>
-                    <strong>Select</strong>
-                  </a>
-                  <a href="radio.html" >
-                    <span>Next</span>
-                    <strong>Radio</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="select.html">
+              <span>Previous</span>
+              <strong>Select</strong>
+            </a>
+            <a href="radio.html">
+              <span>Next</span>
+              <strong>Radio</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

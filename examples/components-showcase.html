@@ -48,12 +48,12 @@
   </head>
   <body>
     <div layout>
-      <main style="max-width: 64rem; margin: 0 auto; padding: var(--space-lg);">
-        <header style="margin-bottom: var(--space-xl);">
-          <h1 style="font-size: 1.75rem; font-weight: 700; margin-bottom: var(--space-xs);">
+      <main style="max-width: 64rem; margin: 0 auto; padding: var(--space-lg)">
+        <header style="margin-bottom: var(--space-xl)">
+          <h1 style="font-size: 1.75rem; font-weight: 700; margin-bottom: var(--space-xs)">
             HSX-UI Components Showcase
           </h1>
-          <p style="color: var(--text-muted);">
+          <p style="color: var(--text-muted)">
             New feedback, content, and interactive components
           </p>
         </header>
@@ -63,7 +63,7 @@
              ═══════════════════════════════════════════════════════════════════════════ -->
         <section class="showcase-section">
           <h2>Badge</h2>
-          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md)">
             Status indicators, labels, and notification markers.
           </p>
 
@@ -114,20 +114,20 @@
           </div>
 
           <h3>Dot Indicators</h3>
-          <div class="showcase-row" style="gap: var(--space-md);">
-            <span style="display: flex; align-items: center; gap: var(--space-xs);">
+          <div class="showcase-row" style="gap: var(--space-md)">
+            <span style="display: flex; align-items: center; gap: var(--space-xs)">
               <span badge-dot></span> Online
             </span>
-            <span style="display: flex; align-items: center; gap: var(--space-xs);">
+            <span style="display: flex; align-items: center; gap: var(--space-xs)">
               <span badge-dot="positive"></span> Active
             </span>
-            <span style="display: flex; align-items: center; gap: var(--space-xs);">
+            <span style="display: flex; align-items: center; gap: var(--space-xs)">
               <span badge-dot="negative"></span> Error
             </span>
-            <span style="display: flex; align-items: center; gap: var(--space-xs);">
+            <span style="display: flex; align-items: center; gap: var(--space-xs)">
               <span badge-dot="warning"></span> Warning
             </span>
-            <span style="display: flex; align-items: center; gap: var(--space-xs);">
+            <span style="display: flex; align-items: center; gap: var(--space-xs)">
               <span badge-dot badge-dot-pulse></span> Live
             </span>
           </div>
@@ -138,7 +138,7 @@
              ═══════════════════════════════════════════════════════════════════════════ -->
         <section class="showcase-section">
           <h2>Alert</h2>
-          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md)">
             Feedback messages and banners for user actions and system status.
           </p>
 
@@ -231,7 +231,7 @@
              ═══════════════════════════════════════════════════════════════════════════ -->
         <section class="showcase-section">
           <h2>Accordion</h2>
-          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md)">
             Collapsible content sections using native details/summary elements.
           </p>
 
@@ -240,19 +240,30 @@
             <details>
               <summary>What is HSX-UI?</summary>
               <div>
-                <p>HSX-UI is a framework-free, SSR-first CSS component library for building kanban-style board UIs. It uses semantic HTML and data-attribute-driven CSS exclusively.</p>
+                <p>
+                  HSX-UI is a framework-free, SSR-first CSS component library for building
+                  kanban-style board UIs. It uses semantic HTML and data-attribute-driven CSS
+                  exclusively.
+                </p>
               </div>
             </details>
             <details>
               <summary>Do I need JavaScript?</summary>
               <div>
-                <p>No JavaScript framework is required. HSX-UI uses pure CSS with :has() selectors for interactivity. Native HTML elements like details/summary provide expand/collapse functionality.</p>
+                <p>
+                  No JavaScript framework is required. HSX-UI uses pure CSS with :has() selectors
+                  for interactivity. Native HTML elements like details/summary provide
+                  expand/collapse functionality.
+                </p>
               </div>
             </details>
             <details open>
               <summary>How do I get started?</summary>
               <div>
-                <p>Simply include hsx-all.css in your project and start using the data attributes on your HTML elements. Check the examples folder for usage patterns.</p>
+                <p>
+                  Simply include hsx-all.css in your project and start using the data attributes on
+                  your HTML elements. Check the examples folder for usage patterns.
+                </p>
               </div>
             </details>
           </div>
@@ -325,109 +336,109 @@
              ═══════════════════════════════════════════════════════════════════════════ -->
         <section class="showcase-section">
           <h2>Progress</h2>
-          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md)">
             Progress bars and loading indicators with various styles.
           </p>
 
           <h3>Basic Progress</h3>
-          <div class="showcase-stack" style="max-width: 400px;">
-            <div progress style="--hsx-progress: 0.25;">
+          <div class="showcase-stack" style="max-width: 400px">
+            <div progress style="--hsx-progress: 0.25">
               <div progress-bar></div>
             </div>
-            <div progress style="--hsx-progress: 0.5;">
+            <div progress style="--hsx-progress: 0.5">
               <div progress-bar></div>
             </div>
-            <div progress style="--hsx-progress: 0.75;">
+            <div progress style="--hsx-progress: 0.75">
               <div progress-bar></div>
             </div>
-            <div progress style="--hsx-progress: 1;">
+            <div progress style="--hsx-progress: 1">
               <div progress-bar></div>
             </div>
           </div>
 
           <h3>Color Variants</h3>
-          <div class="showcase-stack" style="max-width: 400px;">
-            <div progress style="--hsx-progress: 0.6;">
+          <div class="showcase-stack" style="max-width: 400px">
+            <div progress style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
-            <div progress="positive" style="--hsx-progress: 0.6;">
+            <div progress="positive" style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
-            <div progress="negative" style="--hsx-progress: 0.6;">
+            <div progress="negative" style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
-            <div progress="warning" style="--hsx-progress: 0.6;">
+            <div progress="warning" style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
-            <div progress="neutral" style="--hsx-progress: 0.6;">
+            <div progress="neutral" style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
           </div>
 
           <h3>Size Variants</h3>
-          <div class="showcase-stack" style="max-width: 400px;">
-            <div progress progress-size="xs" style="--hsx-progress: 0.6;">
+          <div class="showcase-stack" style="max-width: 400px">
+            <div progress progress-size="xs" style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
-            <div progress progress-size="sm" style="--hsx-progress: 0.6;">
+            <div progress progress-size="sm" style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
-            <div progress style="--hsx-progress: 0.6;">
+            <div progress style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
-            <div progress progress-size="lg" style="--hsx-progress: 0.6;">
+            <div progress progress-size="lg" style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
-            <div progress progress-size="xl" style="--hsx-progress: 0.6;">
+            <div progress progress-size="xl" style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
           </div>
 
           <h3>Indeterminate (Loading)</h3>
-          <div class="showcase-stack" style="max-width: 400px;">
+          <div class="showcase-stack" style="max-width: 400px">
             <div progress progress-indeterminate>
               <div progress-bar></div>
             </div>
           </div>
 
           <h3>Striped Variants</h3>
-          <div class="showcase-stack" style="max-width: 400px;">
-            <div progress progress-striped style="--hsx-progress: 0.6;">
+          <div class="showcase-stack" style="max-width: 400px">
+            <div progress progress-striped style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
-            <div progress progress-striped progress-animated style="--hsx-progress: 0.6;">
+            <div progress progress-striped progress-animated style="--hsx-progress: 0.6">
               <div progress-bar></div>
             </div>
           </div>
 
           <h3>Gradient Progress</h3>
-          <div class="showcase-stack" style="max-width: 400px;">
-            <div progress progress-gradient style="--hsx-progress: 0.3;">
+          <div class="showcase-stack" style="max-width: 400px">
+            <div progress progress-gradient style="--hsx-progress: 0.3">
               <div progress-bar></div>
             </div>
-            <div progress progress-gradient style="--hsx-progress: 0.5;">
+            <div progress progress-gradient style="--hsx-progress: 0.5">
               <div progress-bar></div>
             </div>
-            <div progress progress-gradient style="--hsx-progress: 0.9;">
+            <div progress progress-gradient style="--hsx-progress: 0.9">
               <div progress-bar></div>
             </div>
           </div>
 
           <h3>Progress with Label</h3>
-          <div class="showcase-stack" style="max-width: 400px;">
+          <div class="showcase-stack" style="max-width: 400px">
             <div progress-group>
               <div progress-header>
                 <span progress-title>Upload Progress</span>
                 <span progress-value>75%</span>
               </div>
-              <div progress="positive" style="--hsx-progress: 0.75;">
+              <div progress="positive" style="--hsx-progress: 0.75">
                 <div progress-bar></div>
               </div>
             </div>
           </div>
 
           <h3>Stepped Progress</h3>
-          <div class="showcase-stack" style="max-width: 400px;">
+          <div class="showcase-stack" style="max-width: 400px">
             <div progress-steps>
               <div progress-step data-complete></div>
               <div progress-step data-complete></div>
@@ -450,20 +461,26 @@
              ═══════════════════════════════════════════════════════════════════════════ -->
         <section class="showcase-section">
           <h2>Tooltip</h2>
-          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md)">
             CSS-only hover hints and information popups.
           </p>
 
           <h3>Basic Tooltip</h3>
-          <div class="showcase-row" style="gap: var(--space-lg); padding: var(--space-lg) 0;">
+          <div class="showcase-row" style="gap: var(--space-lg); padding: var(--space-lg) 0">
             <span tooltip="This is helpful information">Hover over me</span>
-            <button tooltip="Click to save your changes" style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--color-link); color: white; border: none;">
+            <button
+              tooltip="Click to save your changes"
+              style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--color-link); color: white; border: none"
+            >
               Save
             </button>
           </div>
 
           <h3>Position Variants</h3>
-          <div class="showcase-row" style="gap: var(--space-xl); padding: var(--space-xl) 0; justify-content: center;">
+          <div
+            class="showcase-row"
+            style="gap: var(--space-xl); padding: var(--space-xl) 0; justify-content: center"
+          >
             <span tooltip="Tooltip on top" tooltip-position="top">Top (default)</span>
             <span tooltip="Tooltip on bottom" tooltip-position="bottom">Bottom</span>
             <span tooltip="Tooltip on left" tooltip-position="left">Left</span>
@@ -471,27 +488,31 @@
           </div>
 
           <h3>Multi-line Tooltip</h3>
-          <div class="showcase-row" style="padding: var(--space-lg) 0;">
-            <span tooltip="This is a longer tooltip message that will wrap to multiple lines for better readability" tooltip-wrap>
+          <div class="showcase-row" style="padding: var(--space-lg) 0">
+            <span
+              tooltip="This is a longer tooltip message that will wrap to multiple lines for better readability"
+              tooltip-wrap
+            >
               Hover for long text
             </span>
           </div>
 
           <h3>Light Theme Tooltip</h3>
-          <div class="showcase-row" style="padding: var(--space-lg) 0;">
+          <div class="showcase-row" style="padding: var(--space-lg) 0">
             <span tooltip="Light themed tooltip" tooltip-light>Light tooltip</span>
-            <span tooltip="Light tooltip below" tooltip-light tooltip-position="bottom">Light bottom</span>
+            <span tooltip="Light tooltip below" tooltip-light tooltip-position="bottom"
+            >Light bottom</span>
           </div>
 
           <h3>Size Variants</h3>
-          <div class="showcase-row" style="gap: var(--space-lg); padding: var(--space-lg) 0;">
+          <div class="showcase-row" style="gap: var(--space-lg); padding: var(--space-lg) 0">
             <span tooltip="Small tooltip" tooltip-size="sm">Small</span>
             <span tooltip="Default size tooltip">Default</span>
             <span tooltip="Large tooltip" tooltip-size="lg">Large</span>
           </div>
 
           <h3>With Delay</h3>
-          <div class="showcase-row" style="padding: var(--space-lg) 0;">
+          <div class="showcase-row" style="padding: var(--space-lg) 0">
             <span tooltip="This appears after a short delay" tooltip-delay>
               Delayed tooltip
             </span>
@@ -503,7 +524,7 @@
              ═══════════════════════════════════════════════════════════════════════════ -->
         <section class="showcase-section">
           <h2>Empty State</h2>
-          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md)">
             Placeholder content for empty views and error states.
           </p>
 
@@ -513,14 +534,16 @@
               <span icon aria-hidden="true">&#x1F4ED;</span>
               <h3>No messages yet</h3>
               <p>When you receive messages, they'll appear here.</p>
-              <button style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--color-link); color: white; border: none;">
+              <button
+                style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--color-link); color: white; border: none"
+              >
                 Send a message
               </button>
             </div>
           </div>
 
           <h3>Compact Variant</h3>
-          <div style="max-width: 400px;">
+          <div style="max-width: 400px">
             <div empty-state="compact">
               <span icon aria-hidden="true">&#x1F50D;</span>
               <p>No results found</p>
@@ -533,7 +556,9 @@
               <span icon aria-hidden="true">&#x26A0;</span>
               <h3>Something went wrong</h3>
               <p>We couldn't load this content. Please try again.</p>
-              <button style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: transparent; color: var(--text-default); border: 1px solid var(--border-default);">
+              <button
+                style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: transparent; color: var(--text-default); border: 1px solid var(--border-default)"
+              >
                 Retry
               </button>
             </div>
@@ -568,14 +593,16 @@
               <span icon aria-hidden="true">&#x1F3A8;</span>
               <h3>No projects yet</h3>
               <p>Start by creating a new project to organize your work.</p>
-              <button style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--color-link); color: white; border: none;">
+              <button
+                style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--color-link); color: white; border: none"
+              >
                 Create project
               </button>
             </div>
           </div>
 
           <h3>Search Results Variant</h3>
-          <div style="max-width: 400px;">
+          <div style="max-width: 400px">
             <div empty-state="search">
               <h3>No matches</h3>
               <p>Try adjusting your search terms or filters.</p>
@@ -591,7 +618,6 @@
             </div>
           </div>
         </section>
-
       </main>
     </div>
   </body>

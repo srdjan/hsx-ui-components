@@ -363,13 +363,11 @@
 
   /* Show Done - hide column when toggle is unchecked */
 
-  [board]:has([toggle="show-done"] input:not(:checked))
-  [column][column-type="done"] {
+  [board]:has([toggle="show-done"] input:not(:checked)) [column][column-type="done"] {
     display: none;
   }
 
-  [board]:has([toggle="show-done"] input:not(:checked))
-  [toggle="show-done"] span:last-child {
+  [board]:has([toggle="show-done"] input:not(:checked)) [toggle="show-done"] span:last-child {
     color: var(--text-muted);
   }
 
@@ -454,16 +452,14 @@
 
   /* Focus mode */
 
-  [board]:has([toggle="focus"] input:checked):has([column][data-expanded])
-  [column] {
+  [board]:has([toggle="focus"] input:checked):has([column][data-expanded]) [column] {
     --column-dim-opacity: 0.45;
     --column-dim-scale: 0.96;
     --column-dim-blur: 1px;
     --card-dim-opacity: 0.5;
   }
 
-  [board]:has([toggle="focus"] input:checked):has([column][data-expanded])
-  [column][data-expanded] {
+  [board]:has([toggle="focus"] input:checked):has([column][data-expanded]) [column][data-expanded] {
     --column-dim-opacity: 1;
     --column-dim-scale: 1;
     --column-dim-blur: 0;
@@ -471,8 +467,7 @@
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   }
 
-  [board]:has([toggle="focus"] input:checked)
-  [toggle="focus"] span:last-child {
+  [board]:has([toggle="focus"] input:checked) [toggle="focus"] span:last-child {
     color: var(--color-link);
   }
 
@@ -492,11 +487,16 @@
   }
 
   /* Gradient color based on days via typed attr() in supporting browsers */
-  @supports (color: color-mix(in oklch, red 50%, blue)) and (color: attr(data-auto-close-days type(<number>))) {
+  @supports (color: color-mix(in oklch, red 50%, blue))
+    and (color: attr(data-auto-close-days type(<number>))) {
     [column-auto-close] {
       --close-days: attr(data-auto-close-days type(<number>), 7);
       --close-ratio: clamp(0%, calc((7 - var(--close-days)) * 8%), 65%);
-      --close-color: color-mix(in oklch, var(--color-negative) var(--close-ratio), var(--color-ink));
+      --close-color: color-mix(
+        in oklch,
+        var(--color-negative) var(--close-ratio),
+        var(--color-ink)
+      );
     }
   }
 
@@ -532,20 +532,17 @@
 
   /* Golden filter-aware emphasis */
 
-  [board]:has([filter][filter-value="golden"] input:checked)
-  [card] {
+  [board]:has([filter][filter-value="golden"] input:checked) [card] {
     opacity: 0.55;
     transform: scale(0.98);
   }
 
-  [board]:has([filter][filter-value="golden"] input:checked)
-  [card][golden] {
+  [board]:has([filter][filter-value="golden"] input:checked) [card][golden] {
     opacity: 1;
     transform: scale(1.02);
     z-index: 1;
   }
 }
-
 
 /* Lanes (swimlanes) - Mobile first ---------------------------------------- */
 @layer components {

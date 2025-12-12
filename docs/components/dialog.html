@@ -155,67 +155,67 @@
 
       <main id="main-content">
     <article prose>
-                <header >
-                  <div breadcrumb aria-label="Breadcrumb">
-                    <a href="../index.html">Docs</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="button.html">Components</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Dialog</span>
-                  </div>
-                  <h1>Dialog <span badge="neutral" badge-pill>Stable</span></h1>
-                  <p>
-                    Modal dialogs using the native HTML <code>&lt;dialog&gt;</code>
-                    element with styled backdrop.
-                  </p>
-                </header>
+          <header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="../index.html">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="button.html">Components</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Dialog</span>
+            </div>
+            <h1>Dialog <span badge="neutral" badge-pill>Stable</span></h1>
+            <p>
+              Modal dialogs using the native HTML <code>&lt;dialog&gt;</code>
+              element with styled backdrop.
+            </p>
+          </header>
 
-                <section id="demo" >
-                  <h2>Live Demo</h2>
+          <section id="demo">
+            <h2>Live Demo</h2>
 
-                  <div panel>
-                    <div stage center>
-                      <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">
-                        Native dialogs open via <code>open</code> or app code. In these JS‑free docs,
-                        the dialog is shown open below.
-                      </p>
-                    </div>
-                  </div>
+            <div panel>
+              <div stage center>
+                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem">
+                  Native dialogs open via <code>open</code> or app code. In these JS‑free docs, the
+                  dialog is shown open below.
+                </p>
+              </div>
+            </div>
 
-                  <dialog
-                    class="dialog"
-                    id="demo-dialog"
-                    open
-                    aria-labelledby="demo-dialog-title"
-                  >
-                    <form method="dialog">
-                      <button class="btn btn--ghost" value="close">
-                        Close
-                      </button>
-                    </form>
-                    <h2 id="demo-dialog-title">Dialog Title</h2>
-                    <p>
-                      This is a modal dialog using the native HTML dialog element.
-                      Click the backdrop or any dialog button to dismiss.
-                    </p>
-                    <form
-                      method="dialog"
-                      style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem"
-                    >
-                      <button class="btn btn--ghost" value="cancel">
-                        Cancel
-                      </button>
-                      <button class="btn btn--primary" value="confirm">
-                        Confirm
-                      </button>
-                    </form>
-                  </dialog>
+            <dialog
+              class="dialog"
+              id="demo-dialog"
+              open
+              aria-labelledby="demo-dialog-title"
+            >
+              <form method="dialog">
+                <button class="btn btn--ghost" value="close">
+                  Close
+                </button>
+              </form>
+              <h2 id="demo-dialog-title">Dialog Title</h2>
+              <p>
+                This is a modal dialog using the native HTML dialog element. Click the backdrop or
+                any dialog button to dismiss.
+              </p>
+              <form
+                method="dialog"
+                style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem"
+              >
+                <button class="btn btn--ghost" value="cancel">
+                  Cancel
+                </button>
+                <button class="btn btn--primary" value="confirm">
+                  Confirm
+                </button>
+              </form>
+            </dialog>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;button onclick="document.getElementById('my-dialog').showModal()"&gt;
       Open Dialog
     &lt;/button&gt;
@@ -231,38 +231,37 @@
         &lt;button class="btn btn--primary" onclick="this.closest('dialog').close()"&gt;Confirm&lt;/button&gt;
       &lt;/div&gt;
     &lt;/dialog&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="usage" >
-                  <h2>Usage</h2>
+          <section id="usage">
+            <h2>Usage</h2>
 
-                  <h3>Opening the Dialog</h3>
-                  <p>
-                    Use the native <code>showModal()</code> method to open the
-                    dialog with backdrop:
-                  </p>
+            <h3>Opening the Dialog</h3>
+            <p>
+              Use the native <code>showModal()</code> method to open the dialog with backdrop:
+            </p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>// JavaScript
     document.getElementById('my-dialog').showModal();
 
     // HTMX (load content then show)
     hx-on="htmx:afterOnLoad: document.getElementById('my-dialog').showModal()"</code></pre>
-                  </details>
+            </details>
 
-                  <h3>Closing the Dialog</h3>
-                  <p>Multiple ways to close:</p>
+            <h3>Closing the Dialog</h3>
+            <p>Multiple ways to close:</p>
 
-                  <details accordion-item>
-                    <summary>
-                      <button type="button" class="btn btn--ghost">Copy</button>
-                    </summary>
-                    <pre>
+            <details accordion-item>
+              <summary>
+                <button type="button" class="btn btn--ghost">Copy</button>
+              </summary>
+              <pre>
     <code>&lt;!-- Method 1: Form with method="dialog" --&gt;
     &lt;form method="dialog"&gt;
       &lt;button value="close"&gt;Close&lt;/button&gt;
@@ -273,95 +272,93 @@
 
     &lt;!-- Method 3: Backdrop click (handled by CSS) --&gt;
     &lt;!-- User clicks outside the dialog content --&gt;</code></pre>
-                  </details>
-                </section>
+            </details>
+          </section>
 
-                <section id="api" >
-                  <h2>API Reference</h2>
+          <section id="api">
+            <h2>API Reference</h2>
 
-                  <table table>
-                    <thead>
-                      <tr>
-                        <th>Class/Attribute</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>dialog</td>
-                        <td>
-                          Apply to <code>&lt;dialog&gt;</code> element for styling
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>aria-labelledby</td>
-                        <td>Reference to the dialog title element ID</td>
-                      </tr>
-                      <tr>
-                        <td>method="dialog"</td>
-                        <td>
-                          On <code>&lt;form&gt;</code> to close dialog on submit
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table table>
+              <thead>
+                <tr>
+                  <th>Class/Attribute</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>dialog</td>
+                  <td>
+                    Apply to <code>&lt;dialog&gt;</code> element for styling
+                  </td>
+                </tr>
+                <tr>
+                  <td>aria-labelledby</td>
+                  <td>Reference to the dialog title element ID</td>
+                </tr>
+                <tr>
+                  <td>method="dialog"</td>
+                  <td>
+                    On <code>&lt;form&gt;</code> to close dialog on submit
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="css-props" >
-                  <h2>CSS Custom Properties</h2>
+          <section id="css-props">
+            <h2>CSS Custom Properties</h2>
 
-                  <table props-table>
-                    <thead>
-                      <tr>
-                        <th>Property</th>
-                        <th>Default</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>--hsx-dialog-duration</td>
-                        <td>150ms</td>
-                        <td>Animation duration for open/close</td>
-                      </tr>
-                      <tr>
-                        <td>--hsx-z-modal</td>
-                        <td>40</td>
-                        <td>Z-index for modal layer</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </section>
+            <table props-table>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Default</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>--hsx-dialog-duration</td>
+                  <td>150ms</td>
+                  <td>Animation duration for open/close</td>
+                </tr>
+                <tr>
+                  <td>--hsx-z-modal</td>
+                  <td>40</td>
+                  <td>Z-index for modal layer</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-                <section id="accessibility" >
-                  <h2>Accessibility</h2>
-                  <ul>
-                    <li>
-                      Always use <code>aria-labelledby</code> pointing to the dialog
-                      title
-                    </li>
-                    <li>
-                      The native <code>&lt;dialog&gt;</code> element handles focus
-                      trapping automatically
-                    </li>
-                    <li>
-                      Pressing <kbd>Escape</kbd> closes the dialog (native behavior)
-                    </li>
-                    <li>Include a visible close button for mouse/touch users</li>
-                  </ul>
-                </section>
+          <section id="accessibility">
+            <h2>Accessibility</h2>
+            <ul>
+              <li>
+                Always use <code>aria-labelledby</code> pointing to the dialog title
+              </li>
+              <li>
+                The native <code>&lt;dialog&gt;</code> element handles focus trapping automatically
+              </li>
+              <li>
+                Pressing <kbd>Escape</kbd> closes the dialog (native behavior)
+              </li>
+              <li>Include a visible close button for mouse/touch users</li>
+            </ul>
+          </section>
 
-                <nav pager>
-                  <a href="layout.html" >
-                    <span>Previous</span>
-                    <strong>Layout</strong>
-                  </a>
-                  <a href="theme-switch.html" >
-                    <span>Next</span>
-                    <strong>Theme Switch</strong>
-                  </a>
-                </nav>
-              </article>
+          <nav pager>
+            <a href="layout.html">
+              <span>Previous</span>
+              <strong>Layout</strong>
+            </a>
+            <a href="theme-switch.html">
+              <span>Next</span>
+              <strong>Theme Switch</strong>
+            </a>
+          </nav>
+        </article>
       </main>
     </div>
   </body>

@@ -1,28 +1,27 @@
 # hsx-ui State Contracts (Semantic Edition)
 
-This document defines the **attribute contracts** between your application
-and hsx-ui.
+This document defines the **attribute contracts** between your application and hsx-ui.
 
 You render semantic HTML with specific attributes; hsx-ui's CSS:
 
 - Styles the board, columns, and cards.
-- Implements local UI behaviors using `:has()`, container queries, and custom
-  properties.
+- Implements local UI behaviors using `:has()`, container queries, and custom properties.
 
-No JS framework is required. HTMX or your own JS can be used only for fetching
-new HTML.
+No JS framework is required. HTMX or your own JS can be used only for fetching new HTML.
 
 ## Attribute Convention
 
 hsx-ui uses two types of attributes:
 
 **Component/Styling Attributes (no `data-` prefix)** - Set at render time:
+
 - `board`, `column`, `card` - Component markers
 - `column-type`, `status`, `golden` - Variants and styling
 - `toggle`, `filter`, `filter-value` - Control identifiers
 - `density`, `density-option` - Density settings
 
 **State Attributes (`data-` prefix)** - Changed at runtime by your app (server or optional JS):
+
 - `data-theme` - Theme override on `<html>` (`"light"` or `"dark"`)
 - `data-expanded` - Column expansion state
 - `data-collapsed` - Column collapsed state
@@ -30,9 +29,10 @@ hsx-ui uses two types of attributes:
 
 ## Theme switching
 
-By default hsx-ui follows system preference. To force a mode, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
+By default hsx-ui follows system preference. To force a mode, set `data-theme="light"` or
+`data-theme="dark"` on `<html>`.
 
-Optional CSS-only switcher (used in docs) drives `color-scheme` via radios:
+Optional CSS-only switcher drives `color-scheme` via radios (works on `file://` pages):
 
 ```html
 <fieldset theme-switch aria-label="Theme">
@@ -42,20 +42,24 @@ Optional CSS-only switcher (used in docs) drives `color-scheme` via radios:
 </fieldset>
 ```
 
-This only affects the current page and does not persist.
+This only affects the current page and does not persist. For persistence, render `data-theme` on
+`<html>` from your backend (or implement a route like the docs server’s `/__theme`).
 
 ## CSS Custom Properties (Public API)
 
-hsx-ui exposes a small set of **public override variables** prefixed with `--hsx-`. These are stable knobs you can set globally (`:root`) or on component roots.
+hsx-ui exposes a small set of **public override variables** prefixed with `--hsx-`. These are stable
+knobs you can set globally (`:root`) or on component roots.
 
 Examples:
 
 - `--hsx-density` on `[board]` (1 = cozy, ~0.82 = compact).
 - `--hsx-column-color-default|not-now|done` to theme columns.
 - `--hsx-color-*`, `--hsx-text-*`, `--hsx-space-*`, `--hsx-radius-*` for palette and spacing.
-- Component-specific knobs like `--hsx-spinner-size`, `--hsx-spinner-color`, and `--hsx-close-progress`.
+- Component-specific knobs like `--hsx-spinner-size`, `--hsx-spinner-color`, and
+  `--hsx-close-progress`.
 
-Unprefixed variables (e.g., `--density`, `--card-gap`) are internal derived values and may change; avoid depending on them directly.
+Unprefixed variables (e.g., `--density`, `--card-gap`) are internal derived values and may change;
+avoid depending on them directly.
 
 ---
 
@@ -139,8 +143,8 @@ header:has([sidebar-toggle] input:checked) + [layout] > main { filter: blur(1px)
 
 **CSS**
 
-The board container (`[board]`) sets layout, background, card spacing
-variables, and defines the `hsx-board` container for `@container` queries.
+The board container (`[board]`) sets layout, background, card spacing variables, and defines the
+`hsx-board` container for `@container` queries.
 
 **Your responsibility**
 
@@ -203,8 +207,7 @@ These variables are consumed by `[card]` and `[column]`.
 **CSS**
 
 ```css
-[board]:has([toggle="show-done"] input:not(:checked))
-  [column][column-type="done"] {
+[board]:has([toggle="show-done"] input:not(:checked)) [column][column-type="done"] {
   display: none;
 }
 ```
@@ -271,14 +274,12 @@ Golden cards:
 **CSS**
 
 ```css
-[board]:has([filter][filter-value="golden"] input:checked)
-  [card] {
+[board]:has([filter][filter-value="golden"] input:checked) [card] {
   opacity: 0.55;
   transform: scale(0.98);
 }
 
-[board]:has([filter][filter-value="golden"] input:checked)
-  [card][golden] {
+[board]:has([filter][filter-value="golden"] input:checked) [card][golden] {
   opacity: 1;
   transform: scale(1.02);
   z-index: 1;
@@ -344,8 +345,8 @@ Golden cards:
 
 **Your responsibility**
 
-- Decide rules for `data-expanded` and `data-collapsed` and render them
-  server-side or toggle them with JavaScript.
+- Decide rules for `data-expanded` and `data-collapsed` and render them server-side or toggle them
+  with JavaScript.
 - These are **state attributes** because they change at runtime.
 
 ---
@@ -403,9 +404,7 @@ Golden cards:
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
-[board]
-  label:has(input[name="selected-card"]:checked)
-  [card-summary] {
+[board] label:has(input[name="selected-card"]:checked) [card-summary] {
   display: flex;
 }
 ```
@@ -439,8 +438,7 @@ Golden cards:
 
 **Your responsibility**
 
-- Map your domain statuses to a small vocabulary of `status` values and
-  extend CSS if needed.
+- Map your domain statuses to a small vocabulary of `status` values and extend CSS if needed.
 
 ---
 
@@ -454,8 +452,7 @@ Golden cards:
 
 **CSS**
 
-- Adds glow, gold badge, and interacts with the Golden filter as described
-  earlier.
+- Adds glow, gold badge, and interacts with the Golden filter as described earlier.
 
 **Your responsibility**
 
@@ -485,13 +482,14 @@ Golden cards:
 
 **CSS**
 
-- Uses `data-progress` to set `background-size` of the bar (falls back to
-  `--hsx-close-progress` where `attr()` is unavailable).
+- Uses `data-progress` to set `background-size` of the bar (falls back to `--hsx-close-progress`
+  where `attr()` is unavailable).
 - Uses `close-bucket` (`overdue`, `soon`, `later`) to adjust bar color.
 
 **Your responsibility**
 
-- Compute `data-progress` as a scalar in `[0, 1]` (this is a **state attribute** for dynamic values).
+- Compute `data-progress` as a scalar in `[0, 1]` (this is a **state attribute** for dynamic
+  values).
 - Choose a `close-bucket` appropriate to your thresholds.
 
 ---
@@ -543,9 +541,8 @@ Golden cards:
 
 **CSS**
 
-- Applies layout and simple styling to `[pinned]`, `[pinned-trigger]`,
-  `[pinned-list]`, `[notifications]`, `[notification-dot]`, and
-  `[notification-trigger]`.
+- Applies layout and simple styling to `[pinned]`, `[pinned-trigger]`, `[pinned-list]`,
+  `[notifications]`, `[notification-dot]`, and `[notification-trigger]`.
 
 **Your responsibility**
 
@@ -567,8 +564,7 @@ Golden cards:
 
 **CSS**
 
-- Styles the dialog and backdrop and animates open/close using
-  `@starting-style`.
+- Styles the dialog and backdrop and animates open/close using `@starting-style`.
 
 **Your responsibility**
 
@@ -674,13 +670,13 @@ Golden cards:
 **HTML**
 
 ```html
-<div progress style="--hsx-progress: 0.6;">
+<div progress style="--hsx-progress: 0.6">
   <div progress-bar></div>
 </div>
 
 <!-- Color variants -->
-<div progress="positive" style="--hsx-progress: 1;">...</div>
-<div progress="negative" style="--hsx-progress: 0.3;">...</div>
+<div progress="positive" style="--hsx-progress: 1">...</div>
+<div progress="negative" style="--hsx-progress: 0.3">...</div>
 
 <!-- Indeterminate loading -->
 <div progress progress-indeterminate>
@@ -751,7 +747,8 @@ Golden cards:
 
 - Keep tooltip text concise.
 - Use `tooltip-wrap` for longer explanations.
-- Note: CSS tooltips are not announced by screen readers; use `aria-describedby` for critical information.
+- Note: CSS tooltips are not announced by screen readers; use `aria-describedby` for critical
+  information.
 
 ---
 
@@ -856,10 +853,10 @@ Golden cards:
 
 hsx-ui uses a two-tier attribute system:
 
-| Type | Prefix | Examples | When to use |
-|------|--------|----------|-------------|
-| Component/Styling | None | `board`, `card`, `column`, `toggle`, `filter`, `status`, `golden` | Set at render time |
-| State | `data-` | `data-theme`, `data-expanded`, `data-collapsed`, `data-progress` | Changed at runtime |
+| Type              | Prefix  | Examples                                                          | When to use        |
+| ----------------- | ------- | ----------------------------------------------------------------- | ------------------ |
+| Component/Styling | None    | `board`, `card`, `column`, `toggle`, `filter`, `status`, `golden` | Set at render time |
+| State             | `data-` | `data-theme`, `data-expanded`, `data-collapsed`, `data-progress`  | Changed at runtime |
 
-Once you wire your backend to emit these consistently, you get a rich, stateful
-board UI with almost no imperative UI logic.
+Once you wire your backend to emit these consistently, you get a rich, stateful board UI with almost
+no imperative UI logic.

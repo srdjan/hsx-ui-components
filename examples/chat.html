@@ -18,313 +18,311 @@
         <span class="logo">Fizzy</span>
         <span class="text-muted topbar-meta">
           Chat · <span class="mono">#general</span>
-          </span>
-        </div>
+        </span>
+      </div>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <label theme-light aria-label="Light theme">
-              <input type="radio" name="theme" value="light" />
-              <span icon aria-hidden="true">☀️</span>
-              <!-- <span label>Light</span> -->
-            </label>
-            <label theme-auto aria-label="System theme">
-              <input type="radio" name="theme" value="auto" checked />
-              <span icon aria-hidden="true">⚙️</span>
-              <!-- <span label>Auto</span> -->
-            </label>
-            <label theme-dark aria-label="Dark theme">
-              <input type="radio" name="theme" value="dark" />
-              <span icon aria-hidden="true">🌙</span>
-              <!-- <span label>Dark</span> -->
-            </label>
-          </fieldset>
-
-          <label sidebar-toggle>
-            <input type="checkbox" aria-label="Toggle sidebar" />
-            <span aria-hidden="true">☰</span>
-            <span>Channels</span>
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <label theme-light aria-label="Light theme">
+            <input type="radio" name="theme" value="light" />
+            <span icon aria-hidden="true">☀️</span>
+            <!-- <span label>Light</span> -->
           </label>
-        </nav>
+          <label theme-auto aria-label="System theme">
+            <input type="radio" name="theme" value="auto" checked />
+            <span icon aria-hidden="true">⚙️</span>
+            <!-- <span label>Auto</span> -->
+          </label>
+          <label theme-dark aria-label="Dark theme">
+            <input type="radio" name="theme" value="dark" />
+            <span icon aria-hidden="true">🌙</span>
+            <!-- <span label>Dark</span> -->
+          </label>
+        </fieldset>
+
+        <label sidebar-toggle>
+          <input type="checkbox" aria-label="Toggle sidebar" />
+          <span aria-hidden="true">☰</span>
+          <span>Channels</span>
+        </label>
+      </nav>
     </header>
 
     <div layout>
       <aside aria-label="Channels and direct messages">
-          <header>
-            <h2>Fizzy Team</h2>
-            <p>12 members online</p>
-          </header>
+        <header>
+          <h2>Fizzy Team</h2>
+          <p>12 members online</p>
+        </header>
 
-          <nav aria-label="Channels">
-            <section>
-              <h3>Channels</h3>
-              <ul role="list">
-                <li>
-                  <a href="#" channel channel-active>
-                    <span aria-hidden="true">#</span>
-                    <span>general</span>
-                    <span unread aria-label="3 unread messages">3</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" channel>
-                    <span aria-hidden="true">#</span>
-                    <span>engineering</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" channel>
-                    <span aria-hidden="true">#</span>
-                    <span>design</span>
-                    <span unread aria-label="1 unread message">1</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" channel>
-                    <span aria-hidden="true">#</span>
-                    <span>random</span>
-                  </a>
-                </li>
-              </ul>
-            </section>
+        <nav aria-label="Channels">
+          <section>
+            <h3>Channels</h3>
+            <ul role="list">
+              <li>
+                <a href="#" channel channel-active>
+                  <span aria-hidden="true">#</span>
+                  <span>general</span>
+                  <span unread aria-label="3 unread messages">3</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" channel>
+                  <span aria-hidden="true">#</span>
+                  <span>engineering</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" channel>
+                  <span aria-hidden="true">#</span>
+                  <span>design</span>
+                  <span unread aria-label="1 unread message">1</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" channel>
+                  <span aria-hidden="true">#</span>
+                  <span>random</span>
+                </a>
+              </li>
+            </ul>
+          </section>
 
-            <section>
-              <h3>Direct Messages</h3>
-              <ul role="list">
-                <li>
-                  <a href="#" dm>
-                    <span avatar-initials status="online">JD</span>
-                    <span>Jamie Doe</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" dm>
-                    <span avatar-initials status="online">MK</span>
-                    <span>Maria K.</span>
-                    <span unread aria-label="2 unread messages">2</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" dm>
-                    <span avatar-initials status="away">AL</span>
-                    <span>Alex L.</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#" dm>
-                    <span avatar-initials status="offline">TC</span>
-                    <span>Tom C.</span>
-                  </a>
-                </li>
-              </ul>
-            </section>
-          </nav>
+          <section>
+            <h3>Direct Messages</h3>
+            <ul role="list">
+              <li>
+                <a href="#" dm>
+                  <span avatar-initials status="online">JD</span>
+                  <span>Jamie Doe</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" dm>
+                  <span avatar-initials status="online">MK</span>
+                  <span>Maria K.</span>
+                  <span unread aria-label="2 unread messages">2</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" dm>
+                  <span avatar-initials status="away">AL</span>
+                  <span>Alex L.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" dm>
+                  <span avatar-initials status="offline">TC</span>
+                  <span>Tom C.</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </nav>
       </aside>
 
       <main>
-          <div chat>
-            <!-- Channel header -->
-            <header chat-header>
-              <div>
-                <h1>#general</h1>
-                <p class="text-muted">
-                  Company-wide announcements and discussions
-                </p>
-              </div>
-              <div chat-actions>
-                <button
-                  type="button"
-                  class="btn btn--ghost btn--icon-only"
-                  aria-label="Search messages"
-                >
-                  🔍
-                </button>
-                <button
-                  type="button"
-                  class="btn btn--ghost btn--icon-only"
-                  aria-label="Channel settings"
-                >
-                  ⚙️
-                </button>
-              </div>
-            </header>
+        <div chat>
+          <!-- Channel header -->
+          <header chat-header>
+            <div>
+              <h1>#general</h1>
+              <p class="text-muted">
+                Company-wide announcements and discussions
+              </p>
+            </div>
+            <div chat-actions>
+              <button
+                type="button"
+                class="btn btn--ghost btn--icon-only"
+                aria-label="Search messages"
+              >
+                🔍
+              </button>
+              <button
+                type="button"
+                class="btn btn--ghost btn--icon-only"
+                aria-label="Channel settings"
+              >
+                ⚙️
+              </button>
+            </div>
+          </header>
 
-            <!-- Messages -->
-            <div
-              messages
-              role="log"
-              aria-label="Chat messages"
-              aria-live="polite"
-            >
-              <!-- Date separator -->
-              <div date-separator role="presentation">
-                <span>Today</span>
-              </div>
-
-              <article message>
-                <span message-avatar>
-                  <span avatar-initials>JD</span>
-                </span>
-                <div message-content>
-                  <header>
-                    <strong>Jamie Doe</strong>
-                    <time datetime="2025-12-08T09:15">9:15 AM</time>
-                  </header>
-                  <p>
-                    Good morning everyone! 👋 Quick update on the <mark
-                      class="mark"
-                    >API v2</mark> release:
-                  </p>
-                  <p>
-                    We're on track for the deadline. All critical endpoints are
-                    done and tested.
-                  </p>
-                </div>
-              </article>
-
-              <article message>
-                <span message-avatar>
-                  <span avatar-initials>SS</span>
-                </span>
-                <div message-content>
-                  <header>
-                    <strong>Srdjan S.</strong>
-                    <time datetime="2025-12-08T09:18">9:18 AM</time>
-                  </header>
-                  <p>That's great news! 🎉</p>
-                  <p>
-                    I've finished the documentation updates. Will push them
-                    after lunch.
-                  </p>
-                </div>
-              </article>
-
-              <article message>
-                <span message-avatar>
-                  <span avatar-initials>MK</span>
-                </span>
-                <div message-content>
-                  <header>
-                    <strong>Maria K.</strong>
-                    <time datetime="2025-12-08T09:22">9:22 AM</time>
-                  </header>
-                  <p>
-                    @Srdjan can you also update the migration guide? There were
-                    a few breaking changes in the auth endpoints.
-                  </p>
-                </div>
-              </article>
-
-              <article message message-own>
-                <span message-avatar>
-                  <span avatar-initials>SS</span>
-                </span>
-                <div message-content>
-                  <header>
-                    <strong>You</strong>
-                    <time datetime="2025-12-08T09:25">9:25 AM</time>
-                  </header>
-                  <p>
-                    Sure thing! I'll add a section for the <mark
-                      class="mark mark--negative"
-                    >breaking changes</mark>.
-                  </p>
-                </div>
-              </article>
-
-              <article message>
-                <span message-avatar>
-                  <span avatar-initials>AL</span>
-                </span>
-                <div message-content>
-                  <header>
-                    <strong>Alex L.</strong>
-                    <time datetime="2025-12-08T10:00">10:00 AM</time>
-                  </header>
-                  <p>Just pushed the mobile app beta build! 📱</p>
-                  <div message-attachment>
-                    <span attachment-icon aria-hidden="true">📦</span>
-                    <div>
-                      <strong>fizzy-mobile-1.2.0-beta.1.apk</strong>
-                      <span class="text-muted">42.3 MB</span>
-                    </div>
-                    <button type="button" class="btn btn--ghost">
-                      Download
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              <article message>
-                <span message-avatar>
-                  <span avatar-initials>JD</span>
-                </span>
-                <div message-content>
-                  <header>
-                    <strong>Jamie Doe</strong>
-                    <time datetime="2025-12-08T10:05">10:05 AM</time>
-                  </header>
-                  <p>Nice! I'll test it on my device during lunch.</p>
-                  <div message-reactions>
-                    <button type="button" reaction reaction-active>
-                      <span aria-hidden="true">👍</span>
-                      <span>3</span>
-                    </button>
-                    <button type="button" reaction>
-                      <span aria-hidden="true">🚀</span>
-                      <span>2</span>
-                    </button>
-                    <button
-                      type="button"
-                      reaction-add
-                      aria-label="Add reaction"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Typing indicator -->
-              <div typing-indicator aria-live="polite">
-                <span typing-dots aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </span>
-                <span>Maria is typing...</span>
-              </div>
+          <!-- Messages -->
+          <div
+            messages
+            role="log"
+            aria-label="Chat messages"
+            aria-live="polite"
+          >
+            <!-- Date separator -->
+            <div date-separator role="presentation">
+              <span>Today</span>
             </div>
 
-            <!-- Message input -->
-            <form message-form aria-label="Send a message">
-              <div message-input-wrapper>
-                <button
-                  type="button"
-                  class="btn btn--ghost btn--icon-only"
-                  aria-label="Attach file"
-                >
-                  📎
-                </button>
-                <label>
-                  <span class="sr-only">Message #general</span>
-                  <input
-                    type="text"
-                    placeholder="Message #general"
-                    message-input
-                    autocomplete="off"
-                  />
-                </label>
-                <button
-                  type="button"
-                  class="btn btn--ghost btn--icon-only"
-                  aria-label="Add emoji"
-                >
-                  😊
-                </button>
+            <article message>
+              <span message-avatar>
+                <span avatar-initials>JD</span>
+              </span>
+              <div message-content>
+                <header>
+                  <strong>Jamie Doe</strong>
+                  <time datetime="2025-12-08T09:15">9:15 AM</time>
+                </header>
+                <p>
+                  Good morning everyone! 👋 Quick update on the <mark
+                    class="mark"
+                  >API v2</mark> release:
+                </p>
+                <p>
+                  We're on track for the deadline. All critical endpoints are done and tested.
+                </p>
               </div>
-              <button type="submit" class="btn btn--primary">Send</button>
-            </form>
+            </article>
+
+            <article message>
+              <span message-avatar>
+                <span avatar-initials>SS</span>
+              </span>
+              <div message-content>
+                <header>
+                  <strong>Srdjan S.</strong>
+                  <time datetime="2025-12-08T09:18">9:18 AM</time>
+                </header>
+                <p>That's great news! 🎉</p>
+                <p>
+                  I've finished the documentation updates. Will push them after lunch.
+                </p>
+              </div>
+            </article>
+
+            <article message>
+              <span message-avatar>
+                <span avatar-initials>MK</span>
+              </span>
+              <div message-content>
+                <header>
+                  <strong>Maria K.</strong>
+                  <time datetime="2025-12-08T09:22">9:22 AM</time>
+                </header>
+                <p>
+                  @Srdjan can you also update the migration guide? There were a few breaking changes
+                  in the auth endpoints.
+                </p>
+              </div>
+            </article>
+
+            <article message message-own>
+              <span message-avatar>
+                <span avatar-initials>SS</span>
+              </span>
+              <div message-content>
+                <header>
+                  <strong>You</strong>
+                  <time datetime="2025-12-08T09:25">9:25 AM</time>
+                </header>
+                <p>
+                  Sure thing! I'll add a section for the <mark
+                    class="mark mark--negative"
+                  >breaking changes</mark>.
+                </p>
+              </div>
+            </article>
+
+            <article message>
+              <span message-avatar>
+                <span avatar-initials>AL</span>
+              </span>
+              <div message-content>
+                <header>
+                  <strong>Alex L.</strong>
+                  <time datetime="2025-12-08T10:00">10:00 AM</time>
+                </header>
+                <p>Just pushed the mobile app beta build! 📱</p>
+                <div message-attachment>
+                  <span attachment-icon aria-hidden="true">📦</span>
+                  <div>
+                    <strong>fizzy-mobile-1.2.0-beta.1.apk</strong>
+                    <span class="text-muted">42.3 MB</span>
+                  </div>
+                  <button type="button" class="btn btn--ghost">
+                    Download
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article message>
+              <span message-avatar>
+                <span avatar-initials>JD</span>
+              </span>
+              <div message-content>
+                <header>
+                  <strong>Jamie Doe</strong>
+                  <time datetime="2025-12-08T10:05">10:05 AM</time>
+                </header>
+                <p>Nice! I'll test it on my device during lunch.</p>
+                <div message-reactions>
+                  <button type="button" reaction reaction-active>
+                    <span aria-hidden="true">👍</span>
+                    <span>3</span>
+                  </button>
+                  <button type="button" reaction>
+                    <span aria-hidden="true">🚀</span>
+                    <span>2</span>
+                  </button>
+                  <button
+                    type="button"
+                    reaction-add
+                    aria-label="Add reaction"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Typing indicator -->
+            <div typing-indicator aria-live="polite">
+              <span typing-dots aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span>Maria is typing...</span>
+            </div>
           </div>
+
+          <!-- Message input -->
+          <form message-form aria-label="Send a message">
+            <div message-input-wrapper>
+              <button
+                type="button"
+                class="btn btn--ghost btn--icon-only"
+                aria-label="Attach file"
+              >
+                📎
+              </button>
+              <label>
+                <span class="sr-only">Message #general</span>
+                <input
+                  type="text"
+                  placeholder="Message #general"
+                  message-input
+                  autocomplete="off"
+                />
+              </label>
+              <button
+                type="button"
+                class="btn btn--ghost btn--icon-only"
+                aria-label="Add emoji"
+              >
+                😊
+              </button>
+            </div>
+            <button type="submit" class="btn btn--primary">Send</button>
+          </form>
+        </div>
       </main>
     </div>
 
@@ -626,8 +624,7 @@
 
       [message-input-wrapper]:focus-within {
         border-color: var(--color-link);
-        outline: 2px solid
-          color-mix(in srgb, var(--color-link) 20%, transparent);
+        outline: 2px solid color-mix(in srgb, var(--color-link) 20%, transparent);
       }
 
       [message-input-wrapper] label {

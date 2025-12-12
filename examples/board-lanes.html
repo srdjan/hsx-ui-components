@@ -20,275 +20,274 @@
   </head>
   <body>
     <header>
-        <div>
-          <span class="logo">Fizzy</span>
-          <span class="text-muted topbar-meta">
-            Board · <span class="mono">Fizzy Lanes</span>
-          </span>
-        </div>
+      <div>
+        <span class="logo">Fizzy</span>
+        <span class="text-muted topbar-meta">
+          Board · <span class="mono">Fizzy Lanes</span>
+        </span>
+      </div>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <label theme-light aria-label="Light theme">
-              <input type="radio" name="theme" value="light" />
-              <span icon aria-hidden="true">☀️</span>
-              <!-- <span label>Light</span> -->
-            </label>
-            <label theme-auto aria-label="System theme">
-              <input type="radio" name="theme" value="auto" checked />
-              <span icon aria-hidden="true">⚙️</span>
-              <!-- <span label>Auto</span> -->
-            </label>
-            <label theme-dark aria-label="Dark theme">
-              <input type="radio" name="theme" value="dark" />
-              <span icon aria-hidden="true">🌙</span>
-              <!-- <span label>Dark</span> -->
-            </label>
-          </fieldset>
-        </nav>
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <label theme-light aria-label="Light theme">
+            <input type="radio" name="theme" value="light" />
+            <span icon aria-hidden="true">☀️</span>
+            <!-- <span label>Light</span> -->
+          </label>
+          <label theme-auto aria-label="System theme">
+            <input type="radio" name="theme" value="auto" checked />
+            <span icon aria-hidden="true">⚙️</span>
+            <!-- <span label>Auto</span> -->
+          </label>
+          <label theme-dark aria-label="Dark theme">
+            <input type="radio" name="theme" value="dark" />
+            <span icon aria-hidden="true">🌙</span>
+            <!-- <span label>Dark</span> -->
+          </label>
+        </fieldset>
+      </nav>
     </header>
 
     <div layout>
       <main>
-          <section board="kanban" aria-label="Kanban board with swimlanes">
+        <section board="kanban" aria-label="Kanban board with swimlanes">
+          <header>
+            <div>
+              <h1>Fizzy Issues (by lane)</h1>
+              <p board-meta>
+                <span>Engineering &amp; Support</span>
+              </p>
+            </div>
+          </header>
+
+          <!-- Engineering lane -->
+          <section lane="engineering">
             <header>
-              <div>
-                <h1>Fizzy Issues (by lane)</h1>
-                <p board-meta>
-                  <span>Engineering &amp; Support</span>
-                </p>
-              </div>
+              <h2>Engineering</h2>
+              <p>Core product work and internal tools</p>
             </header>
-
-            <!-- Engineering lane -->
-            <section lane="engineering">
-              <header>
-                <h2>Engineering</h2>
-                <p>Core product work and internal tools</p>
-              </header>
-              <div lane-columns>
-                <section
-                  column
-                  column-type="maybe"
-                  data-expanded
-                  aria-label="Engineering – Maybe column"
-                >
-                  <header>
-                    <h2>
-                      Maybe?
-                      <span column-count aria-label="7 cards">7</span>
-                    </h2>
-                  </header>
-                  <ol role="list">
-                    <li>
-                      <label>
-                        <input
-                          type="radio"
-                          name="selected-card"
-                          value="ENG-100"
-                          checked
-                          hidden
-                        />
-                        <article
-                          card
-                          status="investigating"
-                          golden
-                        >
-                          <header>
-                            <p><span card-id>ENG-100</span></p>
-                            <span
-                              card-status-dot
-                              aria-hidden="true"
-                            ></span>
-                          </header>
-                          <h3>Board keyboard navigation (↑/↓, ←/→)</h3>
-                          <footer>
-                            <ul card-tags role="list">
-                              <li>Accessibility</li>
-                              <li>Keyboard</li>
-                            </ul>
-                            <div card-meta>
-                              <time datetime="2025-12-02">2 days ago</time>
-                            </div>
-                          </footer>
-                          <div card-summary>
-                            <p>
-                              <strong>Stage</strong>
-                              <span>Investigating</span>
-                            </p>
-                            <p>
-                              <strong>Assignee</strong>
-                              <span card-assignee>
-                                <span avatar-initials>JS</span>
-                                <span>Jamie</span>
-                              </span>
-                            </p>
+            <div lane-columns>
+              <section
+                column
+                column-type="maybe"
+                data-expanded
+                aria-label="Engineering – Maybe column"
+              >
+                <header>
+                  <h2>
+                    Maybe?
+                    <span column-count aria-label="7 cards">7</span>
+                  </h2>
+                </header>
+                <ol role="list">
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="selected-card"
+                        value="ENG-100"
+                        checked
+                        hidden
+                      />
+                      <article
+                        card
+                        status="investigating"
+                        golden
+                      >
+                        <header>
+                          <p><span card-id>ENG-100</span></p>
+                          <span
+                            card-status-dot
+                            aria-hidden="true"
+                          ></span>
+                        </header>
+                        <h3>Board keyboard navigation (↑/↓, ←/→)</h3>
+                        <footer>
+                          <ul card-tags role="list">
+                            <li>Accessibility</li>
+                            <li>Keyboard</li>
+                          </ul>
+                          <div card-meta>
+                            <time datetime="2025-12-02">2 days ago</time>
                           </div>
-                        </article>
-                      </label>
-                    </li>
-                  </ol>
-                </section>
+                        </footer>
+                        <div card-summary>
+                          <p>
+                            <strong>Stage</strong>
+                            <span>Investigating</span>
+                          </p>
+                          <p>
+                            <strong>Assignee</strong>
+                            <span card-assignee>
+                              <span avatar-initials>JS</span>
+                              <span>Jamie</span>
+                            </span>
+                          </p>
+                        </div>
+                      </article>
+                    </label>
+                  </li>
+                </ol>
+              </section>
 
-                <section
-                  column
-                  column-type="done"
-                  data-collapsed
-                  aria-label="Engineering – Done column"
-                >
-                  <header>
-                    <h2>
-                      Done
-                      <span column-count aria-label="19 cards">19</span>
-                    </h2>
-                    <p column-auto-close auto-close-days="7"></p>
-                  </header>
-                  <ol role="list">
-                    <li>
-                      <label>
-                        <input
-                          type="radio"
-                          name="selected-card"
-                          value="ENG-090"
-                          hidden
-                        />
-                        <article card status="confirm">
-                          <header>
-                            <p><span card-id>ENG-090</span></p>
-                            <span
-                              card-status-dot
-                              aria-hidden="true"
-                            ></span>
-                          </header>
-                          <h3>
-                            Container queries for
-                            <mark class="mark">board layout</mark>
-                          </h3>
-                          <footer>
-                            <ul card-tags role="list">
-                              <li>CSS</li>
-                            </ul>
-                            <div card-meta>
-                              <time datetime="2025-11-30">4 days ago</time>
-                            </div>
-                          </footer>
-                        </article>
-                      </label>
-                    </li>
-                  </ol>
-                </section>
-              </div>
-            </section>
-
-            <!-- Support lane -->
-            <section lane="support">
-              <header>
-                <h2>Support</h2>
-                <p>Customer-facing requests and follow-up</p>
-              </header>
-              <div lane-columns>
-                <section
-                  column
-                  column-type="not-now"
-                  aria-label="Support – Not now column"
-                >
-                  <header>
-                    <h2>
-                      Not now
-                      <span column-count aria-label="3 cards">3</span>
-                    </h2>
-                  </header>
-                  <ol role="list">
-                    <li>
-                      <label>
-                        <input
-                          type="radio"
-                          name="selected-card"
-                          value="SUP-010"
-                          hidden
-                        />
-                        <article card status="on-hold">
-                          <header>
-                            <p><span card-id>SUP-010</span></p>
-                            <span
-                              card-status-dot
-                              aria-hidden="true"
-                            ></span>
-                          </header>
-                          <h3>Legacy export format request</h3>
-                          <footer>
-                            <ul card-tags role="list">
-                              <li>Support</li>
-                            </ul>
-                            <div card-meta>
-                              <time datetime="2025-11-28">Last week</time>
-                            </div>
-                          </footer>
-                          <div card-summary>
-                            <p>
-                              <strong>Stage</strong>
-                              <span>On hold</span>
-                            </p>
+              <section
+                column
+                column-type="done"
+                data-collapsed
+                aria-label="Engineering – Done column"
+              >
+                <header>
+                  <h2>
+                    Done
+                    <span column-count aria-label="19 cards">19</span>
+                  </h2>
+                  <p column-auto-close auto-close-days="7"></p>
+                </header>
+                <ol role="list">
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="selected-card"
+                        value="ENG-090"
+                        hidden
+                      />
+                      <article card status="confirm">
+                        <header>
+                          <p><span card-id>ENG-090</span></p>
+                          <span
+                            card-status-dot
+                            aria-hidden="true"
+                          ></span>
+                        </header>
+                        <h3>
+                          Container queries for
+                          <mark class="mark">board layout</mark>
+                        </h3>
+                        <footer>
+                          <ul card-tags role="list">
+                            <li>CSS</li>
+                          </ul>
+                          <div card-meta>
+                            <time datetime="2025-11-30">4 days ago</time>
                           </div>
-                        </article>
-                      </label>
-                    </li>
-                  </ol>
-                </section>
-
-                <section
-                  column
-                  column-type="done"
-                  data-collapsed
-                  aria-label="Support – Done column"
-                >
-                  <header>
-                    <h2>
-                      Done
-                      <span column-count aria-label="11 cards">11</span>
-                    </h2>
-                    <p column-auto-close auto-close-days="2"></p>
-                  </header>
-                  <ol role="list">
-                    <li>
-                      <label>
-                        <input
-                          type="radio"
-                          name="selected-card"
-                          value="SUP-001"
-                          hidden
-                        />
-                        <article card status="confirm">
-                          <header>
-                            <p><span card-id>SUP-001</span></p>
-                            <span
-                              card-status-dot
-                              aria-hidden="true"
-                            ></span>
-                          </header>
-                          <h3>
-                            Highlight
-                            <mark class="mark mark--negative"
-                            >overdue replies</mark>
-                            in inbox
-                          </h3>
-                          <footer>
-                            <ul card-tags role="list">
-                              <li>Support</li>
-                            </ul>
-                            <div card-meta>
-                              <time datetime="2025-11-29">5 days ago</time>
-                            </div>
-                          </footer>
-                        </article>
-                      </label>
-                    </li>
-                  </ol>
-                </section>
-              </div>
-            </section>
+                        </footer>
+                      </article>
+                    </label>
+                  </li>
+                </ol>
+              </section>
+            </div>
           </section>
+
+          <!-- Support lane -->
+          <section lane="support">
+            <header>
+              <h2>Support</h2>
+              <p>Customer-facing requests and follow-up</p>
+            </header>
+            <div lane-columns>
+              <section
+                column
+                column-type="not-now"
+                aria-label="Support – Not now column"
+              >
+                <header>
+                  <h2>
+                    Not now
+                    <span column-count aria-label="3 cards">3</span>
+                  </h2>
+                </header>
+                <ol role="list">
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="selected-card"
+                        value="SUP-010"
+                        hidden
+                      />
+                      <article card status="on-hold">
+                        <header>
+                          <p><span card-id>SUP-010</span></p>
+                          <span
+                            card-status-dot
+                            aria-hidden="true"
+                          ></span>
+                        </header>
+                        <h3>Legacy export format request</h3>
+                        <footer>
+                          <ul card-tags role="list">
+                            <li>Support</li>
+                          </ul>
+                          <div card-meta>
+                            <time datetime="2025-11-28">Last week</time>
+                          </div>
+                        </footer>
+                        <div card-summary>
+                          <p>
+                            <strong>Stage</strong>
+                            <span>On hold</span>
+                          </p>
+                        </div>
+                      </article>
+                    </label>
+                  </li>
+                </ol>
+              </section>
+
+              <section
+                column
+                column-type="done"
+                data-collapsed
+                aria-label="Support – Done column"
+              >
+                <header>
+                  <h2>
+                    Done
+                    <span column-count aria-label="11 cards">11</span>
+                  </h2>
+                  <p column-auto-close auto-close-days="2"></p>
+                </header>
+                <ol role="list">
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="selected-card"
+                        value="SUP-001"
+                        hidden
+                      />
+                      <article card status="confirm">
+                        <header>
+                          <p><span card-id>SUP-001</span></p>
+                          <span
+                            card-status-dot
+                            aria-hidden="true"
+                          ></span>
+                        </header>
+                        <h3>
+                          Highlight
+                          <mark class="mark mark--negative">overdue replies</mark>
+                          in inbox
+                        </h3>
+                        <footer>
+                          <ul card-tags role="list">
+                            <li>Support</li>
+                          </ul>
+                          <div card-meta>
+                            <time datetime="2025-11-29">5 days ago</time>
+                          </div>
+                        </footer>
+                      </article>
+                    </label>
+                  </li>
+                </ol>
+              </section>
+            </div>
+          </section>
+        </section>
       </main>
     </div>
   </body>

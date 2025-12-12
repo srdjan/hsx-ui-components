@@ -20,204 +20,195 @@
         <span class="text-muted topbar-meta">
           Docs · <span class="mono">Guide</span>
         </span>
-        </div>
+      </div>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <label theme-light aria-label="Light theme">
-              <input type="radio" name="theme" value="light" />
-              <span icon aria-hidden="true">☀️</span>
-              <!-- <span label>Light</span> -->
-            </label>
-            <label theme-auto aria-label="System theme">
-              <input type="radio" name="theme" value="auto" checked />
-              <span icon aria-hidden="true">⚙️</span>
-              <!-- <span label>Auto</span> -->
-            </label>
-            <label theme-dark aria-label="Dark theme">
-              <input type="radio" name="theme" value="dark" />
-              <span icon aria-hidden="true">🌙</span>
-              <!-- <span label>Dark</span> -->
-            </label>
-          </fieldset>
-
-          <label sidebar-toggle>
-            <input type="checkbox" aria-label="Toggle sidebar" />
-            <span aria-hidden="true">☰</span>
-            <span>Menu</span>
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <label theme-light aria-label="Light theme">
+            <input type="radio" name="theme" value="light" />
+            <span icon aria-hidden="true">☀️</span>
+            <!-- <span label>Light</span> -->
           </label>
-        </nav>
+          <label theme-auto aria-label="System theme">
+            <input type="radio" name="theme" value="auto" checked />
+            <span icon aria-hidden="true">⚙️</span>
+            <!-- <span label>Auto</span> -->
+          </label>
+          <label theme-dark aria-label="Dark theme">
+            <input type="radio" name="theme" value="dark" />
+            <span icon aria-hidden="true">🌙</span>
+            <!-- <span label>Dark</span> -->
+          </label>
+        </fieldset>
+
+        <label sidebar-toggle>
+          <input type="checkbox" aria-label="Toggle sidebar" />
+          <span aria-hidden="true">☰</span>
+          <span>Menu</span>
+        </label>
+      </nav>
     </header>
 
     <div layout>
       <aside aria-label="Documentation navigation">
-          <header>
-            <h2>Documentation</h2>
-            <p>hsx-ui v1.0</p>
-          </header>
+        <header>
+          <h2>Documentation</h2>
+          <p>hsx-ui v1.0</p>
+        </header>
 
-          <nav aria-label="Guide sections">
-            <section>
-              <h3>Getting Started</h3>
-              <ul role="list">
-                <li><a href="#" class="sidebar-link">Installation</a></li>
-                <li><a href="#" class="sidebar-link">Quick Start</a></li>
-                <li>
-                  <a href="#" class="sidebar-link sidebar-link--active"
-                  >Semantic HTML</a>
-                </li>
-              </ul>
-            </section>
+        <nav aria-label="Guide sections">
+          <section>
+            <h3>Getting Started</h3>
+            <ul role="list">
+              <li><a href="#" class="sidebar-link">Installation</a></li>
+              <li><a href="#" class="sidebar-link">Quick Start</a></li>
+              <li>
+                <a href="#" class="sidebar-link sidebar-link--active">Semantic HTML</a>
+              </li>
+            </ul>
+          </section>
 
-            <section>
-              <h3>Components</h3>
-              <ul role="list">
-                <li><a href="#" class="sidebar-link">Cards</a></li>
-                <li><a href="#" class="sidebar-link">Buttons</a></li>
-                <li><a href="#" class="sidebar-link">Dialogs</a></li>
-                <li><a href="#" class="sidebar-link">Forms</a></li>
-              </ul>
-            </section>
+          <section>
+            <h3>Components</h3>
+            <ul role="list">
+              <li><a href="#" class="sidebar-link">Cards</a></li>
+              <li><a href="#" class="sidebar-link">Buttons</a></li>
+              <li><a href="#" class="sidebar-link">Dialogs</a></li>
+              <li><a href="#" class="sidebar-link">Forms</a></li>
+            </ul>
+          </section>
 
-            <section>
-              <h3>Layouts</h3>
-              <ul role="list">
-                <li><a href="#" class="sidebar-link">Board</a></li>
-                <li><a href="#" class="sidebar-link">Sidebar</a></li>
-                <li><a href="#" class="sidebar-link">Navigation</a></li>
-              </ul>
-            </section>
-          </nav>
+          <section>
+            <h3>Layouts</h3>
+            <ul role="list">
+              <li><a href="#" class="sidebar-link">Board</a></li>
+              <li><a href="#" class="sidebar-link">Sidebar</a></li>
+              <li><a href="#" class="sidebar-link">Navigation</a></li>
+            </ul>
+          </section>
+        </nav>
       </aside>
 
       <main>
-          <article article>
-            <header article-header>
-              <div breadcrumb aria-label="Breadcrumb">
-                <a href="#">Docs</a>
-                <span aria-hidden="true">/</span>
-                <a href="#">Getting Started</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Semantic HTML</span>
-              </div>
-              <h1>Building Semantic HTML Components</h1>
-              <p article-meta>
-                <time datetime="2025-12-08">December 8, 2025</time>
-                <span aria-hidden="true">·</span>
-                <span>8 min read</span>
-              </p>
-            </header>
+        <article article>
+          <header article-header>
+            <div breadcrumb aria-label="Breadcrumb">
+              <a href="#">Docs</a>
+              <span aria-hidden="true">/</span>
+              <a href="#">Getting Started</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Semantic HTML</span>
+            </div>
+            <h1>Building Semantic HTML Components</h1>
+            <p article-meta>
+              <time datetime="2025-12-08">December 8, 2025</time>
+              <span aria-hidden="true">·</span>
+              <span>8 min read</span>
+            </p>
+          </header>
 
-            <div article-content>
-              <p class="lead">
-                Learn how to build accessible, semantic HTML components that
-                work without JavaScript. This guide covers the core principles
-                behind hsx-ui's <mark class="mark">HTML-first approach</mark>.
-              </p>
+          <div article-content>
+            <p class="lead">
+              Learn how to build accessible, semantic HTML components that work without JavaScript.
+              This guide covers the core principles behind hsx-ui's <mark class="mark"
+              >HTML-first approach</mark>.
+            </p>
 
-              <h2 id="why-semantic">Why Semantic HTML?</h2>
+            <h2 id="why-semantic">Why Semantic HTML?</h2>
+            <p>
+              Semantic HTML provides meaning to your content, making it accessible to screen
+              readers, search engines, and other assistive technologies. It also creates a solid
+              foundation that works even when CSS or JavaScript fails to load.
+            </p>
+
+            <blockquote callout>
               <p>
-                Semantic HTML provides meaning to your content, making it
-                accessible to screen readers, search engines, and other
-                assistive technologies. It also creates a solid foundation that
-                works even when CSS or JavaScript fails to load.
+                "The best UI is one that works for everyone, regardless of how they access it."
               </p>
+            </blockquote>
 
-              <blockquote callout>
-                <p>
-                  "The best UI is one that works for everyone, regardless of how
-                  they access it."
-                </p>
-              </blockquote>
+            <p>
+              The hsx-ui library embraces this philosophy by using <mark
+                class="mark"
+              >data attributes</mark>
+              for styling hooks while keeping the underlying HTML semantic and meaningful.
+            </p>
 
-              <p>
-                The hsx-ui library embraces this philosophy by using <mark
-                  class="mark"
-                >data attributes</mark>
-                for styling hooks while keeping the underlying HTML semantic and
-                meaningful.
-              </p>
+            <h2 id="core-principles">Core Principles</h2>
 
-              <h2 id="core-principles">Core Principles</h2>
+            <h3 id="use-native-elements">1. Use Native Elements</h3>
+            <p>
+              Instead of creating custom components from <code>&lt;div&gt;</code> elements, use the
+              appropriate native HTML element:
+            </p>
 
-              <h3 id="use-native-elements">1. Use Native Elements</h3>
-              <p>
-                Instead of creating custom components from <code
-                >&lt;div&gt;</code> elements, use the appropriate native HTML
-                element:
-              </p>
-
-              <figure code-block>
-                <figcaption>Using native HTML elements</figcaption>
-                <pre>
+            <figure code-block>
+              <figcaption>Using native HTML elements</figcaption>
+              <pre>
 <code>&lt;!-- Bad: Generic divs --&gt;
 &lt;div class="button" onclick="..."&gt;Click me&lt;/div&gt;
 
 &lt;!-- Good: Semantic elements --&gt;
 &lt;button type="button"&gt;Click me&lt;/button&gt;</code></pre>
-              </figure>
+            </figure>
 
-              <h3 id="data-attributes">2. Data Attributes for Styling</h3>
-              <p>
-                Use <code>data-*</code> attributes to apply component styles
-                without conflicting with semantic meaning. This keeps your HTML
-                readable and your CSS maintainable:
-              </p>
+            <h3 id="data-attributes">2. Data Attributes for Styling</h3>
+            <p>
+              Use <code>data-*</code> attributes to apply component styles without conflicting with
+              semantic meaning. This keeps your HTML readable and your CSS maintainable:
+            </p>
 
-              <figure code-block>
-                <figcaption>Component styling with data attributes</figcaption>
-                <pre>
+            <figure code-block>
+              <figcaption>Component styling with data attributes</figcaption>
+              <pre>
 <code>&lt;article card status="investigating"&gt;
   &lt;header&gt;
     &lt;h3&gt;Card title&lt;/h3&gt;
   &lt;/header&gt;
   &lt;p&gt;Card content goes here&lt;/p&gt;
 &lt;/article&gt;</code></pre>
-              </figure>
+            </figure>
 
-              <h3 id="progressive-enhancement">3. Progressive Enhancement</h3>
-              <p>
-                Build a baseline experience that works everywhere, then enhance
-                it with CSS and JavaScript. The core content and functionality
-                should be accessible without any enhancements.
-              </p>
+            <h3 id="progressive-enhancement">3. Progressive Enhancement</h3>
+            <p>
+              Build a baseline experience that works everywhere, then enhance it with CSS and
+              JavaScript. The core content and functionality should be accessible without any
+              enhancements.
+            </p>
 
-              <div feature-grid>
-                <article feature>
-                  <h4>Works Without CSS</h4>
-                  <p>
-                    Content remains readable and structured even if stylesheets
-                    fail to load.
-                  </p>
-                </article>
-                <article feature>
-                  <h4>Works Without JS</h4>
-                  <p>
-                    Core interactions use native HTML patterns like checkboxes
-                    and radio buttons.
-                  </p>
-                </article>
-                <article feature>
-                  <h4>Accessible by Default</h4>
-                  <p>
-                    Screen readers understand the content structure from
-                    semantic markup.
-                  </p>
-                </article>
-              </div>
+            <div feature-grid>
+              <article feature>
+                <h4>Works Without CSS</h4>
+                <p>
+                  Content remains readable and structured even if stylesheets fail to load.
+                </p>
+              </article>
+              <article feature>
+                <h4>Works Without JS</h4>
+                <p>
+                  Core interactions use native HTML patterns like checkboxes and radio buttons.
+                </p>
+              </article>
+              <article feature>
+                <h4>Accessible by Default</h4>
+                <p>
+                  Screen readers understand the content structure from semantic markup.
+                </p>
+              </article>
+            </div>
 
-              <h2 id="practical-examples">Practical Examples</h2>
+            <h2 id="practical-examples">Practical Examples</h2>
 
-              <h3>Toggle Switches</h3>
-              <p>
-                Instead of building a custom toggle component with JavaScript,
-                use a styled <code>&lt;input type="checkbox"&gt;</code>:
-              </p>
+            <h3>Toggle Switches</h3>
+            <p>
+              Instead of building a custom toggle component with JavaScript, use a styled <code
+              >&lt;input type="checkbox"&gt;</code>:
+            </p>
 
-              <figure code-block>
-                <figcaption>CSS-only toggle switch</figcaption>
-                <pre>
+            <figure code-block>
+              <figcaption>CSS-only toggle switch</figcaption>
+              <pre>
 <code>&lt;label toggle&gt;
   &lt;input type="checkbox" /&gt;
   &lt;span toggle-track&gt;
@@ -225,89 +216,85 @@
   &lt;/span&gt;
   &lt;span&gt;Enable notifications&lt;/span&gt;
 &lt;/label&gt;</code></pre>
-              </figure>
+            </figure>
 
-              <p>
-                The checkbox provides native keyboard support, form submission,
-                and accessibility—all without a single line of JavaScript.
-              </p>
+            <p>
+              The checkbox provides native keyboard support, form submission, and accessibility—all
+              without a single line of JavaScript.
+            </p>
 
-              <h3>Radio Groups for Selection</h3>
-              <p>
-                Card selection in hsx-ui uses <mark
-                  class="mark mark--negative"
-                >radio inputs</mark>
-                to manage single selection state:
-              </p>
+            <h3>Radio Groups for Selection</h3>
+            <p>
+              Card selection in hsx-ui uses <mark
+                class="mark mark--negative"
+              >radio inputs</mark>
+              to manage single selection state:
+            </p>
 
-              <figure code-block>
-                <figcaption>Card selection with radio buttons</figcaption>
-                <pre>
+            <figure code-block>
+              <figcaption>Card selection with radio buttons</figcaption>
+              <pre>
 <code>&lt;label&gt;
   &lt;input type="radio" name="selected-card" value="FZ-1024" hidden /&gt;
   &lt;article card&gt;
     &lt;h3&gt;Card Title&lt;/h3&gt;
   &lt;/article&gt;
 &lt;/label&gt;</code></pre>
-              </figure>
+            </figure>
 
-              <h2 id="accessibility-tips">Accessibility Tips</h2>
+            <h2 id="accessibility-tips">Accessibility Tips</h2>
 
-              <ul checklist role="list">
-                <li>
-                  <strong>Use ARIA labels sparingly</strong>—semantic HTML
-                  usually provides enough context. Only add ARIA when native
-                  semantics aren't sufficient.
-                </li>
-                <li>
-                  <strong>Ensure color contrast</strong>—the hsx-ui color system
-                  is designed to meet WCAG AA contrast requirements.
-                </li>
-                <li>
-                  <strong>Support keyboard navigation</strong>—all interactive
-                  elements should be reachable and operable via keyboard.
-                </li>
-                <li>
-                  <strong>Use <code>role="list"</code> on styled
-                    lists</strong>—some CSS (like
-                  <code>list-style: none</code>) can remove list semantics in
-                  VoiceOver.
-                </li>
-              </ul>
+            <ul checklist role="list">
+              <li>
+                <strong>Use ARIA labels sparingly</strong>—semantic HTML usually provides enough
+                context. Only add ARIA when native semantics aren't sufficient.
+              </li>
+              <li>
+                <strong>Ensure color contrast</strong>—the hsx-ui color system is designed to meet
+                WCAG AA contrast requirements.
+              </li>
+              <li>
+                <strong>Support keyboard navigation</strong>—all interactive elements should be
+                reachable and operable via keyboard.
+              </li>
+              <li>
+                <strong>Use <code>role="list"</code> on styled lists</strong>—some CSS (like
+                <code>list-style: none</code>) can remove list semantics in VoiceOver.
+              </li>
+            </ul>
 
-              <h2 id="conclusion">Conclusion</h2>
-              <p>
-                Semantic HTML isn't just about accessibility—it's about building
-                resilient, maintainable interfaces that work for everyone. By
-                starting with meaningful markup and enhancing with CSS and
-                JavaScript, you create experiences that degrade gracefully and
-                scale confidently.
-              </p>
+            <h2 id="conclusion">Conclusion</h2>
+            <p>
+              Semantic HTML isn't just about accessibility—it's about building resilient,
+              maintainable interfaces that work for everyone. By starting with meaningful markup and
+              enhancing with CSS and JavaScript, you create experiences that degrade gracefully and
+              scale confidently.
+            </p>
 
-              <footer article-footer>
-                <div article-nav>
-                  <a href="#" nav-prev>
-                    <span>Previous</span>
-                    <strong>Quick Start</strong>
-                  </a>
-                  <a href="#" nav-next>
-                    <span>Next</span>
-                    <strong>Cards Component</strong>
-                  </a>
+            <footer article-footer>
+              <div article-nav>
+                <a href="#" nav-prev>
+                  <span>Previous</span>
+                  <strong>Quick Start</strong>
+                </a>
+                <a href="#" nav-next>
+                  <span>Next</span>
+                  <strong>Cards Component</strong>
+                </a>
+              </div>
+
+              <div article-feedback>
+                <p>Was this page helpful?</p>
+                <div>
+                  <button type="button" class="btn btn--ghost">
+                    Yes
+                  </button>
+                  <button type="button" class="btn btn--ghost">No</button>
                 </div>
-
-                <div article-feedback>
-                  <p>Was this page helpful?</p>
-                  <div>
-                    <button type="button" class="btn btn--ghost">
-                      Yes
-                    </button>
-                    <button type="button" class="btn btn--ghost">No</button>
-                  </div>
-                </div>
-              </footer>
-            </div>
-          </article>
+              </div>
+            </footer>
+          </div>
+        </article>
       </main>
     </div>
 
@@ -401,8 +388,7 @@
       }
 
       [article-content] code {
-        font-family:
-          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 0.9em;
         padding: 0.15em 0.4em;
         border-radius: var(--radius-sm);
@@ -474,8 +460,7 @@
       /* Feature grid */
       [feature-grid] {
         display: grid;
-        grid-template-columns:
-          repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
         gap: var(--space-md);
         margin-block: 1.5em;
       }
