@@ -5,10 +5,10 @@
      ═══════════════════════════════════════════════════════════════════════════ */
 
   [card] {
-    --card-color: var(--column-color);
-    --card-bg: color-mix(in srgb, var(--card-color) 4%, var(--color-canvas));
-    --card-border: color-mix(in srgb, var(--card-color) 33%, transparent);
-    --card-text: color-mix(in srgb, var(--card-color) 30%, var(--color-ink));
+    --card-color: var(--hsx-card-color, var(--column-color));
+    --card-bg: var(--hsx-card-bg, color-mix(in srgb, var(--card-color) 4%, var(--color-canvas)));
+    --card-border: var(--hsx-card-border, color-mix(in srgb, var(--card-color) 33%, transparent));
+    --card-text: var(--hsx-card-text, color-mix(in srgb, var(--card-color) 30%, var(--color-ink)));
 
     position: relative;
     background: var(--card-bg);
@@ -134,7 +134,6 @@
     border-top: 1px solid var(--border-subtle);
     font-size: 0.75rem;
     color: var(--text-subtle);
-    display: flex;
     flex-direction: column;
     gap: 0.15rem;
   }

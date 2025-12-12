@@ -1,4 +1,5 @@
 @layer components {
+  .mark,
   markmark,
   mark {
     position: relative;
@@ -11,6 +12,7 @@
     text-decoration: none;
   }
 
+  .mark::before,
   markmark::before,
   mark::before {
     content: "";
@@ -24,6 +26,7 @@
     pointer-events: none;
   }
 
+  .mark::after,
   markmark::after,
   mark::after {
     content: "";
@@ -36,10 +39,14 @@
     pointer-events: none;
   }
 
+  .mark--negative::before,
+  mark.mark--negative::before,
   mark--negative::before {
     border-color: var(--color-negative);
   }
 
+  .mark--negative::after,
+  mark.mark--negative::after,
   mark--negative::after {
     background: color-mix(in srgb, var(--color-negative) 12%, transparent);
   }

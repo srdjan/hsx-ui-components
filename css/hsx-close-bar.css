@@ -1,7 +1,7 @@
 @layer components {
   [close-bar] {
     /* Base fallback when attr() isn't supported */
-    --close-progress: var(--close-progress, 0);
+    --close-progress: var(--hsx-close-progress, 0);
     --close-color: color-mix(in srgb, var(--color-link) 60%, var(--color-ink));
     --close-bg: color-mix(in srgb, var(--color-canvas) 94%, transparent);
 

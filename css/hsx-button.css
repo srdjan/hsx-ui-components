@@ -4,6 +4,7 @@
      Touch-friendly with 44px minimum tap targets.
      ═══════════════════════════════════════════════════════════════════════════ */
 
+  .btn,
   btn {
     border-radius: 999px;
     font-size: 0.9rem;
@@ -24,12 +25,14 @@
       transform 100ms ease;
   }
 
+  .btn:active,
   btn:active {
     transform: scale(0.98);
   }
 
   /* Smaller buttons on larger screens */
   @media (min-width: 600px) {
+    .btn,
     btn {
       font-size: 0.85rem;
       min-height: auto;
@@ -37,6 +40,8 @@
     }
   }
 
+  .hsx-btn--primary,
+  .btn--primary,
   btn--primary {
     background: linear-gradient(
       135deg,
@@ -48,6 +53,10 @@
     font-weight: 600;
   }
 
+  .hsx-btn--primary:hover,
+  .hsx-btn--primary:active,
+  .btn--primary:hover,
+  .btn--primary:active,
   btn--primary:hover,
   btn--primary:active {
     background: linear-gradient(
@@ -57,24 +66,34 @@
     );
   }
 
+  .hsx-btn--ghost,
+  .btn--ghost,
   btn--ghost {
     border-color: var(--border-subtle);
     background: color-mix(in srgb, var(--color-canvas) 96%, transparent);
     color: var(--text-secondary);
   }
 
+  .hsx-btn--ghost:hover,
+  .hsx-btn--ghost:active,
+  .btn--ghost:hover,
+  .btn--ghost:active,
   btn--ghost:hover,
   btn--ghost:active {
     border-color: var(--color-link);
     background: color-mix(in srgb, var(--color-link) 10%, var(--color-canvas));
   }
 
+  .hsx-btn--icon-only,
+  .btn--icon-only,
   btn--icon-only {
     min-width: 2.75rem;
     padding-inline: 0.75rem;
   }
 
   @media (min-width: 600px) {
+    .hsx-btn--icon-only,
+    .btn--icon-only,
     btn--icon-only {
       min-width: auto;
       padding-inline: 0.5rem;

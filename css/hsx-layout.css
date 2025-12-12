@@ -26,6 +26,7 @@
     flex-wrap: wrap;
   }
 
+  body > header:first-child .logo,
   body > header:first-child logo {
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -41,11 +42,15 @@
     );
   }
 
+  body > header:first-child .hsx-topbar-meta,
+  body > header:first-child .topbar-meta,
   body > header:first-child topbar-meta {
     font-size: 0.75rem;
   }
 
   @media (min-width: 600px) {
+    body > header:first-child .hsx-topbar-meta,
+    body > header:first-child .topbar-meta,
     body > header:first-child topbar-meta {
       font-size: 0.8rem;
     }

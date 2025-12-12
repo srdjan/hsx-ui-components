@@ -19,6 +19,23 @@ This guide walks through the main pieces and how to drive them from your backend
 
 ---
 
+## Customization (CSS Variables)
+
+For theming and tuning, prefer the public `--hsx-*` custom properties. You can set them at `:root` or on a component root.
+
+```css
+:root {
+  --hsx-color-link: oklch(55% 0.15 255);
+  --hsx-space-md: 1.25rem;
+}
+
+[board] {
+  --hsx-density: 0.9; /* slightly tighter than cozy */
+}
+```
+
+Unprefixed variables (like `--density`, `--card-padding-inline`) are implementation details and may change.
+
 ## 1. Shell & layout
 
 ### 1.1. Overall structure
@@ -323,7 +340,7 @@ A card can show a time-until-close microbar:
   <div
     close-bar
     close-bucket="soon"
-    progress="0.7"
+    data-progress="0.7"
   >
     <span close-bar-label>70%</span>
   </div>

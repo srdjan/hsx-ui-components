@@ -21,11 +21,20 @@
     container-type: inline-size;
 
     /* Density scalar drives all dependent spacing/size knobs (1 = cozy, <1 = compact) */
-    --density: 1;
-    --card-padding-block: calc(var(--block-space) / 3.5 * var(--density));
-    --card-padding-inline: calc(var(--inline-space) * var(--density));
-    --card-gap: calc(0.45ch * var(--density));
-    --card-font-size: clamp(0.82rem, var(--density) * 1rem, 1rem);
+    --hsx-density: 1;
+    --density: var(--hsx-density);
+
+    /* Expose hsx-prefixed card knobs for docs/back-compat */
+    --hsx-card-padding-block: calc(var(--block-space) / 3.5 * var(--density));
+    --hsx-card-padding-inline: calc(var(--inline-space) * var(--density));
+    --hsx-card-gap: calc(0.45ch * var(--density));
+    --hsx-card-font-size: clamp(0.82rem, var(--density) * 1rem, 1rem);
+
+    /* Canonical internal names */
+    --card-padding-block: var(--hsx-card-padding-block);
+    --card-padding-inline: var(--hsx-card-padding-inline);
+    --card-gap: var(--hsx-card-gap);
+    --card-font-size: var(--hsx-card-font-size);
     --column-body-gap: calc(0.5ch * var(--density));
   }
 
@@ -187,7 +196,7 @@
   /* Columns */
 
   [column] {
-    --column-color: var(--column-color-default);
+    --column-color: var(--hsx-column-color, var(--column-color-default));
     --column-dim-opacity: 1;
     --column-dim-scale: 1;
     --column-dim-blur: 0;
@@ -277,8 +286,10 @@
   /* Toggles - Touch-friendly */
 
   [toggle] {
-    --toggle-height: 1.5rem;
-    --toggle-width: 2.75rem;
+    --hsx-toggle-height: 1.5rem;
+    --hsx-toggle-width: 2.75rem;
+    --toggle-height: var(--hsx-toggle-height);
+    --toggle-width: var(--hsx-toggle-width);
 
     display: inline-flex;
     align-items: center;
@@ -294,8 +305,8 @@
 
   @container hsx-board (min-width: 50ch) {
     [toggle] {
-      --toggle-height: 1.1rem;
-      --toggle-width: 2.2rem;
+      --hsx-toggle-height: 1.1rem;
+      --hsx-toggle-width: 2.2rem;
       min-height: auto;
       padding-inline: 0;
       font-size: 0.8rem;
@@ -434,7 +445,7 @@
   }
 
   [board]:has([density-option="compact"] input:checked) {
-    --density: 0.82;
+    --hsx-density: 0.82;
   }
 
   [board]:has([density-option="compact"] input:checked) > header {

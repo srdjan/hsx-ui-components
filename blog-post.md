@@ -1,8 +1,8 @@
 ---
-title: "UI Components: A look at the Future of CSS"
+title: "A look at the Future of Amazing CSS"
 date: 2025-12-10
 tags: [CSS, HTML, Web Components, HTMX, No-Framework]
-excerpt: An honest look at hsx-ui - a framework-free CSS component library that uses :has() selectors and data attributes to build interactive UIs without a single line of JavaScript framework code.
+excerpt: An in-depth look at SSR only, JS framework-free CSS component library that uses :has() selectors and data attributes to build interactive UIs without a single line of JavaScript framework code.
 ---
 
 # CSS-Only UI Components: A Kanban Board Without JavaScript
@@ -43,8 +43,7 @@ article:has(input:not(:checked))
 ```
 
 The checkbox holds state. CSS reads it. When you click the label, the checkbox toggles, and CSS instantly shows or hides the aside. No JavaScript required.
-
-I've been working on a component library that takes this idea seriously: Framework-free. SSR-first. No JavaScript. It is early days, but it's already usable, although experimental. Here's what I learned about the strengths and limitations of this approach.
+It is early days, but it's already usable, although experimental. Here's what I learned about the strengths and limitations of this approach.
 
 ## Scaling Up: From Toggle to Kanban Board
 
@@ -105,7 +104,7 @@ Cards use `<article>`. Columns use `<section>`. Navigation uses `<nav>`. Headers
 Data attributes define component boundaries. Descendant selectors handle the rest:
 
 ```css
-/* Card root gets the its attributes */
+/* Card root gets its attributes */
 [card] { ... }
 
 /* Children styled via descendant selectors */
@@ -169,7 +168,7 @@ Change one primitive, and the whole theme updates consistently.
 
 ## The Deeper Philosophy: Why SSR-Only?
 
-The CSS-only approach isn't just a technical curiosity - it enables an architectural decision with real consequences: **your JavaScript never leaves the server**.
+The CSS-only approach isn't just a technical curiosity - it enables an architectural decision with real consequences: **your domain code never leaves the server**.
 
 ### The Security Case
 
@@ -194,7 +193,7 @@ This matters more than you might think:
 - **Privacy-conscious users** running NoScript or similar
 - **Search engines** that may not execute JavaScript reliably
 
-You're not building a "lite" version for these users. They get the full UI.
+And the best part? You're not getting a "lite" version, you are getting the full UI component library.
 
 ### The Custom Renderer Advantage
 
@@ -233,7 +232,14 @@ This architecture has real costs:
 
 HTML and CSS weren't designed for this. We're exploiting `:has()` for something it wasn't originally intended for. Some things that would make this pattern more viable:
 
-**CSS needs `attr()` for more than strings.** The spec allows `attr(data-progress number)` but browser support is years away. Today, we hack around it with custom properties set inline.
+**CSS needs `attr()` for more than strings.** The spec allows `attr(data-progress number)` but browser support is years away. However, SSR provides a natural workaround: your server-side renderer (JSX, Jinja, Go templates) can output both the data attribute and the CSS custom property inline:
+
+```html
+<!-- Server renders both -->
+<div progress data-progress="0.6" style="--progress-value: 0.6">
+```
+
+The data attribute preserves semantics; the inline custom property feeds the CSS. No client-side polyfill needed - the server does the transformation at render time. This is another case where SSR-first architecture sidesteps browser limitations.
 
 **HTML needs declarative state beyond forms.** The `<details>`/`<summary>` pattern shows what's possible - hsx-ui's accordion component leverages this for CSS-only expand/collapse. `<dialog>` was a step forward; we still need native equivalents for tabs and carousels.
 

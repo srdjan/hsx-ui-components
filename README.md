@@ -54,6 +54,8 @@ It demonstrates:
   - Cozy/compact density
   - Golden filter emphasis
 
+See `docs/index.html` for the full component and attribute reference.
+
 ### 3. Drive it from your backend / HTMX
 
 hsx-ui is **SSR-first and framework-agnostic**:
@@ -94,3 +96,13 @@ hsx-ui-lib-semantic/
     user-guide.md       # narrative docs
     state-contracts.md  # exact attribute contract reference
 ```
+
+## Browser support
+
+hsx-ui relies on modern CSS features:
+
+- `:has()` for stateful styling.
+- Container queries and `cqi` units for responsive layouts.
+- OKLCH colors and `light-dark()` for automatic theming.
+
+Use current stable Chrome/Edge, Safari, or Firefox. Typed `attr()` and `@function` utilities are optional enhancements with fallbacks.

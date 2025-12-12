@@ -7,22 +7,22 @@
      Can drive CSS variables for broader UI effects.
 
      Usage:
-     <fieldset data-segment>
+     <fieldset segment>
        <legend class="sr-only">View mode</legend>
-       <label data-segment-option>
+       <label segment-option>
          <input type="radio" name="view" value="grid" checked />
          <span>Grid</span>
        </label>
-       <label data-segment-option>
+       <label segment-option>
          <input type="radio" name="view" value="list" />
          <span>List</span>
        </label>
      </fieldset>
 
      Variants:
-     - data-segment - Default rounded pill style
-     - data-segment="square" - Square corners
-     - data-segment="separated" - Gap between options
+     - segment - Default rounded pill style
+     - segment="square" - Square corners
+     - segment="separated" - Gap between options
 
      Driving CSS variables:
      Use :has() on a parent to respond to selection:

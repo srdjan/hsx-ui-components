@@ -1,18 +1,27 @@
 @layer components {
+  .spinner,
   spinner {
-    --spinner-size: 1.1em;
+    --spinner-size: var(--hsx-spinner-size, 1.1em);
     position: relative;
     display: inline-block;
     width: var(--spinner-size);
     height: calc(var(--spinner-size) * 0.6);
-    color: currentColor;
+    color: var(--hsx-spinner-color, inherit);
   }
 
+  .spinner::before,
   spinner::before {
     content: "";
     position: absolute;
     inset: 0;
     background: currentColor;
+
+    mask:
+      radial-gradient(circle at 16% 50%, #000 65%, transparent 70%),
+      radial-gradient(circle at 50% 50%, #000 65%, transparent 70%),
+      radial-gradient(circle at 84% 50%, #000 65%, transparent 70%);
+    mask-size: 33% 100%;
+    mask-repeat: no-repeat;
 
     -webkit-mask:
       radial-gradient(circle at 16% 50%, #000 65%, transparent 70%),
@@ -27,18 +36,23 @@
 @layer components {
   @keyframes hsx-spinner-dots {
     0% {
+      mask-position: 0% 0, 50% 0, 100% 0;
       -webkit-mask-position: 0% 0, 50% 0, 100% 0;
     }
     25% {
+      mask-position: 0% 50%, 50% 0, 100% 0;
       -webkit-mask-position: 0% 50%, 50% 0, 100% 0;
     }
     50% {
+      mask-position: 0% 50%, 50% 50%, 100% 0;
       -webkit-mask-position: 0% 50%, 50% 50%, 100% 0;
     }
     75% {
+      mask-position: 0% 50%, 50% 50%, 100% 50%;
       -webkit-mask-position: 0% 50%, 50% 50%, 100% 50%;
     }
     100% {
+      mask-position: 0% 0, 50% 0, 100% 0;
       -webkit-mask-position: 0% 0, 50% 0, 100% 0;
     }
   }

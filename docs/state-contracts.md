@@ -28,6 +28,19 @@ hsx-ui uses two types of attributes:
 - `data-collapsed` - Column collapsed state
 - `data-progress` - Dynamic progress values
 
+## CSS Custom Properties (Public API)
+
+hsx-ui exposes a small set of **public override variables** prefixed with `--hsx-`. These are stable knobs you can set globally (`:root`) or on component roots.
+
+Examples:
+
+- `--hsx-density` on `[board]` (1 = cozy, ~0.82 = compact).
+- `--hsx-column-color-default|not-now|done` to theme columns.
+- `--hsx-color-*`, `--hsx-text-*`, `--hsx-space-*`, `--hsx-radius-*` for palette and spacing.
+- Component-specific knobs like `--hsx-spinner-size`, `--hsx-spinner-color`, and `--hsx-close-progress`.
+
+Unprefixed variables (e.g., `--density`, `--card-gap`) are internal derived values and may change; avoid depending on them directly.
+
 ---
 
 ## 1. Root & layout
