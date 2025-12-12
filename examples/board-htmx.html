@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <script>(function(){var t=localStorage.getItem('hsx-theme');if(t)document.documentElement.dataset.theme=t;}())</script>
     <meta charset="utf-8" />
     <title>hsx-ui + HTMX Demo</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -19,8 +18,7 @@
     <link rel="stylesheet" href="../css/hsx-close-bar.css" />
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
 
-    <!-- HTMX from CDN -->
-    <script src="https://unpkg.com/htmx.org@2.0.7"></script>
+    <!-- HTMX wiring is shown in this file; add the HTMX script in your app if desired. -->
   </head>
   <body>
     <div hsx-ui>
@@ -40,35 +38,23 @@
         </div>
 
         <nav aria-label="Topbar controls">
-          <fieldset hsx-theme-switch aria-label="Theme">
+          <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
-            <button
-              type="button"
-              theme-light
-              onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
-              aria-label="Light theme"
-            >
+            <label theme-light aria-label="Light theme">
+              <input type="radio" name="theme" value="light" />
               <span icon aria-hidden="true">☀️</span>
               <!-- <span label>Light</span> -->
-            </button>
-            <button
-              type="button"
-              theme-auto
-              onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
-              aria-label="System theme"
-            >
+            </label>
+            <label theme-auto aria-label="System theme">
+              <input type="radio" name="theme" value="auto" checked />
               <span icon aria-hidden="true">⚙️</span>
               <!-- <span label>Auto</span> -->
-            </button>
-            <button
-              type="button"
-              theme-dark
-              onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
-              aria-label="Dark theme"
-            >
+            </label>
+            <label theme-dark aria-label="Dark theme">
+              <input type="radio" name="theme" value="dark" />
               <span icon aria-hidden="true">🌙</span>
               <!-- <span label>Dark</span> -->
-            </button>
+            </label>
           </fieldset>
 
           <label for="sidebar-toggle">
@@ -223,7 +209,6 @@
                       hx-get="/cards/FZ-1024"
                       hx-target="#card-dialog"
                       hx-swap="innerHTML"
-                      hx-on="htmx:afterOnLoad: document.getElementById('card-dialog').showModal()"
                     >
                       <input
                         type="radio"
@@ -392,7 +377,6 @@
               hx-get="/notifications"
               hx-target="#card-dialog"
               hx-swap="innerHTML"
-              hx-on="htmx:afterOnLoad: document.getElementById('card-dialog').showModal()"
               aria-label="5 notifications"
             >
               Notifications · 5
