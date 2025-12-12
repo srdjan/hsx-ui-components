@@ -1,4 +1,16 @@
 @layer components {
+  /* Docs/runtime ergonomics:
+     - When served via `deno task docs:serve`, the server adds `data-served` to <html>
+       and the docs use link-based theme persistence (/__theme).
+     - When opened via file://, we hide those links and fall back to CSS-only radios. */
+  :root[data-served] [theme-switch][data-mode="radios"] {
+    display: none;
+  }
+
+  :root:not([data-served]) [theme-switch][data-mode="links"] {
+    display: none;
+  }
+
   /* ═══════════════════════════════════════════════════════════════════════════
      THEME SWITCH - Light/Dark mode toggle
      Touch-friendly segmented control.
@@ -13,10 +25,7 @@
     gap: 0;
     border-radius: 999px;
     border: 1px solid var(--border-subtle);
-    background: light-dark(
-      color-mix(in srgb, var(--color-canvas) 98%, black),
-      var(--color-canvas-inset)
-    );
+    background: light-dark(var(--color-canvas-raised), var(--color-canvas-inset));
     overflow: hidden;
     font-size: 0.85rem;
   }

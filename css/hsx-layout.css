@@ -17,6 +17,9 @@
     padding-block: var(--space-sm);
     gap: var(--space-sm);
     min-height: 3rem; /* Touch-friendly header height */
+    position: relative;
+    z-index: calc(var(--z-trays) + 2);
+    background: var(--color-canvas);
   }
 
   body > header:first-child > div:first-child {
@@ -76,7 +79,7 @@
     }
   }
 
-  main {
+  [layout] > main {
     flex: 1 1 auto;
     min-width: 0;
     order: 1; /* Main content first on mobile for accessibility */

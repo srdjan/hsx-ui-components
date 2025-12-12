@@ -20,20 +20,32 @@
       </div>
 
       <nav aria-label="Topbar controls">
-        <fieldset theme-switch aria-label="Theme">
+        <fieldset theme-switch data-mode="links" aria-label="Theme">
           <legend class="sr-only">Color theme</legend>
           <a theme-light href="/__theme?theme=light" aria-label="Light theme">
             <span icon aria-hidden="true">&#9728;&#65039;</span>
-            <!-- <span label>Light</span> -->
           </a>
           <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
             <span icon aria-hidden="true">&#9881;&#65039;</span>
-            <!-- <span label>Auto</span> -->
           </a>
           <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
             <span icon aria-hidden="true">&#127769;</span>
-            <!-- <span label>Dark</span> -->
           </a>
+        </fieldset>
+        <fieldset theme-switch data-mode="radios" aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <label theme-light aria-label="Light theme">
+            <input type="radio" name="theme" value="light" />
+            <span icon aria-hidden="true">&#9728;&#65039;</span>
+          </label>
+          <label theme-auto aria-label="System theme">
+            <input type="radio" name="theme" value="auto" checked />
+            <span icon aria-hidden="true">&#9881;&#65039;</span>
+          </label>
+          <label theme-dark aria-label="Dark theme">
+            <input type="radio" name="theme" value="dark" />
+            <span icon aria-hidden="true">&#127769;</span>
+          </label>
         </fieldset>
 
         <label sidebar-toggle>

@@ -184,6 +184,7 @@
     --z-bottom-nav: var(--hsx-z-bottom-nav, 20);
     --z-trays: var(--hsx-z-trays, 30);
     --z-modal: var(--hsx-z-modal, 40);
+    --z-toasts: var(--hsx-z-toasts, 50);
 
     /* Durations */
     --dialog-duration: var(--hsx-dialog-duration, 150ms);

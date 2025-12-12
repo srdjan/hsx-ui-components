@@ -38,22 +38,32 @@ const sanitizePathname = (pathname: string): string => {
   return `/${normalized}`;
 };
 
-const withHtmlTheme = (html: string, theme: Theme | null): string => {
-  if (!theme || theme === "auto") return html;
-
+const withHtmlAttrs = (
+  html: string,
+  attrs: ReadonlyArray<[name: string, value: string | null]>,
+): string => {
   const start = html.indexOf("<html");
   if (start < 0) return html;
   const end = html.indexOf(">", start);
   if (end < 0) return html;
 
   const tag = html.slice(start, end + 1);
-  const withoutTheme = tag.replace(/\sdata-theme="[^"]*"/, "");
-  const themed = withoutTheme.replace(
-    "<html",
-    `<html data-theme="${theme}"`,
+  const cleaned = attrs.reduce(
+    (acc, [name]) => acc.replace(new RegExp(`\\s${name}="[^"]*"`), ""),
+    tag,
   );
-  return `${html.slice(0, start)}${themed}${html.slice(end + 1)}`;
+
+  const injection = attrs
+    .filter(([, value]) => value && value.length > 0)
+    .map(([name, value]) => ` ${name}="${value}"`)
+    .join("");
+
+  const withAttrs = cleaned.replace("<html", `<html${injection}`);
+  return `${html.slice(0, start)}${withAttrs}${html.slice(end + 1)}`;
 };
+
+const themeAttrValue = (theme: Theme | null): string | null =>
+  !theme || theme === "auto" ? null : theme;
 
 const redirectTo = (location: string, extraHeaders?: HeadersInit): Response =>
   new Response(null, {
@@ -112,7 +122,13 @@ const serveStatic = async (request: Request): Promise<Response> => {
     if (filePath.toLowerCase().endsWith(".html")) {
       const cookieTheme = parseTheme(getCookie(request.headers.get("cookie"), "hsx_theme"));
       const text = new TextDecoder().decode(file);
-      return new Response(withHtmlTheme(text, cookieTheme), { headers });
+      return new Response(
+        withHtmlAttrs(text, [
+          ["data-served", "true"],
+          ["data-theme", themeAttrValue(cookieTheme)],
+        ]),
+        { headers },
+      );
     }
 
     return new Response(file, { headers });

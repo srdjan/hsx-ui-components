@@ -114,32 +114,66 @@ const extractTagText = (html: string, tagName: string): string | null => {
 };
 
 const extractMainInner = (html: string): string => {
-  const openIdx = html.toLowerCase().indexOf("<main");
+  const openIdx = html.search(/<main\b/i);
   if (openIdx < 0) throw new Error("Missing <main> tag");
   const openEnd = html.indexOf(">", openIdx);
   if (openEnd < 0) throw new Error("Malformed <main> open tag");
-  const closeIdx = html.toLowerCase().indexOf("</main>", openEnd);
-  if (closeIdx < 0) throw new Error("Missing </main> tag");
-  return html.slice(openEnd + 1, closeIdx);
+
+  let depth = 1;
+  const re = /<\/?main\b/gi;
+  re.lastIndex = openEnd + 1;
+
+  while (true) {
+    const m = re.exec(html);
+    if (!m) break;
+
+    const token = m[0] ?? "";
+    if (token.startsWith("</")) {
+      depth -= 1;
+      if (depth === 0) return html.slice(openEnd + 1, m.index);
+      continue;
+    }
+
+    depth += 1;
+  }
+
+  throw new Error("Missing </main> tag");
 };
 
-const renderThemeSwitch = (): string =>
-  `
-<fieldset theme-switch aria-label="Theme">
+const renderThemeSwitch = (): string => {
+  const links = `
+<fieldset theme-switch data-mode="links" aria-label="Theme">
   <legend class="sr-only">Color theme</legend>
   <a theme-light href="/__theme?theme=light" aria-label="Light theme">
     <span icon aria-hidden="true">&#9728;&#65039;</span>
-    <!-- <span label>Light</span> -->
   </a>
   <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
     <span icon aria-hidden="true">&#9881;&#65039;</span>
-    <!-- <span label>Auto</span> -->
   </a>
   <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
     <span icon aria-hidden="true">&#127769;</span>
-    <!-- <span label>Dark</span> -->
   </a>
 </fieldset>`.trim();
+
+  const radios = `
+<fieldset theme-switch data-mode="radios" aria-label="Theme">
+  <legend class="sr-only">Color theme</legend>
+  <label theme-light aria-label="Light theme">
+    <input type="radio" name="theme" value="light" />
+    <span icon aria-hidden="true">&#9728;&#65039;</span>
+  </label>
+  <label theme-auto aria-label="System theme">
+    <input type="radio" name="theme" value="auto" checked />
+    <span icon aria-hidden="true">&#9881;&#65039;</span>
+  </label>
+  <label theme-dark aria-label="Dark theme">
+    <input type="radio" name="theme" value="dark" />
+    <span icon aria-hidden="true">&#127769;</span>
+  </label>
+</fieldset>`.trim();
+
+  return `${links}\n${radios}`;
+};
 
 const renderSidebar = (docsFile: string): string => {
   const current = stripLeadingSlash(docsFile);
@@ -196,7 +230,7 @@ const renderTopbarNav = (docsFile: string): string => {
 
     return `
 <nav aria-label="Topbar navigation" style="display: flex; flex-wrap: wrap; gap: 0.5ch; align-items: center;">
-  ${sidebarToggle}
+  ${indent(sidebarToggle, 2).trim()}
 ${theme}
 ${indent(links, 2)}
 </nav>`.trim();
