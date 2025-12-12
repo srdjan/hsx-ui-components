@@ -1126,21 +1126,24 @@
                   <div demo-stage demo-centered>
                     <fieldset theme-switch aria-label="Theme">
                       <legend class="sr-only">Color theme</legend>
-                      <button type="button" theme-light aria-label="Light theme">
+                      <label theme-light aria-label="Light theme">
+                        <input type="radio" name="theme" value="light" />
                         <span icon aria-hidden="true">☀️</span>
                         <span label>Light</span>
-                      </button>
-                      <button type="button" theme-auto aria-label="System theme">
+                      </label>
+                      <label theme-auto aria-label="System theme">
+                        <input type="radio" name="theme" value="auto" checked />
                         <span icon aria-hidden="true">⚙️</span>
                         <span label>Auto</span>
-                      </button>
-                      <button type="button" theme-dark aria-label="Dark theme">
+                      </label>
+                      <label theme-dark aria-label="Dark theme">
+                        <input type="radio" name="theme" value="dark" />
                         <span icon aria-hidden="true">🌙</span>
                         <span label>Dark</span>
-                      </button>
+                      </label>
                     </fieldset>
                     <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
-                      Wire these to set <code>data-theme</code> on <code>&lt;html&gt;</code>.
+                      CSS-only switching works on this page; use <code>data-theme</code> for persistence.
                     </p>
                   </div>
                 </div>

@@ -37,7 +37,7 @@
       oklch(96% 0.03 260)
     ));
     --color-canvas: var(--hsx-color-canvas, light-dark(
-      oklch(97% 0.012 85),  /* Off-white with warm tint */
+      oklch(99% 0.006 85),  /* Near-white with a subtle warm tint */
       oklch(18% 0.02 260)
     ));
 
@@ -56,15 +56,15 @@
        ═══════════════════════════════════════════════════════════════════════ */
 
     --text-muted: var(--hsx-text-muted, light-dark(
-      color-mix(in srgb, var(--color-ink) 55%, transparent),
+      color-mix(in srgb, var(--color-ink) 60%, transparent),
       color-mix(in srgb, var(--color-ink) 50%, var(--color-canvas))
     ));
     --text-subtle: var(--hsx-text-subtle, light-dark(
-      color-mix(in srgb, var(--color-ink) 70%, transparent),
+      color-mix(in srgb, var(--color-ink) 75%, transparent),
       color-mix(in srgb, var(--color-ink) 65%, var(--color-canvas))
     ));
     --text-secondary: var(--hsx-text-secondary, light-dark(
-      color-mix(in srgb, var(--color-ink) 85%, transparent),
+      color-mix(in srgb, var(--color-ink) 88%, transparent),
       color-mix(in srgb, var(--color-ink) 80%, var(--color-canvas))
     ));
     --text-default: var(--hsx-text-default, var(--color-ink));
@@ -90,19 +90,19 @@
        ═══════════════════════════════════════════════════════════════════════ */
 
     --border-faint: var(--hsx-border-faint, light-dark(
-      color-mix(in srgb, var(--color-ink) 12%, transparent),
+      color-mix(in srgb, var(--color-ink) 14%, transparent),
       color-mix(in srgb, var(--color-ink) 8%, transparent)
     ));
     --border-subtle: var(--hsx-border-subtle, light-dark(
-      color-mix(in srgb, var(--color-ink) 18%, transparent),
+      color-mix(in srgb, var(--color-ink) 20%, transparent),
       color-mix(in srgb, var(--color-ink) 12%, transparent)
     ));
     --border-default: var(--hsx-border-default, light-dark(
-      color-mix(in srgb, var(--color-ink) 25%, transparent),
+      color-mix(in srgb, var(--color-ink) 28%, transparent),
       color-mix(in srgb, var(--color-ink) 20%, transparent)
     ));
     --border-strong: var(--hsx-border-strong, light-dark(
-      color-mix(in srgb, var(--color-ink) 40%, transparent),
+      color-mix(in srgb, var(--color-ink) 45%, transparent),
       color-mix(in srgb, var(--color-ink) 35%, transparent)
     ));
 

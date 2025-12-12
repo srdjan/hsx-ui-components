@@ -46,6 +46,12 @@
     transition: transform 200ms ease;
   }
 
+  /* If a real thumb element is present (board variant), suppress the pseudo knob */
+  [toggle-track]:has([toggle-thumb])::after {
+    content: none;
+    display: none;
+  }
+
   /* Checked state */
   [toggle] input:checked + [toggle-track] {
     background: var(--color-link);

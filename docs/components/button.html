@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <script>
-      (function () {
-        var t = localStorage.getItem("hsx-theme");
-        if (t) document.documentElement.dataset.theme = t;
-      })();
-    </script>
     <meta charset="utf-8" />
     <title>Button - hsx-ui</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,33 +25,21 @@
         <nav aria-label="Topbar controls">
           <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
-            <button
-              type="button"
-              theme-light
-              onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
-              aria-label="Light theme"
-            >
+            <label theme-light aria-label="Light theme">
+              <input type="radio" name="theme" value="light" />
               <span icon aria-hidden="true">&#9728;&#65039;</span>
               <!-- <span label>Light</span> -->
-            </button>
-            <button
-              type="button"
-              theme-auto
-              onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
-              aria-label="System theme"
-            >
+            </label>
+            <label theme-auto aria-label="System theme">
+              <input type="radio" name="theme" value="auto" checked />
               <span icon aria-hidden="true">&#9881;&#65039;</span>
               <!-- <span label>Auto</span> -->
-            </button>
-            <button
-              type="button"
-              theme-dark
-              onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
-              aria-label="Dark theme"
-            >
+            </label>
+            <label theme-dark aria-label="Dark theme">
+              <input type="radio" name="theme" value="dark" />
               <span icon aria-hidden="true">&#127769;</span>
               <!-- <span label>Dark</span> -->
-            </button>
+            </label>
           </fieldset>
         </nav>
       </header>

@@ -1,8 +1,10 @@
 @layer components {
   /* ═══════════════════════════════════════════════════════════════════════════
      THEME SWITCH - Light/Dark mode toggle
-     Pure CSS + minimal JS via onclick handlers.
-     Touch-friendly with 44px minimum tap targets.
+     Touch-friendly segmented control.
+     Supports two patterns:
+     - Buttons that set data-theme externally (JS in consuming app).
+     - Radios inside labels for CSS-only switching on the page.
      ═══════════════════════════════════════════════════════════════════════════ */
 
   [theme-switch] {
@@ -11,12 +13,12 @@
     gap: 0;
     border-radius: 999px;
     border: 1px solid var(--border-subtle);
-    background: color-mix(in srgb, var(--color-canvas) 92%, transparent);
+    background: var(--color-canvas-inset);
     overflow: hidden;
     font-size: 0.85rem;
   }
 
-  [theme-switch] button {
+  [theme-switch] :is(button, label) {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -30,24 +32,49 @@
     color: var(--text-subtle);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: background 100ms ease, color 100ms ease;
+    transition: background 100ms ease, color 100ms ease, box-shadow 100ms ease;
   }
 
   @media (min-width: 600px) {
-    [theme-switch] button {
+    [theme-switch] :is(button, label) {
       min-height: auto;
       padding-block: 0.25rem;
       padding-inline: 0.6rem;
     }
   }
 
-  [theme-switch] button + button {
+  [theme-switch] :is(button, label) + :is(button, label) {
     border-left: 1px solid var(--border-faint);
   }
 
-  [theme-switch] button:hover,
-  [theme-switch] button:active {
-    background: color-mix(in srgb, var(--color-canvas) 88%, var(--color-link));
+  [theme-switch] :is(button, label):hover,
+  [theme-switch] :is(button, label):active {
+    background: var(--color-canvas-raised);
+    color: var(--color-ink);
+  }
+
+  [theme-switch] :is(button, label):focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: -2px;
+  }
+
+  [theme-switch] label:has(input:focus-visible) {
+    outline: 2px solid var(--color-link);
+    outline-offset: -2px;
+  }
+
+  /* Radio pattern: hide the input and use :has() for active styling */
+  [theme-switch] label > input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [theme-switch] label:has(input:checked) {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--border-default);
   }
 
   /* Icons via pseudo-elements - disabled when using explicit [icon] spans
@@ -104,8 +131,22 @@
   :root:not([theme]) [theme-switch] [theme-auto],
   :root[data-theme="light"] [theme-switch] [theme-light],
   :root[data-theme="dark"] [theme-switch] [theme-dark] {
-    background: color-mix(in srgb, var(--color-link) 20%, var(--color-canvas));
+    background: var(--color-canvas);
     color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--border-default);
+  }
+
+  /* CSS-only theme switching via radios (only when no explicit data-theme) */
+  :root:not([data-theme]):has([theme-switch] input[type="radio"][name="theme"][value="light"]:checked) {
+    color-scheme: light;
+  }
+
+  :root:not([data-theme]):has([theme-switch] input[type="radio"][name="theme"][value="dark"]:checked) {
+    color-scheme: dark;
+  }
+
+  :root:not([data-theme]):has([theme-switch] input[type="radio"][name="theme"][value="auto"]:checked) {
+    color-scheme: light dark;
   }
 
   /* Compact variant (icon only) */
@@ -113,7 +154,7 @@
     border-radius: var(--radius-sm);
   }
 
-  [theme-switch][compact] button {
+  [theme-switch][compact] :is(button, label) {
     padding-inline: 0.5rem;
   }
 
