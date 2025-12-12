@@ -1,14 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <script>
-      (function () {
-        var t = localStorage.getItem("hsx-theme");
-        if (t) document.documentElement.dataset.theme = t;
-      })();
-    </script>
     <meta charset="utf-8" />
-    <title>hsx-ui - Semantic HTML Component Library</title>
+    <title>hsx-ui - Showcase</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta
@@ -16,13 +10,16 @@
       content="A semantic HTML component library using data attributes. Framework-free, SSR-friendly, accessible by default."
     />
 
-    <link rel="stylesheet" href="../css/hsx-foundation.css" />
-    <link rel="stylesheet" href="../css/hsx-layout.css" />
-    <link rel="stylesheet" href="../css/hsx-button.css" />
-    <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
+    <link rel="stylesheet" href="../css/hsx-all.css" />
     <link rel="stylesheet" href="css/docs.css" />
   </head>
   <body>
+    <input
+      type="checkbox"
+      id="sidebar-toggle"
+      hidden
+      aria-label="Toggle sidebar"
+    />
     <div>
       <header>
         <div>
@@ -32,37 +29,19 @@
           </span>
         </div>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <button
-              type="button"
-              theme-light
-              onclick="document.documentElement.dataset.theme = 'light'; localStorage.setItem('hsx-theme', 'light')"
-              aria-label="Light theme"
-            >
-              <span icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span label>Light</span> -->
-            </button>
-            <button
-              type="button"
-              theme-auto
-              onclick="delete document.documentElement.dataset.theme; localStorage.removeItem('hsx-theme')"
-              aria-label="System theme"
-            >
-              <span icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span label>Auto</span> -->
-            </button>
-            <button
-              type="button"
-              theme-dark
-              onclick="document.documentElement.dataset.theme = 'dark'; localStorage.setItem('hsx-theme', 'dark')"
-              aria-label="Dark theme"
-            >
-              <span icon aria-hidden="true">&#127769;</span>
-              <!-- <span label>Dark</span> -->
-            </button>
-          </fieldset>
+        <nav aria-label="Topbar navigation" style="display: flex; flex-wrap: wrap; gap: 0.5ch; align-items: center;">
+          <label for="sidebar-toggle">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </label>
+          <a class="btn hsx-btn--ghost" href="#layout">Layout</a>
+          <a class="btn hsx-btn--ghost" href="#board">Board</a>
+          <a class="btn hsx-btn--ghost" href="#navigation">Navigation</a>
+          <a class="btn hsx-btn--ghost" href="#forms">Forms</a>
+          <a class="btn hsx-btn--ghost" href="#feedback">Feedback</a>
+          <a class="btn hsx-btn--ghost" href="#overlays">Overlays</a>
+          <a class="btn hsx-btn--ghost" href="#content">Content</a>
+          <a class="btn hsx-btn--ghost" href="#patterns">Patterns</a>
         </nav>
       </header>
 
@@ -183,285 +162,989 @@
         <main id="main-content">
           <article docs-article>
             <header docs-header>
-              <h1>hsx-ui</h1>
+              <h1>hsx-ui Showcase</h1>
               <p>
-                A semantic HTML component library using data attributes.
-                Framework-free, SSR-friendly, accessible by default.
+                Semantic HTML + attribute-driven CSS. No framework required.
+                Render state on the server; let CSS handle layout and local UI
+                behavior.
               </p>
+              <div quick-ref>
+                <a href="#layout">
+                  <strong>Layouts</strong>
+                  <span>Shell, centered pages, dashboards, splits</span>
+                </a>
+                <a href="#board">
+                  <strong>Boards & Cards</strong>
+                  <span>Kanban UI with CSS-only state</span>
+                </a>
+                <a href="#navigation">
+                  <strong>Navigation</strong>
+                  <span>Tabs, menus, breadcrumbs, pagination</span>
+                </a>
+                <a href="#forms">
+                  <strong>Forms</strong>
+                  <span>Inputs, selects, toggles, segments</span>
+                </a>
+                <a href="#content">
+                  <strong>Content</strong>
+                  <span>Accordion, empty states, disclosure</span>
+                </a>
+                <a href="#patterns">
+                  <strong>Micro Patterns</strong>
+                  <span>Tooltips, filter pills, mark, theme switch</span>
+                </a>
+              </div>
             </header>
 
-            <section id="philosophy" docs-section>
-              <h2>Philosophy</h2>
+            <section id="layout" docs-section>
+              <h2>Layout Showcase</h2>
               <p>
-                hsx-ui takes a different approach to component styling. Instead
-                of class names, it uses <code>data-*</code> attributes to apply
-                styles while keeping your HTML semantic and meaningful.
+                This docs site itself is an hsx-ui shell using a topbar,
+                responsive sidebar, and bottom navigation. Below are additional
+                layout primitives you can compose anywhere.
               </p>
 
-              <div quick-ref>
-                <a href="components/card.html">
-                  <strong>Semantic First</strong>
-                  <span>Use native HTML elements like article, section,
-                    nav</span>
-                </a>
-                <a href="foundation/colors.html">
-                  <strong>CSS Custom Properties</strong>
-                  <span>80+ design tokens for colors, spacing, and
-                    effects</span>
-                </a>
-                <a href="components/board.html">
-                  <strong>Data Attributes</strong>
-                  <span>65+ data attributes for component styling</span>
-                </a>
-                <a href="components/theme-switch.html">
-                  <strong>Progressive Enhancement</strong>
-                  <span>Works without JavaScript, enhanced with it</span>
-                </a>
-              </div>
+              <article variation>
+                <h3>Centered Page</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <div centered="narrow" style="min-height: auto; border: 1px solid var(--border-faint); border-radius: var(--radius-md); overflow: hidden;">
+                      <header centered-header>
+                        <h3 style="margin: 0;">Release Notes</h3>
+                      </header>
+                      <main centered-content style="padding-block: var(--space-md);">
+                        <p>
+                          A centered reading layout for articles and settings.
+                        </p>
+                        <p>
+                          Constrain width with <code>centered="narrow|wide"</code>.
+                        </p>
+                      </main>
+                      <footer centered-footer>
+                        <button class="btn hsx-btn--ghost">Subscribe</button>
+                      </footer>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Dashboard Grid</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <div dashboard="compact" style="padding: 0; background: transparent;">
+                      <section dashboard-item>
+                        <header>
+                          <span>Open Issues</span>
+                          <span badge="negative">12</span>
+                        </header>
+                        <div>
+                          <p style="margin: 0;">Up 3 from last week.</p>
+                        </div>
+                        <footer>
+                          Updated 2h ago
+                        </footer>
+                      </section>
+                      <section dashboard-item>
+                        <header>
+                          <span>Deploys</span>
+                          <span badge="positive">Green</span>
+                        </header>
+                        <div>
+                          <div progress data-progress="0.75">
+                            <div progress-bar></div>
+                          </div>
+                        </div>
+                        <footer>
+                          75% complete
+                        </footer>
+                      </section>
+                      <section dashboard-item>
+                        <header>
+                          <span>Latency</span>
+                          <span badge="warning">p95</span>
+                        </header>
+                        <div>
+                          <p style="margin: 0;">182ms average.</p>
+                        </div>
+                        <footer>
+                          Region: us-east
+                        </footer>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Split Panes</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <div split="60-40 bordered" style="min-height: auto; height: 14rem;">
+                      <section split-content>
+                        <h4 style="margin-top: 0;">Primary</h4>
+                        <p>Scrollable content area.</p>
+                      </section>
+                      <hr />
+                      <aside split-content>
+                        <h4 style="margin-top: 0;">Secondary</h4>
+                        <p>Sidebar pane.</p>
+                      </aside>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+	              <article variation>
+	                <h3>Sticky Header/Footer</h3>
+	                <div demo-container>
+	                  <div demo-stage>
+	                    <div sticky-layout style="min-height: auto; height: 14rem; border: 1px solid var(--border-faint); border-radius: var(--radius-md); overflow: hidden;">
+	                      <header sticky-header>
+	                        <strong>Search</strong>
+	                      </header>
+	                      <main sticky-main>
+	                        <p>Content scrolls independently.</p>
+	                        <p>Useful for chat, panes, dashboards.</p>
+	                        <p>Works with safe-area insets on mobile.</p>
+	                      </main>
+	                      <footer sticky-footer="toolbar">
+	                        <button class="btn hsx-btn--ghost">Cancel</button>
+	                        <button class="btn hsx-btn--primary">Apply</button>
+	                      </footer>
+	                    </div>
+	                  </div>
+	                </div>
+	              </article>
+
+              <article variation>
+                <h3>Prose / Article Layout</h3>
+                <p>
+                  Use the centered layout for readable, semantic long-form
+                  content such as docs, changelogs, or settings pages.
+                </p>
+                <div demo-container>
+                  <div demo-stage>
+                    <article centered="wide" style="min-height: auto; border: 1px solid var(--border-faint); border-radius: var(--radius-md); overflow: hidden;">
+                      <header centered-header>
+                        <h3 style="margin: 0;">Board Usage Notes</h3>
+                        <p class="text-muted" style="margin: 0;">A compact prose example.</p>
+                      </header>
+                      <main centered-content style="padding-block: var(--space-md);">
+                        <p>
+                          hsx-ui favors semantic elements and a small attribute
+                          vocabulary over structural classes.
+                        </p>
+                        <ul style="margin: 0; padding-left: 1.25rem;">
+                          <li>Render state using attributes like <code>golden</code> or <code>data-expanded</code>.</li>
+                          <li>Use native controls (<code>input</code>, <code>details</code>) for CSS-only UI state.</li>
+                          <li>Override with public <code>--hsx-*</code> variables.</li>
+                        </ul>
+                        <p style="margin-top: var(--space-sm);">
+                          Highlight key terms with <mark class="mark">mark</mark>.
+                        </p>
+                      </main>
+                    </article>
+                  </div>
+                </div>
+              </article>
             </section>
 
-            <section id="installation" docs-section>
-              <h2>Installation</h2>
-
-              <div install-step>
-                <span>1</span>
-                <div>
-                  <strong>Copy CSS files</strong>
-                  <p>
-                    Copy the <code>css/</code> folder to your project's assets
-                    directory.
-                  </p>
-                </div>
-              </div>
-
-              <div install-step>
-                <span>2</span>
-                <div>
-                  <strong>Link the stylesheets</strong>
-                  <p>
-                    Include the foundation and component CSS files you need.
-                  </p>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;!-- Required: Foundation tokens --&gt;
-&lt;link rel="stylesheet" href="css/hsx-foundation.css" /&gt;
-
-&lt;!-- Required for layouts --&gt;
-&lt;link rel="stylesheet" href="css/hsx-layout.css" /&gt;
-
-&lt;!-- Component CSS (include as needed) --&gt;
-&lt;link rel="stylesheet" href="css/hsx-button.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-input.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-textarea.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-select.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-checkbox.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-radio.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-toggle.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-card.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-board.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-dialog.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-mark.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-spinner.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-tray.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-close-bar.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-theme-switch.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-tabs.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-breadcrumb.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-pagination.css" /&gt;
-&lt;link rel="stylesheet" href="css/hsx-menu.css" /&gt;</code></pre>
-              </details>
-
-              <div install-step>
-                <span>3</span>
-                <div>
-                  <strong>Add the layout container</strong>
-                  <p>
-                    Use <code>data-layout</code> around your sidebar and main
-                    content.
-                  </p>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;body&gt;
-  &lt;header&gt;...&lt;/header&gt;
-  &lt;div layout&gt;
-    &lt;aside&gt;...&lt;/aside&gt;
-    &lt;main&gt;...&lt;/main&gt;
-  &lt;/div&gt;
-&lt;/body&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="quick-start" docs-section>
-              <h2>Quick Start</h2>
-              <p>Here's a minimal example showing the core patterns:</p>
-
-              <details code-panel open>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;!doctype html&gt;
-&lt;html lang="en"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8" /&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
-    &lt;meta name="color-scheme" content="light dark" /&gt;
-    &lt;link rel="stylesheet" href="css/hsx-foundation.css" /&gt;
-    &lt;link rel="stylesheet" href="css/hsx-layout.css" /&gt;
-    &lt;link rel="stylesheet" href="css/hsx-card.css" /&gt;
-    &lt;link rel="stylesheet" href="css/hsx-button.css" /&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;header&gt;
-      &lt;span class="logo"&gt;My App&lt;/span&gt;
-    &lt;/header&gt;
-
-    &lt;div layout&gt;
-      &lt;main&gt;
-        &lt;article card&gt;
-          &lt;header&gt;
-            &lt;h2&gt;Hello, hsx-ui&lt;/h2&gt;
-          &lt;/header&gt;
-          &lt;p&gt;This is a card component.&lt;/p&gt;
-          &lt;footer&gt;
-            &lt;button class="btn"&gt;Action&lt;/button&gt;
-          &lt;/footer&gt;
-        &lt;/article&gt;
-      &lt;/main&gt;
-    &lt;/div&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="theming" docs-section>
-              <h2>Theming</h2>
+            <section id="board" docs-section>
+              <h2>Board & Card Showcase</h2>
               <p>
-                hsx-ui automatically adapts to the user's system preference
-                (light/dark mode). You can also explicitly set a theme using the
-                <code>data-theme</code> attribute on the <code
-                >&lt;html&gt;</code> element.
+                Kanban boards are SSR-first. You render semantic HTML with
+                attributes; CSS handles selection, focus, density, and filtering.
               </p>
 
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;!-- Follow system preference (default) --&gt;
-&lt;html lang="en"&gt;
+              <div demo-container>
+                <div demo-stage>
+                  <section board="kanban" aria-label="Showcase board">
+                    <header>
+                      <div>
+                        <h3 style="margin: 0;">Fizzy Issues</h3>
+                        <p board-meta>
+                          <span>8 open cards</span>
+                          <span aria-hidden="true">·</span>
+                          <span>Auto close in 30 days</span>
+                        </p>
+                      </div>
 
-&lt;!-- Force light theme --&gt;
-&lt;html lang="en" data-theme="light"&gt;
+                      <div board-controls>
+                        <label toggle="show-done">
+                          <input type="checkbox" checked />
+                          <span toggle-track><span toggle-thumb></span></span>
+                          <span>Show Done</span>
+                        </label>
 
-&lt;!-- Force dark theme --&gt;
-&lt;html lang="en" data-theme="dark"&gt;</code></pre>
-              </details>
+                        <label toggle="focus">
+                          <input type="checkbox" />
+                          <span toggle-track><span toggle-thumb></span></span>
+                          <span>Focus expanded</span>
+                        </label>
 
-              <p>
-                See the <a href="components/theme-switch.html">Theme Switch</a>
-                component for a ready-to-use theme toggle UI.
-              </p>
+                        <fieldset density>
+                          <legend class="sr-only">Density</legend>
+                          <label density-option="cozy">
+                            <input type="radio" name="density" value="cozy" checked />
+                            <span>Cozy</span>
+                          </label>
+                          <label density-option="compact">
+                            <input type="radio" name="density" value="compact" />
+                            <span>Compact</span>
+                          </label>
+                        </fieldset>
+                      </div>
+                    </header>
+
+                    <form board-filters aria-label="Filter cards">
+                      <fieldset>
+                        <legend class="sr-only">Filter cards</legend>
+                        <label filter filter-value="all">
+                          <input type="radio" name="filter" value="all" checked />
+                          <span>All</span>
+                        </label>
+                        <label filter filter-value="golden">
+                          <input type="radio" name="filter" value="golden" />
+                          <span>Golden</span>
+                        </label>
+                        <label filter filter-value="unassigned">
+                          <input type="radio" name="filter" value="unassigned" />
+                          <span>Unassigned</span>
+                        </label>
+                      </fieldset>
+                    </form>
+
+                    <div board-columns>
+                      <section column column-type="not-now" data-collapsed aria-label="Not now">
+                        <header>
+                          <h4 style="margin: 0;">Not now <span column-count>2</span></h4>
+                          <p column-auto-close auto-close-days="10"></p>
+                        </header>
+                        <ol role="list">
+                          <li>
+                            <label>
+                              <input type="radio" name="selected-card" hidden />
+                              <article card status="in-progress">
+                                <header>
+                                  <p><span card-id>FZ-019</span></p>
+                                  <span card-status-dot aria-hidden="true"></span>
+                                </header>
+                                <h3>Explore lighter palette options</h3>
+                                <footer>
+                                  <ul card-tags><li>Design</li></ul>
+                                  <div card-meta><time datetime="2025-12-04">Dec 4</time></div>
+                                </footer>
+                              </article>
+                            </label>
+                          </li>
+                          <li>
+                            <label>
+                              <input type="radio" name="selected-card" hidden />
+                              <article card status="qa">
+                                <header>
+                                  <p><span card-id>FZ-021</span></p>
+                                  <span card-status-dot aria-hidden="true"></span>
+                                </header>
+                                <h3>Confirm column focus rules</h3>
+                                <footer>
+                                  <ul card-tags><li>Logic</li></ul>
+                                  <div card-meta><time datetime="2025-12-02">Dec 2</time></div>
+                                </footer>
+                              </article>
+                            </label>
+                          </li>
+                        </ol>
+                      </section>
+
+                      <section column column-type="maybe" data-expanded aria-label="Maybe">
+                        <header>
+                          <h4 style="margin: 0;">Maybe? <span column-count>3</span></h4>
+                          <span column-chip>Default drop zone</span>
+                        </header>
+                        <ol role="list">
+                          <li>
+                            <label>
+                              <input type="radio" name="selected-card" checked hidden />
+                              <article card golden status="investigating">
+                                <header>
+                                  <p><span card-id>FZ-1024</span></p>
+                                  <span card-status-dot aria-hidden="true"></span>
+                                </header>
+                                <h3>Keyboard shortcut to move cards</h3>
+                                <footer>
+                                  <ul card-tags><li>UX</li><li>Shortcut</li></ul>
+                                  <div card-meta><time datetime="2025-12-12">Today</time></div>
+                                </footer>
+                                <div card-summary>
+                                  <p><strong>Auto-close</strong><span>in 5 days</span></p>
+                                  <div close-bar close-bucket="soon" data-progress="0.7">
+                                    <span close-bar-label>70%</span>
+                                  </div>
+                                </div>
+                              </article>
+                            </label>
+                          </li>
+                          <li>
+                            <label>
+                              <input type="radio" name="selected-card" hidden />
+                              <article card status="on-hold">
+                                <header>
+                                  <p><span card-id>FZ-110</span></p>
+                                  <span card-status-dot aria-hidden="true"></span>
+                                </header>
+                                <h3>Investigate swimlane layout</h3>
+                                <footer>
+                                  <ul card-tags><li>Layout</li></ul>
+                                  <div card-meta><time datetime="2025-12-01">Dec 1</time></div>
+                                </footer>
+                              </article>
+                            </label>
+                          </li>
+                          <li>
+                            <label>
+                              <input type="radio" name="selected-card" hidden />
+                              <article card status="confirm">
+                                <header>
+                                  <p><span card-id>FZ-087</span></p>
+                                  <span card-status-dot aria-hidden="true"></span>
+                                </header>
+                                <h3>Finalize attribute vocabulary</h3>
+                                <footer>
+                                  <ul card-tags><li>Docs</li></ul>
+                                  <div card-meta><time datetime="2025-11-29">Nov 29</time></div>
+                                </footer>
+                              </article>
+                            </label>
+                          </li>
+                        </ol>
+                      </section>
+
+                      <section column column-type="done" aria-label="Done">
+                        <header>
+                          <h4 style="margin: 0;">Done <span column-count>3</span></h4>
+                          <p column-auto-close auto-close-days="2"></p>
+                        </header>
+                        <ol role="list">
+                          <li><article card status="confirm"><h3>Ship hsx-ui v1.0</h3></article></li>
+                          <li><article card><h3>Reduce selector noise</h3></article></li>
+                          <li><article card><h3>Docs refresh</h3></article></li>
+                        </ol>
+                      </section>
+                    </div>
+                  </section>
+                </div>
+              </div>
             </section>
 
-            <section id="components" docs-section>
-              <h2>Components</h2>
-              <p>Browse all available components:</p>
+            <section id="navigation" docs-section>
+              <h2>Navigation Showcase</h2>
 
-              <div quick-ref>
-                <a href="components/button.html">
-                  <strong>Button</strong>
-                  <span>Primary, ghost, and icon button variants</span>
-                </a>
-                <a href="components/input.html">
-                  <strong>Input</strong>
-                  <span>Text inputs with labels and validation</span>
-                </a>
-                <a href="components/textarea.html">
-                  <strong>Textarea</strong>
-                  <span>Multi-line text input with resize options</span>
-                </a>
-                <a href="components/select.html">
-                  <strong>Select</strong>
-                  <span>Custom-styled native dropdown</span>
-                </a>
-                <a href="components/checkbox.html">
-                  <strong>Checkbox</strong>
-                  <span>Custom checkboxes with indeterminate state</span>
-                </a>
-                <a href="components/radio.html">
-                  <strong>Radio</strong>
-                  <span>Radio buttons for single selection</span>
-                </a>
-                <a href="components/toggle.html">
-                  <strong>Toggle</strong>
-                  <span>Switch control for binary options</span>
-                </a>
-                <a href="components/card.html">
-                  <strong>Card</strong>
-                  <span>Cards with status, golden state, and selection</span>
-                </a>
-                <a href="components/board.html">
-                  <strong>Board</strong>
-                  <span>Kanban boards with columns, filters, and toggles</span>
-                </a>
-                <a href="components/layout.html">
-                  <strong>Layout</strong>
-                  <span>Topbar, sidebar, and responsive shell</span>
-                </a>
-                <a href="components/dialog.html">
-                  <strong>Dialog</strong>
-                  <span>Modal dialogs using native &lt;dialog&gt;</span>
-                </a>
-                <a href="components/theme-switch.html">
-                  <strong>Theme Switch</strong>
-                  <span>Light/dark/auto theme toggle</span>
-                </a>
-                <a href="components/mark.html">
-                  <strong>Mark</strong>
-                  <span>Text highlighting and emphasis</span>
-                </a>
-                <a href="components/close-bar.html">
-                  <strong>Close Bar</strong>
-                  <span>Progress indicators for auto-close</span>
-                </a>
-                <a href="components/tray.html">
-                  <strong>Tray</strong>
-                  <span>Pinned items and notifications</span>
-                </a>
-                <a href="components/spinner.html">
-                  <strong>Spinner</strong>
-                  <span>Loading indicators</span>
-                </a>
-                <a href="components/tabs.html">
-                  <strong>Tabs</strong>
-                  <span>CSS-only tabbed navigation</span>
-                </a>
-                <a href="components/breadcrumb.html">
-                  <strong>Breadcrumb</strong>
-                  <span>Page hierarchy navigation</span>
-                </a>
-                <a href="components/pagination.html">
-                  <strong>Pagination</strong>
-                  <span>Page navigation controls</span>
-                </a>
-                <a href="components/menu.html">
-                  <strong>Menu</strong>
-                  <span>Navigation with dropdowns</span>
-                </a>
+              <article variation>
+                <h3>Tabs (CSS-only)</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <div tabs="pills">
+                      <div tab-list role="tablist">
+                        <label tab="1">
+                          <input type="radio" name="showcase-tabs" checked />
+                          Overview
+                        </label>
+                        <label tab="2">
+                          <input type="radio" name="showcase-tabs" />
+                          Features
+                        </label>
+                        <label tab="3">
+                          <input type="radio" name="showcase-tabs" />
+                          API
+                        </label>
+                      </div>
+                      <div tab-panels>
+                        <div tab-panel="1" role="tabpanel">
+                          <p>Native radios drive tab state via <code>:has()</code>.</p>
+                        </div>
+                        <div tab-panel="2" role="tabpanel">
+                          <p>Works without JavaScript; server can persist checked state.</p>
+                        </div>
+                        <div tab-panel="3" role="tabpanel">
+                          <p>See <a href="components/tabs.html">Tabs docs</a> for variants.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Breadcrumb</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <nav aria-label="Breadcrumb">
+                      <ol role="list">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Boards</a></li>
+                        <li><span aria-current="page">Fizzy Issues</span></li>
+                      </ol>
+                    </nav>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Menu with Dropdown</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <ul menu role="list">
+                      <li><a href="#" aria-current="page">Overview</a></li>
+                      <li>
+                        <button type="button" menu-trigger>Filters</button>
+                        <ul dropdown role="list">
+                          <li><a href="#">Golden</a></li>
+                          <li><a href="#">Unassigned</a></li>
+                          <li dropdown-divider></li>
+                          <li><a href="#">Recently closed</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="#">Settings</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Menu Variants (Vertical / Pills)</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md); align-items: start;">
+                      <nav aria-label="Vertical menu">
+                        <ul menu="vertical compact" role="list" style="border: 1px solid var(--border-faint); border-radius: var(--radius-md); padding: 0.25rem;">
+                          <li><a href="#" aria-current="page">Overview</a></li>
+                          <li><a href="#">Boards</a></li>
+                          <li><a href="#">Search</a></li>
+                          <li><a href="#">Settings</a></li>
+                        </ul>
+                      </nav>
+
+                      <nav aria-label="Pills menu">
+                        <ul menu="pills compact" role="list" style="flex-wrap: wrap;">
+                          <li><a href="#" aria-current="page">Boards</a></li>
+                          <li><a href="#">Dashboard</a></li>
+                          <li><a href="#">Activity</a></li>
+                          <li><a href="#">Settings</a></li>
+                        </ul>
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Pagination</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <nav pagination aria-label="Pagination">
+                      <ul role="list">
+                        <li><a href="#" pagination-prev aria-disabled="true">Prev</a></li>
+                        <li><a href="#">1</a></li>
+                        <li><a href="#" aria-current="page">2</a></li>
+                        <li><a href="#">3</a></li>
+                        <li><span pagination-ellipsis>…</span></li>
+                        <li><a href="#">12</a></li>
+                        <li><a href="#" pagination-next>Next</a></li>
+                      </ul>
+                    </nav>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Pagination Variants</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
+                      <nav pagination="minimal" aria-label="Minimal pagination">
+                        <ul role="list">
+                          <li><a href="#" pagination-prev aria-disabled="true">Prev</a></li>
+                          <li><a href="#">1</a></li>
+                          <li><a href="#" aria-current="page">2</a></li>
+                          <li><a href="#">3</a></li>
+                          <li><a href="#" pagination-next>Next</a></li>
+                        </ul>
+                      </nav>
+
+                      <nav pagination="rounded" aria-label="Rounded pagination">
+                        <ul role="list">
+                          <li><a href="#" pagination-prev>Prev</a></li>
+                          <li><a href="#">1</a></li>
+                          <li><a href="#" aria-current="page">2</a></li>
+                          <li><a href="#">3</a></li>
+                          <li><a href="#" pagination-next>Next</a></li>
+                        </ul>
+                      </nav>
+
+                      <nav pagination="compact" aria-label="Compact pagination">
+                        <ul role="list">
+                          <li><a href="#" pagination-prev aria-disabled="true">Prev</a></li>
+                          <li><a href="#" aria-current="page">1</a></li>
+                          <li><a href="#">2</a></li>
+                          <li><a href="#">3</a></li>
+                          <li><a href="#" pagination-next>Next</a></li>
+                        </ul>
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section id="forms" docs-section>
+              <h2>Form Controls</h2>
+              <div demo-container>
+                <div demo-stage>
+                  <form style="display: grid; gap: var(--space-md); max-width: 32rem;">
+                    <div input>
+                      <label for="showcase-title">Title</label>
+                      <input id="showcase-title" type="text" placeholder="Card title" />
+                      <p input-hint>Semantic label + native input.</p>
+                    </div>
+
+                    <div select>
+                      <label for="showcase-status">Status</label>
+                      <select id="showcase-status">
+                        <option value="">Choose status…</option>
+                        <option>Investigating</option>
+                        <option>In progress</option>
+                        <option>QA</option>
+                      </select>
+                    </div>
+
+                    <div textarea>
+                      <label for="showcase-notes">Notes</label>
+                      <textarea id="showcase-notes" placeholder="Write details…"></textarea>
+                      <div style="display: flex; justify-content: space-between; gap: 1ch;">
+                        <p textarea-hint>Optional description.</p>
+                        <p textarea-count>0/280</p>
+                      </div>
+                    </div>
+
+                    <fieldset checkbox-group="horizontal">
+                      <legend class="sr-only">Flags</legend>
+                      <label checkbox>
+                        <input type="checkbox" checked />
+                        <span>Golden</span>
+                      </label>
+                      <label checkbox>
+                        <input type="checkbox" />
+                        <span>Auto-close</span>
+                      </label>
+                    </fieldset>
+
+                    <fieldset radio-group="horizontal">
+                      <legend class="sr-only">Priority</legend>
+                      <label radio>
+                        <input type="radio" name="priority" checked />
+                        <span>Normal</span>
+                      </label>
+                      <label radio>
+                        <input type="radio" name="priority" />
+                        <span>High</span>
+                      </label>
+                    </fieldset>
+
+                    <label toggle>
+                      <input type="checkbox" />
+                      <span toggle-track></span>
+                      <span>Notifications</span>
+                    </label>
+
+                    <fieldset segment>
+                      <legend class="sr-only">View mode</legend>
+                      <label segment-option>
+                        <input type="radio" name="view" checked />
+                        <span>Cozy</span>
+                      </label>
+                      <label segment-option>
+                        <input type="radio" name="view" />
+                        <span>Compact</span>
+                      </label>
+                    </fieldset>
+                  </form>
+                </div>
               </div>
+            </section>
+
+            <section id="feedback" docs-section>
+              <h2>Feedback & Status</h2>
+              <div demo-container>
+                <div demo-stage>
+                  <div style="display: grid; gap: var(--space-md);">
+                    <div alert>
+                      <strong>Info</strong>
+                      <p>CSS-only components with semantic markup.</p>
+                    </div>
+                    <div alert="positive">
+                      <strong>Success</strong>
+                      <p>State can be server-rendered or HTMX-patched.</p>
+                    </div>
+                    <div alert="warning">
+                      <strong>Warning</strong>
+                      <p>Modern CSS features required: <code>:has()</code>, container queries.</p>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+                      <span badge>Default</span>
+                      <span badge="positive">Positive</span>
+                      <span badge="negative">Negative</span>
+                      <span badge="warning">Warning</span>
+                    </div>
+
+                    <div progress data-progress="0.6" aria-label="Upload progress">
+                      <div progress-bar></div>
+                      <span progress-label>60%</span>
+                    </div>
+
+                    <button class="btn hsx-btn--primary" disabled>
+                      <span class="spinner" aria-hidden="true"></span>
+                      Saving…
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="overlays" docs-section>
+              <h2>Overlays & Trays</h2>
+              <p>
+                Overlays like trays and dialogs are skinned by CSS. Opening/closing
+                is driven by your app (HTMX or minimal JS if desired), but the UI
+                state visuals are handled here.
+              </p>
+
+              <article variation>
+                <h3>Pinned & Notifications Tray Controls</h3>
+                <div demo-container>
+                  <div demo-stage demo-centered>
+                    <div pinned>
+                      <button type="button" pinned-trigger>Pinned · 2</button>
+                      <div pinned-list>
+                        <span badge badge-pill>FZ-1024</span>
+                        <span badge badge-pill>FZ-087</span>
+                      </div>
+                    </div>
+                    <div notifications>
+                      <span notification-dot aria-hidden="true"></span>
+                      <button type="button" notification-trigger>Notifications · 5</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Dialog Skin</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <dialog open style="position: static; inset: auto; margin: 0; width: 100%; max-width: 32rem;">
+                      <form method="dialog">
+                        <button class="btn hsx-btn--ghost" value="close">Close</button>
+                      </form>
+                      <h3 style="margin-top: 0;">Card details</h3>
+                      <p>Use native <code>&lt;dialog&gt;</code> + hsx-ui CSS for consistent modals.</p>
+                    </dialog>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section id="content" docs-section>
+              <h2>Content & Disclosure</h2>
+
+	              <article variation>
+	                <h3>Accordion (native details/summary)</h3>
+	                <div demo-container>
+	                  <div demo-stage>
+	                    <div accordion="card">
+                      <details open>
+                        <summary>Semantic HTML first</summary>
+                        <div>
+                          <p>
+                            Use native elements and hsx-ui attributes to style
+                            them with low specificity.
+                          </p>
+                        </div>
+                      </details>
+                      <details>
+                        <summary><span icon aria-hidden="true">?</span> How does state work?</summary>
+                        <div>
+                          <p>
+                            Checked inputs and <code>:has()</code> drive local UI
+                            state without JavaScript.
+                          </p>
+                        </div>
+                      </details>
+                      <details>
+                        <summary>What about JS?</summary>
+                        <div>
+                          <p>
+                            Optional, for fetching HTML or complex manipulation
+                            only. CSS handles display.
+                          </p>
+                        </div>
+                      </details>
+	                    </div>
+	                  </div>
+	                </div>
+	              </article>
+
+              <article variation>
+                <h3>Accordion Variants</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md);">
+                      <div accordion="bordered">
+                        <details open>
+                          <summary>Bordered item</summary>
+                          <div><p>Each item has its own border.</p></div>
+                        </details>
+                        <details>
+                          <summary>Second item</summary>
+                          <div><p>Use for separated FAQs.</p></div>
+                        </details>
+                      </div>
+                      <div accordion="flush">
+                        <details open>
+                          <summary>Flush item</summary>
+                          <div><p>No outer border, divider only.</p></div>
+                        </details>
+                        <details>
+                          <summary>Second item</summary>
+                          <div><p>Great in tight sidebars.</p></div>
+                        </details>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Accordion (Default vs Card)</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md);">
+                      <div accordion>
+                        <details open>
+                          <summary>Default accordion</summary>
+                          <div>
+                            <p>
+                              Grouped sections with a single outer border and
+                              light dividers. Great for inline disclosure.
+                            </p>
+                          </div>
+                        </details>
+                        <details>
+                          <summary>Longer content</summary>
+                          <div>
+                            <p>
+                              This panel can contain multiple paragraphs, lists,
+                              and controls. The native details element keeps
+                              focus and accessibility correct.
+                            </p>
+                            <p>
+                              Use it for FAQs, settings, and dense sidebars.
+                            </p>
+                          </div>
+                        </details>
+                      </div>
+
+                      <div accordion="card">
+                        <details open>
+                          <summary>Card accordion</summary>
+                          <div>
+                            <p>
+                              Elevated items with spacing between sections for
+                              higher-contrast pages.
+                            </p>
+                          </div>
+                        </details>
+                        <details>
+                          <summary>Longer content</summary>
+                          <div>
+                            <p>
+                              Same semantic structure, different skin. Pair with
+                              dashboards or dialogs.
+                            </p>
+                            <p>
+                              Variants are additive: keep HTML stable, switch
+                              presentation via attributes.
+                            </p>
+                          </div>
+                        </details>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Empty States</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md);">
+                      <div empty-state empty-state-card>
+                        <span icon aria-hidden="true">📭</span>
+                        <h3>No messages yet</h3>
+                        <p>When you receive messages, they’ll appear here.</p>
+                        <button class="btn hsx-btn--primary">Send a message</button>
+                      </div>
+                      <div empty-state="error" empty-state-bordered>
+                        <span icon aria-hidden="true">⚠️</span>
+                        <h3>Something went wrong</h3>
+                        <p>We couldn’t load this content. Try again.</p>
+                        <button class="btn hsx-btn--ghost">Retry</button>
+                      </div>
+                    </div>
+	                  </div>
+	                </div>
+	              </article>
+
+              <article variation>
+                <h3>Empty State Variants</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md); align-items: start;">
+                      <div empty-state="compact" empty-state-bordered>
+                        <span icon aria-hidden="true">🔍</span>
+                        <div>
+                          <h3 style="margin: 0;">No results</h3>
+                          <p style="margin: 0;">Try widening your filters.</p>
+                        </div>
+                      </div>
+                      <div>
+                        <p style="margin-top: 0; font-weight: 600;">Inline usage</p>
+                        <div empty-state="inline">
+                          <span icon aria-hidden="true">ℹ️</span>
+                          <p>No activity in the last 7 days.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section id="patterns" docs-section>
+              <h2>Micro Patterns</h2>
+
+              <article variation>
+                <h3>Filter Pills</h3>
+                <div demo-container>
+                  <div demo-stage demo-centered>
+                    <fieldset filter-group aria-label="Filter pills">
+                      <label filter-pill>
+                        <input type="radio" name="pill-demo" checked />
+                        <span>All</span>
+                      </label>
+                      <label filter-pill>
+                        <input type="radio" name="pill-demo" />
+                        <span>Golden</span>
+                        <span count>3</span>
+                      </label>
+                      <label filter-pill="solid">
+                        <input type="radio" name="pill-demo" />
+                        <span>Unassigned</span>
+                      </label>
+                      <label filter-pill="minimal">
+                        <input type="radio" name="pill-demo" />
+                        <span>Recent</span>
+                      </label>
+                    </fieldset>
+                  </div>
+                </div>
+              </article>
+
+	              <article variation>
+	                <h3>Tooltips</h3>
+	                <div demo-container>
+	                  <div demo-stage demo-centered>
+	                    <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+	                      <button class="btn hsx-btn--ghost" type="button" tooltip="Top tooltip">Top</button>
+	                      <button class="btn hsx-btn--ghost" type="button" tooltip="Bottom tooltip" tooltip-position="bottom">Bottom</button>
+	                      <button class="btn hsx-btn--ghost" type="button" tooltip="Left tooltip" tooltip-position="left">Left</button>
+	                      <button class="btn hsx-btn--ghost" type="button" tooltip="Right tooltip" tooltip-position="right">Right</button>
+	                      <button class="btn hsx-btn--ghost" type="button" tooltip="Longer tooltip that wraps to multiple lines" tooltip-wrap tooltip-size="lg">Wrap</button>
+	                    </div>
+	                  </div>
+	                </div>
+	              </article>
+
+              <article variation>
+                <h3>Tooltip Variants (Light + Small)</h3>
+                <div demo-container>
+                  <div demo-stage demo-centered>
+                    <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                      <button class="btn hsx-btn--ghost" type="button" tooltip="Light tooltip" tooltip-light>Light</button>
+                      <button class="btn hsx-btn--ghost" type="button" tooltip="Small light tooltip" tooltip-light tooltip-size="sm">Small</button>
+                      <button class="btn hsx-btn--ghost" type="button" tooltip="Light bottom tooltip" tooltip-light tooltip-position="bottom">Bottom</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Tooltip (Wrap + Light)</h3>
+                <div demo-container>
+                  <div demo-stage demo-centered>
+                    <button
+                      class="btn hsx-btn--ghost"
+                      type="button"
+                      tooltip="This is a longer, light-themed tooltip that wraps to multiple lines. Use for secondary help text."
+                      tooltip-light
+                      tooltip-wrap
+                      tooltip-position="bottom"
+                    >
+                      Hover for help
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Mark / Emphasis</h3>
+                <div demo-container>
+                  <div demo-stage>
+                    <p style="margin: 0;">
+                      Use <mark class="mark">mark</mark> for semantic highlights,
+                      and <mark class="mark mark--negative">negative mark</mark>
+                      for warnings.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article variation>
+                <h3>Theme Switch (static UI)</h3>
+                <div demo-container>
+                  <div demo-stage demo-centered>
+                    <fieldset theme-switch aria-label="Theme">
+                      <legend class="sr-only">Color theme</legend>
+                      <button type="button" theme-light aria-label="Light theme">
+                        <span icon aria-hidden="true">☀️</span>
+                        <span label>Light</span>
+                      </button>
+                      <button type="button" theme-auto aria-label="System theme">
+                        <span icon aria-hidden="true">⚙️</span>
+                        <span label>Auto</span>
+                      </button>
+                      <button type="button" theme-dark aria-label="Dark theme">
+                        <span icon aria-hidden="true">🌙</span>
+                        <span label>Dark</span>
+                      </button>
+                    </fieldset>
+                    <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+                      Wire these to set <code>data-theme</code> on <code>&lt;html&gt;</code>.
+                    </p>
+                  </div>
+                </div>
+              </article>
             </section>
 
             <nav docs-nav>
@@ -475,7 +1158,5 @@
         </main>
       </div>
     </div>
-
-    <script src="js/docs.js"></script>
   </body>
 </html>
