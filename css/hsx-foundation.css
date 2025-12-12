@@ -37,7 +37,7 @@
       oklch(96% 0.03 260)
     ));
     --color-canvas: var(--hsx-color-canvas, light-dark(
-      oklch(99% 0.006 85),  /* Near-white with a subtle warm tint */
+      oklch(99.6% 0.003 95),  /* Near-white, lighter + more neutral */
       oklch(18% 0.02 260)
     ));
 
@@ -295,21 +295,18 @@
     flex-direction: column;
   }
 
-  .mono,
-  mono {
+  .mono {
     font-family:
       ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
   }
 
-  .text-muted,
-  text-muted {
+  .text-muted {
     color: var(--text-muted);
   }
 
   /* Screen reader only utility */
-  .sr-only,
-  sr-only {
+  .sr-only {
     position: absolute;
     width: 1px;
     height: 1px;

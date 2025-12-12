@@ -3,28 +3,28 @@
      PROGRESS - Progress bars and loading indicators
 
      Visual indicators for progress, loading states, and completion.
-     Uses data-progress attribute for value (0-1 scale).
+     Uses a CSS custom property for value (0-1 scale).
 
      Usage:
-     <div progress data-progress="0.6">
+     <div progress style="--hsx-progress: 0.6">
        <div progress-bar></div>
      </div>
 
      With label:
-     <div progress data-progress="0.75" aria-label="Upload progress">
+     <div progress style="--hsx-progress: 0.75" aria-label="Upload progress">
        <div progress-bar></div>
        <span progress-label>75%</span>
      </div>
 
      Color variants:
-     <div progress="positive" data-progress="1">...</div>
-     <div progress="negative" data-progress="0.3">...</div>
-     <div progress="warning" data-progress="0.5">...</div>
+     <div progress="positive" style="--hsx-progress: 1">...</div>
+     <div progress="negative" style="--hsx-progress: 0.3">...</div>
+     <div progress="warning" style="--hsx-progress: 0.5">...</div>
 
      Size variants:
-     <div progress progress-size="xs" data-progress="0.5">...</div>
-     <div progress progress-size="sm" data-progress="0.5">...</div>
-     <div progress progress-size="lg" data-progress="0.5">...</div>
+     <div progress progress-size="xs" style="--hsx-progress: 0.5">...</div>
+     <div progress progress-size="sm" style="--hsx-progress: 0.5">...</div>
+     <div progress progress-size="lg" style="--hsx-progress: 0.5">...</div>
 
      Indeterminate (loading):
      <div progress progress-indeterminate>
@@ -32,8 +32,8 @@
      </div>
 
      Striped:
-     <div progress progress-striped data-progress="0.6">...</div>
-     <div progress progress-striped progress-animated data-progress="0.6">...</div>
+     <div progress progress-striped style="--hsx-progress: 0.6">...</div>
+     <div progress progress-striped progress-animated style="--hsx-progress: 0.6">...</div>
 
      Stepped/segmented:
      <div progress-steps>
@@ -51,7 +51,8 @@
   [progress] {
     --progress-color: var(--color-link);
     --progress-height: 0.5rem;
-    --progress-value: 0;
+    --hsx-progress: 0;
+    --progress-value: var(--hsx-progress);
     position: relative;
     width: 100%;
     height: var(--progress-height);
@@ -65,35 +66,10 @@
     position: absolute;
     inset: 0;
     background: var(--progress-color);
-    width: calc(var(--progress-value) * 100%);
+    width: clamp(0%, calc(var(--progress-value) * 100%), 100%);
     border-radius: inherit;
     transition: width 300ms ease-out;
   }
-
-  /* Progress value from data attribute - fallback values */
-  [progress][data-progress="0"] { --progress-value: 0; }
-  [progress][data-progress="0.05"] { --progress-value: 0.05; }
-  [progress][data-progress="0.1"] { --progress-value: 0.1; }
-  [progress][data-progress="0.15"] { --progress-value: 0.15; }
-  [progress][data-progress="0.2"] { --progress-value: 0.2; }
-  [progress][data-progress="0.25"] { --progress-value: 0.25; }
-  [progress][data-progress="0.3"] { --progress-value: 0.3; }
-  [progress][data-progress="0.33"] { --progress-value: 0.33; }
-  [progress][data-progress="0.35"] { --progress-value: 0.35; }
-  [progress][data-progress="0.4"] { --progress-value: 0.4; }
-  [progress][data-progress="0.45"] { --progress-value: 0.45; }
-  [progress][data-progress="0.5"] { --progress-value: 0.5; }
-  [progress][data-progress="0.55"] { --progress-value: 0.55; }
-  [progress][data-progress="0.6"] { --progress-value: 0.6; }
-  [progress][data-progress="0.65"] { --progress-value: 0.65; }
-  [progress][data-progress="0.66"] { --progress-value: 0.66; }
-  [progress][data-progress="0.7"] { --progress-value: 0.7; }
-  [progress][data-progress="0.75"] { --progress-value: 0.75; }
-  [progress][data-progress="0.8"] { --progress-value: 0.8; }
-  [progress][data-progress="0.85"] { --progress-value: 0.85; }
-  [progress][data-progress="0.9"] { --progress-value: 0.9; }
-  [progress][data-progress="0.95"] { --progress-value: 0.95; }
-  [progress][data-progress="1"] { --progress-value: 1; }
 
   /* Progress label */
   [progress-label] {
@@ -268,7 +244,8 @@
   [progress-ring] {
     --progress-size: 3rem;
     --progress-stroke: 0.25rem;
-    --progress-value: 0;
+    --hsx-progress: 0;
+    --progress-value: var(--hsx-progress);
     position: relative;
     width: var(--progress-size);
     height: var(--progress-size);

@@ -13,11 +13,17 @@
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
-    <div hsx-ui>
-      <header hsx-topbar>
+    <input
+      type="checkbox"
+      id="sidebar-toggle"
+      hidden
+      aria-label="Toggle sidebar"
+    />
+
+    <header>
         <div>
           <span class="logo">Fizzy</span>
-          <span class="text-muted hsx-topbar-meta">
+          <span class="text-muted topbar-meta">
             Chat · <span class="mono">#general</span>
           </span>
         </div>
@@ -41,11 +47,16 @@
               <!-- <span label>Dark</span> -->
             </label>
           </fieldset>
-        </nav>
-      </header>
 
-      <div hsx-layout>
-        <aside hsx-sidebar aria-label="Channels and direct messages">
+          <label for="sidebar-toggle">
+            <span aria-hidden="true">☰</span>
+            <span>Channels</span>
+          </label>
+        </nav>
+    </header>
+
+    <div layout>
+      <aside aria-label="Channels and direct messages">
           <header>
             <h2>Fizzy Team</h2>
             <p>12 members online</p>
@@ -115,9 +126,9 @@
               </ul>
             </section>
           </nav>
-        </aside>
+      </aside>
 
-        <main>
+      <main>
           <div chat>
             <!-- Channel header -->
             <header chat-header>
@@ -130,14 +141,14 @@
               <div chat-actions>
                 <button
                   type="button"
-                  class="btn hsx-btn--ghost hsx-btn--icon-only"
+                  class="btn btn--ghost btn--icon-only"
                   aria-label="Search messages"
                 >
                   🔍
                 </button>
                 <button
                   type="button"
-                  class="btn hsx-btn--ghost hsx-btn--icon-only"
+                  class="btn btn--ghost btn--icon-only"
                   aria-label="Channel settings"
                 >
                   ⚙️
@@ -222,7 +233,7 @@
                   </header>
                   <p>
                     Sure thing! I'll add a section for the <mark
-                      class="mark hsx-mark--negative"
+                      class="mark mark--negative"
                     >breaking changes</mark>.
                   </p>
                 </div>
@@ -244,7 +255,7 @@
                       <strong>fizzy-mobile-1.2.0-beta.1.apk</strong>
                       <span class="text-muted">42.3 MB</span>
                     </div>
-                    <button type="button" class="btn hsx-btn--ghost">
+                    <button type="button" class="btn btn--ghost">
                       Download
                     </button>
                   </div>
@@ -295,7 +306,7 @@
               <div message-input-wrapper>
                 <button
                   type="button"
-                  class="btn hsx-btn--ghost hsx-btn--icon-only"
+                  class="btn btn--ghost btn--icon-only"
                   aria-label="Attach file"
                 >
                   📎
@@ -311,17 +322,16 @@
                 </label>
                 <button
                   type="button"
-                  class="btn hsx-btn--ghost hsx-btn--icon-only"
+                  class="btn btn--ghost btn--icon-only"
                   aria-label="Add emoji"
                 >
                   😊
                 </button>
               </div>
-              <button type="submit" class="btn hsx-btn--primary">Send</button>
+              <button type="submit" class="btn btn--primary">Send</button>
             </form>
           </div>
-        </main>
-      </div>
+      </main>
     </div>
 
     <style>
@@ -337,9 +347,9 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--hsx-space-md);
-        padding: var(--hsx-space-sm) var(--hsx-space-md);
-        border-bottom: 1px solid var(--hsx-border-subtle);
+        gap: var(--space-md);
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: 1px solid var(--border-subtle);
         flex-shrink: 0;
       }
 
@@ -362,18 +372,18 @@
       [messages] {
         flex: 1 1 auto;
         overflow-y: auto;
-        padding: var(--hsx-space-md);
+        padding: var(--space-md);
         display: flex;
         flex-direction: column;
-        gap: var(--hsx-space-sm);
+        gap: var(--space-sm);
       }
 
       [date-separator] {
         display: flex;
         align-items: center;
         gap: 1rem;
-        margin-block: var(--hsx-space-sm);
-        color: var(--hsx-text-muted);
+        margin-block: var(--space-sm);
+        color: var(--text-muted);
         font-size: 0.75rem;
       }
 
@@ -382,13 +392,13 @@
         content: "";
         flex: 1;
         height: 1px;
-        background: var(--hsx-border-faint);
+        background: var(--border-faint);
       }
 
       /* Message bubble */
       [message] {
         display: flex;
-        gap: var(--hsx-space-sm);
+        gap: var(--space-sm);
         max-width: 85%;
       }
 
@@ -407,8 +417,8 @@
         font-weight: 600;
         background: linear-gradient(
           135deg,
-          var(--hsx-color-link),
-          var(--hsx-color-positive)
+          var(--color-link),
+          var(--color-positive)
         );
         color: white;
       }
@@ -416,12 +426,12 @@
       [message-content] {
         background: color-mix(
           in srgb,
-          var(--hsx-color-canvas) 94%,
-          var(--hsx-color-ink)
+          var(--color-canvas) 94%,
+          var(--color-ink)
         );
-        border: 1px solid var(--hsx-border-subtle);
-        border-radius: var(--hsx-radius-md);
-        padding: var(--hsx-space-sm) var(--hsx-space-md);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: var(--space-sm) var(--space-md);
       }
 
       [message-content] header {
@@ -437,7 +447,7 @@
 
       [message-content] header time {
         font-size: 0.7rem;
-        color: var(--hsx-text-muted);
+        color: var(--text-muted);
       }
 
       [message-content] p {
@@ -459,12 +469,12 @@
       [message-own] [message-content] {
         background: color-mix(
           in srgb,
-          var(--hsx-color-link) 15%,
-          var(--hsx-color-canvas)
+          var(--color-link) 15%,
+          var(--color-canvas)
         );
         border-color: color-mix(
           in srgb,
-          var(--hsx-color-link) 30%,
+          var(--color-link) 30%,
           transparent
         );
       }
@@ -473,16 +483,16 @@
       [message-attachment] {
         display: flex;
         align-items: center;
-        gap: var(--hsx-space-sm);
-        margin-top: var(--hsx-space-sm);
-        padding: var(--hsx-space-sm);
+        gap: var(--space-sm);
+        margin-top: var(--space-sm);
+        padding: var(--space-sm);
         background: color-mix(
           in srgb,
-          var(--hsx-color-canvas) 50%,
+          var(--color-canvas) 50%,
           transparent
         );
-        border: 1px solid var(--hsx-border-faint);
-        border-radius: var(--hsx-radius-sm);
+        border: 1px solid var(--border-faint);
+        border-radius: var(--radius-sm);
       }
 
       [attachment-icon] {
@@ -498,7 +508,7 @@
         font-size: 0.85rem;
       }
 
-      [message-attachment] text-muted {
+      [message-attachment] .text-muted {
         font-size: 0.75rem;
       }
 
@@ -506,7 +516,7 @@
       [message-reactions] {
         display: flex;
         gap: 0.35rem;
-        margin-top: var(--hsx-space-sm);
+        margin-top: var(--space-sm);
       }
 
       [reaction] {
@@ -514,7 +524,7 @@
         align-items: center;
         gap: 0.3ch;
         padding: 0.15rem 0.5rem;
-        border: 1px solid var(--hsx-border-subtle);
+        border: 1px solid var(--border-subtle);
         border-radius: 999px;
         background: transparent;
         font-size: 0.8rem;
@@ -523,15 +533,15 @@
       }
 
       [reaction]:hover {
-        border-color: var(--hsx-color-link);
+        border-color: var(--color-link);
       }
 
       [reaction][reaction-active] {
-        border-color: var(--hsx-color-link);
+        border-color: var(--color-link);
         background: color-mix(
           in srgb,
-          var(--hsx-color-link) 15%,
-          var(--hsx-color-canvas)
+          var(--color-link) 15%,
+          var(--color-canvas)
         );
       }
 
@@ -541,17 +551,17 @@
         justify-content: center;
         width: 1.75rem;
         height: 1.75rem;
-        border: 1px dashed var(--hsx-border-subtle);
+        border: 1px dashed var(--border-subtle);
         border-radius: 999px;
         background: transparent;
-        color: var(--hsx-text-muted);
+        color: var(--text-muted);
         font-size: 0.9rem;
         cursor: pointer;
       }
 
       [reaction-add]:hover {
-        border-color: var(--hsx-color-link);
-        color: var(--hsx-color-link);
+        border-color: var(--color-link);
+        color: var(--color-link);
       }
 
       /* Typing indicator */
@@ -560,8 +570,8 @@
         align-items: center;
         gap: 0.5ch;
         font-size: 0.8rem;
-        color: var(--hsx-text-muted);
-        padding-left: calc(2.25rem + var(--hsx-space-sm));
+        color: var(--text-muted);
+        padding-left: calc(2.25rem + var(--space-sm));
       }
 
       [typing-dots] {
@@ -573,7 +583,7 @@
         width: 0.4rem;
         height: 0.4rem;
         border-radius: 999px;
-        background: var(--hsx-text-muted);
+        background: var(--text-muted);
         animation: typing-bounce 1.4s infinite ease-in-out;
       }
 
@@ -599,13 +609,13 @@
       /* Message input */
       [message-form] {
         display: flex;
-        gap: var(--hsx-space-sm);
-        padding: var(--hsx-space-sm) var(--hsx-space-md);
-        border-top: 1px solid var(--hsx-border-subtle);
+        gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+        border-top: 1px solid var(--border-subtle);
         background: color-mix(
           in srgb,
-          var(--hsx-color-canvas) 98%,
-          var(--hsx-color-ink)
+          var(--color-canvas) 98%,
+          var(--color-ink)
         );
       }
 
@@ -615,15 +625,15 @@
         align-items: center;
         gap: 0.5rem;
         padding-inline: 0.5rem;
-        border: 1px solid var(--hsx-border-subtle);
-        border-radius: var(--hsx-radius-md);
-        background: var(--hsx-color-canvas);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        background: var(--color-canvas);
       }
 
       [message-input-wrapper]:focus-within {
-        border-color: var(--hsx-color-link);
+        border-color: var(--color-link);
         outline: 2px solid
-          color-mix(in srgb, var(--hsx-color-link) 20%, transparent);
+          color-mix(in srgb, var(--color-link) 20%, transparent);
       }
 
       [message-input-wrapper] label {
@@ -636,7 +646,7 @@
         padding: 0.5rem;
         border: none;
         background: transparent;
-        color: var(--hsx-color-ink);
+        color: var(--color-ink);
         font-size: 1rem;
       }
 
@@ -652,8 +662,8 @@
         gap: 0.5ch;
         padding: 0.5rem 0.75rem;
         min-height: 2.5rem;
-        border-radius: var(--hsx-radius-sm);
-        color: var(--hsx-text-secondary);
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
         text-decoration: none;
         font-size: 0.9rem;
         transition: background 100ms ease;
@@ -663,18 +673,18 @@
       [dm]:hover {
         background: color-mix(
           in srgb,
-          var(--hsx-color-link) 10%,
-          var(--hsx-color-canvas)
+          var(--color-link) 10%,
+          var(--color-canvas)
         );
       }
 
       [channel-active] {
         background: color-mix(
           in srgb,
-          var(--hsx-color-link) 15%,
-          var(--hsx-color-canvas)
+          var(--color-link) 15%,
+          var(--color-canvas)
         );
-        color: var(--hsx-color-link);
+        color: var(--color-link);
         font-weight: 500;
       }
 
@@ -682,7 +692,7 @@
         margin-left: auto;
         padding: 0.1rem 0.4rem;
         border-radius: 999px;
-        background: var(--hsx-color-link);
+        background: var(--color-link);
         color: white;
         font-size: 0.7rem;
         font-weight: 600;
@@ -701,8 +711,8 @@
         font-weight: 600;
         background: linear-gradient(
           135deg,
-          var(--hsx-color-link),
-          var(--hsx-color-positive)
+          var(--color-link),
+          var(--color-positive)
         );
         color: white;
       }
@@ -715,12 +725,12 @@
         width: 0.6rem;
         height: 0.6rem;
         border-radius: 999px;
-        border: 2px solid var(--hsx-color-canvas);
-        background: var(--hsx-text-muted);
+        border: 2px solid var(--color-canvas);
+        background: var(--text-muted);
       }
 
       [dm] [avatar-initials][status="online"]::after {
-        background: var(--hsx-color-positive);
+        background: var(--color-positive);
       }
 
       [dm] [avatar-initials][status="away"]::after {
@@ -728,41 +738,26 @@
       }
 
       [dm] [avatar-initials][status="offline"]::after {
-        background: var(--hsx-text-muted);
+        background: var(--text-muted);
       }
 
-      [hsx-sidebar] section {
-        margin-block-end: var(--hsx-space-md);
-      }
-
-      [hsx-sidebar] section h3 {
+      [layout] > aside section h3 {
         font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: var(--hsx-text-muted);
+        color: var(--text-muted);
         margin: 0 0 0.5rem 0.75rem;
       }
 
-      [hsx-sidebar] ul {
+      [layout] > aside ul {
         list-style: none;
         margin: 0;
         padding: 0;
       }
 
-      /* Show sidebar by default on desktop */
-      @media (min-width: 800px) {
-        [hsx-ui] aside[hsx-sidebar] {
-          transform: none;
-          opacity: 1;
-          pointer-events: auto;
-        }
-      }
-
       /* Adjust layout for chat */
-      @media (min-width: 800px) {
-        [hsx-ui] [hsx-layout] {
-          padding-block-end: 0;
-        }
+      [layout] {
+        padding-block-end: 0;
       }
     </style>
   </body>

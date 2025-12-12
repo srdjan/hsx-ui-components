@@ -12,7 +12,9 @@
 There is **no build system** and no npm dependencies. Development is edit‑and‑refresh:
 
 - Open any file in `examples/` directly in a browser.
-- Optional static server for relative paths (use any simple static server you have installed), e.g. `npx serve .` or `php -S localhost:8000` (repo root), then visit `http://localhost:8000/examples/board-semantic.html`.
+- Recommended: run the docs/dev server (theme persists across pages):
+  - `deno run --allow-net --allow-read tools/docs_server.ts`
+  - Visit `http://localhost:8000/docs/index.html`
 
 ## Coding Style & Naming Conventions
 
@@ -39,5 +41,5 @@ No automated tests currently. Validate changes by:
 
 ## Commit & Pull Request Guidelines
 
-- Commit messages are short, lowercase, and verb‑first (e.g., `add layouts`, `fix selectors`).
+- Commit messages are short, lowercase, and descriptive (e.g., `docs fixes`, `remove hsx- prefix from css classes`).
 - PRs should explain intent, list any new/changed attributes, update `examples/` and `docs/` as needed, and include screenshots/GIFs for visual changes.

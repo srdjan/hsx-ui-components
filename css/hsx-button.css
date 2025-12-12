@@ -4,8 +4,7 @@
      Touch-friendly with 44px minimum tap targets.
      ═══════════════════════════════════════════════════════════════════════════ */
 
-  .btn,
-  btn {
+  .btn {
     border-radius: 999px;
     font-size: 0.9rem;
     min-height: 2.75rem; /* 44px touch target */
@@ -25,24 +24,21 @@
       transform 100ms ease;
   }
 
-  .btn:active,
-  btn:active {
+  .btn:active {
     transform: scale(0.98);
   }
 
   /* Smaller buttons on larger screens */
   @media (min-width: 600px) {
-    .btn,
-    btn {
+    .btn {
       font-size: 0.85rem;
       min-height: auto;
       padding: 0.25rem 0.9rem;
     }
   }
 
-  .hsx-btn--primary,
   .btn--primary,
-  btn--primary {
+  .btn--primary {
     background: linear-gradient(
       135deg,
       var(--color-link),
@@ -53,12 +49,8 @@
     font-weight: 600;
   }
 
-  .hsx-btn--primary:hover,
-  .hsx-btn--primary:active,
   .btn--primary:hover,
-  .btn--primary:active,
-  btn--primary:hover,
-  btn--primary:active {
+  .btn--primary:active {
     background: linear-gradient(
       135deg,
       oklch(from var(--color-link) calc(l + 0.05) c h),
@@ -66,37 +58,41 @@
     );
   }
 
-  .hsx-btn--ghost,
-  .btn--ghost,
-  btn--ghost {
+  .btn--ghost {
     border-color: var(--border-subtle);
     background: color-mix(in srgb, var(--color-canvas) 96%, transparent);
     color: var(--text-secondary);
   }
 
-  .hsx-btn--ghost:hover,
-  .hsx-btn--ghost:active,
   .btn--ghost:hover,
-  .btn--ghost:active,
-  btn--ghost:hover,
-  btn--ghost:active {
+  .btn--ghost:active {
     border-color: var(--color-link);
     background: color-mix(in srgb, var(--color-link) 10%, var(--color-canvas));
   }
 
-  .hsx-btn--icon-only,
-  .btn--icon-only,
-  btn--icon-only {
+  .btn--icon-only {
     min-width: 2.75rem;
     padding-inline: 0.75rem;
   }
 
   @media (min-width: 600px) {
-    .hsx-btn--icon-only,
-    .btn--icon-only,
-    btn--icon-only {
+    .btn--icon-only {
       min-width: auto;
       padding-inline: 0.5rem;
     }
+  }
+
+  .btn--danger {
+    background: color-mix(in srgb, var(--color-negative) 16%, var(--color-canvas));
+    border-color: color-mix(in srgb, var(--color-negative) 40%, transparent);
+    color: color-mix(in srgb, var(--color-negative) 75%, var(--color-ink));
+    font-weight: 600;
+  }
+
+  .btn--danger:hover,
+  .btn--danger:active {
+    background: color-mix(in srgb, var(--color-negative) 22%, var(--color-canvas));
+    border-color: var(--color-negative);
+    color: var(--color-negative);
   }
 }

@@ -232,14 +232,14 @@ This architecture has real costs:
 
 HTML and CSS weren't designed for this. We're exploiting `:has()` for something it wasn't originally intended for. Some things that would make this pattern more viable:
 
-**CSS needs `attr()` for more than strings.** The spec allows `attr(data-progress number)` but browser support is years away. However, SSR provides a natural workaround: your server-side renderer (JSX, Jinja, Go templates) can output both the data attribute and the CSS custom property inline:
+**CSS needs `attr()` for more than strings.** The spec allows typed `attr(data-progress type(<number>))`, but support is still uneven. In hsx-ui, progress uses a CSS custom property for the numeric value so it works everywhere; your server-side renderer (JSX, Jinja, Go templates) just outputs the value inline:
 
 ```html
-<!-- Server renders both -->
-<div progress data-progress="0.6" style="--progress-value: 0.6">
+<!-- Server renders the value -->
+<div progress style="--hsx-progress: 0.6;">
 ```
 
-The data attribute preserves semantics; the inline custom property feeds the CSS. No client-side polyfill needed - the server does the transformation at render time. This is another case where SSR-first architecture sidesteps browser limitations.
+If you want, you can also include `data-progress="0.6"` for semantics/inspection, but the rendering is driven by the custom property. No client-side polyfill needed - the server does the transformation at render time. This is another case where SSR-first architecture sidesteps browser limitations.
 
 **HTML needs declarative state beyond forms.** The `<details>`/`<summary>` pattern shows what's possible - hsx-ui's accordion component leverages this for CSS-only expand/collapse. `<dialog>` was a step forward; we still need native equivalents for tabs and carousels.
 

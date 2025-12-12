@@ -14,11 +14,17 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
+    <input
+      type="checkbox"
+      id="sidebar-toggle"
+      hidden
+      aria-label="Toggle sidebar"
+    />
     <div>
       <header>
         <div>
           <span class="logo">hsx-ui</span>
-          <span class="text-muted hsx-topbar-meta">
+          <span class="text-muted topbar-meta">
             <span class="mono">v1.0</span>
           </span>
         </div>
@@ -26,22 +32,24 @@
         <nav aria-label="Topbar controls">
           <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
-            <label theme-light aria-label="Light theme">
-              <input type="radio" name="theme" value="light" />
+            <a theme-light href="/__theme?theme=light" aria-label="Light theme">
               <span icon aria-hidden="true">&#9728;&#65039;</span>
               <!-- <span label>Light</span> -->
-            </label>
-            <label theme-auto aria-label="System theme">
-              <input type="radio" name="theme" value="auto" checked />
+            </a>
+            <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
               <span icon aria-hidden="true">&#9881;&#65039;</span>
               <!-- <span label>Auto</span> -->
-            </label>
-            <label theme-dark aria-label="Dark theme">
-              <input type="radio" name="theme" value="dark" />
+            </a>
+            <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
               <span icon aria-hidden="true">&#127769;</span>
               <!-- <span label>Dark</span> -->
-            </label>
+            </a>
           </fieldset>
+
+          <label for="sidebar-toggle">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </label>
         </nav>
       </header>
 
@@ -96,7 +104,7 @@
                 <li>
                   <a
                     href="dialog.html"
-                    class="sidebar-link hsx-sidebar-link--active"
+                    class="sidebar-link sidebar-link--active"
                   >Dialog</a>
                 </li>
                 <li>
@@ -158,7 +166,7 @@
                 aria-labelledby="demo-dialog-title"
               >
                 <form method="dialog">
-                  <button class="btn hsx-btn--ghost" value="close">
+                  <button class="btn btn--ghost" value="close">
                     Close
                   </button>
                 </form>
@@ -171,10 +179,10 @@
                   method="dialog"
                   style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem"
                 >
-                  <button class="btn hsx-btn--ghost" value="cancel">
+                  <button class="btn btn--ghost" value="cancel">
                     Cancel
                   </button>
-                  <button class="btn hsx-btn--primary" value="confirm">
+                  <button class="btn btn--primary" value="confirm">
                     Confirm
                   </button>
                 </form>
@@ -191,13 +199,13 @@
 
 &lt;dialog class="dialog" id="my-dialog" aria-labelledby="dialog-title"&gt;
   &lt;form method="dialog"&gt;
-    &lt;button class="btn hsx-btn--ghost" value="close"&gt;Close&lt;/button&gt;
+    &lt;button class="btn btn--ghost" value="close"&gt;Close&lt;/button&gt;
   &lt;/form&gt;
   &lt;h2 id="dialog-title"&gt;Dialog Title&lt;/h2&gt;
   &lt;p&gt;Dialog content goes here.&lt;/p&gt;
   &lt;div&gt;
-    &lt;button class="btn hsx-btn--ghost" onclick="this.closest('dialog').close()"&gt;Cancel&lt;/button&gt;
-    &lt;button class="btn hsx-btn--primary" onclick="this.closest('dialog').close()"&gt;Confirm&lt;/button&gt;
+    &lt;button class="btn btn--ghost" onclick="this.closest('dialog').close()"&gt;Cancel&lt;/button&gt;
+    &lt;button class="btn btn--primary" onclick="this.closest('dialog').close()"&gt;Confirm&lt;/button&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;</code></pre>
               </details>

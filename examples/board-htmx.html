@@ -21,51 +21,50 @@
     <!-- HTMX wiring is shown in this file; add the HTMX script in your app if desired. -->
   </head>
   <body>
-    <div hsx-ui>
-      <input
-        type="checkbox"
-        id="sidebar-toggle"
-        hidden
-        aria-label="Toggle sidebar"
-      />
+    <input
+      type="checkbox"
+      id="sidebar-toggle"
+      hidden
+      aria-label="Toggle sidebar"
+    />
 
-      <header hsx-topbar>
-        <div>
-          <span class="logo">Fizzy</span>
-          <span class="text-muted hsx-topbar-meta">
-            Board · <span class="mono">Fizzy Issues (HTMX)</span>
-          </span>
-        </div>
+    <header>
+      <div>
+        <span class="logo">Fizzy</span>
+        <span class="text-muted topbar-meta">
+          Board · <span class="mono">Fizzy Issues (HTMX)</span>
+        </span>
+      </div>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <label theme-light aria-label="Light theme">
-              <input type="radio" name="theme" value="light" />
-              <span icon aria-hidden="true">☀️</span>
-              <!-- <span label>Light</span> -->
-            </label>
-            <label theme-auto aria-label="System theme">
-              <input type="radio" name="theme" value="auto" checked />
-              <span icon aria-hidden="true">⚙️</span>
-              <!-- <span label>Auto</span> -->
-            </label>
-            <label theme-dark aria-label="Dark theme">
-              <input type="radio" name="theme" value="dark" />
-              <span icon aria-hidden="true">🌙</span>
-              <!-- <span label>Dark</span> -->
-            </label>
-          </fieldset>
-
-          <label for="sidebar-toggle">
-            <span aria-hidden="true">☰</span>
-            <span>More columns</span>
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <label theme-light aria-label="Light theme">
+            <input type="radio" name="theme" value="light" />
+            <span icon aria-hidden="true">☀️</span>
+            <!-- <span label>Light</span> -->
           </label>
-        </nav>
-      </header>
+          <label theme-auto aria-label="System theme">
+            <input type="radio" name="theme" value="auto" checked />
+            <span icon aria-hidden="true">⚙️</span>
+            <!-- <span label>Auto</span> -->
+          </label>
+          <label theme-dark aria-label="Dark theme">
+            <input type="radio" name="theme" value="dark" />
+            <span icon aria-hidden="true">🌙</span>
+            <!-- <span label>Dark</span> -->
+          </label>
+        </fieldset>
 
-      <div hsx-layout>
-        <aside hsx-sidebar aria-label="More columns & views">
+        <label for="sidebar-toggle">
+          <span aria-hidden="true">☰</span>
+          <span>More columns</span>
+        </label>
+      </nav>
+    </header>
+
+    <div layout>
+      <aside aria-label="More columns & views">
           <header>
             <h2>Columns</h2>
             <p>Hidden or secondary lanes</p>
@@ -99,9 +98,9 @@
               </li>
             </ul>
           </section>
-        </aside>
+      </aside>
 
-        <main>
+      <main>
           <!--
             Note: in a real app this <section board> would be rendered
             from your backend. All HTMX requests would return a fresh version
@@ -306,7 +305,7 @@
                         </header>
                         <h3>
                           Auto-close cards with
-                          <mark class="mark hsx-mark--negative"
+                          <mark class="mark mark--negative"
                           >no activity</mark>
                           after 30 days
                         </h3>
@@ -331,8 +330,8 @@
               </section>
             </div>
           </section>
-        </main>
-      </div>
+      </main>
+    </div>
 
       <nav hsx-bottom-nav aria-label="Pinned, search, notifications">
         <div align="left">
@@ -343,7 +342,7 @@
               <span class="mono">3</span>
             </button>
             <div pinned-list aria-label="Pinned cards">
-              <span class="mark hsx-mark--negative">FZ-1024</span>
+              <span class="mark mark--negative">FZ-1024</span>
               <span class="mark">FZ-0099</span>
               <span class="mark">FZ-2048</span>
             </div>
@@ -392,13 +391,12 @@
         aria-labelledby="card-dialog-title"
       >
         <form method="dialog">
-          <button class="btn hsx-btn--ghost" value="close">Close</button>
+          <button class="btn btn--ghost" value="close">Close</button>
         </form>
         <h2 id="card-dialog-title" class="sr-only">Card details</h2>
         <p class="text-muted">
           Card or notification details will load here via HTMX.
         </p>
       </dialog>
-    </div>
   </body>
 </html>

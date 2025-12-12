@@ -14,11 +14,10 @@
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
-    <div hsx-ui>
-      <header hsx-topbar>
+    <header>
         <div>
           <span class="logo">Fizzy</span>
-          <span class="text-muted hsx-topbar-meta">Dashboard</span>
+          <span class="text-muted topbar-meta">Dashboard</span>
         </div>
 
         <nav aria-label="Topbar controls">
@@ -41,10 +40,10 @@
             </label>
           </fieldset>
         </nav>
-      </header>
+    </header>
 
-      <div hsx-layout>
-        <main>
+    <div layout>
+      <main>
           <div dashboard>
             <!-- Page header -->
             <header dashboard-header>
@@ -55,8 +54,8 @@
                 </p>
               </div>
               <div header-actions>
-                <button type="button" class="btn hsx-btn--ghost">Export</button>
-                <button type="button" class="btn hsx-btn--primary">
+                <button type="button" class="btn btn--ghost">Export</button>
+                <button type="button" class="btn btn--primary">
                   New project
                 </button>
               </div>
@@ -158,7 +157,7 @@
                     <div activity-content>
                       <p>
                         <strong>Maria K.</strong> commented on <mark
-                          class="mark hsx-mark--negative"
+                          class="mark mark--negative"
                         >FZ-0512</mark>
                       </p>
                       <time datetime="2025-12-08T08:00" class="text-muted"
@@ -260,7 +259,7 @@
                   <header>
                     <span
                       project-icon
-                      style="--project-color: var(--hsx-color-link)"
+                      style="--project-color: var(--color-link)"
                     >🚀</span>
                     <h3>Fizzy Core</h3>
                   </header>
@@ -286,7 +285,7 @@
                   <header>
                     <span
                       project-icon
-                      style="--project-color: var(--hsx-color-positive)"
+                      style="--project-color: var(--color-positive)"
                     >📱</span>
                     <h3>Mobile App</h3>
                   </header>
@@ -308,7 +307,7 @@
                   <header>
                     <span
                       project-icon
-                      style="--project-color: var(--hsx-color-negative)"
+                      style="--project-color: var(--color-negative)"
                     >📚</span>
                     <h3>Documentation</h3>
                   </header>
@@ -327,8 +326,7 @@
               </div>
             </section>
           </div>
-        </main>
-      </div>
+      </main>
     </div>
 
     <style>
@@ -336,16 +334,16 @@
       [dashboard] {
         max-width: 72rem;
         margin-inline: auto;
-        padding-block-end: var(--hsx-space-xl);
+        padding-block-end: var(--space-xl);
         display: flex;
         flex-direction: column;
-        gap: var(--hsx-space-lg);
+        gap: var(--space-lg);
       }
 
       [dashboard-header] {
         display: flex;
         flex-direction: column;
-        gap: var(--hsx-space-md);
+        gap: var(--space-md);
       }
 
       @media (min-width: 600px) {
@@ -376,25 +374,25 @@
         display: grid;
         grid-template-columns:
           repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-        gap: var(--hsx-space-md);
+        gap: var(--space-md);
       }
 
       [stat-card] {
         background: color-mix(
           in srgb,
-          var(--hsx-color-canvas) 96%,
-          var(--hsx-color-ink)
+          var(--color-canvas) 96%,
+          var(--color-ink)
         );
-        border: 1px solid var(--hsx-border-subtle);
-        border-radius: var(--hsx-radius-md);
-        padding: var(--hsx-space-md);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: var(--space-md);
       }
 
       [stat-card] header {
         display: flex;
         align-items: center;
         gap: 0.5ch;
-        margin-bottom: var(--hsx-space-sm);
+        margin-bottom: var(--space-sm);
       }
 
       [stat-icon] {
@@ -412,7 +410,7 @@
         display: flex;
         align-items: center;
         gap: 0.5ch;
-        margin-top: var(--hsx-space-sm);
+        margin-top: var(--space-sm);
         font-size: 0.8rem;
       }
 
@@ -421,22 +419,22 @@
       }
 
       [stat-trend][trend="up"] {
-        color: var(--hsx-color-positive);
+        color: var(--color-positive);
       }
 
       [stat-trend][trend="down"] {
-        color: var(--hsx-color-negative);
+        color: var(--color-negative);
       }
 
       [stat-trend][trend="neutral"] {
-        color: var(--hsx-text-muted);
+        color: var(--text-muted);
       }
 
       /* Two-column layout */
       [dashboard-columns] {
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--hsx-space-lg);
+        gap: var(--space-lg);
       }
 
       @media (min-width: 800px) {
@@ -449,7 +447,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: var(--hsx-space-md);
+        margin-bottom: var(--space-md);
       }
 
       [section-header] h2 {
@@ -459,7 +457,7 @@
       }
 
       text-link {
-        color: var(--hsx-color-link);
+        color: var(--color-link);
         font-size: 0.85rem;
         text-decoration: none;
       }
@@ -475,19 +473,19 @@
         padding: 0;
         background: color-mix(
           in srgb,
-          var(--hsx-color-canvas) 96%,
-          var(--hsx-color-ink)
+          var(--color-canvas) 96%,
+          var(--color-ink)
         );
-        border: 1px solid var(--hsx-border-subtle);
-        border-radius: var(--hsx-radius-md);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
       }
 
       [activity-item] {
         display: flex;
         align-items: flex-start;
-        gap: var(--hsx-space-sm);
-        padding: var(--hsx-space-sm) var(--hsx-space-md);
-        border-bottom: 1px solid var(--hsx-border-faint);
+        gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: 1px solid var(--border-faint);
       }
 
       [activity-item]:last-child {
@@ -509,8 +507,8 @@
         font-weight: 600;
         background: linear-gradient(
           135deg,
-          var(--hsx-color-link),
-          var(--hsx-color-positive)
+          var(--color-link),
+          var(--color-positive)
         );
         color: white;
       }
@@ -531,19 +529,19 @@
         padding: 0;
         background: color-mix(
           in srgb,
-          var(--hsx-color-canvas) 96%,
-          var(--hsx-color-ink)
+          var(--color-canvas) 96%,
+          var(--color-ink)
         );
-        border: 1px solid var(--hsx-border-subtle);
-        border-radius: var(--hsx-radius-md);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
       }
 
       [deadline-item] {
         display: flex;
         align-items: center;
-        gap: var(--hsx-space-sm);
-        padding: var(--hsx-space-sm) var(--hsx-space-md);
-        border-bottom: 1px solid var(--hsx-border-faint);
+        gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: 1px solid var(--border-faint);
       }
 
       [deadline-item]:last-child {
@@ -558,10 +556,10 @@
         padding: 0.4rem;
         background: color-mix(
           in srgb,
-          var(--hsx-color-link) 10%,
-          var(--hsx-color-canvas)
+          var(--color-link) 10%,
+          var(--color-canvas)
         );
-        border-radius: var(--hsx-radius-sm);
+        border-radius: var(--radius-sm);
       }
 
       [deadline-date] [day] {
@@ -573,14 +571,14 @@
       [deadline-date] [month] {
         font-size: 0.65rem;
         text-transform: uppercase;
-        color: var(--hsx-text-muted);
+        color: var(--text-muted);
       }
 
       [deadline-item][urgency="critical"] [deadline-date] {
         background: color-mix(
           in srgb,
-          var(--hsx-color-negative) 15%,
-          var(--hsx-color-canvas)
+          var(--color-negative) 15%,
+          var(--color-canvas)
         );
       }
 
@@ -588,7 +586,7 @@
         background: color-mix(
           in srgb,
           oklch(70% 0.15 80) 15%,
-          var(--hsx-color-canvas)
+          var(--color-canvas)
         );
       }
 
@@ -610,12 +608,12 @@
         font-size: 0.7rem;
         padding: 0.2rem 0.5rem;
         border-radius: 999px;
-        background: var(--hsx-border-subtle);
-        color: var(--hsx-text-secondary);
+        background: var(--border-subtle);
+        color: var(--text-secondary);
       }
 
       [deadline-item][urgency="critical"] [deadline-badge] {
-        background: var(--hsx-color-negative);
+        background: var(--color-negative);
         color: white;
       }
 
@@ -624,21 +622,21 @@
         display: grid;
         grid-template-columns:
           repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-        gap: var(--hsx-space-md);
+        gap: var(--space-md);
       }
 
       [project-card] {
         background: color-mix(
           in srgb,
-          var(--hsx-color-canvas) 96%,
-          var(--hsx-color-ink)
+          var(--color-canvas) 96%,
+          var(--color-ink)
         );
-        border: 1px solid var(--hsx-border-subtle);
-        border-radius: var(--hsx-radius-md);
-        padding: var(--hsx-space-md);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: var(--space-md);
         display: flex;
         flex-direction: column;
-        gap: var(--hsx-space-sm);
+        gap: var(--space-sm);
       }
 
       [project-card] header {
@@ -654,11 +652,11 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: var(--hsx-radius-sm);
+        border-radius: var(--radius-sm);
         background: color-mix(
           in srgb,
-          var(--project-color, var(--hsx-color-link)) 15%,
-          var(--hsx-color-canvas)
+          var(--project-color, var(--color-link)) 15%,
+          var(--color-canvas)
         );
       }
 
@@ -678,13 +676,13 @@
         align-items: center;
         gap: 0.75ch;
         font-size: 0.8rem;
-        color: var(--hsx-text-muted);
+        color: var(--text-muted);
       }
 
       [progress-bar] {
         flex: 1;
         height: 0.4rem;
-        background: var(--hsx-border-subtle);
+        background: var(--border-subtle);
         border-radius: 999px;
         overflow: hidden;
       }
@@ -694,7 +692,7 @@
         display: block;
         height: 100%;
         width: calc(var(--progress, 0) * 100%);
-        background: var(--hsx-color-link);
+        background: var(--color-link);
         border-radius: inherit;
       }
 
@@ -703,8 +701,8 @@
         align-items: center;
         justify-content: space-between;
         margin-top: auto;
-        padding-top: var(--hsx-space-sm);
-        border-top: 1px solid var(--hsx-border-faint);
+        padding-top: var(--space-sm);
+        border-top: 1px solid var(--border-faint);
       }
 
       [avatar-stack] {
@@ -723,11 +721,11 @@
         font-weight: 600;
         background: linear-gradient(
           135deg,
-          var(--hsx-color-link),
-          var(--hsx-color-positive)
+          var(--color-link),
+          var(--color-positive)
         );
         color: white;
-        border: 2px solid var(--hsx-color-canvas);
+        border: 2px solid var(--color-canvas);
         margin-left: -0.5rem;
       }
 
@@ -736,8 +734,8 @@
       }
 
       [avatar-stack] [avatar-more] {
-        background: var(--hsx-border-default);
-        color: var(--hsx-color-ink);
+        background: var(--border-default);
+        color: var(--color-ink);
       }
     </style>
   </body>

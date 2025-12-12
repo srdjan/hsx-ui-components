@@ -14,11 +14,17 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
+    <input
+      type="checkbox"
+      id="sidebar-toggle"
+      hidden
+      aria-label="Toggle sidebar"
+    />
     <div>
       <header>
         <div>
           <span class="logo">hsx-ui</span>
-          <span class="text-muted hsx-topbar-meta">
+          <span class="text-muted topbar-meta">
             <span class="mono">v1.0</span>
           </span>
         </div>
@@ -26,22 +32,24 @@
         <nav aria-label="Topbar controls">
           <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
-            <label theme-light aria-label="Light theme">
-              <input type="radio" name="theme" value="light" />
+            <a theme-light href="/__theme?theme=light" aria-label="Light theme">
               <span icon aria-hidden="true">&#9728;&#65039;</span>
               <!-- <span label>Light</span> -->
-            </label>
-            <label theme-auto aria-label="System theme">
-              <input type="radio" name="theme" value="auto" checked />
+            </a>
+            <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
               <span icon aria-hidden="true">&#9881;&#65039;</span>
               <!-- <span label>Auto</span> -->
-            </label>
-            <label theme-dark aria-label="Dark theme">
-              <input type="radio" name="theme" value="dark" />
+            </a>
+            <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
               <span icon aria-hidden="true">&#127769;</span>
               <!-- <span label>Dark</span> -->
-            </label>
+            </a>
           </fieldset>
+
+          <label for="sidebar-toggle">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </label>
         </nav>
       </header>
 
@@ -101,7 +109,7 @@
                 <li>
                   <a
                     href="mark.html"
-                    class="sidebar-link hsx-sidebar-link--active"
+                    class="sidebar-link sidebar-link--active"
                   >Mark</a>
                 </li>
                 <li>
@@ -147,9 +155,9 @@
                   <p style="font-size: 1.1rem; line-height: 1.6">
                     This is a paragraph with <mark class="mark"
                     >highlighted text</mark> using the default style. You can
-                    also use <mark class="mark hsx-mark--negative"
+                    also use <mark class="mark mark--negative"
                     >negative highlighting</mark> for warnings or <mark
-                      class="mark hsx-mark--positive"
+                      class="mark mark--positive"
                     >positive highlighting</mark> for success states.
                   </p>
                 </div>
@@ -164,10 +172,10 @@
 &lt;mark class="mark"&gt;highlighted text&lt;/mark&gt;
 
 &lt;!-- Negative (warning/error) --&gt;
-&lt;mark class="mark hsx-mark--negative"&gt;warning text&lt;/mark&gt;
+&lt;mark class="mark mark--negative"&gt;warning text&lt;/mark&gt;
 
 &lt;!-- Positive (success) --&gt;
-&lt;mark class="mark hsx-mark--positive"&gt;success text&lt;/mark&gt;</code></pre>
+&lt;mark class="mark mark--positive"&gt;success text&lt;/mark&gt;</code></pre>
               </details>
             </section>
 
@@ -197,7 +205,7 @@
                 <div demo-container>
                   <div demo-stage demo-centered>
                     <span style="font-size: 1.2rem">
-                      <mark class="mark hsx-mark--negative">Overdue</mark>
+                      <mark class="mark mark--negative">Overdue</mark>
                     </span>
                   </div>
                 </div>
@@ -213,7 +221,7 @@
                 <div demo-container>
                   <div demo-stage demo-centered>
                     <span style="font-size: 1.2rem">
-                      <mark class="mark hsx-mark--positive">Completed</mark>
+                      <mark class="mark mark--positive">Completed</mark>
                     </span>
                   </div>
                 </div>
@@ -227,7 +235,7 @@
                   <div demo-stage>
                     <h3 style="font-size: 1rem; margin: 0">
                       Auto-close cards with <mark
-                        class="mark hsx-mark--negative"
+                        class="mark mark--negative"
                       >no activity</mark> after 30 days
                     </h3>
                   </div>
@@ -240,7 +248,7 @@
                   <pre>
 <code>&lt;h3&gt;
   Auto-close cards with
-  &lt;mark class="mark hsx-mark--negative"&gt;no activity&lt;/mark&gt;
+  &lt;mark class="mark mark--negative"&gt;no activity&lt;/mark&gt;
   after 30 days
 &lt;/h3&gt;</code></pre>
                 </details>

@@ -14,11 +14,17 @@
     <link rel="stylesheet" href="../css/docs.css" />
   </head>
   <body>
+    <input
+      type="checkbox"
+      id="sidebar-toggle"
+      hidden
+      aria-label="Toggle sidebar"
+    />
     <div>
       <header>
         <div>
           <span class="logo">hsx-ui</span>
-          <span class="text-muted hsx-topbar-meta">
+          <span class="text-muted topbar-meta">
             <span class="mono">v1.0</span>
           </span>
         </div>
@@ -26,22 +32,24 @@
         <nav aria-label="Topbar controls">
           <fieldset theme-switch aria-label="Theme">
             <legend class="sr-only">Color theme</legend>
-            <label theme-light aria-label="Light theme">
-              <input type="radio" name="theme" value="light" />
+            <a theme-light href="/__theme?theme=light" aria-label="Light theme">
               <span icon aria-hidden="true">&#9728;&#65039;</span>
               <!-- <span label>Light</span> -->
-            </label>
-            <label theme-auto aria-label="System theme">
-              <input type="radio" name="theme" value="auto" checked />
+            </a>
+            <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
               <span icon aria-hidden="true">&#9881;&#65039;</span>
               <!-- <span label>Auto</span> -->
-            </label>
-            <label theme-dark aria-label="Dark theme">
-              <input type="radio" name="theme" value="dark" />
+            </a>
+            <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
               <span icon aria-hidden="true">&#127769;</span>
               <!-- <span label>Dark</span> -->
-            </label>
+            </a>
           </fieldset>
+
+          <label for="sidebar-toggle">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </label>
         </nav>
       </header>
 
@@ -106,7 +114,7 @@
                 <li>
                   <a
                     href="spinner.html"
-                    class="sidebar-link hsx-sidebar-link--active"
+                    class="sidebar-link sidebar-link--active"
                   >Spinner</a>
                 </li>
                 <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
@@ -245,7 +253,7 @@
 
               <div demo-container>
                 <div demo-stage demo-centered>
-                  <button class="btn hsx-btn--primary" disabled>
+                  <button class="btn btn--primary" disabled>
                     <span
                       class="spinner"
                       style="--hsx-spinner-size: 1rem"
@@ -261,7 +269,7 @@
                   <button type="button" copy-btn>Copy</button>
                 </summary>
                 <pre>
-<code>&lt;button class="btn hsx-btn--primary" disabled&gt;
+<code>&lt;button class="btn btn--primary" disabled&gt;
   &lt;span class="spinner" style="--hsx-spinner-size: 1rem;" aria-hidden="true"&gt;&lt;/span&gt;
   Saving...
 &lt;/button&gt;</code></pre>

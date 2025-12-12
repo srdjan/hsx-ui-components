@@ -422,7 +422,7 @@ Dialog skin:
 ```html
 <dialog class="dialog" id="card-dialog">
   <form method="dialog" style="display: flex; justify-content: flex-end">
-    <button class="btn hsx-btn--ghost" value="close">Close</button>
+    <button class="btn btn--ghost" value="close">Close</button>
   </form>
 </dialog>
 ```

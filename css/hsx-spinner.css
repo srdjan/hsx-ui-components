@@ -1,6 +1,5 @@
 @layer components {
-  .spinner,
-  spinner {
+  .spinner {
     --spinner-size: var(--hsx-spinner-size, 1.1em);
     position: relative;
     display: inline-block;
@@ -9,8 +8,7 @@
     color: var(--hsx-spinner-color, inherit);
   }
 
-  .spinner::before,
-  spinner::before {
+  .spinner::before {
     content: "";
     position: absolute;
     inset: 0;

@@ -1,0 +1,13 @@
+{
+  "tasks": {
+    "docs:serve": "deno run --allow-net --allow-read tools/docs_server.ts",
+    "check:no-runtime-js": "deno run --allow-read tools/check_no_runtime_js.ts",
+    "check:no-legacy": "deno run --allow-read tools/check_no_legacy_aliases.ts"
+  },
+  "fmt": {
+    "lineWidth": 100,
+    "semiColons": true,
+    "singleQuote": false
+  }
+}
+

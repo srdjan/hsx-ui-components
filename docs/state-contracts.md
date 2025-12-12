@@ -556,7 +556,7 @@ Golden cards:
 ```html
 <dialog class="dialog" id="card-dialog">
   <form method="dialog">
-    <button class="btn hsx-btn--ghost" value="close">Close</button>
+    <button class="btn btn--ghost" value="close">Close</button>
   </form>
 </dialog>
 ```
@@ -670,13 +670,13 @@ Golden cards:
 **HTML**
 
 ```html
-<div progress data-progress="0.6">
+<div progress style="--hsx-progress: 0.6;">
   <div progress-bar></div>
 </div>
 
 <!-- Color variants -->
-<div progress="positive" data-progress="1">...</div>
-<div progress="negative" data-progress="0.3">...</div>
+<div progress="positive" style="--hsx-progress: 1;">...</div>
+<div progress="negative" style="--hsx-progress: 0.3;">...</div>
 
 <!-- Indeterminate loading -->
 <div progress progress-indeterminate>
@@ -694,13 +694,12 @@ Golden cards:
 
 **CSS**
 
-- `data-progress` attribute drives bar width (0-1 scale)
-- Fallback selectors for common values (0.25, 0.5, 0.75, etc.)
+- `--hsx-progress` drives bar width (0-1 scale)
 - `[progress-indeterminate]` animates the bar continuously
 
 **Your responsibility**
 
-- Compute `data-progress` as a decimal between 0 and 1.
+- Compute `--hsx-progress` as a decimal between 0 and 1.
 - Use `progress-steps` for discrete step indicators.
 - Add `role="progressbar"` and ARIA attributes for accessibility.
 

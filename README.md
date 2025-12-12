@@ -9,7 +9,8 @@ Key ideas:
   `time`, `form`, `fieldset`) everywhere.
 - Use **a small vocabulary of attributes** to express component structure and state:
   - Component attributes (no prefix): `board`, `column`, `card`, `toggle`, `filter`, etc.
-  - State attributes (`data-` prefix): `data-expanded`, `data-collapsed`, `data-progress`, etc.
+  - State attributes (`data-` prefix): `data-expanded`, `data-collapsed`, `data-progress` (e.g., `close-bar`), etc.
+  - Numeric component values use CSS custom properties when needed (e.g., `progress` uses `--hsx-progress: 0..1`).
 - Let **CSS handle state** (`:has()`, container queries, custom properties).
 - Keep classes mostly for skinning (e.g. `btn`, `mark`), not structural layout.
 
@@ -110,6 +111,10 @@ Optional CSS-only switcher:
   <label theme-dark><input type="radio" name="theme" value="dark" /></label>
 </fieldset>
 ```
+
+For the multi-page docs site with persistent theme switching, run:
+
+`deno run --allow-net --allow-read tools/docs_server.ts`
 
 ## Browser support
 

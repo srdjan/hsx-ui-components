@@ -14,11 +14,17 @@
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
-    <div hsx-ui>
-      <header hsx-topbar>
+    <input
+      type="checkbox"
+      id="sidebar-toggle"
+      hidden
+      aria-label="Toggle sidebar"
+    />
+
+    <header>
         <div>
           <span class="logo">Fizzy</span>
-          <span class="text-muted hsx-topbar-meta">Settings</span>
+          <span class="text-muted topbar-meta">Settings</span>
         </div>
 
         <nav aria-label="Topbar controls">
@@ -40,11 +46,16 @@
               <!-- <span label>Dark</span> -->
             </label>
           </fieldset>
-        </nav>
-      </header>
 
-      <div hsx-layout>
-        <aside hsx-sidebar aria-label="Settings navigation">
+          <label for="sidebar-toggle">
+            <span aria-hidden="true">☰</span>
+            <span>Sections</span>
+          </label>
+        </nav>
+    </header>
+
+    <div layout>
+      <aside aria-label="Settings navigation">
           <header>
             <h2>Settings</h2>
             <p>Manage your preferences</p>
@@ -53,7 +64,7 @@
           <nav aria-label="Settings sections">
             <ul role="list">
               <li>
-                <a href="#profile" class="sidebar-link hsx-sidebar-link--active"
+                <a href="#profile" class="sidebar-link sidebar-link--active"
                 >Profile</a>
               </li>
               <li>
@@ -66,9 +77,9 @@
               <li><a href="#billing" class="sidebar-link">Billing</a></li>
             </ul>
           </nav>
-        </aside>
+      </aside>
 
-        <main>
+      <main>
           <div settings-page>
             <!-- Profile Section -->
             <section
@@ -108,10 +119,10 @@
                   </div>
 
                   <footer>
-                    <button type="submit" class="btn hsx-btn--primary">
+                    <button type="submit" class="btn btn--primary">
                       Save changes
                     </button>
-                    <button type="reset" class="btn hsx-btn--ghost">
+                    <button type="reset" class="btn btn--ghost">
                       Cancel
                     </button>
                   </footer>
@@ -127,7 +138,7 @@
                     <span avatar-initials>SS</span>
                   </div>
                   <div avatar-actions>
-                    <button type="button" class="btn hsx-btn--ghost">
+                    <button type="button" class="btn btn--ghost">
                       Upload photo
                     </button>
                     <p class="text-muted">JPG, PNG or GIF. Max 2MB.</p>
@@ -251,15 +262,14 @@
                       Permanently remove your account and all data
                     </p>
                   </div>
-                  <button type="button" class="btn hsx-btn--danger">
+                  <button type="button" class="btn btn--danger">
                     Delete account
                   </button>
                 </div>
               </article>
             </section>
           </div>
-        </main>
-      </div>
+      </main>
     </div>
 
     <style>
@@ -269,12 +279,12 @@
         margin-inline: auto;
         display: flex;
         flex-direction: column;
-        gap: var(--hsx-space-xl);
-        padding-block-end: var(--hsx-space-xl);
+        gap: var(--space-xl);
+        padding-block-end: var(--space-xl);
       }
 
       [settings-section] > header {
-        margin-block-end: var(--hsx-space-md);
+        margin-block-end: var(--space-md);
       }
 
       [settings-section] > header h1 {
@@ -284,26 +294,26 @@
 
       [settings-section] > header p {
         margin: 0;
-        color: var(--hsx-text-muted);
+        color: var(--text-muted);
         font-size: 0.9rem;
       }
 
       [settings-card] {
         background: color-mix(
           in srgb,
-          var(--hsx-color-canvas) 96%,
-          var(--hsx-color-ink)
+          var(--color-canvas) 96%,
+          var(--color-ink)
         );
-        border: 1px solid var(--hsx-border-subtle);
-        border-radius: var(--hsx-radius-md);
-        padding: var(--hsx-space-md);
-        margin-block-end: var(--hsx-space-md);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: var(--space-md);
+        margin-block-end: var(--space-md);
       }
 
       [settings-card] > header {
-        margin-block-end: var(--hsx-space-md);
-        padding-block-end: var(--hsx-space-sm);
-        border-bottom: 1px solid var(--hsx-border-faint);
+        margin-block-end: var(--space-md);
+        padding-block-end: var(--space-sm);
+        border-bottom: 1px solid var(--border-faint);
       }
 
       [settings-card] > header h2 {
@@ -315,19 +325,19 @@
       [settings-card][danger] {
         border-color: color-mix(
           in srgb,
-          var(--hsx-color-negative) 30%,
+          var(--color-negative) 30%,
           transparent
         );
         background: color-mix(
           in srgb,
-          var(--hsx-color-negative) 5%,
-          var(--hsx-color-canvas)
+          var(--color-negative) 5%,
+          var(--color-canvas)
         );
       }
 
       /* Form fields */
       [field] {
-        margin-block-end: var(--hsx-space-md);
+        margin-block-end: var(--space-md);
       }
 
       [field] label {
@@ -342,38 +352,38 @@
         width: 100%;
         min-height: 2.75rem;
         padding: 0.5rem 0.75rem;
-        border: 1px solid var(--hsx-border-default);
-        border-radius: var(--hsx-radius-sm);
-        background: var(--hsx-color-canvas);
-        color: var(--hsx-color-ink);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-sm);
+        background: var(--color-canvas);
+        color: var(--color-ink);
         font-size: 1rem;
       }
 
       [field] input:focus,
       [field] select:focus {
-        outline: 2px solid var(--hsx-color-link);
+        outline: 2px solid var(--color-link);
         outline-offset: 1px;
       }
 
       [field-hint] {
         margin: 0.35rem 0 0;
         font-size: 0.75rem;
-        color: var(--hsx-text-muted);
+        color: var(--text-muted);
       }
 
       [settings-card] form footer {
         display: flex;
         gap: 0.75rem;
-        margin-top: var(--hsx-space-md);
-        padding-top: var(--hsx-space-md);
-        border-top: 1px solid var(--hsx-border-faint);
+        margin-top: var(--space-md);
+        padding-top: var(--space-md);
+        border-top: 1px solid var(--border-faint);
       }
 
       /* Avatar upload */
       [avatar-upload] {
         display: flex;
         align-items: center;
-        gap: var(--hsx-space-md);
+        gap: var(--space-md);
       }
 
       [avatar-preview] {
@@ -382,8 +392,8 @@
         border-radius: 999px;
         background: linear-gradient(
           135deg,
-          var(--hsx-color-link),
-          var(--hsx-color-positive)
+          var(--color-link),
+          var(--color-positive)
         );
         display: flex;
         align-items: center;
@@ -416,8 +426,8 @@
       }
 
       [toggle-list] li {
-        padding-block: var(--hsx-space-sm);
-        border-bottom: 1px solid var(--hsx-border-faint);
+        padding-block: var(--space-sm);
+        border-bottom: 1px solid var(--border-faint);
       }
 
       [toggle-list] li:last-child {
@@ -427,7 +437,7 @@
       [toggle-list] [toggle] {
         display: flex;
         align-items: flex-start;
-        gap: var(--hsx-space-sm);
+        gap: var(--space-sm);
         cursor: pointer;
         min-height: 2.75rem;
       }
@@ -445,19 +455,19 @@
 
       /* Toggle track/thumb in settings context */
       [toggle-list] [toggle-track] {
-        --hsx-toggle-height: 1.5rem;
-        --hsx-toggle-width: 2.75rem;
+        --toggle-height: 1.5rem;
+        --toggle-width: 2.75rem;
         position: relative;
         display: inline-block;
-        width: var(--hsx-toggle-width);
-        height: var(--hsx-toggle-height);
+        width: var(--toggle-width);
+        height: var(--toggle-height);
         border-radius: 999px;
         background: color-mix(
           in srgb,
-          var(--hsx-color-canvas) 90%,
-          var(--hsx-color-ink)
+          var(--color-canvas) 90%,
+          var(--color-ink)
         );
-        border: 1px solid var(--hsx-border-default);
+        border: 1px solid var(--border-default);
         flex-shrink: 0;
         margin-top: 0.15rem;
       }
@@ -466,10 +476,10 @@
         position: absolute;
         top: 2px;
         left: 2px;
-        width: calc(var(--hsx-toggle-height) - 6px);
-        height: calc(var(--hsx-toggle-height) - 6px);
+        width: calc(var(--toggle-height) - 6px);
+        height: calc(var(--toggle-height) - 6px);
         border-radius: 999px;
-        background: var(--hsx-color-ink);
+        background: var(--color-ink);
         transition: transform 120ms ease-out;
       }
 
@@ -478,19 +488,19 @@
         [toggle-track] {
         background: color-mix(
           in srgb,
-          var(--hsx-color-link) 40%,
-          var(--hsx-color-canvas)
+          var(--color-link) 40%,
+          var(--color-canvas)
         );
-        border-color: var(--hsx-color-link);
+        border-color: var(--color-link);
       }
 
       [toggle-list]
         [toggle]:has(input:checked)
         [toggle-thumb] {
         transform: translateX(
-          calc(var(--hsx-toggle-width) - var(--hsx-toggle-height))
+          calc(var(--toggle-width) - var(--toggle-height))
         );
-        background: var(--hsx-color-canvas);
+        background: var(--color-canvas);
       }
 
       [toggle-list] [toggle] input {
@@ -504,7 +514,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--hsx-space-md);
+        gap: var(--space-md);
         flex-wrap: wrap;
       }
 
@@ -522,61 +532,51 @@
         font-size: 0.8rem;
       }
 
-      btn--danger {
-        background: var(--hsx-color-negative);
-        border-color: var(--hsx-color-negative);
-        color: white;
-      }
-
       /* Sidebar links */
-      sidebar-link {
+      .sidebar-link {
         display: block;
         padding: 0.6rem 0.75rem;
         min-height: 2.75rem;
         display: flex;
         align-items: center;
-        border-radius: var(--hsx-radius-sm);
-        color: var(--hsx-text-secondary);
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
         text-decoration: none;
         font-size: 0.9rem;
         transition: background 100ms ease, color 100ms ease;
       }
 
-      sidebar-link:hover {
+      .sidebar-link:hover {
         background: color-mix(
           in srgb,
-          var(--hsx-color-link) 10%,
-          var(--hsx-color-canvas)
+          var(--color-link) 10%,
+          var(--color-canvas)
         );
       }
 
-      sidebar-link--active {
+      .sidebar-link--active {
         background: color-mix(
           in srgb,
-          var(--hsx-color-link) 15%,
-          var(--hsx-color-canvas)
+          var(--color-link) 15%,
+          var(--color-canvas)
         );
-        color: var(--hsx-color-link);
+        color: var(--color-link);
         font-weight: 500;
       }
 
-      [hsx-sidebar] ul {
+      [layout] > aside ul {
         list-style: none;
         margin: 0;
         padding: 0;
       }
 
-      [hsx-sidebar] li + li {
+      [layout] > aside li + li {
         margin-top: 0.15rem;
       }
 
-      /* Show sidebar by default on desktop */
-      @media (min-width: 800px) {
-        [hsx-ui] aside[hsx-sidebar] {
-          transform: none;
-          opacity: 1;
-          pointer-events: auto;
-        }
+      /* Settings pages don't use bottom nav spacing */
+      [layout] {
+        padding-block-end: 0;
       }
     </style>
   </body>
