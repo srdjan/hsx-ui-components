@@ -6,460 +6,429 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
 
-    <link rel="stylesheet" href="../../css/hsx-foundation.css" />
-    <link rel="stylesheet" href="../../css/hsx-layout.css" />
-    <link rel="stylesheet" href="../../css/hsx-button.css" />
-    <link rel="stylesheet" href="../../css/hsx-theme-switch.css" />
-    <link rel="stylesheet" href="../css/docs.css" />
+    <link rel="stylesheet" href="../../css/hsx-all.css" />
   </head>
   <body>
-    <input
-      type="checkbox"
-      id="sidebar-toggle"
-      hidden
-      aria-label="Toggle sidebar"
-    />
-    <div>
-      <header>
-        <div>
-          <span class="logo">hsx-ui</span>
-          <span class="text-muted topbar-meta">
-            <span class="mono">v1.0</span>
-          </span>
-        </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <a theme-light href="/__theme?theme=light" aria-label="Light theme">
-              <span icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span label>Light</span> -->
-            </a>
-            <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
-              <span icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span label>Auto</span> -->
-            </a>
-            <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
-              <span icon aria-hidden="true">&#127769;</span>
-              <!-- <span label>Dark</span> -->
-            </a>
-          </fieldset>
-
-          <label for="sidebar-toggle">
-            <span aria-hidden="true">☰</span>
-            <span>Menu</span>
-          </label>
-        </nav>
-      </header>
-
-      <div layout>
-        <aside aria-label="Documentation navigation">
-          <header>
-            <h2>Documentation</h2>
-            <p>hsx-ui v1.0</p>
-          </header>
-
-          <nav aria-label="Docs sections">
-            <section>
-              <h3>Getting Started</h3>
-              <ul role="list">
-                <li>
-                  <a href="../index.html" class="sidebar-link">Overview</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Foundation</h3>
-              <ul role="list">
-                <li>
-                  <a
-                    href="colors.html"
-                    class="sidebar-link sidebar-link--active"
-                  >Colors</a>
-                </li>
-                <li><a href="spacing.html" class="sidebar-link">Spacing</a></li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Components</h3>
-              <ul role="list">
-                <li>
-                  <a href="../components/button.html" class="sidebar-link"
-                  >Button</a>
-                </li>
-                <li>
-                  <a href="../components/input.html" class="sidebar-link"
-                  >Input</a>
-                </li>
-                <li>
-                  <a href="../components/textarea.html" class="sidebar-link"
-                  >Textarea</a>
-                </li>
-                <li>
-                  <a href="../components/select.html" class="sidebar-link"
-                  >Select</a>
-                </li>
-                <li>
-                  <a href="../components/checkbox.html" class="sidebar-link"
-                  >Checkbox</a>
-                </li>
-                <li>
-                  <a href="../components/radio.html" class="sidebar-link"
-                  >Radio</a>
-                </li>
-                <li>
-                  <a href="../components/toggle.html" class="sidebar-link"
-                  >Toggle</a>
-                </li>
-                <li>
-                  <a href="../components/card.html" class="sidebar-link"
-                  >Card</a>
-                </li>
-                <li>
-                  <a href="../components/board.html" class="sidebar-link"
-                  >Board</a>
-                </li>
-                <li>
-                  <a href="../components/layout.html" class="sidebar-link"
-                  >Layout</a>
-                </li>
-                <li>
-                  <a href="../components/dialog.html" class="sidebar-link"
-                  >Dialog</a>
-                </li>
-                <li>
-                  <a href="../components/theme-switch.html" class="sidebar-link"
-                  >Theme Switch</a>
-                </li>
-                <li>
-                  <a href="../components/mark.html" class="sidebar-link"
-                  >Mark</a>
-                </li>
-                <li>
-                  <a href="../components/close-bar.html" class="sidebar-link"
-                  >Close Bar</a>
-                </li>
-                <li>
-                  <a href="../components/tray.html" class="sidebar-link"
-                  >Tray</a>
-                </li>
-                <li>
-                  <a href="../components/spinner.html" class="sidebar-link"
-                  >Spinner</a>
-                </li>
-                <li>
-                  <a href="../components/tabs.html" class="sidebar-link"
-                  >Tabs</a>
-                </li>
-                <li>
-                  <a href="../components/breadcrumb.html" class="sidebar-link"
-                  >Breadcrumb</a>
-                </li>
-                <li>
-                  <a href="../components/pagination.html" class="sidebar-link"
-                  >Pagination</a>
-                </li>
-                <li>
-                  <a href="../components/menu.html" class="sidebar-link"
-                  >Menu</a>
-                </li>
-              </ul>
-            </section>
-          </nav>
-        </aside>
-
-        <main id="main-content">
-          <article docs-article>
-            <header docs-header>
-              <div breadcrumb aria-label="Breadcrumb">
-                <a href="../index.html">Docs</a>
-                <span aria-hidden="true">/</span>
-                <a href="colors.html">Foundation</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Colors</span>
-              </div>
-              <h1>Colors</h1>
-              <p>
-                The color system uses OKLCH for perceptual consistency across
-                light and dark themes.
-              </p>
-            </header>
-
-            <section id="semantic-colors" docs-section>
-              <h2>Semantic Colors</h2>
-              <p>Core colors that adapt automatically to the current theme.</p>
-
-              <div color-grid>
-                <div color-swatch>
-                  <div style="background: var(--hsx-color-link)"></div>
-                  <div>
-                    <code>--hsx-color-link</code>
-                    <span>Primary accent, links, interactive elements</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-color-positive)"></div>
-                  <div>
-                    <code>--hsx-color-positive</code>
-                    <span>Success states, confirmations</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-color-negative)"></div>
-                  <div>
-                    <code>--hsx-color-negative</code>
-                    <span>Errors, warnings, destructive actions</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-color-ink)"></div>
-                  <div>
-                    <code>--hsx-color-ink</code>
-                    <span>Primary text color</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-color-canvas)"></div>
-                  <div>
-                    <code>--hsx-color-canvas</code>
-                    <span>Background color</span>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section id="text-hierarchy" docs-section>
-              <h2>Text Hierarchy</h2>
-              <p>
-                Text colors derived from ink and canvas for consistent contrast.
-              </p>
-
-              <div color-grid>
-                <div color-swatch>
-                  <div style="background: var(--hsx-text-default)"></div>
-                  <div>
-                    <code>--hsx-text-default</code>
-                    <span>Primary text (100% ink)</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-text-secondary)"></div>
-                  <div>
-                    <code>--hsx-text-secondary</code>
-                    <span>Secondary text (80% ink)</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-text-subtle)"></div>
-                  <div>
-                    <code>--hsx-text-subtle</code>
-                    <span>Subtle text (65% ink)</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-text-muted)"></div>
-                  <div>
-                    <code>--hsx-text-muted</code>
-                    <span>Muted text (50% ink)</span>
-                  </div>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;p style="color: var(--hsx-text-default);"&gt;Primary text&lt;/p&gt;
-&lt;p style="color: var(--hsx-text-secondary);"&gt;Secondary text&lt;/p&gt;
-&lt;p style="color: var(--hsx-text-subtle);"&gt;Subtle text&lt;/p&gt;
-&lt;p style="color: var(--hsx-text-muted);"&gt;Muted text&lt;/p&gt;
-
-&lt;!-- Or use the utility class --&gt;
-&lt;p class="text-muted"&gt;Muted text&lt;/p&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="borders" docs-section>
-              <h2>Borders</h2>
-              <p>Border colors for varying levels of visual separation.</p>
-
-              <div color-grid>
-                <div color-swatch>
-                  <div style="background: var(--hsx-border-faint)"></div>
-                  <div>
-                    <code>--hsx-border-faint</code>
-                    <span>Barely visible (8% ink)</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-border-subtle)"></div>
-                  <div>
-                    <code>--hsx-border-subtle</code>
-                    <span>Subtle separation (12% ink)</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-border-default)"></div>
-                  <div>
-                    <code>--hsx-border-default</code>
-                    <span>Default borders (20% ink)</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-border-strong)"></div>
-                  <div>
-                    <code>--hsx-border-strong</code>
-                    <span>Strong emphasis (35% ink)</span>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section id="column-colors" docs-section>
-              <h2>Column Colors</h2>
-              <p>Semantic colors for board column types.</p>
-
-              <div color-grid>
-                <div color-swatch>
-                  <div style="background: var(--hsx-column-color-default)">
-                  </div>
-                  <div>
-                    <code>--hsx-column-color-default</code>
-                    <span>Default/Maybe columns</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-column-color-not-now)">
-                  </div>
-                  <div>
-                    <code>--hsx-column-color-not-now</code>
-                    <span>Not Now/Deferred columns</span>
-                  </div>
-                </div>
-
-                <div color-swatch>
-                  <div style="background: var(--hsx-column-color-done)"></div>
-                  <div>
-                    <code>--hsx-column-color-done</code>
-                    <span>Done/Complete columns</span>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section id="oklch-primitives" docs-section>
-              <h2>OKLCH Primitives</h2>
-              <p>
-                The color system is built on OKLCH primitives that define
-                lightness, chroma, and hue. These adapt between light and dark
-                themes.
-              </p>
-
-              <table props-table>
-                <thead>
-                  <tr>
-                    <th>Property</th>
-                    <th>Dark Theme</th>
-                    <th>Light Theme</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>--hsx-lch-blue</td>
-                    <td>54% 0.15 255</td>
-                    <td>45% 0.18 255</td>
-                    <td>Primary accent hue</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-lch-red</td>
-                    <td>51% 0.20 31</td>
-                    <td>45% 0.22 31</td>
-                    <td>Negative/warning hue</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-lch-green</td>
-                    <td>65% 0.23 142</td>
-                    <td>50% 0.20 142</td>
-                    <td>Positive/success hue</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-lch-ink</td>
-                    <td>96% 0.03 260</td>
-                    <td>15% 0.02 260</td>
-                    <td>Text/foreground</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-lch-canvas</td>
-                    <td>18% 0.02 260</td>
-                    <td>98% 0.01 260</td>
-                    <td>Background</td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section id="usage" docs-section>
-              <h2>Usage</h2>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>/* Use semantic colors in your CSS */
-.my-component {
-  color: var(--hsx-color-ink);
-  background: var(--hsx-color-canvas);
-  border: 1px solid var(--hsx-border-subtle);
-}
-
-.my-link {
-  color: var(--hsx-color-link);
-}
-
-.my-link:hover {
-  color: var(--hsx-color-link-hover);
-}
-
-.error-message {
-  color: var(--hsx-color-negative);
-}
-
-.success-message {
-  color: var(--hsx-color-positive);
-}</code></pre>
-              </details>
-            </section>
-
-            <nav docs-nav>
-              <a href="../index.html" nav-prev>
-                <span>Previous</span>
-                <strong>Overview</strong>
-              </a>
-              <a href="spacing.html" nav-next>
-                <span>Next</span>
-                <strong>Spacing</strong>
-              </a>
-            </nav>
-          </article>
-        </main>
+    <header>
+      <div>
+        <span class="logo">hsx-ui</span>
+        <span class="text-muted topbar-meta">
+          <span class="mono">v1.0</span>
+        </span>
       </div>
-    </div>
 
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <a theme-light href="/__theme?theme=light" aria-label="Light theme">
+            <span icon aria-hidden="true">&#9728;&#65039;</span>
+            <!-- <span label>Light</span> -->
+          </a>
+          <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
+            <span icon aria-hidden="true">&#9881;&#65039;</span>
+            <!-- <span label>Auto</span> -->
+          </a>
+          <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
+            <span icon aria-hidden="true">&#127769;</span>
+            <!-- <span label>Dark</span> -->
+          </a>
+        </fieldset>
+
+        <label sidebar-toggle>
+        <input type="checkbox" aria-label="Toggle sidebar" />
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </label>
+      </nav>
+    </header>
+
+    <div layout>
+      <aside aria-label="Documentation navigation">
+        <header>
+          <h2>Documentation</h2>
+          <p>hsx-ui v1.0</p>
+        </header>
+
+        <nav aria-label="Docs sections">
+          <section>
+            <h3>Getting Started</h3>
+            <ul role="list">
+              <li>
+                <a href="../index.html" class="sidebar-link">Overview</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Foundation</h3>
+            <ul role="list">
+              <li>
+                <a href="colors.html" class="sidebar-link sidebar-link--active">Colors</a>
+              </li>
+              <li>
+                <a href="spacing.html" class="sidebar-link">Spacing</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Components</h3>
+            <ul role="list">
+              <li>
+                <a href="../components/button.html" class="sidebar-link">Button</a>
+              </li>
+              <li>
+                <a href="../components/input.html" class="sidebar-link">Input</a>
+              </li>
+              <li>
+                <a href="../components/textarea.html" class="sidebar-link">Textarea</a>
+              </li>
+              <li>
+                <a href="../components/select.html" class="sidebar-link">Select</a>
+              </li>
+              <li>
+                <a href="../components/checkbox.html" class="sidebar-link">Checkbox</a>
+              </li>
+              <li>
+                <a href="../components/radio.html" class="sidebar-link">Radio</a>
+              </li>
+              <li>
+                <a href="../components/toggle.html" class="sidebar-link">Toggle</a>
+              </li>
+              <li>
+                <a href="../components/card.html" class="sidebar-link">Card</a>
+              </li>
+              <li>
+                <a href="../components/board.html" class="sidebar-link">Board</a>
+              </li>
+              <li>
+                <a href="../components/layout.html" class="sidebar-link">Layout</a>
+              </li>
+              <li>
+                <a href="../components/dialog.html" class="sidebar-link">Dialog</a>
+              </li>
+              <li>
+                <a href="../components/theme-switch.html" class="sidebar-link">Theme Switch</a>
+              </li>
+              <li>
+                <a href="../components/mark.html" class="sidebar-link">Mark</a>
+              </li>
+              <li>
+                <a href="../components/close-bar.html" class="sidebar-link">Close Bar</a>
+              </li>
+              <li>
+                <a href="../components/tray.html" class="sidebar-link">Tray</a>
+              </li>
+              <li>
+                <a href="../components/spinner.html" class="sidebar-link">Spinner</a>
+              </li>
+              <li>
+                <a href="../components/tabs.html" class="sidebar-link">Tabs</a>
+              </li>
+              <li>
+                <a href="../components/breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+              </li>
+              <li>
+                <a href="../components/pagination.html" class="sidebar-link">Pagination</a>
+              </li>
+              <li>
+                <a href="../components/menu.html" class="sidebar-link">Menu</a>
+              </li>
+            </ul>
+          </section>
+        </nav>
+      </aside>
+
+      <main id="main-content">
+    <article prose>
+                <header >
+                  <div breadcrumb aria-label="Breadcrumb">
+                    <a href="../index.html">Docs</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="colors.html">Foundation</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Colors</span>
+                  </div>
+                  <h1>Colors</h1>
+                  <p>
+                    The color system uses OKLCH for perceptual consistency across
+                    light and dark themes.
+                  </p>
+                </header>
+
+                <section id="semantic-colors" >
+                  <h2>Semantic Colors</h2>
+                  <p>Core colors that adapt automatically to the current theme.</p>
+
+                  <div color-grid>
+                    <div color-swatch>
+                      <div style="background: var(--hsx-color-link)"></div>
+                      <div>
+                        <code>--hsx-color-link</code>
+                        <span>Primary accent, links, interactive elements</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-color-positive)"></div>
+                      <div>
+                        <code>--hsx-color-positive</code>
+                        <span>Success states, confirmations</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-color-negative)"></div>
+                      <div>
+                        <code>--hsx-color-negative</code>
+                        <span>Errors, warnings, destructive actions</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-color-ink)"></div>
+                      <div>
+                        <code>--hsx-color-ink</code>
+                        <span>Primary text color</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-color-canvas)"></div>
+                      <div>
+                        <code>--hsx-color-canvas</code>
+                        <span>Background color</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="text-hierarchy" >
+                  <h2>Text Hierarchy</h2>
+                  <p>
+                    Text colors derived from ink and canvas for consistent contrast.
+                  </p>
+
+                  <div color-grid>
+                    <div color-swatch>
+                      <div style="background: var(--hsx-text-default)"></div>
+                      <div>
+                        <code>--hsx-text-default</code>
+                        <span>Primary text (100% ink)</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-text-secondary)"></div>
+                      <div>
+                        <code>--hsx-text-secondary</code>
+                        <span>Secondary text (80% ink)</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-text-subtle)"></div>
+                      <div>
+                        <code>--hsx-text-subtle</code>
+                        <span>Subtle text (65% ink)</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-text-muted)"></div>
+                      <div>
+                        <code>--hsx-text-muted</code>
+                        <span>Muted text (50% ink)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;p style="color: var(--hsx-text-default);"&gt;Primary text&lt;/p&gt;
+    &lt;p style="color: var(--hsx-text-secondary);"&gt;Secondary text&lt;/p&gt;
+    &lt;p style="color: var(--hsx-text-subtle);"&gt;Subtle text&lt;/p&gt;
+    &lt;p style="color: var(--hsx-text-muted);"&gt;Muted text&lt;/p&gt;
+
+    &lt;!-- Or use the utility class --&gt;
+    &lt;p class="text-muted"&gt;Muted text&lt;/p&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="borders" >
+                  <h2>Borders</h2>
+                  <p>Border colors for varying levels of visual separation.</p>
+
+                  <div color-grid>
+                    <div color-swatch>
+                      <div style="background: var(--hsx-border-faint)"></div>
+                      <div>
+                        <code>--hsx-border-faint</code>
+                        <span>Barely visible (8% ink)</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-border-subtle)"></div>
+                      <div>
+                        <code>--hsx-border-subtle</code>
+                        <span>Subtle separation (12% ink)</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-border-default)"></div>
+                      <div>
+                        <code>--hsx-border-default</code>
+                        <span>Default borders (20% ink)</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-border-strong)"></div>
+                      <div>
+                        <code>--hsx-border-strong</code>
+                        <span>Strong emphasis (35% ink)</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="column-colors" >
+                  <h2>Column Colors</h2>
+                  <p>Semantic colors for board column types.</p>
+
+                  <div color-grid>
+                    <div color-swatch>
+                      <div style="background: var(--hsx-column-color-default)">
+                      </div>
+                      <div>
+                        <code>--hsx-column-color-default</code>
+                        <span>Default/Maybe columns</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-column-color-not-now)">
+                      </div>
+                      <div>
+                        <code>--hsx-column-color-not-now</code>
+                        <span>Not Now/Deferred columns</span>
+                      </div>
+                    </div>
+
+                    <div color-swatch>
+                      <div style="background: var(--hsx-column-color-done)"></div>
+                      <div>
+                        <code>--hsx-column-color-done</code>
+                        <span>Done/Complete columns</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="oklch-primitives" >
+                  <h2>OKLCH Primitives</h2>
+                  <p>
+                    The color system is built on OKLCH primitives that define
+                    lightness, chroma, and hue. These adapt between light and dark
+                    themes.
+                  </p>
+
+                  <table props-table>
+                    <thead>
+                      <tr>
+                        <th>Property</th>
+                        <th>Dark Theme</th>
+                        <th>Light Theme</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>--hsx-lch-blue</td>
+                        <td>54% 0.15 255</td>
+                        <td>45% 0.18 255</td>
+                        <td>Primary accent hue</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-lch-red</td>
+                        <td>51% 0.20 31</td>
+                        <td>45% 0.22 31</td>
+                        <td>Negative/warning hue</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-lch-green</td>
+                        <td>65% 0.23 142</td>
+                        <td>50% 0.20 142</td>
+                        <td>Positive/success hue</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-lch-ink</td>
+                        <td>96% 0.03 260</td>
+                        <td>15% 0.02 260</td>
+                        <td>Text/foreground</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-lch-canvas</td>
+                        <td>18% 0.02 260</td>
+                        <td>98% 0.01 260</td>
+                        <td>Background</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <section id="usage" >
+                  <h2>Usage</h2>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>/* Use semantic colors in your CSS */
+    .my-component {
+      color: var(--hsx-color-ink);
+      background: var(--hsx-color-canvas);
+      border: 1px solid var(--hsx-border-subtle);
+    }
+
+    .my-link {
+      color: var(--hsx-color-link);
+    }
+
+    .my-link:hover {
+      color: var(--hsx-color-link-hover);
+    }
+
+    .error-message {
+      color: var(--hsx-color-negative);
+    }
+
+    .success-message {
+      color: var(--hsx-color-positive);
+    }</code></pre>
+                  </details>
+                </section>
+
+                <nav pager>
+                  <a href="../index.html" >
+                    <span>Previous</span>
+                    <strong>Overview</strong>
+                  </a>
+                  <a href="spacing.html" >
+                    <span>Next</span>
+                    <strong>Spacing</strong>
+                  </a>
+                </nav>
+              </article>
+      </main>
+    </div>
   </body>
 </html>

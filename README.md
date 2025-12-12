@@ -114,7 +114,7 @@ Optional CSS-only switcher:
 
 For the multi-page docs site with persistent theme switching, run:
 
-`deno run --allow-net --allow-read tools/docs_server.ts`
+`deno task docs:serve`
 
 ## Browser support
 

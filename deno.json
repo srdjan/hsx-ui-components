@@ -1,6 +1,7 @@
 {
   "tasks": {
     "docs:serve": "deno run --allow-net --allow-read tools/docs_server.ts",
+    "docs:build": "deno run --allow-read --allow-write tools/build_docs.ts",
     "check:no-runtime-js": "deno run --allow-read tools/check_no_runtime_js.ts",
     "check:no-legacy": "deno run --allow-read tools/check_no_legacy_aliases.ts"
   },
@@ -10,4 +11,3 @@
     "singleQuote": false
   }
 }
-

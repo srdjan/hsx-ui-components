@@ -14,17 +14,10 @@
     <link rel="stylesheet" href="../css/hsx-theme-switch.css" />
   </head>
   <body>
-    <input
-      type="checkbox"
-      id="sidebar-toggle"
-      hidden
-      aria-label="Toggle sidebar"
-    />
-
     <header>
-        <div>
-          <span class="logo">Fizzy</span>
-          <span class="text-muted topbar-meta">Settings</span>
+      <div>
+        <span class="logo">Fizzy</span>
+        <span class="text-muted topbar-meta">Settings</span>
         </div>
 
         <nav aria-label="Topbar controls">
@@ -47,7 +40,8 @@
             </label>
           </fieldset>
 
-          <label for="sidebar-toggle">
+          <label sidebar-toggle>
+            <input type="checkbox" aria-label="Toggle sidebar" />
             <span aria-hidden="true">☰</span>
             <span>Sections</span>
           </label>

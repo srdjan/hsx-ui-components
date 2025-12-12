@@ -71,9 +71,14 @@ This flips `color-scheme` on the current page. Persistence is up to your app (e.
 
 ```html
 <body>
-  <input type="checkbox" id="sidebar-toggle" hidden />
-
-  <header>…</header>
+  <header>
+    …
+    <label sidebar-toggle>
+      <input type="checkbox" aria-label="Toggle sidebar" />
+      <span aria-hidden="true">☰</span>
+      <span>Menu</span>
+    </label>
+  </header>
 
   <div layout>
     <aside>…</aside>
@@ -87,8 +92,8 @@ This flips `color-scheme` on the current page. Persistence is up to your app (e.
 ```
 
 - `layout` is the main container for sidebar and main content.
-- `#sidebar-toggle` controls whether the sidebar is visible; CSS listens to
-  `:root:has(#sidebar-toggle:checked)` to animate it.
+- `[sidebar-toggle] input` controls whether the sidebar is visible; CSS listens to
+  `header:has([sidebar-toggle] input:checked) + [layout]` to animate it.
 - Layout children are targeted by semantic element: `body > header`,
   `[layout] > aside`, `body > nav:last-of-type`.
 

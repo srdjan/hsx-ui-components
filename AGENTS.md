@@ -13,8 +13,11 @@ There is **no build system** and no npm dependencies. Development is edit‑and�
 
 - Open any file in `examples/` directly in a browser.
 - Recommended: run the docs/dev server (theme persists across pages):
-  - `deno run --allow-net --allow-read tools/docs_server.ts`
+  - `deno task docs:serve`
   - Visit `http://localhost:8000/docs/index.html`
+- Regenerate docs wrappers (nav/topbar/sidebar are build-generated):
+  - `deno task docs:build`
+  - Make edits inside each page’s `<main>`; the builder rewrites the surrounding shell.
 
 ## Coding Style & Naming Conventions
 

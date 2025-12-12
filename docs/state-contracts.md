@@ -96,9 +96,12 @@ Layout children are targeted by semantic elements:
 
 ```html
 <body>
-  <input type="checkbox" id="sidebar-toggle" hidden />
   <header>
-    <label for="sidebar-toggle">…</label>
+    <label sidebar-toggle>
+      <input type="checkbox" aria-label="Toggle sidebar" />
+      <span aria-hidden="true">☰</span>
+      <span>Menu</span>
+    </label>
   </header>
   <div layout>
     <aside>…</aside>
@@ -110,13 +113,14 @@ Layout children are targeted by semantic elements:
 **CSS**
 
 ```css
-:root:has(#sidebar-toggle:checked) [layout] > aside { …slide in… }
-:root:has(#sidebar-toggle:checked) main { filter: blur(1px); /* on narrow screens */ }
+header:has([sidebar-toggle] input:checked) + [layout] > aside { …slide in… }
+header:has([sidebar-toggle] input:checked) + [layout] > main { filter: blur(1px); /* on narrow screens */ }
 ```
 
 **Your responsibility**
 
-- Include `#sidebar-toggle` and its label; toggling it drives the sidebar state.
+- Include a `[sidebar-toggle]` control in the header.
+- Keep the header directly before the `[layout]` container.
 - Optional: mirror this state in URL or server-side preferences.
 
 ---

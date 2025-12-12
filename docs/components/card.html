@@ -6,593 +6,601 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
 
-    <link rel="stylesheet" href="../../css/hsx-foundation.css" />
-    <link rel="stylesheet" href="../../css/hsx-layout.css" />
-    <link rel="stylesheet" href="../../css/hsx-button.css" />
-    <link rel="stylesheet" href="../../css/hsx-card.css" />
-    <link rel="stylesheet" href="../../css/hsx-board.css" />
-    <link rel="stylesheet" href="../../css/hsx-theme-switch.css" />
-    <link rel="stylesheet" href="../css/docs.css" />
+    <link rel="stylesheet" href="../../css/hsx-all.css" />
   </head>
   <body>
-    <input
-      type="checkbox"
-      id="sidebar-toggle"
-      hidden
-      aria-label="Toggle sidebar"
-    />
-    <div>
-      <header>
-        <div>
-          <span class="logo">hsx-ui</span>
-          <span class="text-muted topbar-meta">
-            <span class="mono">v1.0</span>
-          </span>
-        </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <a theme-light href="/__theme?theme=light" aria-label="Light theme">
-              <span icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span label>Light</span> -->
-            </a>
-            <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
-              <span icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span label>Auto</span> -->
-            </a>
-            <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
-              <span icon aria-hidden="true">&#127769;</span>
-              <!-- <span label>Dark</span> -->
-            </a>
-          </fieldset>
+    <header>
+      <div>
+        <span class="logo">hsx-ui</span>
+        <span class="text-muted topbar-meta">
+          <span class="mono">v1.0</span>
+        </span>
+      </div>
 
-          <label for="sidebar-toggle">
-            <span aria-hidden="true">☰</span>
-            <span>Menu</span>
-          </label>
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <a theme-light href="/__theme?theme=light" aria-label="Light theme">
+            <span icon aria-hidden="true">&#9728;&#65039;</span>
+            <!-- <span label>Light</span> -->
+          </a>
+          <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
+            <span icon aria-hidden="true">&#9881;&#65039;</span>
+            <!-- <span label>Auto</span> -->
+          </a>
+          <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
+            <span icon aria-hidden="true">&#127769;</span>
+            <!-- <span label>Dark</span> -->
+          </a>
+        </fieldset>
+
+        <label sidebar-toggle>
+        <input type="checkbox" aria-label="Toggle sidebar" />
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </label>
+      </nav>
+    </header>
+
+    <div layout>
+      <aside aria-label="Documentation navigation">
+        <header>
+          <h2>Documentation</h2>
+          <p>hsx-ui v1.0</p>
+        </header>
+
+        <nav aria-label="Docs sections">
+          <section>
+            <h3>Getting Started</h3>
+            <ul role="list">
+              <li>
+                <a href="../index.html" class="sidebar-link">Overview</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Foundation</h3>
+            <ul role="list">
+              <li>
+                <a href="../foundation/colors.html" class="sidebar-link">Colors</a>
+              </li>
+              <li>
+                <a href="../foundation/spacing.html" class="sidebar-link">Spacing</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Components</h3>
+            <ul role="list">
+              <li>
+                <a href="button.html" class="sidebar-link">Button</a>
+              </li>
+              <li>
+                <a href="input.html" class="sidebar-link">Input</a>
+              </li>
+              <li>
+                <a href="textarea.html" class="sidebar-link">Textarea</a>
+              </li>
+              <li>
+                <a href="select.html" class="sidebar-link">Select</a>
+              </li>
+              <li>
+                <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+              </li>
+              <li>
+                <a href="radio.html" class="sidebar-link">Radio</a>
+              </li>
+              <li>
+                <a href="toggle.html" class="sidebar-link">Toggle</a>
+              </li>
+              <li>
+                <a href="card.html" class="sidebar-link sidebar-link--active">Card</a>
+              </li>
+              <li>
+                <a href="board.html" class="sidebar-link">Board</a>
+              </li>
+              <li>
+                <a href="layout.html" class="sidebar-link">Layout</a>
+              </li>
+              <li>
+                <a href="dialog.html" class="sidebar-link">Dialog</a>
+              </li>
+              <li>
+                <a href="theme-switch.html" class="sidebar-link">Theme Switch</a>
+              </li>
+              <li>
+                <a href="mark.html" class="sidebar-link">Mark</a>
+              </li>
+              <li>
+                <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+              </li>
+              <li>
+                <a href="tray.html" class="sidebar-link">Tray</a>
+              </li>
+              <li>
+                <a href="spinner.html" class="sidebar-link">Spinner</a>
+              </li>
+              <li>
+                <a href="tabs.html" class="sidebar-link">Tabs</a>
+              </li>
+              <li>
+                <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+              </li>
+              <li>
+                <a href="pagination.html" class="sidebar-link">Pagination</a>
+              </li>
+              <li>
+                <a href="menu.html" class="sidebar-link">Menu</a>
+              </li>
+            </ul>
+          </section>
         </nav>
-      </header>
+      </aside>
 
-      <div layout>
-        <aside aria-label="Documentation navigation">
-          <header>
-            <h2>Documentation</h2>
-            <p>hsx-ui v1.0</p>
-          </header>
-
-          <nav aria-label="Docs sections">
-            <section>
-              <h3>Getting Started</h3>
-              <ul role="list">
-                <li>
-                  <a href="../index.html" class="sidebar-link">Overview</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Foundation</h3>
-              <ul role="list">
-                <li>
-                  <a href="../foundation/colors.html" class="sidebar-link"
-                  >Colors</a>
-                </li>
-                <li>
-                  <a href="../foundation/spacing.html" class="sidebar-link"
-                  >Spacing</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Components</h3>
-              <ul role="list">
-                <li><a href="button.html" class="sidebar-link">Button</a></li>
-                <li><a href="input.html" class="sidebar-link">Input</a></li>
-                <li>
-                  <a href="textarea.html" class="sidebar-link">Textarea</a>
-                </li>
-                <li><a href="select.html" class="sidebar-link">Select</a></li>
-                <li>
-                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
-                </li>
-                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
-                <li>
-                  <a
-                    href="card.html"
-                    class="sidebar-link sidebar-link--active"
-                  >Card</a>
-                </li>
-                <li><a href="board.html" class="sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
-                <li>
-                  <a href="theme-switch.html" class="sidebar-link"
-                  >Theme Switch</a>
-                </li>
-                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
-                <li>
-                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
-                </li>
-                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
-                <li>
-                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
-                </li>
-                <li>
-                  <a href="pagination.html" class="sidebar-link">Pagination</a>
-                </li>
-                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
-              </ul>
-            </section>
-          </nav>
-        </aside>
-
-        <main id="main-content">
-          <article docs-article>
-            <header docs-header>
-              <div breadcrumb aria-label="Breadcrumb">
-                <a href="../index.html">Docs</a>
-                <span aria-hidden="true">/</span>
-                <a href="button.html">Components</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Card</span>
-              </div>
-              <h1>Card <span status-badge="stable">Stable</span></h1>
-              <p>
-                Cards for displaying content with status indicators, selection
-                state, and golden highlighting.
-              </p>
-            </header>
-
-            <section id="demo" docs-section>
-              <h2>Live Demo</h2>
-
-              <div demo-container>
-                <div demo-stage>
-                  <article card style="max-width: 20rem">
-                    <header>
-                      <p><span card-id>FZ-1024</span></p>
-                      <span card-status-dot aria-hidden="true"></span>
-                    </header>
-                    <h3>Implement dark mode toggle</h3>
-                    <footer>
-                      <ul card-tags role="list">
-                        <li>Feature</li>
-                        <li>UI</li>
-                      </ul>
-                      <div card-meta>
-                        <time datetime="2025-12-08">Today</time>
-                      </div>
-                    </footer>
-                  </article>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;article card&gt;
-  &lt;header&gt;
-    &lt;p&gt;&lt;span card-id&gt;FZ-1024&lt;/span&gt;&lt;/p&gt;
-    &lt;span card-status-dot aria-hidden="true"&gt;&lt;/span&gt;
-  &lt;/header&gt;
-  &lt;h3&gt;Implement dark mode toggle&lt;/h3&gt;
-  &lt;footer&gt;
-    &lt;ul card-tags role="list"&gt;
-      &lt;li&gt;Feature&lt;/li&gt;
-      &lt;li&gt;UI&lt;/li&gt;
-    &lt;/ul&gt;
-    &lt;div card-meta&gt;
-      &lt;time datetime="2025-12-08"&gt;Today&lt;/time&gt;
-    &lt;/div&gt;
-  &lt;/footer&gt;
-&lt;/article&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="variations" docs-section>
-              <h2>Variations</h2>
-
-              <article variation>
-                <h3>Golden Card</h3>
-                <p>
-                  Use <code>data-golden</code> to highlight high-priority or
-                  pinned cards with a special glow effect and star indicator.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <article card golden style="max-width: 20rem">
-                      <header>
-                        <p><span card-id>FZ-0001</span></p>
-                        <span card-status-dot aria-hidden="true"></span>
-                      </header>
-                      <h3>Critical security update</h3>
-                      <footer>
-                        <ul card-tags role="list">
-                          <li>Security</li>
-                          <li>Urgent</li>
-                        </ul>
-                        <div card-meta>
-                          <time datetime="2025-12-07">Yesterday</time>
-                        </div>
-                      </footer>
-                    </article>
+      <main id="main-content">
+    <article prose>
+                <header >
+                  <div breadcrumb aria-label="Breadcrumb">
+                    <a href="../index.html">Docs</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="button.html">Components</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Card</span>
                   </div>
-                </div>
+                  <h1>Card <span badge="neutral" badge-pill>Stable</span></h1>
+                  <p>
+                    Cards for displaying content with status indicators, selection
+                    state, and golden highlighting.
+                  </p>
+                </header>
 
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;article card golden&gt;
-  &lt;header&gt;
-    &lt;p&gt;&lt;span card-id&gt;FZ-0001&lt;/span&gt;&lt;/p&gt;
-    &lt;span card-status-dot aria-hidden="true"&gt;&lt;/span&gt;
-  &lt;/header&gt;
-  &lt;h3&gt;Critical security update&lt;/h3&gt;
-  ...
-&lt;/article&gt;</code></pre>
-                </details>
-              </article>
+                <section id="demo" >
+                  <h2>Live Demo</h2>
 
-              <article variation>
-                <h3>Status Indicators</h3>
-                <p>
-                  Use <code>data-status</code> to show different workflow states
-                  via the status dot color.
-                </p>
-
-                <div demo-container>
-                  <div
-                    demo-stage
-                    style="display: flex; gap: 1rem; flex-wrap: wrap"
-                  >
-                    <article
-                      card
-                      status="investigating"
-                      style="max-width: 14rem"
-                    >
-                      <header>
-                        <p><span card-id>Investigating</span></p>
-                        <span card-status-dot aria-hidden="true"></span>
-                      </header>
-                      <h3>Default status color</h3>
-                    </article>
-                    <article
-                      card
-                      status="on-hold"
-                      style="max-width: 14rem"
-                    >
-                      <header>
-                        <p><span card-id>On Hold</span></p>
-                        <span card-status-dot aria-hidden="true"></span>
-                      </header>
-                      <h3>Red status indicator</h3>
-                    </article>
-                    <article
-                      card
-                      status="confirm"
-                      style="max-width: 14rem"
-                    >
-                      <header>
-                        <p><span card-id>Confirmed</span></p>
-                        <span card-status-dot aria-hidden="true"></span>
-                      </header>
-                      <h3>Green status indicator</h3>
-                    </article>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;!-- Default status --&gt;
-&lt;article card status="investigating"&gt;...&lt;/article&gt;
-
-&lt;!-- On hold (red) --&gt;
-&lt;article card status="on-hold"&gt;...&lt;/article&gt;
-
-&lt;!-- Confirmed (green) --&gt;
-&lt;article card status="confirm"&gt;...&lt;/article&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Card with Summary</h3>
-                <p>
-                  Include <code>data-card-summary</code> for expandable details
-                  shown when the card is selected.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <article
-                      card
-                      status="investigating"
-                      style="max-width: 20rem"
-                    >
-                      <header>
-                        <p><span card-id>FZ-2048</span></p>
-                        <span card-status-dot aria-hidden="true"></span>
-                      </header>
-                      <h3>Add keyboard navigation</h3>
-                      <footer>
-                        <ul card-tags role="list">
-                          <li>Accessibility</li>
-                        </ul>
-                        <div card-meta>
-                          <time datetime="2025-12-05">3 days ago</time>
-                        </div>
-                      </footer>
-                      <div card-summary style="display: flex">
-                        <p>
-                          <strong>Stage</strong>
-                          <span>Investigating</span>
-                        </p>
-                        <p>
-                          <strong>Assignee</strong>
-                          <span card-assignee>
-                            <span avatar-initials>JS</span>
-                            <span>Jamie</span>
-                          </span>
-                        </p>
-                      </div>
-                    </article>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;article card status="investigating"&gt;
-  &lt;header&gt;...&lt;/header&gt;
-  &lt;h3&gt;Add keyboard navigation&lt;/h3&gt;
-  &lt;footer&gt;...&lt;/footer&gt;
-  &lt;div card-summary&gt;
-    &lt;p&gt;
-      &lt;strong&gt;Stage&lt;/strong&gt;
-      &lt;span&gt;Investigating&lt;/span&gt;
-    &lt;/p&gt;
-    &lt;p&gt;
-      &lt;strong&gt;Assignee&lt;/strong&gt;
-      &lt;span card-assignee&gt;
-        &lt;span avatar-initials&gt;JS&lt;/span&gt;
-        &lt;span&gt;Jamie&lt;/span&gt;
-      &lt;/span&gt;
-    &lt;/p&gt;
-  &lt;/div&gt;
-&lt;/article&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Selectable Cards (Radio Pattern)</h3>
-                <p>
-                  Wrap cards in labels with hidden radio inputs for CSS-only
-                  single selection.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <div
-                      board
-                      style="--hsx-column-color: var(--hsx-column-color-default)"
-                    >
-                      <ol
-                        role="list"
-                        style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; max-width: 20rem"
-                      >
-                        <li>
-                          <label>
-                            <input
-                              type="radio"
-                              name="demo-selected"
-                              value="1"
-                              checked
-                              hidden
-                            />
-                            <article card>
-                              <header>
-                                <p><span card-id>DEMO-1</span></p>
-                              </header>
-                              <h3>Selected card (click to select)</h3>
-                            </article>
-                          </label>
-                        </li>
-                        <li>
-                          <label>
-                            <input
-                              type="radio"
-                              name="demo-selected"
-                              value="2"
-                              hidden
-                            />
-                            <article card>
-                              <header>
-                                <p><span card-id>DEMO-2</span></p>
-                              </header>
-                              <h3>Another card</h3>
-                            </article>
-                          </label>
-                        </li>
-                      </ol>
+                  <div panel>
+                    <div stage>
+                      <article card style="max-width: 20rem">
+                        <header>
+                          <p><span card-id>FZ-1024</span></p>
+                          <span card-status-dot aria-hidden="true"></span>
+                        </header>
+                        <h3>Implement dark mode toggle</h3>
+                        <footer>
+                          <ul card-tags role="list">
+                            <li>Feature</li>
+                            <li>UI</li>
+                          </ul>
+                          <div card-meta>
+                            <time datetime="2025-12-08">Today</time>
+                          </div>
+                        </footer>
+                      </article>
                     </div>
                   </div>
-                </div>
 
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;ol role="list"&gt;
-  &lt;li&gt;
-    &lt;label&gt;
-      &lt;input type="radio" name="selected-card" value="1" checked hidden /&gt;
-      &lt;article card&gt;
-        &lt;h3&gt;First card&lt;/h3&gt;
-      &lt;/article&gt;
-    &lt;/label&gt;
-  &lt;/li&gt;
-  &lt;li&gt;
-    &lt;label&gt;
-      &lt;input type="radio" name="selected-card" value="2" hidden /&gt;
-      &lt;article card&gt;
-        &lt;h3&gt;Second card&lt;/h3&gt;
-      &lt;/article&gt;
-    &lt;/label&gt;
-  &lt;/li&gt;
-&lt;/ol&gt;</code></pre>
-                </details>
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;article card&gt;
+      &lt;header&gt;
+        &lt;p&gt;&lt;span card-id&gt;FZ-1024&lt;/span&gt;&lt;/p&gt;
+        &lt;span card-status-dot aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;/header&gt;
+      &lt;h3&gt;Implement dark mode toggle&lt;/h3&gt;
+      &lt;footer&gt;
+        &lt;ul card-tags role="list"&gt;
+          &lt;li&gt;Feature&lt;/li&gt;
+          &lt;li&gt;UI&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;div card-meta&gt;
+          &lt;time datetime="2025-12-08"&gt;Today&lt;/time&gt;
+        &lt;/div&gt;
+      &lt;/footer&gt;
+    &lt;/article&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="variations" >
+                  <h2>Variations</h2>
+
+                  <article panel>
+                    <h3>Golden Card</h3>
+                    <p>
+                      Use <code>data-golden</code> to highlight high-priority or
+                      pinned cards with a special glow effect and star indicator.
+                    </p>
+
+                    <div panel>
+                      <div stage>
+                        <article card golden style="max-width: 20rem">
+                          <header>
+                            <p><span card-id>FZ-0001</span></p>
+                            <span card-status-dot aria-hidden="true"></span>
+                          </header>
+                          <h3>Critical security update</h3>
+                          <footer>
+                            <ul card-tags role="list">
+                              <li>Security</li>
+                              <li>Urgent</li>
+                            </ul>
+                            <div card-meta>
+                              <time datetime="2025-12-07">Yesterday</time>
+                            </div>
+                          </footer>
+                        </article>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;article card golden&gt;
+      &lt;header&gt;
+        &lt;p&gt;&lt;span card-id&gt;FZ-0001&lt;/span&gt;&lt;/p&gt;
+        &lt;span card-status-dot aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;/header&gt;
+      &lt;h3&gt;Critical security update&lt;/h3&gt;
+      ...
+    &lt;/article&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Status Indicators</h3>
+                    <p>
+                      Use <code>data-status</code> to show different workflow states
+                      via the status dot color.
+                    </p>
+
+                    <div panel>
+                      <div
+                        stage
+                        style="display: flex; gap: 1rem; flex-wrap: wrap"
+                      >
+                        <article
+                          card
+                          status="investigating"
+                          style="max-width: 14rem"
+                        >
+                          <header>
+                            <p><span card-id>Investigating</span></p>
+                            <span card-status-dot aria-hidden="true"></span>
+                          </header>
+                          <h3>Default status color</h3>
+                        </article>
+                        <article
+                          card
+                          status="on-hold"
+                          style="max-width: 14rem"
+                        >
+                          <header>
+                            <p><span card-id>On Hold</span></p>
+                            <span card-status-dot aria-hidden="true"></span>
+                          </header>
+                          <h3>Red status indicator</h3>
+                        </article>
+                        <article
+                          card
+                          status="confirm"
+                          style="max-width: 14rem"
+                        >
+                          <header>
+                            <p><span card-id>Confirmed</span></p>
+                            <span card-status-dot aria-hidden="true"></span>
+                          </header>
+                          <h3>Green status indicator</h3>
+                        </article>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;!-- Default status --&gt;
+    &lt;article card status="investigating"&gt;...&lt;/article&gt;
+
+    &lt;!-- On hold (red) --&gt;
+    &lt;article card status="on-hold"&gt;...&lt;/article&gt;
+
+    &lt;!-- Confirmed (green) --&gt;
+    &lt;article card status="confirm"&gt;...&lt;/article&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Card with Summary</h3>
+                    <p>
+                      Include <code>data-card-summary</code> for expandable details
+                      shown when the card is selected.
+                    </p>
+
+                    <div panel>
+                      <div stage>
+                        <article
+                          card
+                          status="investigating"
+                          style="max-width: 20rem"
+                        >
+                          <header>
+                            <p><span card-id>FZ-2048</span></p>
+                            <span card-status-dot aria-hidden="true"></span>
+                          </header>
+                          <h3>Add keyboard navigation</h3>
+                          <footer>
+                            <ul card-tags role="list">
+                              <li>Accessibility</li>
+                            </ul>
+                            <div card-meta>
+                              <time datetime="2025-12-05">3 days ago</time>
+                            </div>
+                          </footer>
+                          <div card-summary style="display: flex">
+                            <p>
+                              <strong>Stage</strong>
+                              <span>Investigating</span>
+                            </p>
+                            <p>
+                              <strong>Assignee</strong>
+                              <span card-assignee>
+                                <span avatar-initials>JS</span>
+                                <span>Jamie</span>
+                              </span>
+                            </p>
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;article card status="investigating"&gt;
+      &lt;header&gt;...&lt;/header&gt;
+      &lt;h3&gt;Add keyboard navigation&lt;/h3&gt;
+      &lt;footer&gt;...&lt;/footer&gt;
+      &lt;div card-summary&gt;
+        &lt;p&gt;
+          &lt;strong&gt;Stage&lt;/strong&gt;
+          &lt;span&gt;Investigating&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;p&gt;
+          &lt;strong&gt;Assignee&lt;/strong&gt;
+          &lt;span card-assignee&gt;
+            &lt;span avatar-initials&gt;JS&lt;/span&gt;
+            &lt;span&gt;Jamie&lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Selectable Cards (Radio Pattern)</h3>
+                    <p>
+                      Wrap cards in labels with hidden radio inputs for CSS-only
+                      single selection.
+                    </p>
+
+                    <div panel>
+                      <div stage>
+                        <div
+                          board
+                          style="--hsx-column-color: var(--hsx-column-color-default)"
+                        >
+                          <ol
+                            role="list"
+                            style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; max-width: 20rem"
+                          >
+                            <li>
+                              <label>
+                                <input
+                                  type="radio"
+                                  name="demo-selected"
+                                  value="1"
+                                  checked
+                                  hidden
+                                />
+                                <article card>
+                                  <header>
+                                    <p><span card-id>DEMO-1</span></p>
+                                  </header>
+                                  <h3>Selected card (click to select)</h3>
+                                </article>
+                              </label>
+                            </li>
+                            <li>
+                              <label>
+                                <input
+                                  type="radio"
+                                  name="demo-selected"
+                                  value="2"
+                                  hidden
+                                />
+                                <article card>
+                                  <header>
+                                    <p><span card-id>DEMO-2</span></p>
+                                  </header>
+                                  <h3>Another card</h3>
+                                </article>
+                              </label>
+                            </li>
+                          </ol>
+                        </div>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;ol role="list"&gt;
+      &lt;li&gt;
+        &lt;label&gt;
+          &lt;input type="radio" name="selected-card" value="1" checked hidden /&gt;
+          &lt;article card&gt;
+            &lt;h3&gt;First card&lt;/h3&gt;
+          &lt;/article&gt;
+        &lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;label&gt;
+          &lt;input type="radio" name="selected-card" value="2" hidden /&gt;
+          &lt;article card&gt;
+            &lt;h3&gt;Second card&lt;/h3&gt;
+          &lt;/article&gt;
+        &lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;</code></pre>
+                    </details>
+                  </article>
+                </section>
+
+                <section id="api" >
+                  <h2>API Reference</h2>
+
+                  <h3>Data Attributes</h3>
+                  <table table>
+                    <thead>
+                      <tr>
+                        <th>Attribute</th>
+                        <th>Values</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td required>data-card</td>
+                        <td>boolean</td>
+                        <td>Required. Marks element as a card component.</td>
+                      </tr>
+                      <tr>
+                        <td>data-golden</td>
+                        <td>boolean</td>
+                        <td>Applies golden glow effect for high-priority cards.</td>
+                      </tr>
+                      <tr>
+                        <td>data-status</td>
+                        <td>investigating | on-hold | confirm</td>
+                        <td>
+                          Sets the status dot color. Default uses column color.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>data-card-id</td>
+                        <td>-</td>
+                        <td>Container for card identifier (monospace styling).</td>
+                      </tr>
+                      <tr>
+                        <td>data-card-status-dot</td>
+                        <td>-</td>
+                        <td>Status indicator dot element.</td>
+                      </tr>
+                      <tr>
+                        <td>data-card-tags</td>
+                        <td>-</td>
+                        <td>Container for tag list (ul element).</td>
+                      </tr>
+                      <tr>
+                        <td>data-card-meta</td>
+                        <td>-</td>
+                        <td>Container for metadata like timestamps.</td>
+                      </tr>
+                      <tr>
+                        <td>data-card-summary</td>
+                        <td>-</td>
+                        <td>Expandable summary section (shown when selected).</td>
+                      </tr>
+                      <tr>
+                        <td>data-card-assignee</td>
+                        <td>-</td>
+                        <td>Assignee pill with avatar and name.</td>
+                      </tr>
+                      <tr>
+                        <td>data-avatar-initials</td>
+                        <td>-</td>
+                        <td>Avatar with initials inside assignee pill.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <section id="css-props" >
+                  <h2>CSS Custom Properties</h2>
+
+                  <table props-table>
+                    <thead>
+                      <tr>
+                        <th>Property</th>
+                        <th>Default</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>--hsx-card-color</td>
+                        <td>--hsx-column-color</td>
+                        <td>Card accent color (inherited from column)</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-card-bg</td>
+                        <td>4% card-color</td>
+                        <td>Card background color</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-card-border</td>
+                        <td>33% card-color</td>
+                        <td>Card border color</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-card-gap</td>
+                        <td>0.5ch</td>
+                        <td>Gap between card elements</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-card-font-size</td>
+                        <td>0.9rem</td>
+                        <td>Base font size for card content</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-card-padding-inline</td>
+                        <td>--hsx-space-sm</td>
+                        <td>Horizontal padding</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-card-padding-block</td>
+                        <td>--hsx-space-sm</td>
+                        <td>Vertical padding</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <nav pager>
+                  <a href="toggle.html" >
+                    <span>Previous</span>
+                    <strong>Toggle</strong>
+                  </a>
+                  <a href="board.html" >
+                    <span>Next</span>
+                    <strong>Board</strong>
+                  </a>
+                </nav>
               </article>
-            </section>
-
-            <section id="api" docs-section>
-              <h2>API Reference</h2>
-
-              <h3>Data Attributes</h3>
-              <table api-table>
-                <thead>
-                  <tr>
-                    <th>Attribute</th>
-                    <th>Values</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td required>data-card</td>
-                    <td>boolean</td>
-                    <td>Required. Marks element as a card component.</td>
-                  </tr>
-                  <tr>
-                    <td>data-golden</td>
-                    <td>boolean</td>
-                    <td>Applies golden glow effect for high-priority cards.</td>
-                  </tr>
-                  <tr>
-                    <td>data-status</td>
-                    <td>investigating | on-hold | confirm</td>
-                    <td>
-                      Sets the status dot color. Default uses column color.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>data-card-id</td>
-                    <td>-</td>
-                    <td>Container for card identifier (monospace styling).</td>
-                  </tr>
-                  <tr>
-                    <td>data-card-status-dot</td>
-                    <td>-</td>
-                    <td>Status indicator dot element.</td>
-                  </tr>
-                  <tr>
-                    <td>data-card-tags</td>
-                    <td>-</td>
-                    <td>Container for tag list (ul element).</td>
-                  </tr>
-                  <tr>
-                    <td>data-card-meta</td>
-                    <td>-</td>
-                    <td>Container for metadata like timestamps.</td>
-                  </tr>
-                  <tr>
-                    <td>data-card-summary</td>
-                    <td>-</td>
-                    <td>Expandable summary section (shown when selected).</td>
-                  </tr>
-                  <tr>
-                    <td>data-card-assignee</td>
-                    <td>-</td>
-                    <td>Assignee pill with avatar and name.</td>
-                  </tr>
-                  <tr>
-                    <td>data-avatar-initials</td>
-                    <td>-</td>
-                    <td>Avatar with initials inside assignee pill.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section id="css-props" docs-section>
-              <h2>CSS Custom Properties</h2>
-
-              <table props-table>
-                <thead>
-                  <tr>
-                    <th>Property</th>
-                    <th>Default</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>--hsx-card-color</td>
-                    <td>--hsx-column-color</td>
-                    <td>Card accent color (inherited from column)</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-card-bg</td>
-                    <td>4% card-color</td>
-                    <td>Card background color</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-card-border</td>
-                    <td>33% card-color</td>
-                    <td>Card border color</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-card-gap</td>
-                    <td>0.5ch</td>
-                    <td>Gap between card elements</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-card-font-size</td>
-                    <td>0.9rem</td>
-                    <td>Base font size for card content</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-card-padding-inline</td>
-                    <td>--hsx-space-sm</td>
-                    <td>Horizontal padding</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-card-padding-block</td>
-                    <td>--hsx-space-sm</td>
-                    <td>Vertical padding</td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <nav docs-nav>
-              <a href="toggle.html" nav-prev>
-                <span>Previous</span>
-                <strong>Toggle</strong>
-              </a>
-              <a href="board.html" nav-next>
-                <span>Next</span>
-                <strong>Board</strong>
-              </a>
-            </nav>
-          </article>
-        </main>
-      </div>
+      </main>
     </div>
-
   </body>
 </html>

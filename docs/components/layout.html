@@ -6,399 +6,409 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
 
-    <link rel="stylesheet" href="../../css/hsx-foundation.css" />
-    <link rel="stylesheet" href="../../css/hsx-layout.css" />
-    <link rel="stylesheet" href="../../css/hsx-button.css" />
-    <link rel="stylesheet" href="../../css/hsx-theme-switch.css" />
-    <link rel="stylesheet" href="../css/docs.css" />
+    <link rel="stylesheet" href="../../css/hsx-all.css" />
   </head>
   <body>
-    <input
-      type="checkbox"
-      id="sidebar-toggle"
-      hidden
-      aria-label="Toggle sidebar"
-    />
-    <div>
-      <header>
-        <div>
-          <span class="logo">hsx-ui</span>
-          <span class="text-muted topbar-meta">
-            <span class="mono">v1.0</span>
-          </span>
-        </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <a theme-light href="/__theme?theme=light" aria-label="Light theme">
-              <span icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span label>Light</span> -->
-            </a>
-            <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
-              <span icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span label>Auto</span> -->
-            </a>
-            <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
-              <span icon aria-hidden="true">&#127769;</span>
-              <!-- <span label>Dark</span> -->
-            </a>
-          </fieldset>
-
-          <label for="sidebar-toggle">
-            <span aria-hidden="true">☰</span>
-            <span>Menu</span>
-          </label>
-        </nav>
-      </header>
-
-      <div layout>
-        <aside aria-label="Documentation navigation">
-          <header>
-            <h2>Documentation</h2>
-            <p>hsx-ui v1.0</p>
-          </header>
-
-          <nav aria-label="Docs sections">
-            <section>
-              <h3>Getting Started</h3>
-              <ul role="list">
-                <li>
-                  <a href="../index.html" class="sidebar-link">Overview</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Foundation</h3>
-              <ul role="list">
-                <li>
-                  <a href="../foundation/colors.html" class="sidebar-link"
-                  >Colors</a>
-                </li>
-                <li>
-                  <a href="../foundation/spacing.html" class="sidebar-link"
-                  >Spacing</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Components</h3>
-              <ul role="list">
-                <li><a href="button.html" class="sidebar-link">Button</a></li>
-                <li><a href="input.html" class="sidebar-link">Input</a></li>
-                <li>
-                  <a href="textarea.html" class="sidebar-link">Textarea</a>
-                </li>
-                <li><a href="select.html" class="sidebar-link">Select</a></li>
-                <li>
-                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
-                </li>
-                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="sidebar-link">Card</a></li>
-                <li><a href="board.html" class="sidebar-link">Board</a></li>
-                <li>
-                  <a
-                    href="layout.html"
-                    class="sidebar-link sidebar-link--active"
-                  >Layout</a>
-                </li>
-                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
-                <li>
-                  <a href="theme-switch.html" class="sidebar-link"
-                  >Theme Switch</a>
-                </li>
-                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
-                <li>
-                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
-                </li>
-                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
-                <li>
-                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
-                </li>
-                <li>
-                  <a href="pagination.html" class="sidebar-link">Pagination</a>
-                </li>
-                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
-              </ul>
-            </section>
-          </nav>
-        </aside>
-
-        <main id="main-content">
-          <article docs-article>
-            <header docs-header>
-              <div breadcrumb aria-label="Breadcrumb">
-                <a href="../index.html">Docs</a>
-                <span aria-hidden="true">/</span>
-                <a href="button.html">Components</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Layout</span>
-              </div>
-              <h1>Layout <span status-badge="stable">Stable</span></h1>
-              <p>
-                Application shell with topbar, sidebar, main content area, and
-                bottom navigation.
-              </p>
-            </header>
-
-            <section id="structure" docs-section>
-              <h2>Structure</h2>
-              <p>
-                The layout system provides a complete application shell with
-                responsive sidebar behavior.
-              </p>
-
-              <details code-panel open>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;body&gt;
-  &lt;!-- Optional: sidebar toggle for mobile --&gt;
-  &lt;input type="checkbox" id="sidebar-toggle" hidden /&gt;
-
-  &lt;header&gt;
-    &lt;div&gt;
-      &lt;span class="logo"&gt;App Name&lt;/span&gt;
-      &lt;span class="text-muted"&gt;Page context&lt;/span&gt;
-    &lt;/div&gt;
-    &lt;nav&gt;
-      &lt;!-- Topbar controls --&gt;
-    &lt;/nav&gt;
-  &lt;/header&gt;
-
-  &lt;div layout&gt;
-    &lt;aside&gt;
-      &lt;header&gt;
-        &lt;h2&gt;Sidebar Title&lt;/h2&gt;
-      &lt;/header&gt;
-      &lt;nav&gt;
-        &lt;!-- Navigation links --&gt;
-      &lt;/nav&gt;
-    &lt;/aside&gt;
-
-    &lt;main&gt;
-      &lt;!-- Main content --&gt;
-    &lt;/main&gt;
-  &lt;/div&gt;
-
-  &lt;nav&gt;
-    &lt;!-- Bottom navigation --&gt;
-  &lt;/nav&gt;
-&lt;/body&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="topbar" docs-section>
-              <h2>Topbar</h2>
-              <p>
-                Fixed header with logo, contextual information, and controls.
-              </p>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;header &gt;
-  &lt;div&gt;
-    &lt;span class="logo"&gt;Brand&lt;/span&gt;
-    &lt;span class="text-muted topbar-meta"&gt;
-      Context · &lt;span class="mono"&gt;Details&lt;/span&gt;
-    &lt;/span&gt;
-  &lt;/div&gt;
-
-  &lt;nav aria-label="Topbar controls"&gt;
-    &lt;!-- Theme switch, menu button, etc. --&gt;
-  &lt;/nav&gt;
-&lt;/header&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="sidebar" docs-section>
-              <h2>Sidebar</h2>
-              <p>
-                Collapsible sidebar with header and navigation sections. Hidden
-                on mobile, visible on desktop (800px+).
-              </p>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;aside  aria-label="Main navigation"&gt;
-  &lt;header&gt;
-    &lt;h2&gt;Navigation&lt;/h2&gt;
-    &lt;p&gt;Optional subtitle&lt;/p&gt;
-  &lt;/header&gt;
-
-  &lt;nav aria-label="Sections"&gt;
-    &lt;section&gt;
-      &lt;h3&gt;Section Title&lt;/h3&gt;
-      &lt;ul role="list"&gt;
-        &lt;li&gt;&lt;a href="#" class="sidebar-link"&gt;Link&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#" class="sidebar-link sidebar-link--active"&gt;Active&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/section&gt;
-  &lt;/nav&gt;
-&lt;/aside&gt;</code></pre>
-              </details>
-
-              <h3>Mobile Toggle</h3>
-              <p>
-                Use a hidden checkbox to toggle sidebar visibility on mobile:
-              </p>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;!-- At the start of body --&gt;
-&lt;input type="checkbox" id="sidebar-toggle" hidden aria-label="Toggle sidebar" /&gt;
-
-&lt;!-- In the topbar --&gt;
-&lt;label for="sidebar-toggle"&gt;
-  &lt;span aria-hidden="true"&gt;&amp;#9776;&lt;/span&gt;
-  &lt;span&gt;Menu&lt;/span&gt;
-&lt;/label&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="bottom-nav" docs-section>
-              <h2>Bottom Navigation</h2>
-              <p>
-                Fixed bottom bar with left, center, and right aligned sections.
-              </p>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;nav  aria-label="Quick actions"&gt;
-  &lt;div align="left"&gt;
-    &lt;!-- Left-aligned content --&gt;
-  &lt;/div&gt;
-
-  &lt;div align="center"&gt;
-    &lt;!-- Search or centered content --&gt;
-    &lt;form role="search"&gt;
-      &lt;input type="search" placeholder="Search..." /&gt;
-    &lt;/form&gt;
-  &lt;/div&gt;
-
-  &lt;div align="right"&gt;
-    &lt;!-- Right-aligned content --&gt;
-  &lt;/div&gt;
-&lt;/nav&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="api" docs-section>
-              <h2>API Reference</h2>
-
-              <table api-table>
-                <thead>
-                  <tr>
-                    <th>Attribute</th>
-                    <th>Element</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td required>data-layout</td>
-                    <td>div</td>
-                    <td>Container for sidebar + main content.</td>
-                  </tr>
-                  <tr>
-                    <td></td>
-                    <td>body &gt; header</td>
-                    <td>Fixed top navigation bar (first header in body).</td>
-                  </tr>
-                  <tr>
-                    <td></td>
-                    <td>aside</td>
-                    <td>Collapsible sidebar navigation.</td>
-                  </tr>
-                  <tr>
-                    <td></td>
-                    <td>nav</td>
-                    <td>Fixed bottom navigation bar.</td>
-                  </tr>
-                  <tr>
-                    <td>data-align</td>
-                    <td>div</td>
-                    <td>Alignment within bottom-nav: left | center | right</td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section id="utilities" docs-section>
-              <h2>Utility Classes</h2>
-
-              <table api-table>
-                <thead>
-                  <tr>
-                    <th>Class</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>logo</td>
-                    <td>Brand/logo text styling</td>
-                  </tr>
-                  <tr>
-                    <td>topbar-meta</td>
-                    <td>Contextual metadata in topbar</td>
-                  </tr>
-                  <tr>
-                    <td>sidebar-link</td>
-                    <td>Sidebar navigation link</td>
-                  </tr>
-                  <tr>
-                    <td>sidebar-link--active</td>
-                    <td>Active state for sidebar link</td>
-                  </tr>
-                  <tr>
-                    <td>text-muted</td>
-                    <td>Muted text color</td>
-                  </tr>
-                  <tr>
-                    <td>mono</td>
-                    <td>Monospace font</td>
-                  </tr>
-                  <tr>
-                    <td>sr-only</td>
-                    <td>Screen reader only (visually hidden)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <nav docs-nav>
-              <a href="board.html" nav-prev>
-                <span>Previous</span>
-                <strong>Board</strong>
-              </a>
-              <a href="dialog.html" nav-next>
-                <span>Next</span>
-                <strong>Dialog</strong>
-              </a>
-            </nav>
-          </article>
-        </main>
+    <header>
+      <div>
+        <span class="logo">hsx-ui</span>
+        <span class="text-muted topbar-meta">
+          <span class="mono">v1.0</span>
+        </span>
       </div>
-    </div>
 
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <a theme-light href="/__theme?theme=light" aria-label="Light theme">
+            <span icon aria-hidden="true">&#9728;&#65039;</span>
+            <!-- <span label>Light</span> -->
+          </a>
+          <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
+            <span icon aria-hidden="true">&#9881;&#65039;</span>
+            <!-- <span label>Auto</span> -->
+          </a>
+          <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
+            <span icon aria-hidden="true">&#127769;</span>
+            <!-- <span label>Dark</span> -->
+          </a>
+        </fieldset>
+
+        <label sidebar-toggle>
+        <input type="checkbox" aria-label="Toggle sidebar" />
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </label>
+      </nav>
+    </header>
+
+    <div layout>
+      <aside aria-label="Documentation navigation">
+        <header>
+          <h2>Documentation</h2>
+          <p>hsx-ui v1.0</p>
+        </header>
+
+        <nav aria-label="Docs sections">
+          <section>
+            <h3>Getting Started</h3>
+            <ul role="list">
+              <li>
+                <a href="../index.html" class="sidebar-link">Overview</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Foundation</h3>
+            <ul role="list">
+              <li>
+                <a href="../foundation/colors.html" class="sidebar-link">Colors</a>
+              </li>
+              <li>
+                <a href="../foundation/spacing.html" class="sidebar-link">Spacing</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Components</h3>
+            <ul role="list">
+              <li>
+                <a href="button.html" class="sidebar-link">Button</a>
+              </li>
+              <li>
+                <a href="input.html" class="sidebar-link">Input</a>
+              </li>
+              <li>
+                <a href="textarea.html" class="sidebar-link">Textarea</a>
+              </li>
+              <li>
+                <a href="select.html" class="sidebar-link">Select</a>
+              </li>
+              <li>
+                <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+              </li>
+              <li>
+                <a href="radio.html" class="sidebar-link">Radio</a>
+              </li>
+              <li>
+                <a href="toggle.html" class="sidebar-link">Toggle</a>
+              </li>
+              <li>
+                <a href="card.html" class="sidebar-link">Card</a>
+              </li>
+              <li>
+                <a href="board.html" class="sidebar-link">Board</a>
+              </li>
+              <li>
+                <a href="layout.html" class="sidebar-link sidebar-link--active">Layout</a>
+              </li>
+              <li>
+                <a href="dialog.html" class="sidebar-link">Dialog</a>
+              </li>
+              <li>
+                <a href="theme-switch.html" class="sidebar-link">Theme Switch</a>
+              </li>
+              <li>
+                <a href="mark.html" class="sidebar-link">Mark</a>
+              </li>
+              <li>
+                <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+              </li>
+              <li>
+                <a href="tray.html" class="sidebar-link">Tray</a>
+              </li>
+              <li>
+                <a href="spinner.html" class="sidebar-link">Spinner</a>
+              </li>
+              <li>
+                <a href="tabs.html" class="sidebar-link">Tabs</a>
+              </li>
+              <li>
+                <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+              </li>
+              <li>
+                <a href="pagination.html" class="sidebar-link">Pagination</a>
+              </li>
+              <li>
+                <a href="menu.html" class="sidebar-link">Menu</a>
+              </li>
+            </ul>
+          </section>
+        </nav>
+      </aside>
+
+      <main id="main-content">
+    <article prose>
+                <header >
+                  <div breadcrumb aria-label="Breadcrumb">
+                    <a href="../index.html">Docs</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="button.html">Components</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Layout</span>
+                  </div>
+                  <h1>Layout <span badge="neutral" badge-pill>Stable</span></h1>
+                  <p>
+                    Application shell with topbar, sidebar, main content area, and
+                    bottom navigation.
+                  </p>
+                </header>
+
+                <section id="structure" >
+                  <h2>Structure</h2>
+                  <p>
+                    The layout system provides a complete application shell with
+                    responsive sidebar behavior.
+                  </p>
+
+                  <details accordion-item open>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;body&gt;
+      &lt;header&gt;
+        &lt;div&gt;
+          &lt;span class="logo"&gt;App Name&lt;/span&gt;
+          &lt;span class="text-muted"&gt;Page context&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;nav&gt;
+          &lt;!-- Topbar controls --&gt;
+          &lt;label sidebar-toggle&gt;
+            &lt;input type="checkbox" aria-label="Toggle sidebar" /&gt;
+            &lt;span aria-hidden="true"&gt;&amp;#9776;&lt;/span&gt;
+            &lt;span&gt;Menu&lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/nav&gt;
+      &lt;/header&gt;
+
+      &lt;div layout&gt;
+        &lt;aside&gt;
+          &lt;header&gt;
+            &lt;h2&gt;Sidebar Title&lt;/h2&gt;
+          &lt;/header&gt;
+          &lt;nav&gt;
+            &lt;!-- Navigation links --&gt;
+          &lt;/nav&gt;
+        &lt;/aside&gt;
+
+        &lt;main&gt;
+          &lt;!-- Main content --&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+
+      &lt;nav&gt;
+        &lt;!-- Bottom navigation --&gt;
+      &lt;/nav&gt;
+    &lt;/body&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="topbar" >
+                  <h2>Topbar</h2>
+                  <p>
+                    Fixed header with logo, contextual information, and controls.
+                  </p>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;header &gt;
+      &lt;div&gt;
+        &lt;span class="logo"&gt;Brand&lt;/span&gt;
+        &lt;span class="text-muted topbar-meta"&gt;
+          Context · &lt;span class="mono"&gt;Details&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;nav aria-label="Topbar controls"&gt;
+        &lt;!-- Theme switch, menu button, etc. --&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="sidebar" >
+                  <h2>Sidebar</h2>
+                  <p>
+                    Collapsible sidebar with header and navigation sections. Hidden
+                    on mobile, visible on desktop (800px+).
+                  </p>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;aside  aria-label="Main navigation"&gt;
+      &lt;header&gt;
+        &lt;h2&gt;Navigation&lt;/h2&gt;
+        &lt;p&gt;Optional subtitle&lt;/p&gt;
+      &lt;/header&gt;
+
+      &lt;nav aria-label="Sections"&gt;
+        &lt;section&gt;
+          &lt;h3&gt;Section Title&lt;/h3&gt;
+          &lt;ul role="list"&gt;
+            &lt;li&gt;&lt;a href="#" class="sidebar-link"&gt;Link&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#" class="sidebar-link sidebar-link--active"&gt;Active&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/section&gt;
+      &lt;/nav&gt;
+    &lt;/aside&gt;</code></pre>
+                  </details>
+
+                  <h3>Mobile Toggle</h3>
+                  <p>
+                    Use a hidden checkbox to toggle sidebar visibility on mobile:
+                  </p>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;!-- In the topbar --&gt;
+    &lt;label sidebar-toggle&gt;
+      &lt;input type="checkbox" aria-label="Toggle sidebar" /&gt;
+      &lt;span aria-hidden="true"&gt;&amp;#9776;&lt;/span&gt;
+      &lt;span&gt;Menu&lt;/span&gt;
+    &lt;/label&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="bottom-nav" >
+                  <h2>Bottom Navigation</h2>
+                  <p>
+                    Fixed bottom bar with left, center, and right aligned sections.
+                  </p>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;nav  aria-label="Quick actions"&gt;
+      &lt;div align="left"&gt;
+        &lt;!-- Left-aligned content --&gt;
+      &lt;/div&gt;
+
+      &lt;div align="center"&gt;
+        &lt;!-- Search or centered content --&gt;
+        &lt;form role="search"&gt;
+          &lt;input type="search" placeholder="Search..." /&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+
+      &lt;div align="right"&gt;
+        &lt;!-- Right-aligned content --&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="api" >
+                  <h2>API Reference</h2>
+
+                  <table table>
+                    <thead>
+                      <tr>
+                        <th>Attribute</th>
+                        <th>Element</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td required>data-layout</td>
+                        <td>div</td>
+                        <td>Container for sidebar + main content.</td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td>body &gt; header</td>
+                        <td>Fixed top navigation bar (first header in body).</td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td>aside</td>
+                        <td>Collapsible sidebar navigation.</td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td>nav</td>
+                        <td>Fixed bottom navigation bar.</td>
+                      </tr>
+                      <tr>
+                        <td>data-align</td>
+                        <td>div</td>
+                        <td>Alignment within bottom-nav: left | center | right</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <section id="utilities" >
+                  <h2>Utility Classes</h2>
+
+                  <table table>
+                    <thead>
+                      <tr>
+                        <th>Class</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>logo</td>
+                        <td>Brand/logo text styling</td>
+                      </tr>
+                      <tr>
+                        <td>topbar-meta</td>
+                        <td>Contextual metadata in topbar</td>
+                      </tr>
+                      <tr>
+                        <td>sidebar-link</td>
+                        <td>Sidebar navigation link</td>
+                      </tr>
+                      <tr>
+                        <td>sidebar-link--active</td>
+                        <td>Active state for sidebar link</td>
+                      </tr>
+                      <tr>
+                        <td>text-muted</td>
+                        <td>Muted text color</td>
+                      </tr>
+                      <tr>
+                        <td>mono</td>
+                        <td>Monospace font</td>
+                      </tr>
+                      <tr>
+                        <td>sr-only</td>
+                        <td>Screen reader only (visually hidden)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <nav pager>
+                  <a href="board.html" >
+                    <span>Previous</span>
+                    <strong>Board</strong>
+                  </a>
+                  <a href="dialog.html" >
+                    <span>Next</span>
+                    <strong>Dialog</strong>
+                  </a>
+                </nav>
+              </article>
+      </main>
+    </div>
   </body>
 </html>

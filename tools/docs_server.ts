@@ -80,10 +80,9 @@ const serveTheme = (request: Request, url: URL): Response => {
     }
   })();
 
-  const cookie =
-    theme === "auto"
-      ? "hsx_theme=; Path=/; Max-Age=0; SameSite=Lax"
-      : `hsx_theme=${theme}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  const cookie = theme === "auto"
+    ? "hsx_theme=; Path=/; Max-Age=0; SameSite=Lax"
+    : `hsx_theme=${theme}; Path=/; Max-Age=31536000; SameSite=Lax`;
 
   return redirectTo(safeLocation, { "Set-Cookie": cookie });
 };
@@ -128,4 +127,3 @@ console.log(`Serving hsx-ui docs at http://localhost:${port}/docs/index.html`);
 console.log("Theme links: /__theme?theme=light|dark|auto");
 
 Deno.serve({ port }, serveStatic);
-

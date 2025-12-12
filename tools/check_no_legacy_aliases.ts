@@ -54,9 +54,7 @@ const main = async (): Promise<number> => {
   const roots = ["docs", "examples"];
   const files = (
     await Promise.all(
-      roots.map((root) =>
-        walkFiles(root, (path) => /\.html$/i.test(path)).catch(() => []),
-      ),
+      roots.map((root) => walkFiles(root, (path) => /\.html$/i.test(path)).catch(() => [])),
     )
   ).flat();
 

@@ -6,404 +6,414 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
 
-    <link rel="stylesheet" href="../../css/hsx-foundation.css" />
-    <link rel="stylesheet" href="../../css/hsx-layout.css" />
-    <link rel="stylesheet" href="../../css/hsx-button.css" />
-    <link rel="stylesheet" href="../../css/hsx-theme-switch.css" />
-    <link rel="stylesheet" href="../css/docs.css" />
+    <link rel="stylesheet" href="../../css/hsx-all.css" />
   </head>
   <body>
-    <input
-      type="checkbox"
-      id="sidebar-toggle"
-      hidden
-      aria-label="Toggle sidebar"
-    />
-    <div>
-      <header>
-        <div>
-          <span class="logo">hsx-ui</span>
-          <span class="text-muted topbar-meta">
-            <span class="mono">v1.0</span>
-          </span>
-        </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <a theme-light href="/__theme?theme=light" aria-label="Light theme">
-              <span icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span label>Light</span> -->
-            </a>
-            <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
-              <span icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span label>Auto</span> -->
-            </a>
-            <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
-              <span icon aria-hidden="true">&#127769;</span>
-              <!-- <span label>Dark</span> -->
-            </a>
-          </fieldset>
-
-          <label for="sidebar-toggle">
-            <span aria-hidden="true">☰</span>
-            <span>Menu</span>
-          </label>
-        </nav>
-      </header>
-
-      <div layout>
-        <aside aria-label="Documentation navigation">
-          <header>
-            <h2>Documentation</h2>
-            <p>hsx-ui v1.0</p>
-          </header>
-
-          <nav aria-label="Docs sections">
-            <section>
-              <h3>Getting Started</h3>
-              <ul role="list">
-                <li>
-                  <a href="../index.html" class="sidebar-link">Overview</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Foundation</h3>
-              <ul role="list">
-                <li>
-                  <a href="../foundation/colors.html" class="sidebar-link"
-                  >Colors</a>
-                </li>
-                <li>
-                  <a href="../foundation/spacing.html" class="sidebar-link"
-                  >Spacing</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Components</h3>
-              <ul role="list">
-                <li>
-                  <a
-                    href="button.html"
-                    class="sidebar-link sidebar-link--active"
-                  >Button</a>
-                </li>
-                <li><a href="input.html" class="sidebar-link">Input</a></li>
-                <li>
-                  <a href="textarea.html" class="sidebar-link">Textarea</a>
-                </li>
-                <li><a href="select.html" class="sidebar-link">Select</a></li>
-                <li>
-                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
-                </li>
-                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="sidebar-link">Card</a></li>
-                <li><a href="board.html" class="sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
-                <li>
-                  <a href="theme-switch.html" class="sidebar-link"
-                  >Theme Switch</a>
-                </li>
-                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
-                <li>
-                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
-                </li>
-                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
-                <li>
-                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
-                </li>
-                <li>
-                  <a href="pagination.html" class="sidebar-link">Pagination</a>
-                </li>
-                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
-              </ul>
-            </section>
-          </nav>
-        </aside>
-
-        <main id="main-content">
-          <article docs-article>
-            <header docs-header>
-              <div breadcrumb aria-label="Breadcrumb">
-                <a href="../index.html">Docs</a>
-                <span aria-hidden="true">/</span>
-                <a href="button.html">Components</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Button</span>
-              </div>
-              <h1>Button <span status-badge="stable">Stable</span></h1>
-              <p>
-                Touch-friendly buttons with 44px minimum tap targets on mobile.
-              </p>
-            </header>
-
-            <section id="demo" docs-section>
-              <h2>Live Demo</h2>
-
-              <div demo-container>
-                <div demo-stage demo-centered>
-                  <button class="btn">Default</button>
-                  <button class="btn btn--primary">Primary</button>
-                  <button class="btn btn--ghost">Ghost</button>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;button class="btn"&gt;Default&lt;/button&gt;
-&lt;button class="btn btn--primary"&gt;Primary&lt;/button&gt;
-&lt;button class="btn btn--ghost"&gt;Ghost&lt;/button&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="variations" docs-section>
-              <h2>Variations</h2>
-
-              <article variation>
-                <h3>Primary Button</h3>
-                <p>
-                  Use for the main call-to-action. Features a gradient
-                  background.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage demo-centered>
-                    <button class="btn btn--primary">Save Changes</button>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre><code>&lt;button class="btn btn--primary"&gt;Save Changes&lt;/button&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Ghost Button</h3>
-                <p>
-                  Subtle button for secondary actions. Has a transparent
-                  background with border.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage demo-centered>
-                    <button class="btn btn--ghost">Cancel</button>
-                    <button class="btn btn--ghost">Learn More</button>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre><code>&lt;button class="btn btn--ghost"&gt;Cancel&lt;/button&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Icon-Only Button</h3>
-                <p>
-                  For buttons that contain only an icon. Ensures proper padding
-                  for the icon.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage demo-centered>
-                    <button
-                      class="btn btn--ghost btn--icon-only"
-                      aria-label="Settings"
-                    >
-                      <span aria-hidden="true">&#9881;&#65039;</span>
-                    </button>
-                    <button
-                      class="btn btn--ghost btn--icon-only"
-                      aria-label="Menu"
-                    >
-                      <span aria-hidden="true">&#9776;</span>
-                    </button>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;button class="btn btn--ghost btn--icon-only" aria-label="Settings"&gt;
-  &lt;span aria-hidden="true"&gt;&amp;#9881;&lt;/span&gt;
-&lt;/button&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Button with Icon</h3>
-                <p>Combine text with an icon for added context.</p>
-
-                <div demo-container>
-                  <div demo-stage demo-centered>
-                    <button class="btn btn--primary">
-                      <span aria-hidden="true">+</span>
-                      Add Item
-                    </button>
-                    <button class="btn btn--ghost">
-                      <span aria-hidden="true">&#128269;</span>
-                      Search
-                    </button>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;button class="btn btn--primary"&gt;
-  &lt;span aria-hidden="true"&gt;+&lt;/span&gt;
-  Add Item
-&lt;/button&gt;</code></pre>
-                </details>
-              </article>
-            </section>
-
-            <section id="api" docs-section>
-              <h2>API Reference</h2>
-
-              <h3>CSS Classes</h3>
-              <table api-table>
-                <thead>
-                  <tr>
-                    <th>Class</th>
-                    <th>Required</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>btn</td>
-                    <td>Yes</td>
-                    <td>Base button class. Apply to all buttons.</td>
-                  </tr>
-                  <tr>
-                    <td>btn--primary</td>
-                    <td>No</td>
-                    <td>Primary action style with gradient background.</td>
-                  </tr>
-                  <tr>
-                    <td>btn--ghost</td>
-                    <td>No</td>
-                    <td>
-                      Ghost style with transparent background and subtle border.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>btn--icon-only</td>
-                    <td>No</td>
-                    <td>
-                      Optimizes padding for buttons containing only an icon.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section id="responsive" docs-section>
-              <h2>Responsive Behavior</h2>
-              <p>
-                Buttons are mobile-first with <strong>44px minimum
-                  height</strong> for touch targets. On larger screens (600px+),
-                buttons become more compact with smaller padding.
-              </p>
-
-              <table props-table>
-                <thead>
-                  <tr>
-                    <th>Breakpoint</th>
-                    <th>Min Height</th>
-                    <th>Padding</th>
-                    <th>Font Size</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Mobile (default)</td>
-                    <td>2.75rem (44px)</td>
-                    <td>0.5rem 1.25rem</td>
-                    <td>0.9rem</td>
-                  </tr>
-                  <tr>
-                    <td>Desktop (600px+)</td>
-                    <td>auto</td>
-                    <td>0.25rem 0.9rem</td>
-                    <td>0.85rem</td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section id="accessibility" docs-section>
-              <h2>Accessibility</h2>
-              <ul>
-                <li>
-                  Always use <code>&lt;button&gt;</code> elements for
-                  interactive buttons
-                </li>
-                <li>
-                  Add <code>type="button"</code> to prevent form submission
-                </li>
-                <li>
-                  For icon-only buttons, add <code>aria-label</code> describing
-                  the action
-                </li>
-                <li>
-                  Decorative icons should have <code>aria-hidden="true"</code>
-                </li>
-              </ul>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;!-- Good: Proper button with type --&gt;
-&lt;button type="button" class="btn"&gt;Click me&lt;/button&gt;
-
-&lt;!-- Good: Icon button with aria-label --&gt;
-&lt;button type="button" class="btn btn--icon-only" aria-label="Close"&gt;
-  &lt;span aria-hidden="true"&gt;&times;&lt;/span&gt;
-&lt;/button&gt;
-
-&lt;!-- Bad: Don't use divs for buttons --&gt;
-&lt;div class="btn" onclick="..."&gt;Click me&lt;/div&gt;</code></pre>
-              </details>
-            </section>
-
-            <nav docs-nav>
-              <a href="../foundation/spacing.html" nav-prev>
-                <span>Previous</span>
-                <strong>Spacing</strong>
-              </a>
-              <a href="input.html" nav-next>
-                <span>Next</span>
-                <strong>Input</strong>
-              </a>
-            </nav>
-          </article>
-        </main>
+    <header>
+      <div>
+        <span class="logo">hsx-ui</span>
+        <span class="text-muted topbar-meta">
+          <span class="mono">v1.0</span>
+        </span>
       </div>
-    </div>
 
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <a theme-light href="/__theme?theme=light" aria-label="Light theme">
+            <span icon aria-hidden="true">&#9728;&#65039;</span>
+            <!-- <span label>Light</span> -->
+          </a>
+          <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
+            <span icon aria-hidden="true">&#9881;&#65039;</span>
+            <!-- <span label>Auto</span> -->
+          </a>
+          <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
+            <span icon aria-hidden="true">&#127769;</span>
+            <!-- <span label>Dark</span> -->
+          </a>
+        </fieldset>
+
+        <label sidebar-toggle>
+        <input type="checkbox" aria-label="Toggle sidebar" />
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </label>
+      </nav>
+    </header>
+
+    <div layout>
+      <aside aria-label="Documentation navigation">
+        <header>
+          <h2>Documentation</h2>
+          <p>hsx-ui v1.0</p>
+        </header>
+
+        <nav aria-label="Docs sections">
+          <section>
+            <h3>Getting Started</h3>
+            <ul role="list">
+              <li>
+                <a href="../index.html" class="sidebar-link">Overview</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Foundation</h3>
+            <ul role="list">
+              <li>
+                <a href="../foundation/colors.html" class="sidebar-link">Colors</a>
+              </li>
+              <li>
+                <a href="../foundation/spacing.html" class="sidebar-link">Spacing</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Components</h3>
+            <ul role="list">
+              <li>
+                <a href="button.html" class="sidebar-link sidebar-link--active">Button</a>
+              </li>
+              <li>
+                <a href="input.html" class="sidebar-link">Input</a>
+              </li>
+              <li>
+                <a href="textarea.html" class="sidebar-link">Textarea</a>
+              </li>
+              <li>
+                <a href="select.html" class="sidebar-link">Select</a>
+              </li>
+              <li>
+                <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+              </li>
+              <li>
+                <a href="radio.html" class="sidebar-link">Radio</a>
+              </li>
+              <li>
+                <a href="toggle.html" class="sidebar-link">Toggle</a>
+              </li>
+              <li>
+                <a href="card.html" class="sidebar-link">Card</a>
+              </li>
+              <li>
+                <a href="board.html" class="sidebar-link">Board</a>
+              </li>
+              <li>
+                <a href="layout.html" class="sidebar-link">Layout</a>
+              </li>
+              <li>
+                <a href="dialog.html" class="sidebar-link">Dialog</a>
+              </li>
+              <li>
+                <a href="theme-switch.html" class="sidebar-link">Theme Switch</a>
+              </li>
+              <li>
+                <a href="mark.html" class="sidebar-link">Mark</a>
+              </li>
+              <li>
+                <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+              </li>
+              <li>
+                <a href="tray.html" class="sidebar-link">Tray</a>
+              </li>
+              <li>
+                <a href="spinner.html" class="sidebar-link">Spinner</a>
+              </li>
+              <li>
+                <a href="tabs.html" class="sidebar-link">Tabs</a>
+              </li>
+              <li>
+                <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+              </li>
+              <li>
+                <a href="pagination.html" class="sidebar-link">Pagination</a>
+              </li>
+              <li>
+                <a href="menu.html" class="sidebar-link">Menu</a>
+              </li>
+            </ul>
+          </section>
+        </nav>
+      </aside>
+
+      <main id="main-content">
+    <article prose>
+                <header >
+                  <div breadcrumb aria-label="Breadcrumb">
+                    <a href="../index.html">Docs</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="button.html">Components</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Button</span>
+                  </div>
+                  <h1>Button <span badge="neutral" badge-pill>Stable</span></h1>
+                  <p>
+                    Touch-friendly buttons with 44px minimum tap targets on mobile.
+                  </p>
+                </header>
+
+                <section id="demo" >
+                  <h2>Live Demo</h2>
+
+                  <div panel>
+                    <div stage center>
+                      <button class="btn">Default</button>
+                      <button class="btn btn--primary">Primary</button>
+                      <button class="btn btn--ghost">Ghost</button>
+                    </div>
+                  </div>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;button class="btn"&gt;Default&lt;/button&gt;
+    &lt;button class="btn btn--primary"&gt;Primary&lt;/button&gt;
+    &lt;button class="btn btn--ghost"&gt;Ghost&lt;/button&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="variations" >
+                  <h2>Variations</h2>
+
+                  <article panel>
+                    <h3>Primary Button</h3>
+                    <p>
+                      Use for the main call-to-action. Features a gradient
+                      background.
+                    </p>
+
+                    <div panel>
+                      <div stage center>
+                        <button class="btn btn--primary">Save Changes</button>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre><code>&lt;button class="btn btn--primary"&gt;Save Changes&lt;/button&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Ghost Button</h3>
+                    <p>
+                      Subtle button for secondary actions. Has a transparent
+                      background with border.
+                    </p>
+
+                    <div panel>
+                      <div stage center>
+                        <button class="btn btn--ghost">Cancel</button>
+                        <button class="btn btn--ghost">Learn More</button>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre><code>&lt;button class="btn btn--ghost"&gt;Cancel&lt;/button&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Icon-Only Button</h3>
+                    <p>
+                      For buttons that contain only an icon. Ensures proper padding
+                      for the icon.
+                    </p>
+
+                    <div panel>
+                      <div stage center>
+                        <button
+                          class="btn btn--ghost btn--icon-only"
+                          aria-label="Settings"
+                        >
+                          <span aria-hidden="true">&#9881;&#65039;</span>
+                        </button>
+                        <button
+                          class="btn btn--ghost btn--icon-only"
+                          aria-label="Menu"
+                        >
+                          <span aria-hidden="true">&#9776;</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;button class="btn btn--ghost btn--icon-only" aria-label="Settings"&gt;
+      &lt;span aria-hidden="true"&gt;&amp;#9881;&lt;/span&gt;
+    &lt;/button&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Button with Icon</h3>
+                    <p>Combine text with an icon for added context.</p>
+
+                    <div panel>
+                      <div stage center>
+                        <button class="btn btn--primary">
+                          <span aria-hidden="true">+</span>
+                          Add Item
+                        </button>
+                        <button class="btn btn--ghost">
+                          <span aria-hidden="true">&#128269;</span>
+                          Search
+                        </button>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;button class="btn btn--primary"&gt;
+      &lt;span aria-hidden="true"&gt;+&lt;/span&gt;
+      Add Item
+    &lt;/button&gt;</code></pre>
+                    </details>
+                  </article>
+                </section>
+
+                <section id="api" >
+                  <h2>API Reference</h2>
+
+                  <h3>CSS Classes</h3>
+                  <table table>
+                    <thead>
+                      <tr>
+                        <th>Class</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>btn</td>
+                        <td>Yes</td>
+                        <td>Base button class. Apply to all buttons.</td>
+                      </tr>
+                      <tr>
+                        <td>btn--primary</td>
+                        <td>No</td>
+                        <td>Primary action style with gradient background.</td>
+                      </tr>
+                      <tr>
+                        <td>btn--ghost</td>
+                        <td>No</td>
+                        <td>
+                          Ghost style with transparent background and subtle border.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>btn--icon-only</td>
+                        <td>No</td>
+                        <td>
+                          Optimizes padding for buttons containing only an icon.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <section id="responsive" >
+                  <h2>Responsive Behavior</h2>
+                  <p>
+                    Buttons are mobile-first with <strong>44px minimum
+                      height</strong> for touch targets. On larger screens (600px+),
+                    buttons become more compact with smaller padding.
+                  </p>
+
+                  <table props-table>
+                    <thead>
+                      <tr>
+                        <th>Breakpoint</th>
+                        <th>Min Height</th>
+                        <th>Padding</th>
+                        <th>Font Size</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Mobile (default)</td>
+                        <td>2.75rem (44px)</td>
+                        <td>0.5rem 1.25rem</td>
+                        <td>0.9rem</td>
+                      </tr>
+                      <tr>
+                        <td>Desktop (600px+)</td>
+                        <td>auto</td>
+                        <td>0.25rem 0.9rem</td>
+                        <td>0.85rem</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <section id="accessibility" >
+                  <h2>Accessibility</h2>
+                  <ul>
+                    <li>
+                      Always use <code>&lt;button&gt;</code> elements for
+                      interactive buttons
+                    </li>
+                    <li>
+                      Add <code>type="button"</code> to prevent form submission
+                    </li>
+                    <li>
+                      For icon-only buttons, add <code>aria-label</code> describing
+                      the action
+                    </li>
+                    <li>
+                      Decorative icons should have <code>aria-hidden="true"</code>
+                    </li>
+                  </ul>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;!-- Good: Proper button with type --&gt;
+    &lt;button type="button" class="btn"&gt;Click me&lt;/button&gt;
+
+    &lt;!-- Good: Icon button with aria-label --&gt;
+    &lt;button type="button" class="btn btn--icon-only" aria-label="Close"&gt;
+      &lt;span aria-hidden="true"&gt;&times;&lt;/span&gt;
+    &lt;/button&gt;
+
+    &lt;!-- Bad: Don't use divs for buttons --&gt;
+    &lt;div class="btn" onclick="..."&gt;Click me&lt;/div&gt;</code></pre>
+                  </details>
+                </section>
+
+                <nav pager>
+                  <a href="../foundation/spacing.html" >
+                    <span>Previous</span>
+                    <strong>Spacing</strong>
+                  </a>
+                  <a href="input.html" >
+                    <span>Next</span>
+                    <strong>Input</strong>
+                  </a>
+                </nav>
+              </article>
+      </main>
+    </div>
   </body>
 </html>

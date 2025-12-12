@@ -6,367 +6,376 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
 
-    <link rel="stylesheet" href="../../css/hsx-foundation.css" />
-    <link rel="stylesheet" href="../../css/hsx-layout.css" />
-    <link rel="stylesheet" href="../../css/hsx-button.css" />
-    <link rel="stylesheet" href="../../css/hsx-spinner.css" />
-    <link rel="stylesheet" href="../../css/hsx-theme-switch.css" />
-    <link rel="stylesheet" href="../css/docs.css" />
+    <link rel="stylesheet" href="../../css/hsx-all.css" />
   </head>
   <body>
-    <input
-      type="checkbox"
-      id="sidebar-toggle"
-      hidden
-      aria-label="Toggle sidebar"
-    />
-    <div>
-      <header>
-        <div>
-          <span class="logo">hsx-ui</span>
-          <span class="text-muted topbar-meta">
-            <span class="mono">v1.0</span>
-          </span>
-        </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <a theme-light href="/__theme?theme=light" aria-label="Light theme">
-              <span icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span label>Light</span> -->
-            </a>
-            <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
-              <span icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span label>Auto</span> -->
-            </a>
-            <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
-              <span icon aria-hidden="true">&#127769;</span>
-              <!-- <span label>Dark</span> -->
-            </a>
-          </fieldset>
-
-          <label for="sidebar-toggle">
-            <span aria-hidden="true">☰</span>
-            <span>Menu</span>
-          </label>
-        </nav>
-      </header>
-
-      <div layout>
-        <aside aria-label="Documentation navigation">
-          <header>
-            <h2>Documentation</h2>
-            <p>hsx-ui v1.0</p>
-          </header>
-
-          <nav aria-label="Docs sections">
-            <section>
-              <h3>Getting Started</h3>
-              <ul role="list">
-                <li>
-                  <a href="../index.html" class="sidebar-link">Overview</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Foundation</h3>
-              <ul role="list">
-                <li>
-                  <a href="../foundation/colors.html" class="sidebar-link"
-                  >Colors</a>
-                </li>
-                <li>
-                  <a href="../foundation/spacing.html" class="sidebar-link"
-                  >Spacing</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Components</h3>
-              <ul role="list">
-                <li><a href="button.html" class="sidebar-link">Button</a></li>
-                <li><a href="input.html" class="sidebar-link">Input</a></li>
-                <li>
-                  <a href="textarea.html" class="sidebar-link">Textarea</a>
-                </li>
-                <li><a href="select.html" class="sidebar-link">Select</a></li>
-                <li>
-                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
-                </li>
-                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="sidebar-link">Card</a></li>
-                <li><a href="board.html" class="sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
-                <li>
-                  <a href="theme-switch.html" class="sidebar-link"
-                  >Theme Switch</a>
-                </li>
-                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
-                <li>
-                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
-                </li>
-                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
-                <li>
-                  <a
-                    href="spinner.html"
-                    class="sidebar-link sidebar-link--active"
-                  >Spinner</a>
-                </li>
-                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
-                <li>
-                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
-                </li>
-                <li>
-                  <a href="pagination.html" class="sidebar-link">Pagination</a>
-                </li>
-                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
-              </ul>
-            </section>
-          </nav>
-        </aside>
-
-        <main id="main-content">
-          <article docs-article>
-            <header docs-header>
-              <div breadcrumb aria-label="Breadcrumb">
-                <a href="../index.html">Docs</a>
-                <span aria-hidden="true">/</span>
-                <a href="button.html">Components</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Spinner</span>
-              </div>
-              <h1>Spinner <span status-badge="stable">Stable</span></h1>
-              <p>CSS-only data-loading spinner for indicating async operations.</p>
-            </header>
-
-            <section id="demo" docs-section>
-              <h2>Live Demo</h2>
-
-              <div demo-container>
-                <div
-                  demo-stage
-                  demo-centered
-                  style="min-height: 6rem"
-                >
-                  <span class="spinner" aria-label="Loading"></span>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre><code>&lt;span class="spinner" aria-label="Loading"&gt;&lt;/span&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="sizes" docs-section>
-              <h2>Size Variations</h2>
-              <p>Control spinner size with inline CSS custom properties:</p>
-
-              <div demo-container>
-                <div demo-stage demo-centered style="gap: 2rem">
-                  <div style="text-align: center">
-                    <span
-                      class="spinner"
-                      style="--hsx-spinner-size: 1rem"
-                      aria-label="Loading"
-                    ></span>
-                    <p
-                      style="font-size: 0.75rem; color: var(--hsx-text-muted); margin-top: 0.5rem"
-                    >
-                      Small
-                    </p>
-                  </div>
-                  <div style="text-align: center">
-                    <span class="spinner" aria-label="Loading"></span>
-                    <p
-                      style="font-size: 0.75rem; color: var(--hsx-text-muted); margin-top: 0.5rem"
-                    >
-                      Default
-                    </p>
-                  </div>
-                  <div style="text-align: center">
-                    <span
-                      class="spinner"
-                      style="--hsx-spinner-size: 3rem"
-                      aria-label="Loading"
-                    ></span>
-                    <p
-                      style="font-size: 0.75rem; color: var(--hsx-text-muted); margin-top: 0.5rem"
-                    >
-                      Large
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;!-- Small --&gt;
-&lt;span class="spinner" style="--hsx-spinner-size: 1rem;"&gt;&lt;/span&gt;
-
-&lt;!-- Default (1.5rem) --&gt;
-&lt;span class="spinner"&gt;&lt;/span&gt;
-
-&lt;!-- Large --&gt;
-&lt;span class="spinner" style="--hsx-spinner-size: 3rem;"&gt;&lt;/span&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="with-text" docs-section>
-              <h2>With Loading Text</h2>
-              <p>Combine the spinner with text for more context:</p>
-
-              <div demo-container>
-                <div demo-stage demo-centered>
-                  <div style="display: flex; align-items: center; gap: 0.75rem">
-                    <span class="spinner" aria-hidden="true"></span>
-                    <span>Loading cards...</span>
-                  </div>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;div style="display: flex; align-items: center; gap: 0.75rem;"&gt;
-  &lt;span class="spinner" aria-hidden="true"&gt;&lt;/span&gt;
-  &lt;span&gt;Loading cards...&lt;/span&gt;
-&lt;/div&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="in-button" docs-section>
-              <h2>In Button</h2>
-              <p>Show data-loading state inside a button:</p>
-
-              <div demo-container>
-                <div demo-stage demo-centered>
-                  <button class="btn btn--primary" disabled>
-                    <span
-                      class="spinner"
-                      style="--hsx-spinner-size: 1rem"
-                      aria-hidden="true"
-                    ></span>
-                    Saving...
-                  </button>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;button class="btn btn--primary" disabled&gt;
-  &lt;span class="spinner" style="--hsx-spinner-size: 1rem;" aria-hidden="true"&gt;&lt;/span&gt;
-  Saving...
-&lt;/button&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="api" docs-section>
-              <h2>API Reference</h2>
-
-              <table api-table>
-                <thead>
-                  <tr>
-                    <th>Class</th>
-                    <th>Element</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>.spinner</td>
-                    <td>span</td>
-                    <td>Animated data-loading spinner</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <h3>CSS Custom Properties</h3>
-              <table props-table>
-                <thead>
-                  <tr>
-                    <th>Property</th>
-                    <th>Default</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>--hsx-spinner-size</td>
-                    <td>1.5rem</td>
-                    <td>Width and height of the spinner</td>
-                  </tr>
-                  <tr>
-                    <td>--hsx-spinner-color</td>
-                    <td>currentColor</td>
-                    <td>Color of the spinner arc</td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section id="accessibility" docs-section>
-              <h2>Accessibility</h2>
-              <ul>
-                <li>
-                  Add <code>aria-label="Loading"</code> when the spinner is the
-                  only indicator
-                </li>
-                <li>
-                  Use <code>aria-hidden="true"</code> when paired with visible
-                  data-loading text
-                </li>
-                <li>
-                  Consider adding <code>role="status"</code> to the container
-                  for screen reader announcements
-                </li>
-              </ul>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;!-- Spinner only --&gt;
-&lt;span class="spinner" aria-label="Loading"&gt;&lt;/span&gt;
-
-&lt;!-- With text --&gt;
-&lt;div role="status"&gt;
-  &lt;span class="spinner" aria-hidden="true"&gt;&lt;/span&gt;
-  &lt;span&gt;Loading...&lt;/span&gt;
-&lt;/div&gt;</code></pre>
-              </details>
-            </section>
-
-            <nav docs-nav>
-              <a href="tray.html" nav-prev>
-                <span>Previous</span>
-                <strong>Tray</strong>
-              </a>
-              <a href="tabs.html" nav-next>
-                <span>Next</span>
-                <strong>Tabs</strong>
-              </a>
-            </nav>
-          </article>
-        </main>
+    <header>
+      <div>
+        <span class="logo">hsx-ui</span>
+        <span class="text-muted topbar-meta">
+          <span class="mono">v1.0</span>
+        </span>
       </div>
-    </div>
 
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <a theme-light href="/__theme?theme=light" aria-label="Light theme">
+            <span icon aria-hidden="true">&#9728;&#65039;</span>
+            <!-- <span label>Light</span> -->
+          </a>
+          <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
+            <span icon aria-hidden="true">&#9881;&#65039;</span>
+            <!-- <span label>Auto</span> -->
+          </a>
+          <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
+            <span icon aria-hidden="true">&#127769;</span>
+            <!-- <span label>Dark</span> -->
+          </a>
+        </fieldset>
+
+        <label sidebar-toggle>
+        <input type="checkbox" aria-label="Toggle sidebar" />
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </label>
+      </nav>
+    </header>
+
+    <div layout>
+      <aside aria-label="Documentation navigation">
+        <header>
+          <h2>Documentation</h2>
+          <p>hsx-ui v1.0</p>
+        </header>
+
+        <nav aria-label="Docs sections">
+          <section>
+            <h3>Getting Started</h3>
+            <ul role="list">
+              <li>
+                <a href="../index.html" class="sidebar-link">Overview</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Foundation</h3>
+            <ul role="list">
+              <li>
+                <a href="../foundation/colors.html" class="sidebar-link">Colors</a>
+              </li>
+              <li>
+                <a href="../foundation/spacing.html" class="sidebar-link">Spacing</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Components</h3>
+            <ul role="list">
+              <li>
+                <a href="button.html" class="sidebar-link">Button</a>
+              </li>
+              <li>
+                <a href="input.html" class="sidebar-link">Input</a>
+              </li>
+              <li>
+                <a href="textarea.html" class="sidebar-link">Textarea</a>
+              </li>
+              <li>
+                <a href="select.html" class="sidebar-link">Select</a>
+              </li>
+              <li>
+                <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+              </li>
+              <li>
+                <a href="radio.html" class="sidebar-link">Radio</a>
+              </li>
+              <li>
+                <a href="toggle.html" class="sidebar-link">Toggle</a>
+              </li>
+              <li>
+                <a href="card.html" class="sidebar-link">Card</a>
+              </li>
+              <li>
+                <a href="board.html" class="sidebar-link">Board</a>
+              </li>
+              <li>
+                <a href="layout.html" class="sidebar-link">Layout</a>
+              </li>
+              <li>
+                <a href="dialog.html" class="sidebar-link">Dialog</a>
+              </li>
+              <li>
+                <a href="theme-switch.html" class="sidebar-link">Theme Switch</a>
+              </li>
+              <li>
+                <a href="mark.html" class="sidebar-link">Mark</a>
+              </li>
+              <li>
+                <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+              </li>
+              <li>
+                <a href="tray.html" class="sidebar-link">Tray</a>
+              </li>
+              <li>
+                <a href="spinner.html" class="sidebar-link sidebar-link--active">Spinner</a>
+              </li>
+              <li>
+                <a href="tabs.html" class="sidebar-link">Tabs</a>
+              </li>
+              <li>
+                <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+              </li>
+              <li>
+                <a href="pagination.html" class="sidebar-link">Pagination</a>
+              </li>
+              <li>
+                <a href="menu.html" class="sidebar-link">Menu</a>
+              </li>
+            </ul>
+          </section>
+        </nav>
+      </aside>
+
+      <main id="main-content">
+    <article prose>
+                <header >
+                  <div breadcrumb aria-label="Breadcrumb">
+                    <a href="../index.html">Docs</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="button.html">Components</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Spinner</span>
+                  </div>
+                  <h1>Spinner <span badge="neutral" badge-pill>Stable</span></h1>
+                  <p>CSS-only data-loading spinner for indicating async operations.</p>
+                </header>
+
+                <section id="demo" >
+                  <h2>Live Demo</h2>
+
+                  <div panel>
+                    <div
+                      stage
+                      center
+                      style="min-height: 6rem"
+                    >
+                      <span class="spinner" aria-label="Loading"></span>
+                    </div>
+                  </div>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre><code>&lt;span class="spinner" aria-label="Loading"&gt;&lt;/span&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="sizes" >
+                  <h2>Size Variations</h2>
+                  <p>Control spinner size with inline CSS custom properties:</p>
+
+                  <div panel>
+                    <div stage center style="gap: 2rem">
+                      <div style="text-align: center">
+                        <span
+                          class="spinner"
+                          style="--hsx-spinner-size: 1rem"
+                          aria-label="Loading"
+                        ></span>
+                        <p
+                          style="font-size: 0.75rem; color: var(--hsx-text-muted); margin-top: 0.5rem"
+                        >
+                          Small
+                        </p>
+                      </div>
+                      <div style="text-align: center">
+                        <span class="spinner" aria-label="Loading"></span>
+                        <p
+                          style="font-size: 0.75rem; color: var(--hsx-text-muted); margin-top: 0.5rem"
+                        >
+                          Default
+                        </p>
+                      </div>
+                      <div style="text-align: center">
+                        <span
+                          class="spinner"
+                          style="--hsx-spinner-size: 3rem"
+                          aria-label="Loading"
+                        ></span>
+                        <p
+                          style="font-size: 0.75rem; color: var(--hsx-text-muted); margin-top: 0.5rem"
+                        >
+                          Large
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;!-- Small --&gt;
+    &lt;span class="spinner" style="--hsx-spinner-size: 1rem;"&gt;&lt;/span&gt;
+
+    &lt;!-- Default (1.5rem) --&gt;
+    &lt;span class="spinner"&gt;&lt;/span&gt;
+
+    &lt;!-- Large --&gt;
+    &lt;span class="spinner" style="--hsx-spinner-size: 3rem;"&gt;&lt;/span&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="with-text" >
+                  <h2>With Loading Text</h2>
+                  <p>Combine the spinner with text for more context:</p>
+
+                  <div panel>
+                    <div stage center>
+                      <div style="display: flex; align-items: center; gap: 0.75rem">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span>Loading cards...</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;div style="display: flex; align-items: center; gap: 0.75rem;"&gt;
+      &lt;span class="spinner" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;span&gt;Loading cards...&lt;/span&gt;
+    &lt;/div&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="in-button" >
+                  <h2>In Button</h2>
+                  <p>Show data-loading state inside a button:</p>
+
+                  <div panel>
+                    <div stage center>
+                      <button class="btn btn--primary" disabled>
+                        <span
+                          class="spinner"
+                          style="--hsx-spinner-size: 1rem"
+                          aria-hidden="true"
+                        ></span>
+                        Saving...
+                      </button>
+                    </div>
+                  </div>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;button class="btn btn--primary" disabled&gt;
+      &lt;span class="spinner" style="--hsx-spinner-size: 1rem;" aria-hidden="true"&gt;&lt;/span&gt;
+      Saving...
+    &lt;/button&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="api" >
+                  <h2>API Reference</h2>
+
+                  <table table>
+                    <thead>
+                      <tr>
+                        <th>Class</th>
+                        <th>Element</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>.spinner</td>
+                        <td>span</td>
+                        <td>Animated data-loading spinner</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <h3>CSS Custom Properties</h3>
+                  <table props-table>
+                    <thead>
+                      <tr>
+                        <th>Property</th>
+                        <th>Default</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>--hsx-spinner-size</td>
+                        <td>1.5rem</td>
+                        <td>Width and height of the spinner</td>
+                      </tr>
+                      <tr>
+                        <td>--hsx-spinner-color</td>
+                        <td>currentColor</td>
+                        <td>Color of the spinner arc</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <section id="accessibility" >
+                  <h2>Accessibility</h2>
+                  <ul>
+                    <li>
+                      Add <code>aria-label="Loading"</code> when the spinner is the
+                      only indicator
+                    </li>
+                    <li>
+                      Use <code>aria-hidden="true"</code> when paired with visible
+                      data-loading text
+                    </li>
+                    <li>
+                      Consider adding <code>role="status"</code> to the container
+                      for screen reader announcements
+                    </li>
+                  </ul>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;!-- Spinner only --&gt;
+    &lt;span class="spinner" aria-label="Loading"&gt;&lt;/span&gt;
+
+    &lt;!-- With text --&gt;
+    &lt;div role="status"&gt;
+      &lt;span class="spinner" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;span&gt;Loading...&lt;/span&gt;
+    &lt;/div&gt;</code></pre>
+                  </details>
+                </section>
+
+                <nav pager>
+                  <a href="tray.html" >
+                    <span>Previous</span>
+                    <strong>Tray</strong>
+                  </a>
+                  <a href="tabs.html" >
+                    <span>Next</span>
+                    <strong>Tabs</strong>
+                  </a>
+                </nav>
+              </article>
+      </main>
+    </div>
   </body>
 </html>

@@ -6,389 +6,398 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
 
-    <link rel="stylesheet" href="../../css/hsx-foundation.css" />
-    <link rel="stylesheet" href="../../css/hsx-layout.css" />
-    <link rel="stylesheet" href="../../css/hsx-button.css" />
-    <link rel="stylesheet" href="../../css/hsx-radio.css" />
-    <link rel="stylesheet" href="../../css/hsx-theme-switch.css" />
-    <link rel="stylesheet" href="../css/docs.css" />
+    <link rel="stylesheet" href="../../css/hsx-all.css" />
   </head>
   <body>
-    <input
-      type="checkbox"
-      id="sidebar-toggle"
-      hidden
-      aria-label="Toggle sidebar"
-    />
-    <div>
-      <header>
-        <div>
-          <span class="logo">hsx-ui</span>
-          <span class="text-muted topbar-meta">
-            <span class="mono">v1.0</span>
-          </span>
-        </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <a theme-light href="/__theme?theme=light" aria-label="Light theme">
-              <span icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span label>Light</span> -->
-            </a>
-            <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
-              <span icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span label>Auto</span> -->
-            </a>
-            <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
-              <span icon aria-hidden="true">&#127769;</span>
-              <!-- <span label>Dark</span> -->
-            </a>
-          </fieldset>
-
-          <label for="sidebar-toggle">
-            <span aria-hidden="true">☰</span>
-            <span>Menu</span>
-          </label>
-        </nav>
-      </header>
-
-      <div layout>
-        <aside aria-label="Documentation navigation">
-          <header>
-            <h2>Documentation</h2>
-            <p>hsx-ui v1.0</p>
-          </header>
-
-          <nav aria-label="Docs sections">
-            <section>
-              <h3>Getting Started</h3>
-              <ul role="list">
-                <li>
-                  <a href="../index.html" class="sidebar-link">Overview</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Foundation</h3>
-              <ul role="list">
-                <li>
-                  <a href="../foundation/colors.html" class="sidebar-link"
-                  >Colors</a>
-                </li>
-                <li>
-                  <a href="../foundation/spacing.html" class="sidebar-link"
-                  >Spacing</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Components</h3>
-              <ul role="list">
-                <li><a href="button.html" class="sidebar-link">Button</a></li>
-                <li><a href="input.html" class="sidebar-link">Input</a></li>
-                <li>
-                  <a href="textarea.html" class="sidebar-link">Textarea</a>
-                </li>
-                <li><a href="select.html" class="sidebar-link">Select</a></li>
-                <li>
-                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
-                </li>
-                <li>
-                  <a
-                    href="radio.html"
-                    class="sidebar-link sidebar-link--active"
-                  >Radio</a>
-                </li>
-                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="sidebar-link">Card</a></li>
-                <li><a href="board.html" class="sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
-                <li>
-                  <a href="theme-switch.html" class="sidebar-link"
-                  >Theme Switch</a>
-                </li>
-                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
-                <li>
-                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
-                </li>
-                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
-                <li>
-                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
-                </li>
-                <li>
-                  <a href="pagination.html" class="sidebar-link">Pagination</a>
-                </li>
-                <li><a href="menu.html" class="sidebar-link">Menu</a></li>
-              </ul>
-            </section>
-          </nav>
-        </aside>
-
-        <main id="main-content">
-          <article docs-article>
-            <header docs-header>
-              <div breadcrumb aria-label="Breadcrumb">
-                <a href="../index.html">Docs</a>
-                <span aria-hidden="true">/</span>
-                <a href="radio.html">Components</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Radio</span>
-              </div>
-              <h1>Radio <span status-badge="stable">Stable</span></h1>
-              <p>
-                Custom radio buttons for single-selection from a set of options.
-              </p>
-            </header>
-
-            <section id="demo" docs-section>
-              <h2>Live Demo</h2>
-
-              <div demo-container>
-                <div demo-stage>
-                  <fieldset radio-group>
-                    <legend>Payment method</legend>
-                    <label radio>
-                      <input
-                        type="radio"
-                        name="demo-payment"
-                        value="card"
-                        checked
-                      />
-                      <span>Credit Card</span>
-                    </label>
-                    <label radio>
-                      <input type="radio" name="demo-payment" value="paypal" />
-                      <span>PayPal</span>
-                    </label>
-                    <label radio>
-                      <input type="radio" name="demo-payment" value="bank" />
-                      <span>Bank Transfer</span>
-                    </label>
-                  </fieldset>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;fieldset radio-group&gt;
-  &lt;legend&gt;Payment method&lt;/legend&gt;
-  &lt;label radio&gt;
-    &lt;input type="radio" name="payment" value="card" checked /&gt;
-    &lt;span&gt;Credit Card&lt;/span&gt;
-  &lt;/label&gt;
-  &lt;label radio&gt;
-    &lt;input type="radio" name="payment" value="paypal" /&gt;
-    &lt;span&gt;PayPal&lt;/span&gt;
-  &lt;/label&gt;
-  &lt;label radio&gt;
-    &lt;input type="radio" name="payment" value="bank" /&gt;
-    &lt;span&gt;Bank Transfer&lt;/span&gt;
-  &lt;/label&gt;
-&lt;/fieldset&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="variations" docs-section>
-              <h2>Variations</h2>
-
-              <article variation>
-                <h3>Horizontal Layout</h3>
-                <p>
-                  Add <code>data-radio-group="horizontal"</code> for inline
-                  layout.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <fieldset radio-group="horizontal">
-                      <legend>Size</legend>
-                      <label radio>
-                        <input type="radio" name="size" value="sm" />
-                        <span>Small</span>
-                      </label>
-                      <label radio>
-                        <input type="radio" name="size" value="md" checked />
-                        <span>Medium</span>
-                      </label>
-                      <label radio>
-                        <input type="radio" name="size" value="lg" />
-                        <span>Large</span>
-                      </label>
-                    </fieldset>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;fieldset radio-group="horizontal"&gt;
-  &lt;legend&gt;Size&lt;/legend&gt;
-  &lt;label radio&gt;
-    &lt;input type="radio" name="size" value="sm" /&gt;
-    &lt;span&gt;Small&lt;/span&gt;
-  &lt;/label&gt;
-  &lt;label radio&gt;
-    &lt;input type="radio" name="size" value="md" checked /&gt;
-    &lt;span&gt;Medium&lt;/span&gt;
-  &lt;/label&gt;
-  &lt;label radio&gt;
-    &lt;input type="radio" name="size" value="lg" /&gt;
-    &lt;span&gt;Large&lt;/span&gt;
-  &lt;/label&gt;
-&lt;/fieldset&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Disabled State</h3>
-                <p>
-                  Add the native <code>disabled</code> attribute to the input.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <fieldset radio-group>
-                      <legend>Subscription</legend>
-                      <label radio>
-                        <input type="radio" name="sub" value="free" checked />
-                        <span>Free</span>
-                      </label>
-                      <label radio>
-                        <input type="radio" name="sub" value="pro" disabled />
-                        <span>Pro (Coming soon)</span>
-                      </label>
-                      <label radio>
-                        <input
-                          type="radio"
-                          name="sub"
-                          value="enterprise"
-                          disabled
-                        />
-                        <span>Enterprise (Coming soon)</span>
-                      </label>
-                    </fieldset>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;label radio&gt;
-  &lt;input type="radio" name="plan" value="pro" disabled /&gt;
-  &lt;span&gt;Pro (Coming soon)&lt;/span&gt;
-&lt;/label&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Standalone Radio</h3>
-                <p>You can use individual radios without a fieldset group.</p>
-
-                <div demo-container>
-                  <div
-                    demo-stage
-                    style="display: flex; flex-direction: column; gap: 0.5rem"
-                  >
-                    <label radio>
-                      <input type="radio" name="standalone" value="yes" />
-                      <span>Yes, I agree to the terms</span>
-                    </label>
-                    <label radio>
-                      <input type="radio" name="standalone" value="no" />
-                      <span>No, I do not agree</span>
-                    </label>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;label radio&gt;
-  &lt;input type="radio" name="agreement" value="yes" /&gt;
-  &lt;span&gt;Yes, I agree to the terms&lt;/span&gt;
-&lt;/label&gt;
-&lt;label radio&gt;
-  &lt;input type="radio" name="agreement" value="no" /&gt;
-  &lt;span&gt;No, I do not agree&lt;/span&gt;
-&lt;/label&gt;</code></pre>
-                </details>
-              </article>
-            </section>
-
-            <section id="api" docs-section>
-              <h2>API Reference</h2>
-
-              <h3>Data Attributes</h3>
-              <table api-table>
-                <thead>
-                  <tr>
-                    <th>Attribute</th>
-                    <th>Element</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td required>data-radio</td>
-                    <td>Label</td>
-                    <td>Required. Wraps the radio input and label text.</td>
-                  </tr>
-                  <tr>
-                    <td>data-radio-group</td>
-                    <td>Fieldset</td>
-                    <td>
-                      Groups related radios. Values: (none), "horizontal".
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section id="accessibility" docs-section>
-              <h2>Accessibility</h2>
-              <ul>
-                <li>
-                  Radio buttons with the same <code>name</code> form a group
-                </li>
-                <li>
-                  Use <code>&lt;fieldset&gt;</code> and <code
-                  >&lt;legend&gt;</code> to describe the group
-                </li>
-                <li>Arrow keys navigate between options in a group</li>
-                <li>Focus states are clearly visible with a colored ring</li>
-                <li>Touch targets are 44px minimum on mobile</li>
-              </ul>
-            </section>
-
-            <nav docs-nav>
-              <a href="checkbox.html" nav-prev>
-                <span>Previous</span>
-                <strong>Checkbox</strong>
-              </a>
-              <a href="toggle.html" nav-next>
-                <span>Next</span>
-                <strong>Toggle</strong>
-              </a>
-            </nav>
-          </article>
-        </main>
+    <header>
+      <div>
+        <span class="logo">hsx-ui</span>
+        <span class="text-muted topbar-meta">
+          <span class="mono">v1.0</span>
+        </span>
       </div>
-    </div>
 
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <a theme-light href="/__theme?theme=light" aria-label="Light theme">
+            <span icon aria-hidden="true">&#9728;&#65039;</span>
+            <!-- <span label>Light</span> -->
+          </a>
+          <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
+            <span icon aria-hidden="true">&#9881;&#65039;</span>
+            <!-- <span label>Auto</span> -->
+          </a>
+          <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
+            <span icon aria-hidden="true">&#127769;</span>
+            <!-- <span label>Dark</span> -->
+          </a>
+        </fieldset>
+
+        <label sidebar-toggle>
+        <input type="checkbox" aria-label="Toggle sidebar" />
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </label>
+      </nav>
+    </header>
+
+    <div layout>
+      <aside aria-label="Documentation navigation">
+        <header>
+          <h2>Documentation</h2>
+          <p>hsx-ui v1.0</p>
+        </header>
+
+        <nav aria-label="Docs sections">
+          <section>
+            <h3>Getting Started</h3>
+            <ul role="list">
+              <li>
+                <a href="../index.html" class="sidebar-link">Overview</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Foundation</h3>
+            <ul role="list">
+              <li>
+                <a href="../foundation/colors.html" class="sidebar-link">Colors</a>
+              </li>
+              <li>
+                <a href="../foundation/spacing.html" class="sidebar-link">Spacing</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Components</h3>
+            <ul role="list">
+              <li>
+                <a href="button.html" class="sidebar-link">Button</a>
+              </li>
+              <li>
+                <a href="input.html" class="sidebar-link">Input</a>
+              </li>
+              <li>
+                <a href="textarea.html" class="sidebar-link">Textarea</a>
+              </li>
+              <li>
+                <a href="select.html" class="sidebar-link">Select</a>
+              </li>
+              <li>
+                <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+              </li>
+              <li>
+                <a href="radio.html" class="sidebar-link sidebar-link--active">Radio</a>
+              </li>
+              <li>
+                <a href="toggle.html" class="sidebar-link">Toggle</a>
+              </li>
+              <li>
+                <a href="card.html" class="sidebar-link">Card</a>
+              </li>
+              <li>
+                <a href="board.html" class="sidebar-link">Board</a>
+              </li>
+              <li>
+                <a href="layout.html" class="sidebar-link">Layout</a>
+              </li>
+              <li>
+                <a href="dialog.html" class="sidebar-link">Dialog</a>
+              </li>
+              <li>
+                <a href="theme-switch.html" class="sidebar-link">Theme Switch</a>
+              </li>
+              <li>
+                <a href="mark.html" class="sidebar-link">Mark</a>
+              </li>
+              <li>
+                <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+              </li>
+              <li>
+                <a href="tray.html" class="sidebar-link">Tray</a>
+              </li>
+              <li>
+                <a href="spinner.html" class="sidebar-link">Spinner</a>
+              </li>
+              <li>
+                <a href="tabs.html" class="sidebar-link">Tabs</a>
+              </li>
+              <li>
+                <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+              </li>
+              <li>
+                <a href="pagination.html" class="sidebar-link">Pagination</a>
+              </li>
+              <li>
+                <a href="menu.html" class="sidebar-link">Menu</a>
+              </li>
+            </ul>
+          </section>
+        </nav>
+      </aside>
+
+      <main id="main-content">
+    <article prose>
+                <header >
+                  <div breadcrumb aria-label="Breadcrumb">
+                    <a href="../index.html">Docs</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="radio.html">Components</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Radio</span>
+                  </div>
+                  <h1>Radio <span badge="neutral" badge-pill>Stable</span></h1>
+                  <p>
+                    Custom radio buttons for single-selection from a set of options.
+                  </p>
+                </header>
+
+                <section id="demo" >
+                  <h2>Live Demo</h2>
+
+                  <div panel>
+                    <div stage>
+                      <fieldset radio-group>
+                        <legend>Payment method</legend>
+                        <label radio>
+                          <input
+                            type="radio"
+                            name="demo-payment"
+                            value="card"
+                            checked
+                          />
+                          <span>Credit Card</span>
+                        </label>
+                        <label radio>
+                          <input type="radio" name="demo-payment" value="paypal" />
+                          <span>PayPal</span>
+                        </label>
+                        <label radio>
+                          <input type="radio" name="demo-payment" value="bank" />
+                          <span>Bank Transfer</span>
+                        </label>
+                      </fieldset>
+                    </div>
+                  </div>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;fieldset radio-group&gt;
+      &lt;legend&gt;Payment method&lt;/legend&gt;
+      &lt;label radio&gt;
+        &lt;input type="radio" name="payment" value="card" checked /&gt;
+        &lt;span&gt;Credit Card&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label radio&gt;
+        &lt;input type="radio" name="payment" value="paypal" /&gt;
+        &lt;span&gt;PayPal&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label radio&gt;
+        &lt;input type="radio" name="payment" value="bank" /&gt;
+        &lt;span&gt;Bank Transfer&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/fieldset&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="variations" >
+                  <h2>Variations</h2>
+
+                  <article panel>
+                    <h3>Horizontal Layout</h3>
+                    <p>
+                      Add <code>data-radio-group="horizontal"</code> for inline
+                      layout.
+                    </p>
+
+                    <div panel>
+                      <div stage>
+                        <fieldset radio-group="horizontal">
+                          <legend>Size</legend>
+                          <label radio>
+                            <input type="radio" name="size" value="sm" />
+                            <span>Small</span>
+                          </label>
+                          <label radio>
+                            <input type="radio" name="size" value="md" checked />
+                            <span>Medium</span>
+                          </label>
+                          <label radio>
+                            <input type="radio" name="size" value="lg" />
+                            <span>Large</span>
+                          </label>
+                        </fieldset>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;fieldset radio-group="horizontal"&gt;
+      &lt;legend&gt;Size&lt;/legend&gt;
+      &lt;label radio&gt;
+        &lt;input type="radio" name="size" value="sm" /&gt;
+        &lt;span&gt;Small&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label radio&gt;
+        &lt;input type="radio" name="size" value="md" checked /&gt;
+        &lt;span&gt;Medium&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label radio&gt;
+        &lt;input type="radio" name="size" value="lg" /&gt;
+        &lt;span&gt;Large&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/fieldset&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Disabled State</h3>
+                    <p>
+                      Add the native <code>disabled</code> attribute to the input.
+                    </p>
+
+                    <div panel>
+                      <div stage>
+                        <fieldset radio-group>
+                          <legend>Subscription</legend>
+                          <label radio>
+                            <input type="radio" name="sub" value="free" checked />
+                            <span>Free</span>
+                          </label>
+                          <label radio>
+                            <input type="radio" name="sub" value="pro" disabled />
+                            <span>Pro (Coming soon)</span>
+                          </label>
+                          <label radio>
+                            <input
+                              type="radio"
+                              name="sub"
+                              value="enterprise"
+                              disabled
+                            />
+                            <span>Enterprise (Coming soon)</span>
+                          </label>
+                        </fieldset>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;label radio&gt;
+      &lt;input type="radio" name="plan" value="pro" disabled /&gt;
+      &lt;span&gt;Pro (Coming soon)&lt;/span&gt;
+    &lt;/label&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Standalone Radio</h3>
+                    <p>You can use individual radios without a fieldset group.</p>
+
+                    <div panel>
+                      <div
+                        stage
+                        style="display: flex; flex-direction: column; gap: 0.5rem"
+                      >
+                        <label radio>
+                          <input type="radio" name="standalone" value="yes" />
+                          <span>Yes, I agree to the terms</span>
+                        </label>
+                        <label radio>
+                          <input type="radio" name="standalone" value="no" />
+                          <span>No, I do not agree</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;label radio&gt;
+      &lt;input type="radio" name="agreement" value="yes" /&gt;
+      &lt;span&gt;Yes, I agree to the terms&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label radio&gt;
+      &lt;input type="radio" name="agreement" value="no" /&gt;
+      &lt;span&gt;No, I do not agree&lt;/span&gt;
+    &lt;/label&gt;</code></pre>
+                    </details>
+                  </article>
+                </section>
+
+                <section id="api" >
+                  <h2>API Reference</h2>
+
+                  <h3>Data Attributes</h3>
+                  <table table>
+                    <thead>
+                      <tr>
+                        <th>Attribute</th>
+                        <th>Element</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td required>data-radio</td>
+                        <td>Label</td>
+                        <td>Required. Wraps the radio input and label text.</td>
+                      </tr>
+                      <tr>
+                        <td>data-radio-group</td>
+                        <td>Fieldset</td>
+                        <td>
+                          Groups related radios. Values: (none), "horizontal".
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <section id="accessibility" >
+                  <h2>Accessibility</h2>
+                  <ul>
+                    <li>
+                      Radio buttons with the same <code>name</code> form a group
+                    </li>
+                    <li>
+                      Use <code>&lt;fieldset&gt;</code> and <code
+                      >&lt;legend&gt;</code> to describe the group
+                    </li>
+                    <li>Arrow keys navigate between options in a group</li>
+                    <li>Focus states are clearly visible with a colored ring</li>
+                    <li>Touch targets are 44px minimum on mobile</li>
+                  </ul>
+                </section>
+
+                <nav pager>
+                  <a href="checkbox.html" >
+                    <span>Previous</span>
+                    <strong>Checkbox</strong>
+                  </a>
+                  <a href="toggle.html" >
+                    <span>Next</span>
+                    <strong>Toggle</strong>
+                  </a>
+                </nav>
+              </article>
+      </main>
+    </div>
   </body>
 </html>

@@ -20,26 +20,41 @@
        Format: light-dark(light-value, dark-value)
        ═══════════════════════════════════════════════════════════════════════ */
 
-    --color-link: var(--hsx-color-link, light-dark(
-      oklch(45% 0.18 255),
-      oklch(54% 0.15 255)
-    ));
-    --color-negative: var(--hsx-color-negative, light-dark(
-      oklch(45% 0.22 31),
-      oklch(51% 0.20 31)
-    ));
-    --color-positive: var(--hsx-color-positive, light-dark(
-      oklch(50% 0.20 142),
-      oklch(65% 0.23 142)
-    ));
-    --color-ink: var(--hsx-color-ink, light-dark(
-      oklch(15% 0.02 260),
-      oklch(96% 0.03 260)
-    ));
-    --color-canvas: var(--hsx-color-canvas, light-dark(
-      oklch(99.6% 0.003 95),  /* Near-white, lighter + more neutral */
-      oklch(18% 0.02 260)
-    ));
+    --color-link: var(
+      --hsx-color-link,
+      light-dark(
+        oklch(45% 0.18 255),
+        oklch(54% 0.15 255)
+      )
+    );
+    --color-negative: var(
+      --hsx-color-negative,
+      light-dark(
+        oklch(45% 0.22 31),
+        oklch(51% 0.20 31)
+      )
+    );
+    --color-positive: var(
+      --hsx-color-positive,
+      light-dark(
+        oklch(50% 0.20 142),
+        oklch(65% 0.23 142)
+      )
+    );
+    --color-ink: var(
+      --hsx-color-ink,
+      light-dark(
+        oklch(15% 0.02 260),
+        oklch(96% 0.03 260)
+      )
+    );
+    --color-canvas: var(
+      --hsx-color-canvas,
+      light-dark(
+        oklch(99.6% 0.003 95),
+        /* Near-white, lighter + more neutral */ oklch(18% 0.02 260)
+      )
+    );
 
     /* Column color seeds */
     --column-color-default: var(--hsx-column-color-default, var(--color-link));
@@ -55,18 +70,27 @@
        Dark theme uses canvas mix
        ═══════════════════════════════════════════════════════════════════════ */
 
-    --text-muted: var(--hsx-text-muted, light-dark(
-      color-mix(in srgb, var(--color-ink) 60%, transparent),
-      color-mix(in srgb, var(--color-ink) 50%, var(--color-canvas))
-    ));
-    --text-subtle: var(--hsx-text-subtle, light-dark(
-      color-mix(in srgb, var(--color-ink) 75%, transparent),
-      color-mix(in srgb, var(--color-ink) 65%, var(--color-canvas))
-    ));
-    --text-secondary: var(--hsx-text-secondary, light-dark(
-      color-mix(in srgb, var(--color-ink) 88%, transparent),
-      color-mix(in srgb, var(--color-ink) 80%, var(--color-canvas))
-    ));
+    --text-muted: var(
+      --hsx-text-muted,
+      light-dark(
+        color-mix(in srgb, var(--color-ink) 60%, transparent),
+        color-mix(in srgb, var(--color-ink) 50%, var(--color-canvas))
+      )
+    );
+    --text-subtle: var(
+      --hsx-text-subtle,
+      light-dark(
+        color-mix(in srgb, var(--color-ink) 75%, transparent),
+        color-mix(in srgb, var(--color-ink) 65%, var(--color-canvas))
+      )
+    );
+    --text-secondary: var(
+      --hsx-text-secondary,
+      light-dark(
+        color-mix(in srgb, var(--color-ink) 88%, transparent),
+        color-mix(in srgb, var(--color-ink) 80%, var(--color-canvas))
+      )
+    );
     --text-default: var(--hsx-text-default, var(--color-ink));
 
     /* ═══════════════════════════════════════════════════════════════════════
@@ -89,22 +113,34 @@
        Light theme needs higher opacity for visibility on white
        ═══════════════════════════════════════════════════════════════════════ */
 
-    --border-faint: var(--hsx-border-faint, light-dark(
-      color-mix(in srgb, var(--color-ink) 14%, transparent),
-      color-mix(in srgb, var(--color-ink) 8%, transparent)
-    ));
-    --border-subtle: var(--hsx-border-subtle, light-dark(
-      color-mix(in srgb, var(--color-ink) 20%, transparent),
-      color-mix(in srgb, var(--color-ink) 12%, transparent)
-    ));
-    --border-default: var(--hsx-border-default, light-dark(
-      color-mix(in srgb, var(--color-ink) 28%, transparent),
-      color-mix(in srgb, var(--color-ink) 20%, transparent)
-    ));
-    --border-strong: var(--hsx-border-strong, light-dark(
-      color-mix(in srgb, var(--color-ink) 45%, transparent),
-      color-mix(in srgb, var(--color-ink) 35%, transparent)
-    ));
+    --border-faint: var(
+      --hsx-border-faint,
+      light-dark(
+        color-mix(in srgb, var(--color-ink) 14%, transparent),
+        color-mix(in srgb, var(--color-ink) 8%, transparent)
+      )
+    );
+    --border-subtle: var(
+      --hsx-border-subtle,
+      light-dark(
+        color-mix(in srgb, var(--color-ink) 20%, transparent),
+        color-mix(in srgb, var(--color-ink) 12%, transparent)
+      )
+    );
+    --border-default: var(
+      --hsx-border-default,
+      light-dark(
+        color-mix(in srgb, var(--color-ink) 28%, transparent),
+        color-mix(in srgb, var(--color-ink) 20%, transparent)
+      )
+    );
+    --border-strong: var(
+      --hsx-border-strong,
+      light-dark(
+        color-mix(in srgb, var(--color-ink) 45%, transparent),
+        color-mix(in srgb, var(--color-ink) 35%, transparent)
+      )
+    );
 
     /* ═══════════════════════════════════════════════════════════════════════
        LINK STATES
@@ -124,9 +160,7 @@
       oklch(from var(--color-link) calc(l - 0.12) calc(c * 0.6) h),
       oklch(from var(--color-link) calc(l - 0.08) calc(c * 0.7) h)
     );
-    --color-link-disabled: oklch(
-      from var(--color-link) l calc(c * 0.3) h / 50%
-    );
+    --color-link-disabled: oklch(from var(--color-link) l calc(c * 0.3) h / 50%);
 
     /* ═══════════════════════════════════════════════════════════════════════
        SPACING & LAYOUT TOKENS
@@ -216,12 +250,7 @@
     var(--min),
     calc(
       var(--min)
-        + (
-        var(--max) - var(--min)
-      )
-        * (
-        (100vw - var(--min-vw)) / (var(--max-vw) - var(--min-vw))
-      )
+        + (var(--max) - var(--min)) * ((100vw - var(--min-vw)) / (var(--max-vw) - var(--min-vw)))
     ),
     var(--max)
   );
@@ -254,8 +283,7 @@
 
 @layer base {
   body {
-    font-family:
-      system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 1rem;
     line-height: 1.4;
     color: var(--color-ink);
@@ -297,8 +325,8 @@
 
   .mono {
     font-family:
-      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-      "Courier New", monospace;
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+      monospace;
   }
 
   .text-muted {
@@ -316,6 +344,205 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+  }
+}
+
+@layer components {
+  /* Accessibility: keyboard-only skip link */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-canvas);
+    border: 2px solid var(--color-link);
+    border-radius: var(--radius-sm);
+    color: var(--color-link);
+    font-weight: 600;
+    text-decoration: none;
+    z-index: var(--z-toasts);
+    transition: top 150ms ease;
+  }
+
+  .skip-link:focus {
+    top: var(--space-sm);
+  }
+
+  /* Generic content/prose container (opt-in) */
+  [prose] {
+    max-width: 56rem;
+    margin-inline: auto;
+    padding-block-end: var(--space-xl);
+  }
+
+  [prose] > header {
+    margin-block-end: var(--space-md);
+    padding-block-end: var(--space-md);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  [prose] :is(h1, h2, h3) {
+    line-height: 1.2;
+  }
+
+  [prose] h1 {
+    font-size: clamp(1.5rem, 4vw + 0.8rem, 2.25rem);
+    margin: 0 0 var(--space-xs);
+  }
+
+  [prose] h2 {
+    font-size: 1.25rem;
+    margin: var(--space-xl) 0 var(--space-sm);
+  }
+
+  [prose] h3 {
+    font-size: 1rem;
+    margin: var(--space-lg) 0 var(--space-xs);
+    color: var(--text-secondary);
+  }
+
+  [prose] p {
+    margin: 0.75rem 0;
+    color: var(--text-default);
+  }
+
+  [prose] > header > p {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+  }
+
+  [prose] :is(ul, ol) {
+    margin: 0.75rem 0;
+    padding-left: 1.25rem;
+  }
+
+  /* Code: inline + blocks */
+  [prose] :not(pre) > code {
+    font-family: inherit;
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+      monospace;
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-faint);
+    background: var(--color-canvas-inset);
+  }
+
+  [prose] pre {
+    margin: var(--space-sm) 0;
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-faint);
+    background: var(--color-canvas-inset);
+    overflow: auto;
+  }
+
+  [prose] pre > code {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+      monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-default);
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: block;
+    white-space: pre;
+  }
+
+  /* Tables (opt-in) */
+  [prose] table[table] {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-md) 0;
+    border: 1px solid var(--border-faint);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  [prose] table[table] :is(th, td) {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border-faint);
+  }
+
+  [prose] table[table] th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    background: color-mix(in srgb, var(--color-canvas) 96%, var(--color-ink));
+  }
+
+  [prose] table[table] tr:last-child :is(th, td) {
+    border-bottom: none;
+  }
+
+  /* Generic surfaces */
+  [panel] {
+    border: 1px solid var(--border-faint);
+    border-radius: var(--radius-lg);
+    background: var(--color-canvas-raised);
+    padding: var(--space-md);
+  }
+
+  [stage] {
+    border: 1px solid var(--border-faint);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-canvas) 96%, var(--color-ink));
+    padding: var(--space-md);
+  }
+
+  [center] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Simple next/prev pager */
+  [pager] {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border-faint);
+  }
+
+  [pager] > a {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    text-decoration: none;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--border-faint);
+    border-radius: var(--radius-md);
+    background: var(--color-canvas);
+    min-width: 12rem;
+  }
+
+  [pager] > a > span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  [pager] > a > strong {
+    font-size: 0.95rem;
+    color: var(--text-default);
+  }
+
+  [pager] > a:hover {
+    border-color: var(--border-subtle);
+    background: var(--color-canvas-raised);
+  }
+
+  [pager] > a:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
   }
 }
 

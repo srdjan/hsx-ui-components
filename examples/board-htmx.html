@@ -21,13 +21,6 @@
     <!-- HTMX wiring is shown in this file; add the HTMX script in your app if desired. -->
   </head>
   <body>
-    <input
-      type="checkbox"
-      id="sidebar-toggle"
-      hidden
-      aria-label="Toggle sidebar"
-    />
-
     <header>
       <div>
         <span class="logo">Fizzy</span>
@@ -56,7 +49,8 @@
           </label>
         </fieldset>
 
-        <label for="sidebar-toggle">
+        <label sidebar-toggle>
+          <input type="checkbox" aria-label="Toggle sidebar" />
           <span aria-hidden="true">☰</span>
           <span>More columns</span>
         </label>

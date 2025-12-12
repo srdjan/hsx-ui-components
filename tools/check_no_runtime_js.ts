@@ -58,7 +58,7 @@ const main = async (): Promise<number> => {
   const htmlFiles = (
     await Promise.all(
       roots.map((root) =>
-        walkFiles(root, (path) => path.toLowerCase().endsWith(".html")).catch(() => []),
+        walkFiles(root, (path) => path.toLowerCase().endsWith(".html")).catch(() => [])
       ),
     )
   ).flat();

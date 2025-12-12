@@ -6,567 +6,576 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
 
-    <link rel="stylesheet" href="../../css/hsx-foundation.css" />
-    <link rel="stylesheet" href="../../css/hsx-layout.css" />
-    <link rel="stylesheet" href="../../css/hsx-button.css" />
-    <link rel="stylesheet" href="../../css/hsx-menu.css" />
-    <link rel="stylesheet" href="../../css/hsx-theme-switch.css" />
-    <link rel="stylesheet" href="../css/docs.css" />
+    <link rel="stylesheet" href="../../css/hsx-all.css" />
   </head>
   <body>
-    <input
-      type="checkbox"
-      id="sidebar-toggle"
-      hidden
-      aria-label="Toggle sidebar"
-    />
-    <div>
-      <header>
-        <div>
-          <span class="logo">hsx-ui</span>
-          <span class="text-muted topbar-meta">
-            <span class="mono">v1.0</span>
-          </span>
-        </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-        <nav aria-label="Topbar controls">
-          <fieldset theme-switch aria-label="Theme">
-            <legend class="sr-only">Color theme</legend>
-            <a theme-light href="/__theme?theme=light" aria-label="Light theme">
-              <span icon aria-hidden="true">&#9728;&#65039;</span>
-              <!-- <span label>Light</span> -->
-            </a>
-            <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
-              <span icon aria-hidden="true">&#9881;&#65039;</span>
-              <!-- <span label>Auto</span> -->
-            </a>
-            <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
-              <span icon aria-hidden="true">&#127769;</span>
-              <!-- <span label>Dark</span> -->
-            </a>
-          </fieldset>
-
-          <label for="sidebar-toggle">
-            <span aria-hidden="true">☰</span>
-            <span>Menu</span>
-          </label>
-        </nav>
-      </header>
-
-      <div layout>
-        <aside aria-label="Documentation navigation">
-          <header>
-            <h2>Documentation</h2>
-            <p>hsx-ui v1.0</p>
-          </header>
-
-          <nav aria-label="Docs sections">
-            <section>
-              <h3>Getting Started</h3>
-              <ul role="list">
-                <li>
-                  <a href="../index.html" class="sidebar-link">Overview</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Foundation</h3>
-              <ul role="list">
-                <li>
-                  <a href="../foundation/colors.html" class="sidebar-link"
-                  >Colors</a>
-                </li>
-                <li>
-                  <a href="../foundation/spacing.html" class="sidebar-link"
-                  >Spacing</a>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h3>Components</h3>
-              <ul role="list">
-                <li><a href="button.html" class="sidebar-link">Button</a></li>
-                <li><a href="input.html" class="sidebar-link">Input</a></li>
-                <li>
-                  <a href="textarea.html" class="sidebar-link">Textarea</a>
-                </li>
-                <li><a href="select.html" class="sidebar-link">Select</a></li>
-                <li>
-                  <a href="checkbox.html" class="sidebar-link">Checkbox</a>
-                </li>
-                <li><a href="radio.html" class="sidebar-link">Radio</a></li>
-                <li><a href="toggle.html" class="sidebar-link">Toggle</a></li>
-                <li><a href="card.html" class="sidebar-link">Card</a></li>
-                <li><a href="board.html" class="sidebar-link">Board</a></li>
-                <li><a href="layout.html" class="sidebar-link">Layout</a></li>
-                <li><a href="dialog.html" class="sidebar-link">Dialog</a></li>
-                <li>
-                  <a href="theme-switch.html" class="sidebar-link"
-                  >Theme Switch</a>
-                </li>
-                <li><a href="mark.html" class="sidebar-link">Mark</a></li>
-                <li>
-                  <a href="close-bar.html" class="sidebar-link">Close Bar</a>
-                </li>
-                <li><a href="tray.html" class="sidebar-link">Tray</a></li>
-                <li><a href="spinner.html" class="sidebar-link">Spinner</a></li>
-                <li><a href="tabs.html" class="sidebar-link">Tabs</a></li>
-                <li>
-                  <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
-                </li>
-                <li>
-                  <a href="pagination.html" class="sidebar-link">Pagination</a>
-                </li>
-                <li>
-                  <a
-                    href="menu.html"
-                    class="sidebar-link sidebar-link--active"
-                  >Menu</a>
-                </li>
-              </ul>
-            </section>
-          </nav>
-        </aside>
-
-        <main id="main-content">
-          <article docs-article>
-            <header docs-header>
-              <div breadcrumb aria-label="Breadcrumb">
-                <a href="../index.html">Docs</a>
-                <span aria-hidden="true">/</span>
-                <a href="menu.html">Components</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Menu</span>
-              </div>
-              <h1>Menu <span status-badge="stable">Stable</span></h1>
-              <p>
-                Navigation menu with CSS-only dropdown support using
-                :focus-within.
-              </p>
-            </header>
-
-            <section id="demo" docs-section>
-              <h2>Live Demo</h2>
-
-              <div demo-container>
-                <div demo-stage>
-                  <nav aria-label="Main navigation">
-                    <ul menu>
-                      <li><a href="#" aria-current="page">Home</a></li>
-                      <li>
-                        <a href="#" menu-trigger>Products</a>
-                        <ul dropdown>
-                          <li><a href="#">All Products</a></li>
-                          <li><a href="#">New Arrivals</a></li>
-                          <li><a href="#">Best Sellers</a></li>
-                          <li><div dropdown-divider></div></li>
-                          <li><a href="#">Sale</a></li>
-                        </ul>
-                      </li>
-                      <li><a href="#">About</a></li>
-                      <li><a href="#">Contact</a></li>
-                    </ul>
-                  </nav>
-                </div>
-              </div>
-
-              <details code-panel>
-                <summary>
-                  <button type="button" copy-btn>Copy</button>
-                </summary>
-                <pre>
-<code>&lt;nav aria-label="Main navigation"&gt;
-  &lt;ul menu&gt;
-    &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;
-      &lt;a href="#" menu-trigger&gt;Products&lt;/a&gt;
-      &lt;ul dropdown&gt;
-        &lt;li&gt;&lt;a href="#"&gt;All Products&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#"&gt;New Arrivals&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#"&gt;Best Sellers&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;div dropdown-divider&gt;&lt;/div&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#"&gt;Sale&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/li&gt;
-    &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/nav&gt;</code></pre>
-              </details>
-            </section>
-
-            <section id="variations" docs-section>
-              <h2>Variations</h2>
-
-              <article variation>
-                <h3>With Icons</h3>
-                <p>Add icons to menu items using <code>data-icon</code>.</p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <nav aria-label="Icon navigation">
-                      <ul menu>
-                        <li>
-                          <a href="#">
-                            <span icon aria-hidden="true">&#127968;</span>
-                            Home
-                          </a>
-                        </li>
-                        <li>
-                          <a href="#" menu-trigger>
-                            <span icon aria-hidden="true">&#128230;</span>
-                            Products
-                          </a>
-                          <ul dropdown>
-                            <li>
-                              <a href="#"><span icon aria-hidden="true"
-                                >&#128188;</span>Bags</a>
-                            </li>
-                            <li>
-                              <a href="#"><span icon aria-hidden="true"
-                                >&#128095;</span>Shoes</a>
-                            </li>
-                          </ul>
-                        </li>
-                        <li>
-                          <a href="#">
-                            <span icon aria-hidden="true"
-                            >&#9881;&#65039;</span>
-                            Settings
-                          </a>
-                        </li>
-                      </ul>
-                    </nav>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;li&gt;
-  &lt;a href="#"&gt;
-    &lt;span icon aria-hidden="true"&gt;&amp;#127968;&lt;/span&gt;
-    Home
-  &lt;/a&gt;
-&lt;/li&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Dropdown with Headers</h3>
-                <p>
-                  Use <code>data-dropdown-header</code> to group dropdown items.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <nav aria-label="Grouped navigation">
-                      <ul menu>
-                        <li>
-                          <a href="#" menu-trigger>Categories</a>
-                          <ul dropdown>
-                            <li><div dropdown-header>Electronics</div></li>
-                            <li><a href="#">Phones</a></li>
-                            <li><a href="#">Laptops</a></li>
-                            <li><div dropdown-divider></div></li>
-                            <li><div dropdown-header>Clothing</div></li>
-                            <li><a href="#">Men</a></li>
-                            <li><a href="#">Women</a></li>
-                          </ul>
-                        </li>
-                      </ul>
-                    </nav>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;ul dropdown&gt;
-  &lt;li&gt;&lt;div dropdown-header&gt;Electronics&lt;/div&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href="#"&gt;Phones&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href="#"&gt;Laptops&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;div dropdown-divider&gt;&lt;/div&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;div dropdown-header&gt;Clothing&lt;/div&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href="#"&gt;Men&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Pills Style</h3>
-                <p>
-                  Use <code>data-menu="pills"</code> for rounded pill-style
-                  navigation.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <nav aria-label="Pills navigation">
-                      <ul menu="pills">
-                        <li><a href="#" aria-current="page">Dashboard</a></li>
-                        <li><a href="#">Analytics</a></li>
-                        <li><a href="#">Reports</a></li>
-                        <li><a href="#">Settings</a></li>
-                      </ul>
-                    </nav>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;ul menu="pills"&gt;
-  &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href="#"&gt;Analytics&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href="#"&gt;Reports&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Underline Style</h3>
-                <p>
-                  Use <code>data-menu="underline"</code> for underlined active
-                  states.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <nav aria-label="Underline navigation">
-                      <ul menu="underline">
-                        <li><a href="#" aria-current="page">Overview</a></li>
-                        <li><a href="#">Features</a></li>
-                        <li><a href="#">Pricing</a></li>
-                        <li><a href="#">FAQ</a></li>
-                      </ul>
-                    </nav>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre><code>&lt;ul menu="underline"&gt;...&lt;/ul&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Vertical Menu</h3>
-                <p>
-                  Use <code>data-menu="vertical"</code> for sidebar-style
-                  navigation.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <nav
-                      aria-label="Vertical navigation"
-                      style="max-width: 16rem"
-                    >
-                      <ul menu="vertical">
-                        <li><a href="#" aria-current="page">Dashboard</a></li>
-                        <li><a href="#">Projects</a></li>
-                        <li><a href="#">Team</a></li>
-                        <li><a href="#">Settings</a></li>
-                      </ul>
-                    </nav>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;ul menu="vertical"&gt;
-  &lt;li&gt;&lt;a href="#"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href="#"&gt;Projects&lt;/a&gt;&lt;/li&gt;
-  ...
-&lt;/ul&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Right-aligned Dropdown</h3>
-                <p>
-                  Use <code>data-dropdown="right"</code> to align dropdown to
-                  the right.
-                </p>
-
-                <div demo-container>
-                  <div
-                    demo-stage
-                    style="display: flex; justify-content: flex-end"
-                  >
-                    <nav aria-label="Right-aligned navigation">
-                      <ul menu>
-                        <li>
-                          <a href="#" menu-trigger>Account</a>
-                          <ul dropdown="right">
-                            <li><a href="#">Profile</a></li>
-                            <li><a href="#">Settings</a></li>
-                            <li><div dropdown-divider></div></li>
-                            <li><a href="#">Sign Out</a></li>
-                          </ul>
-                        </li>
-                      </ul>
-                    </nav>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre>
-<code>&lt;ul dropdown="right"&gt;
-  &lt;li&gt;&lt;a href="#"&gt;Profile&lt;/a&gt;&lt;/li&gt;
-  ...
-&lt;/ul&gt;</code></pre>
-                </details>
-              </article>
-
-              <article variation>
-                <h3>Compact Menu</h3>
-                <p>
-                  Use <code>data-menu="compact"</code> for smaller menu items.
-                </p>
-
-                <div demo-container>
-                  <div demo-stage>
-                    <nav aria-label="Compact navigation">
-                      <ul menu="compact">
-                        <li><a href="#" aria-current="page">Home</a></li>
-                        <li><a href="#">Docs</a></li>
-                        <li><a href="#">API</a></li>
-                        <li><a href="#">Support</a></li>
-                      </ul>
-                    </nav>
-                  </div>
-                </div>
-
-                <details code-panel>
-                  <summary>
-                    <button type="button" copy-btn>Copy</button>
-                  </summary>
-                  <pre><code>&lt;ul menu="compact"&gt;...&lt;/ul&gt;</code></pre>
-                </details>
-              </article>
-            </section>
-
-            <section id="api" docs-section>
-              <h2>API Reference</h2>
-
-              <h3>Data Attributes</h3>
-              <table api-table>
-                <thead>
-                  <tr>
-                    <th>Attribute</th>
-                    <th>Element</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td required>data-menu</td>
-                    <td>UL</td>
-                    <td>
-                      Required. Values: (none), "vertical", "compact", "pills",
-                      "underline".
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>data-menu-trigger</td>
-                    <td>A/Button</td>
-                    <td>
-                      Marks a menu item as a dropdown trigger (adds arrow).
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>data-dropdown</td>
-                    <td>UL</td>
-                    <td>
-                      Dropdown menu container. Values: (none), "right", "mega".
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>data-dropdown-divider</td>
-                    <td>Div</td>
-                    <td>Horizontal divider in dropdown.</td>
-                  </tr>
-                  <tr>
-                    <td>data-dropdown-header</td>
-                    <td>Div</td>
-                    <td>Section header in dropdown.</td>
-                  </tr>
-                  <tr>
-                    <td>data-icon</td>
-                    <td>Span</td>
-                    <td>Icon element inside a menu item.</td>
-                  </tr>
-                  <tr>
-                    <td>data-disabled</td>
-                    <td>A/Button</td>
-                    <td>Disables a menu item.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section id="how-it-works" docs-section>
-              <h2>How It Works</h2>
-              <p>
-                This menu uses CSS-only dropdowns with <code>:hover</code> and
-                <code>:focus-within</code> selectors. When you hover over a menu
-                item or tab into it, the dropdown appears. This works without
-                JavaScript.
-              </p>
-              <ul>
-                <li>Dropdowns show on <code>:hover</code> for mouse users</li>
-                <li>
-                  Dropdowns show on <code>:focus-within</code> for keyboard
-                  users
-                </li>
-                <li>Smooth transitions with opacity and transform</li>
-                <li>Proper z-indexing for layered content</li>
-              </ul>
-            </section>
-
-            <section id="accessibility" docs-section>
-              <h2>Accessibility</h2>
-              <ul>
-                <li>Wrap the menu in a <code>&lt;nav&gt;</code> element</li>
-                <li>Add <code>aria-label</code> to describe the navigation</li>
-                <li>
-                  Mark the current page with <code>aria-current="page"</code>
-                </li>
-                <li>Tab key navigates through menu items</li>
-                <li>Dropdowns open on focus for keyboard navigation</li>
-                <li>Touch targets are minimum 44px on mobile</li>
-              </ul>
-            </section>
-
-            <nav docs-nav>
-              <a href="pagination.html" nav-prev>
-                <span>Previous</span>
-                <strong>Pagination</strong>
-              </a>
-              <div></div>
-            </nav>
-          </article>
-        </main>
+    <header>
+      <div>
+        <span class="logo">hsx-ui</span>
+        <span class="text-muted topbar-meta">
+          <span class="mono">v1.0</span>
+        </span>
       </div>
-    </div>
 
+      <nav aria-label="Topbar controls">
+        <fieldset theme-switch aria-label="Theme">
+          <legend class="sr-only">Color theme</legend>
+          <a theme-light href="/__theme?theme=light" aria-label="Light theme">
+            <span icon aria-hidden="true">&#9728;&#65039;</span>
+            <!-- <span label>Light</span> -->
+          </a>
+          <a theme-auto href="/__theme?theme=auto" aria-label="System theme">
+            <span icon aria-hidden="true">&#9881;&#65039;</span>
+            <!-- <span label>Auto</span> -->
+          </a>
+          <a theme-dark href="/__theme?theme=dark" aria-label="Dark theme">
+            <span icon aria-hidden="true">&#127769;</span>
+            <!-- <span label>Dark</span> -->
+          </a>
+        </fieldset>
+
+        <label sidebar-toggle>
+        <input type="checkbox" aria-label="Toggle sidebar" />
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </label>
+      </nav>
+    </header>
+
+    <div layout>
+      <aside aria-label="Documentation navigation">
+        <header>
+          <h2>Documentation</h2>
+          <p>hsx-ui v1.0</p>
+        </header>
+
+        <nav aria-label="Docs sections">
+          <section>
+            <h3>Getting Started</h3>
+            <ul role="list">
+              <li>
+                <a href="../index.html" class="sidebar-link">Overview</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Foundation</h3>
+            <ul role="list">
+              <li>
+                <a href="../foundation/colors.html" class="sidebar-link">Colors</a>
+              </li>
+              <li>
+                <a href="../foundation/spacing.html" class="sidebar-link">Spacing</a>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Components</h3>
+            <ul role="list">
+              <li>
+                <a href="button.html" class="sidebar-link">Button</a>
+              </li>
+              <li>
+                <a href="input.html" class="sidebar-link">Input</a>
+              </li>
+              <li>
+                <a href="textarea.html" class="sidebar-link">Textarea</a>
+              </li>
+              <li>
+                <a href="select.html" class="sidebar-link">Select</a>
+              </li>
+              <li>
+                <a href="checkbox.html" class="sidebar-link">Checkbox</a>
+              </li>
+              <li>
+                <a href="radio.html" class="sidebar-link">Radio</a>
+              </li>
+              <li>
+                <a href="toggle.html" class="sidebar-link">Toggle</a>
+              </li>
+              <li>
+                <a href="card.html" class="sidebar-link">Card</a>
+              </li>
+              <li>
+                <a href="board.html" class="sidebar-link">Board</a>
+              </li>
+              <li>
+                <a href="layout.html" class="sidebar-link">Layout</a>
+              </li>
+              <li>
+                <a href="dialog.html" class="sidebar-link">Dialog</a>
+              </li>
+              <li>
+                <a href="theme-switch.html" class="sidebar-link">Theme Switch</a>
+              </li>
+              <li>
+                <a href="mark.html" class="sidebar-link">Mark</a>
+              </li>
+              <li>
+                <a href="close-bar.html" class="sidebar-link">Close Bar</a>
+              </li>
+              <li>
+                <a href="tray.html" class="sidebar-link">Tray</a>
+              </li>
+              <li>
+                <a href="spinner.html" class="sidebar-link">Spinner</a>
+              </li>
+              <li>
+                <a href="tabs.html" class="sidebar-link">Tabs</a>
+              </li>
+              <li>
+                <a href="breadcrumb.html" class="sidebar-link">Breadcrumb</a>
+              </li>
+              <li>
+                <a href="pagination.html" class="sidebar-link">Pagination</a>
+              </li>
+              <li>
+                <a href="menu.html" class="sidebar-link sidebar-link--active">Menu</a>
+              </li>
+            </ul>
+          </section>
+        </nav>
+      </aside>
+
+      <main id="main-content">
+    <article prose>
+                <header >
+                  <div breadcrumb aria-label="Breadcrumb">
+                    <a href="../index.html">Docs</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="menu.html">Components</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Menu</span>
+                  </div>
+                  <h1>Menu <span badge="neutral" badge-pill>Stable</span></h1>
+                  <p>
+                    Navigation menu with CSS-only dropdown support using
+                    :focus-within.
+                  </p>
+                </header>
+
+                <section id="demo" >
+                  <h2>Live Demo</h2>
+
+                  <div panel>
+                    <div stage>
+                      <nav aria-label="Main navigation">
+                        <ul menu>
+                          <li><a href="#" aria-current="page">Home</a></li>
+                          <li>
+                            <a href="#" menu-trigger>Products</a>
+                            <ul dropdown>
+                              <li><a href="#">All Products</a></li>
+                              <li><a href="#">New Arrivals</a></li>
+                              <li><a href="#">Best Sellers</a></li>
+                              <li><div dropdown-divider></div></li>
+                              <li><a href="#">Sale</a></li>
+                            </ul>
+                          </li>
+                          <li><a href="#">About</a></li>
+                          <li><a href="#">Contact</a></li>
+                        </ul>
+                      </nav>
+                    </div>
+                  </div>
+
+                  <details accordion-item>
+                    <summary>
+                      <button type="button" class="btn btn--ghost">Copy</button>
+                    </summary>
+                    <pre>
+    <code>&lt;nav aria-label="Main navigation"&gt;
+      &lt;ul menu&gt;
+        &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;
+          &lt;a href="#" menu-trigger&gt;Products&lt;/a&gt;
+          &lt;ul dropdown&gt;
+            &lt;li&gt;&lt;a href="#"&gt;All Products&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;New Arrivals&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Best Sellers&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;div dropdown-divider&gt;&lt;/div&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Sale&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;</code></pre>
+                  </details>
+                </section>
+
+                <section id="variations" >
+                  <h2>Variations</h2>
+
+                  <article panel>
+                    <h3>With Icons</h3>
+                    <p>Add icons to menu items using <code>data-icon</code>.</p>
+
+                    <div panel>
+                      <div stage>
+                        <nav aria-label="Icon navigation">
+                          <ul menu>
+                            <li>
+                              <a href="#">
+                                <span icon aria-hidden="true">&#127968;</span>
+                                Home
+                              </a>
+                            </li>
+                            <li>
+                              <a href="#" menu-trigger>
+                                <span icon aria-hidden="true">&#128230;</span>
+                                Products
+                              </a>
+                              <ul dropdown>
+                                <li>
+                                  <a href="#"><span icon aria-hidden="true"
+                                    >&#128188;</span>Bags</a>
+                                </li>
+                                <li>
+                                  <a href="#"><span icon aria-hidden="true"
+                                    >&#128095;</span>Shoes</a>
+                                </li>
+                              </ul>
+                            </li>
+                            <li>
+                              <a href="#">
+                                <span icon aria-hidden="true"
+                                >&#9881;&#65039;</span>
+                                Settings
+                              </a>
+                            </li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;li&gt;
+      &lt;a href="#"&gt;
+        &lt;span icon aria-hidden="true"&gt;&amp;#127968;&lt;/span&gt;
+        Home
+      &lt;/a&gt;
+    &lt;/li&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Dropdown with Headers</h3>
+                    <p>
+                      Use <code>data-dropdown-header</code> to group dropdown items.
+                    </p>
+
+                    <div panel>
+                      <div stage>
+                        <nav aria-label="Grouped navigation">
+                          <ul menu>
+                            <li>
+                              <a href="#" menu-trigger>Categories</a>
+                              <ul dropdown>
+                                <li><div dropdown-header>Electronics</div></li>
+                                <li><a href="#">Phones</a></li>
+                                <li><a href="#">Laptops</a></li>
+                                <li><div dropdown-divider></div></li>
+                                <li><div dropdown-header>Clothing</div></li>
+                                <li><a href="#">Men</a></li>
+                                <li><a href="#">Women</a></li>
+                              </ul>
+                            </li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;ul dropdown&gt;
+      &lt;li&gt;&lt;div dropdown-header&gt;Electronics&lt;/div&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Phones&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Laptops&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;div dropdown-divider&gt;&lt;/div&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;div dropdown-header&gt;Clothing&lt;/div&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Men&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Pills Style</h3>
+                    <p>
+                      Use <code>data-menu="pills"</code> for rounded pill-style
+                      navigation.
+                    </p>
+
+                    <div panel>
+                      <div stage>
+                        <nav aria-label="Pills navigation">
+                          <ul menu="pills">
+                            <li><a href="#" aria-current="page">Dashboard</a></li>
+                            <li><a href="#">Analytics</a></li>
+                            <li><a href="#">Reports</a></li>
+                            <li><a href="#">Settings</a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;ul menu="pills"&gt;
+      &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Analytics&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Reports&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Underline Style</h3>
+                    <p>
+                      Use <code>data-menu="underline"</code> for underlined active
+                      states.
+                    </p>
+
+                    <div panel>
+                      <div stage>
+                        <nav aria-label="Underline navigation">
+                          <ul menu="underline">
+                            <li><a href="#" aria-current="page">Overview</a></li>
+                            <li><a href="#">Features</a></li>
+                            <li><a href="#">Pricing</a></li>
+                            <li><a href="#">FAQ</a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre><code>&lt;ul menu="underline"&gt;...&lt;/ul&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Vertical Menu</h3>
+                    <p>
+                      Use <code>data-menu="vertical"</code> for sidebar-style
+                      navigation.
+                    </p>
+
+                    <div panel>
+                      <div stage>
+                        <nav
+                          aria-label="Vertical navigation"
+                          style="max-width: 16rem"
+                        >
+                          <ul menu="vertical">
+                            <li><a href="#" aria-current="page">Dashboard</a></li>
+                            <li><a href="#">Projects</a></li>
+                            <li><a href="#">Team</a></li>
+                            <li><a href="#">Settings</a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;ul menu="vertical"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Projects&lt;/a&gt;&lt;/li&gt;
+      ...
+    &lt;/ul&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Right-aligned Dropdown</h3>
+                    <p>
+                      Use <code>data-dropdown="right"</code> to align dropdown to
+                      the right.
+                    </p>
+
+                    <div panel>
+                      <div
+                        stage
+                        style="display: flex; justify-content: flex-end"
+                      >
+                        <nav aria-label="Right-aligned navigation">
+                          <ul menu>
+                            <li>
+                              <a href="#" menu-trigger>Account</a>
+                              <ul dropdown="right">
+                                <li><a href="#">Profile</a></li>
+                                <li><a href="#">Settings</a></li>
+                                <li><div dropdown-divider></div></li>
+                                <li><a href="#">Sign Out</a></li>
+                              </ul>
+                            </li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre>
+    <code>&lt;ul dropdown="right"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Profile&lt;/a&gt;&lt;/li&gt;
+      ...
+    &lt;/ul&gt;</code></pre>
+                    </details>
+                  </article>
+
+                  <article panel>
+                    <h3>Compact Menu</h3>
+                    <p>
+                      Use <code>data-menu="compact"</code> for smaller menu items.
+                    </p>
+
+                    <div panel>
+                      <div stage>
+                        <nav aria-label="Compact navigation">
+                          <ul menu="compact">
+                            <li><a href="#" aria-current="page">Home</a></li>
+                            <li><a href="#">Docs</a></li>
+                            <li><a href="#">API</a></li>
+                            <li><a href="#">Support</a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </div>
+
+                    <details accordion-item>
+                      <summary>
+                        <button type="button" class="btn btn--ghost">Copy</button>
+                      </summary>
+                      <pre><code>&lt;ul menu="compact"&gt;...&lt;/ul&gt;</code></pre>
+                    </details>
+                  </article>
+                </section>
+
+                <section id="api" >
+                  <h2>API Reference</h2>
+
+                  <h3>Data Attributes</h3>
+                  <table table>
+                    <thead>
+                      <tr>
+                        <th>Attribute</th>
+                        <th>Element</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td required>data-menu</td>
+                        <td>UL</td>
+                        <td>
+                          Required. Values: (none), "vertical", "compact", "pills",
+                          "underline".
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>data-menu-trigger</td>
+                        <td>A/Button</td>
+                        <td>
+                          Marks a menu item as a dropdown trigger (adds arrow).
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>data-dropdown</td>
+                        <td>UL</td>
+                        <td>
+                          Dropdown menu container. Values: (none), "right", "mega".
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>data-dropdown-divider</td>
+                        <td>Div</td>
+                        <td>Horizontal divider in dropdown.</td>
+                      </tr>
+                      <tr>
+                        <td>data-dropdown-header</td>
+                        <td>Div</td>
+                        <td>Section header in dropdown.</td>
+                      </tr>
+                      <tr>
+                        <td>data-icon</td>
+                        <td>Span</td>
+                        <td>Icon element inside a menu item.</td>
+                      </tr>
+                      <tr>
+                        <td>data-disabled</td>
+                        <td>A/Button</td>
+                        <td>Disables a menu item.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+                <section id="how-it-works" >
+                  <h2>How It Works</h2>
+                  <p>
+                    This menu uses CSS-only dropdowns with <code>:hover</code> and
+                    <code>:focus-within</code> selectors. When you hover over a menu
+                    item or tab into it, the dropdown appears. This works without
+                    JavaScript.
+                  </p>
+                  <ul>
+                    <li>Dropdowns show on <code>:hover</code> for mouse users</li>
+                    <li>
+                      Dropdowns show on <code>:focus-within</code> for keyboard
+                      users
+                    </li>
+                    <li>Smooth transitions with opacity and transform</li>
+                    <li>Proper z-indexing for layered content</li>
+                  </ul>
+                </section>
+
+                <section id="accessibility" >
+                  <h2>Accessibility</h2>
+                  <ul>
+                    <li>Wrap the menu in a <code>&lt;nav&gt;</code> element</li>
+                    <li>Add <code>aria-label</code> to describe the navigation</li>
+                    <li>
+                      Mark the current page with <code>aria-current="page"</code>
+                    </li>
+                    <li>Tab key navigates through menu items</li>
+                    <li>Dropdowns open on focus for keyboard navigation</li>
+                    <li>Touch targets are minimum 44px on mobile</li>
+                  </ul>
+                </section>
+
+                <nav pager>
+                  <a href="pagination.html" >
+                    <span>Previous</span>
+                    <strong>Pagination</strong>
+                  </a>
+                  <div></div>
+                </nav>
+              </article>
+      </main>
+    </div>
   </body>
 </html>

@@ -5,8 +5,8 @@
  */
 
 @layer components {
-  /* ===== Breadcrumb Container ===== */
-  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]) {
+  /* Root selector: support both semantic <nav aria-label="Breadcrumb"> and an explicit [breadcrumb] attribute. */
+  :is(nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]), [breadcrumb]) {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -14,6 +14,9 @@
     font-size: 0.875rem;
     line-height: 1.5;
   }
+
+  /* ===== Breadcrumb Container ===== */
+  /* (container styling handled by root selector above) */
 
   /* ===== Breadcrumb List ===== */
   nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]) :is(ol, ul) {
@@ -34,25 +37,27 @@
   }
 
   /* ===== Breadcrumb Link ===== */
-  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]) a {
+  :is(nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]), [breadcrumb]) a {
     color: var(--color-link);
     text-decoration: none;
     transition: color 0.15s ease;
   }
 
-  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]) a:hover {
+  :is(nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]), [breadcrumb]) a:hover {
     color: var(--color-link-hover, var(--color-ink));
     text-decoration: underline;
   }
 
-  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]) a:focus-visible {
+  :is(nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]), [breadcrumb])
+    a:focus-visible {
     outline: 2px solid var(--color-link);
     outline-offset: 2px;
     border-radius: 2px;
   }
 
   /* ===== Current Page (last item) ===== */
-  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]) [aria-current="page"],
+  :is(nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]), [breadcrumb])
+    [aria-current="page"],
   nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"]) li:last-child span {
     color: var(--color-ink-muted);
     font-weight: 500;
@@ -71,25 +76,35 @@
     display: none;
   }
 
+  /* If using explicit separators (common when not using a list), de-emphasize them */
+  [breadcrumb] [aria-hidden="true"] {
+    color: var(--color-ink-muted);
+    opacity: 0.7;
+  }
+
   /* ===== Variant: Arrows ===== */
-  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"])[style="arrows"] li:not(:last-child)::after {
+  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"])[style="arrows"]
+    li:not(:last-child)::after {
     content: ">";
   }
 
   /* ===== Variant: Chevrons ===== */
-  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"])[style="chevrons"] li:not(:last-child)::after {
+  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"])[style="chevrons"]
+    li:not(:last-child)::after {
     content: "\203A"; /* Single right-pointing angle quotation mark */
     font-size: 1.25em;
     line-height: 1;
   }
 
   /* ===== Variant: Dots ===== */
-  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"])[style="dots"] li:not(:last-child)::after {
+  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"])[style="dots"]
+    li:not(:last-child)::after {
     content: "\2022"; /* Bullet point */
   }
 
   /* ===== Variant: Custom Separator ===== */
-  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"])[style="custom"] li:not(:last-child)::after {
+  nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"])[style="custom"]
+    li:not(:last-child)::after {
     content: none;
   }
 
@@ -171,7 +186,9 @@
     }
 
     /* Truncate middle items on very small screens */
-    nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"])[truncate] li:not(:first-child):not(:last-child) a {
+    nav:is([aria-label*="Breadcrumb"], [aria-label*="breadcrumb"])[truncate]
+      li:not(:first-child):not(:last-child)
+      a {
       max-width: 6rem;
       overflow: hidden;
       text-overflow: ellipsis;
